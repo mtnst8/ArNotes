@@ -478,6 +478,12 @@ function api_setBookmarkOrder(ids) { props_().setProperty('bookmarkOrder', ids.j
 function api_createNote(title, text, tags, notebook) {
   tags = tags || []; notebook = notebook === 'Cabinet' ? 'Cabinet' : 'Inbox';   // tasks typed on Home go straight to the Cabinet
   title = String(title || '').trim() || 'Untitled Note';
+  var cleaned = typeof cleanLinks_ === 'function' ? cleanLinks_(text) : text, swapped = cleaned !== String(text || '');
+  if (swapped) {   // a video shared from Google search: keep the YouTube link, and let the video name the note (not "… - Google Search")
+    var oldFirst = String(text || '').replace(/https?:\/\/\S+/g, '').split('\n').map(function (l) { return l.trim(); }).filter(String)[0] || '';
+    if (title === oldFirst || /Google Search$/i.test(title)) { cleaned = cleaned.split('\n').filter(function (l) { return l.trim() !== title; }).join('\n'); title = 'Shared'; }
+    text = cleaned;
+  }
   var doc = DocumentApp.create(title), body = doc.getBody();
   body.getChild(0).asParagraph().setText(headerLine_(notebook, tags));
   String(text || '').split('\n').forEach(function (l) { body.appendParagraph(l); });

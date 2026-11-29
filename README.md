@@ -21,6 +21,8 @@ To add another device, open **Settings → Devices → Copy pairing link** in Ar
 - **Computer:** in ArNotes open **Settings → Getting things in → Save to ArNotes button** and drag the **📌 Save to ArNotes** button to your bookmarks bar (Ctrl+Shift+B shows the bar; do it once per Chrome profile). Click it on any page to save it; select text first to keep it with the page.
 - **Anywhere:** email the link to your ArNotes address.
 
+A video played inside Google's search results is saved as its YouTube link (starting where you paused it), not the search page.
+
 A note that is just a link gets the page's title, a short description and its picture. Some big store sites block this; those notes are named after the address.
 
 ### Home
@@ -32,6 +34,8 @@ Home is a set of boxes: Tasks, Notes, Scratch pad, Pinned note, Inbox, Shortcuts
 Tick the box in the **Billed** column of the Receipts table (or on a receipt's preview card) to mark it billed to the customer today; untick to mark it not billed. Undo works for a few seconds. To bill many at once, tick the rows on the left and press **✓ Mark billed**.
 
 ### No doubles
+
+If the app is put away in the middle of saving several shared photos, the phone may send one again when you come back; ArNotes spots the identical file and keeps just the one note. Keep ArNotes open until it says the photos were added, since uploads pause while it's in the background.
 
 A photo or file shared from your phone is saved straight with the note's attachments, so the 15-minute Drop folder check can never make a second note of it, and a file that is already a note's attachment is never turned into another note. An email is never saved twice, even if its Gmail label is renamed. Phone photos are named with the time to the second (Photo Nov 8, 2026 2:21:05 PM), so pictures taken the same minute don't look like copies.
 

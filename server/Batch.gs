@@ -470,12 +470,27 @@ function noteFromFolder_(d) {
 
 /** In-app upload: one file per call (base64). Saved with the attachments and made into a note right away. */
 function api_uploadFile(name, mime, b64, previewB64) {
-  var t0 = Date.now(), blob = Utilities.newBlob(Utilities.base64Decode(b64), mime || 'application/octet-stream', name);
+  var t0 = Date.now(), bytes = Utilities.base64Decode(b64), blob = Utilities.newBlob(bytes, mime || 'application/octet-stream', name);
+  var key = 'up:' + Utilities.base64EncodeWebSafe(Utilities.computeDigest(Utilities.DigestAlgorithm.MD5, bytes));
+  var seen = recentUpload_(key); if (seen) return seen;           // the same file sent again (a phone resending after the app was paused): no second note
   var f = DriveApp.getFolderById(props_().getProperty('attId')).createFile(blob);   // not the Drop folder: its 15-minute check would make a second note of it
   var pv = previewB64 ? Utilities.newBlob(Utilities.base64Decode(previewB64), 'image/jpeg', 'preview.jpg') : null;
   var t1 = Date.now(), lock = LockService.getScriptLock(); lock.waitLock(30000);
   var t2 = Date.now();
-  try { var n = noteFromFile_(f, pv); n._ms = { save: t1 - t0, lock: t2 - t1, note: Date.now() - t2 }; return n; } finally { lock.releaseLock(); }
+  try {
+    seen = recentUpload_(key); if (seen) { try { f.setTrashed(true); } catch (e) {} return seen; }   // its twin finished while this one waited
+    var n = noteFromFile_(f, pv);
+    try { CacheService.getScriptCache().put(key, JSON.stringify(n), 1800); } catch (e) {}
+    n._ms = { save: t1 - t0, lock: t2 - t1, note: Date.now() - t2 }; return n;
+  } finally { lock.releaseLock(); }
+}
+/** The note made from the same file in the last 30 minutes, if it is still there (not deleted). */
+function recentUpload_(key) {
+  var c = null; try { c = CacheService.getScriptCache().get(key); } catch (e) {}
+  if (!c) return null;
+  var n = JSON.parse(c), live = readTable_('Notes').some(function (x) { return x.id === n.id; });
+  if (!live) return null;
+  n.dup = true; return n;
 }
 
 /** Timings of the last thing shared from a phone (for finding slow steps). */
@@ -3536,8 +3551,21 @@ function soleUrl_(text) {
   text = String(text || ''); var m = text.match(URL_RE_) || [];
   var uniq = m.filter(function (u, i) { return m.indexOf(u) === i; });
   if (uniq.length !== 1) return '';
-  return text.replace(URL_RE_, '').replace(/\s+/g, ' ').trim().length <= 300 ? uniq[0] : '';
+  return text.replace(URL_RE_, '').replace(/\s+/g, ' ').trim().length <= 300 ? cleanUrl_(uniq[0]) : '';
 }
+/** A video played inside Google's search results shares the search page (…/search?q=…#…vid:p_8qG98AtgY,st:252).
+ *  Turn that into the video's own YouTube link, keeping where it was paused. Any other link comes back unchanged. */
+function cleanUrl_(u) {
+  u = String(u || '');
+  if (!/^https?:\/\/(www\.)?google\.[a-z.]+\/search\?/i.test(u)) return u;
+  var h = u.indexOf('#') >= 0 ? decodeURIComponentSafe_(u.slice(u.indexOf('#'))) : '';
+  var v = (h.match(/[,:#&]vid:([\w-]{11})(?![\w-])/) || [])[1]; if (!v) return u;
+  var st = +((h.match(/[,:]st:(\d+)/) || [])[1] || 0);
+  return 'https://www.youtube.com/watch?v=' + v + (st ? '&t=' + st + 's' : '');
+}
+function decodeURIComponentSafe_(s) { try { return decodeURIComponent(s); } catch (e) { return s; } }
+/** Every link in a piece of text, cleaned (see cleanUrl_). */
+function cleanLinks_(text) { return String(text || '').replace(URL_RE_, function (u) { return cleanUrl_(u); }); }
 /** Title, description, site name and picture of a web page (from its og:/twitter: tags or its <title>). */
 function linkInfo_(url) {
   if (/^https?:\/\/(www\.|m\.)?(youtube\.com|youtu\.be)\//i.test(url)) {      // YouTube shows robots a cookie page: ask its oEmbed instead
