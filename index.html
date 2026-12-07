@@ -371,7 +371,7 @@ h4{font-size:var(--fs-md);font-weight:var(--fw-semibold)}
 .meta{font-size:var(--fs-meta);color:var(--text-2)}
 .sgrp>summary span{font-size:var(--fs-sm)!important}
 /* ---------- one checkbox size everywhere (photo-grid overlay boxes stay larger) ---------- */
-input[type=checkbox]:not(.pcb),input[type=radio]{width:var(--cb-size)!important;height:var(--cb-size)!important}
+input[type=checkbox]:not(.pcb):not(.p12tg),input[type=radio]{width:var(--cb-size)!important;height:var(--cb-size)!important}
 /* ---------- utilities ---------- */
 .truncate{display:block;min-width:0;max-width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 .nowrap{white-space:nowrap}
@@ -2619,6 +2619,57 @@ body.guest main{max-width:none!important;padding:0!important}
   .ivpho{flex-direction:row;align-items:center;gap:10px;padding:12px 14px;min-height:48px}.ivpho svg{margin:0}.ivpho span{display:none}
   .ivsb>:not(label){margin-left:-38px}
 }
+/* --- round 2: show, don't explain --- */
+.modal.p12m .mb{padding-top:8px;font-size:var(--fs-base)}
+.modal.p12m .mh small{display:block}
+.p12inv{display:flex;gap:var(--sp-2);align-items:stretch}
+.p12pick{flex:1;min-width:0;min-height:40px}.p12pick input{min-width:120px}
+select.p12sel{flex:none;width:auto;margin:0;min-height:40px;padding:0 28px 0 10px;font-size:var(--fs-md)}
+.p12inv>.btn{flex:none;height:auto;min-height:40px;padding:0 var(--sp-4);font-size:var(--fs-base)}
+#fsSug{position:relative;z-index:2}
+.p12hd{margin:20px 0 8px;font-size:var(--fs-sm);font-weight:var(--fw-medium);color:var(--text-2)}
+.p12people .p12person{min-height:56px}
+.p12pn b{font-size:var(--fs-base)}
+select.p12acc{flex:none;border:0;background-color:transparent;color:var(--text-2);font:inherit;font-size:var(--fs-md);padding:6px 22px 6px 8px;margin-right:-6px;border-radius:var(--r-sm);cursor:pointer;
+  -webkit-appearance:none;appearance:none;background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);background-position:right 10px top 52%,right 6px top 52%;background-size:4px 4px;background-repeat:no-repeat}
+select.p12acc:hover{background-color:var(--hover);color:var(--text)}select.p12acc:focus-visible{outline:0;box-shadow:var(--focus-ring)}
+.p12foot{display:flex;align-items:center;gap:6px;margin:14px 0 4px;font-size:var(--fs-sm);color:var(--text-3)}
+.p12subi{display:inline-flex;align-items:center;gap:6px;cursor:help}.p12subi svg:last-child{color:var(--text-3)}
+.p12new{margin-bottom:var(--sp-4)}.p12new .field{min-height:40px}.p12new .btn{min-height:40px;padding:0 var(--sp-4);font-size:var(--fs-base)}
+.p12url{padding:0 0 0 12px;min-height:36px;background:var(--surface-2);border-color:var(--border)}
+.p12urlt{flex:1;min-width:0;display:flex;align-items:center;gap:6px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:var(--fs-sm);color:var(--text-2);font-family:var(--font-mono)}
+.p12offt{font-family:var(--font-sans);color:var(--text-3)}
+.p12url .btn.primary{margin:3px 0}.p12url .btn.ghost.icon{margin:0}.p12url>:last-child{margin-right:3px}
+.p12del.danger{margin:3px}
+.shrow.p12link .p12lh .shl b{font-size:var(--fs-base)}
+label.p12opt{display:inline-flex;align-items:center;gap:10px;margin-top:12px;padding:0;border:0;font-size:var(--fs-md);color:var(--text)}
+label.p12opt:hover{background:none}
+.p12fromf{display:flex!important;align-items:center;gap:8px;min-width:0;font-size:var(--fs-sm)!important;color:var(--text-2)!important}
+.p12fromf span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.p12msg{font-size:var(--fs-base)}
+/* guest list: header + thumbnails + always-on primary */
+.gtagbig{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 12px;border-radius:var(--r-full);background:var(--accent-soft);color:var(--accent-ink);font-size:var(--fs-md);font-weight:var(--fw-semibold)}
+.gpage .ghead h1{margin-top:14px}
+.gpage .list.glist{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);overflow:hidden}
+.glist .row{min-height:64px;align-items:center}.glist .rtg,.glist .rtag{display:none!important}
+.gth{flex:none;width:44px;height:52px;margin:0 12px 0 2px;border-radius:var(--r-sm);border:1px solid var(--border);background:var(--paper);overflow:hidden;display:inline-flex;align-items:center;justify-content:center;color:var(--text-3)}
+.gth img{width:100%;height:100%;object-fit:cover;object-position:top}
+.glist .row .tt{font-size:var(--fs-base)}
+.gacts .btn{height:38px}
+/* invite: phone choice = icon + name, one line */
+.ivpho{flex-direction:row;align-items:center;gap:10px;min-height:48px;padding:0 14px}.ivpho svg{margin:0}
+.ivmore{margin-top:8px}.ivmore summary{cursor:pointer;font-size:var(--fs-sm);color:var(--accent);list-style:none}.ivmore summary::-webkit-details-marker{display:none}
+.ivmore[open] summary{color:var(--text-2)}
+@media (max-width:600px){
+  .p12inv{flex-wrap:wrap}.p12pick{flex:1 1 100%}select.p12sel{flex:1}
+  .glist .gth{width:38px;height:44px;margin-right:10px}
+  .gacts{justify-content:space-between}
+}
+/* dark: lift these dialogs off the scrim and keep secondary text readable */
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .modal.p12m,:root:not([data-theme=light]) .gpage,:root:not([data-theme=light]) .ivpage{--text-2:var(--gray-300);--text-3:var(--gray-400)}
+  :root:not([data-theme=light]) .modal.p12m{--surface-overlay:color-mix(in srgb,var(--gray-800) 86%,var(--gray-500));background:var(--surface-overlay);box-shadow:0 0 0 1px rgba(255,255,255,.16),0 24px 64px rgba(0,0,0,.75)}}
+:root[data-theme=dark] .modal.p12m,:root[data-theme=dark] .gpage,:root[data-theme=dark] .ivpage{--text-2:var(--gray-300);--text-3:var(--gray-400)}
+:root[data-theme=dark] .modal.p12m{--surface-overlay:color-mix(in srgb,var(--gray-800) 86%,var(--gray-500));background:var(--surface-overlay);box-shadow:0 0 0 1px rgba(255,255,255,.16),0 24px 64px rgba(0,0,0,.75)}
 /* ===== /P12 ===== */
 /* ===== P13 Settings & onboarding ===== */
 /* icon tiles (Apple-settings style): fixed, saturated colours that read the same in light and dark. New tokens, P13. */
@@ -5182,11 +5233,10 @@ function sendNotes(ids){
   var names=ids.slice(0,3).map(function(id){return esc(S.byId[id].title)}).join(', ')+(ids.length>3?' and '+(ids.length-3)+' more':'');
   modal('Send '+(ids.length>1?ids.length+' notes':'this note')+' by email',names,
     '<div id="sdTo" class="sdto"><span class="p12tol">To</span><input id="sdIn" placeholder="Name or email address" autocomplete="off" spellcheck="false" aria-label="To"></div><div id="sdSug" class="sdsug"></div>'+
-    '<textarea id="sdMsg" rows="4" class="p12msg" placeholder="Add a message (optional)" aria-label="Message"></textarea>'+
-    '<label class="p12opt"><span class="p12oic">'+icon('paperclip','sm')+'</span><span class="p12ot"><b>Attach a PDF</b><span>of '+(ids.length>1?'each note':'the note')+', as well as the note in the email itself</span></span><input type="checkbox" id="sdPdf" checked class="p12tg"></label>'+
-    '<div class="p12from">'+p12Av(S.user||'You',S.user,'sm')+'<span>Sends from your Gmail'+(S.user?' <b>'+esc(S.user)+'</b>':'')+'. Pictures are included.</span></div>'+
-    (isPhone()?'<p class="p12txt">To <b>text</b> it instead, <a href="#" id="sdTxt">share it as a PDF</a> and pick Messages.</p>':''),
-    '<button class="btn ghost" id="sdX">Cancel</button><span class="grow"></span><button class="btn primary" id="sdGo" data-ic="send">Send</button>');
+    '<textarea id="sdMsg" rows="4" class="p12msg" placeholder="Message (optional)" aria-label="Message"></textarea>'+
+    '<label class="p12opt" title="The note is in the email itself either way, pictures included"><input type="checkbox" id="sdPdf" checked class="p12tg"><span>Attach a PDF'+(ids.length>1?' of each note':'')+'</span></label>'+
+    (isPhone()?'<p class="p12txt">To text it instead, <a href="#" id="sdTxt">share as PDF</a>.</p>':''),
+    '<span class="grow p12fromf" title="Sent from your own Gmail">'+p12Av(S.user||'You',S.user,'xs')+'<span>From '+esc(S.user||'your Gmail')+'</span></span><button class="btn primary" id="sdGo" data-ic="send">Send</button>');
   var sh=$('#shade'); if(sh) sh.querySelector('.modal').classList.add('p12m');
   var to=[],inp=$('#sdIn'),sug=$('#sdSug'),hi=0;
   function draw(){$('#sdTo').querySelectorAll('.chip').forEach(function(c){c.remove()});
@@ -5206,7 +5256,7 @@ function sendNotes(ids){
   inp.onblur=function(){if(/@.+\./.test(inp.value))add(inp.value)};
   setTimeout(function(){inp.focus()},50);
   if(!CONTACTS) call('api_contacts').then(function(c){CONTACTS=c||[];if(inp.value)showSug()}).catch(function(){CONTACTS=[]});
-  $('#sdX').onclick=closeModal;
+  if($('#sdX'))$('#sdX').onclick=closeModal;
   if($('#sdTxt'))$('#sdTxt').onclick=function(e){e.preventDefault();closeModal();downloadNotes(ids)};
   $('#sdGo').onclick=function(){if(inp.value.trim())add(inp.value);
     if(!to.length){toast('Add who it goes to');inp.focus();return}
@@ -6281,56 +6331,66 @@ function sharedNote(n){
 function p12Av(name,email,cls){var s=String(name||email||'?').trim(),w=s.replace(/@.*$/,'').split(/[\s._-]+/).filter(Boolean),
   ini=((w[0]||'?')[0]+(w.length>1?w[1][0]:'')).toUpperCase(),h=0,k=String(email||name||'');for(var i=0;i<k.length;i++)h=(h*31+k.charCodeAt(i))>>>0;
   return '<span class="p12av'+(cls?' '+cls:'')+' p12c'+(h%5)+'" aria-hidden="true">'+esc(ini)+'</span>'}
-/** Share notes ({notes:[ids]}) or a whole tag ({tag}) with friends. */
+/** Share notes ({notes:[ids]}) or a whole tag ({tag}) with friends. Notion-style: pick people + access + Share in one row, people with access below. */
 function friendShare(o){
-  var many=o.notes&&o.notes.length>1, what=o.tag?'every note tagged <b>#'+esc(o.tag)+'</b>, and new ones as you tag them':many?'<b>'+o.notes.length+' notes</b>':'<b>'+esc((S.byId[o.notes[0]]||{}).title||'this note')+'</b>';
+  var many=o.notes&&o.notes.length>1, what=o.tag?'#'+esc(o.tag):many?o.notes.length+' notes':esc((S.byId[o.notes[0]]||{}).title||'this note');
   if(o.notes&&o.notes.some(function(id){return (S.byId[id]||{}).shared})){toast('Notes friends shared with you can\'t be shared on');return}
-  modal('Share with friends','Share '+what+' with friends who use ArNotes.',
-    '<div id="fsBody"><div class="skel line" style="width:60%"></div><div class="skel line" style="width:80%;margin-top:10px"></div></div>',
-    '<span class="grow p12fnote">'+icon('lock','sm')+'<span>Shared from your Google Drive. Nothing is copied.</span></span><button class="btn primary" id="fsGo" disabled data-ic="users">Share</button>');
+  modal('Share with friends',what+(o.tag?' · new notes with this tag too':''),
+    '<div class="p12inv"><div class="sdto p12pick" id="fsPick"><input id="fsIn" placeholder="Add friends by name or email" autocomplete="off" spellcheck="false" aria-label="Add friends"></div>'+
+      '<select id="fsRole" class="field p12sel" aria-label="Access"><option value="reader">Can view</option><option value="writer">Can edit</option></select>'+
+      '<button class="btn primary" id="fsGo" disabled>Share</button></div><div id="fsSug" class="sdsug"></div>'+
+    '<div class="p12hd">People with access</div><div id="fsBody"><div class="skel block" style="height:104px"></div></div>'+
+    '<div class="p12foot" title="Friends see it in their own ArNotes. It stays in your Google Drive; nothing is copied. View only: they can\'t download, print or copy. Can edit: you both see changes; they can\'t share it on.">'+icon('lock','sm')+'Shared from your Drive · nothing copied</div>',
+    '');
   var sh=$('#shade'); if(sh) sh.querySelector('.modal').classList.add('p12m');
-  var friends=[],pick={},current=[],role='reader',adding=false;
-  var ROLES={reader:['View only','They can read it, but can\'t download, print or copy it.'],writer:['Can edit','You both see each other\'s changes. They can\'t share it on.']};
-  function goLabel(){var k=Object.keys(pick).length,b=$('#fsGo');if(!b)return;b.disabled=!k;b.textContent=k?'Share with '+k+(k===1?' friend':' friends'):'Share'}
+  var friends=[],pick=[],current=[],hi=0,inp=$('#fsIn'),sug=$('#fsSug');
+  var byMail=function(e){e=String(e).toLowerCase();return friends.filter(function(f){return String(f.email).toLowerCase()===e})[0]};
+  function chips(){$$('#fsPick .chip').forEach(function(c){c.remove()});
+    pick.forEach(function(e,i){var f=byMail(e)||{},c=document.createElement('span');c.className='chip';c.innerHTML=p12Av(f.name,e,'xs')+esc(f.name||e)+' <b title="Remove">'+icon('x','sm')+'</b>';
+      c.querySelector('b').onclick=function(){pick.splice(i,1);chips();inp.focus()};$('#fsPick').insertBefore(c,inp)});
+    $('#fsGo').disabled=!pick.length&&!/@.+\./.test(inp.value)}
+  function parse(){var v=inp.value.trim(),m=v.match(/[^\s<>,;]+@[^\s<>,;]+\.[^\s<>,;]+/);return m?{email:m[0].toLowerCase(),name:v.replace(m[0],'').replace(/[<>,;"]/g,'').trim()}:null}
+  function matches(){var q=inp.value.trim().toLowerCase(),out=friends.filter(function(f){return pick.indexOf(f.email)<0&&(!q||String(f.email).toLowerCase().indexOf(q)>=0||String(f.name||'').toLowerCase().indexOf(q)>=0)}).map(function(f){return {f:f}});
+    var p=parse();if(p&&!byMail(p.email))out.push({add:p});return out.slice(0,6)}
+  function showSug(){if(document.activeElement!==inp){sug.innerHTML='';return}var m=matches();hi=Math.min(hi,Math.max(0,m.length-1));
+    sug.innerHTML=m.map(function(x,i){return x.add?'<div class="sdi'+(i===hi?' on':'')+'" data-i="'+i+'"><span class="p12av sm p12c4">'+icon('plus','sm')+'</span><span class="p12pn"><b>Add '+esc(x.add.name||x.add.email)+' as a friend</b>'+(x.add.name?'<span>'+esc(x.add.email)+'</span>':'')+'</span></div>'
+      :'<div class="sdi'+(i===hi?' on':'')+'" data-i="'+i+'">'+p12Av(x.f.name,x.f.email,'sm')+'<span class="p12pn"><b>'+esc(x.f.name||x.f.email)+'</b><span>'+esc(x.f.email)+'</span></span></div>'}).join('');
+    sug.querySelectorAll('.sdi').forEach(function(d){d.onmousedown=function(e){e.preventDefault();choose(m[+d.dataset.i])}})}
+  function choose(x){if(!x)return Promise.resolve();
+    if(x.f){pick.push(x.f.email);inp.value='';chips();showSug();return Promise.resolve()}
+    return call('api_friendAdd',x.add.email,x.add.name).then(function(l){friends=l;var f=byMail(x.add.email);pick.push(f?f.email:x.add.email);inp.value='';chips();showSug()}).catch(function(e){toast(e.message)})}
+  inp.oninput=function(){hi=0;chips();showSug()};inp.onfocus=showSug;inp.onblur=function(){setTimeout(function(){sug.innerHTML=''},120)};
+  inp.onkeydown=function(e){var m=matches();
+    if(e.key==='ArrowDown'){hi=Math.min(hi+1,m.length-1);showSug();e.preventDefault()}
+    else if(e.key==='ArrowUp'){hi=Math.max(hi-1,0);showSug();e.preventDefault()}
+    else if(e.key==='Enter'){e.preventDefault();if(m.length&&(inp.value.trim()||!pick.length))choose(m[hi]);else if(pick.length)$('#fsGo').click()}
+    else if(e.key==='Backspace'&&!inp.value&&pick.length){pick.pop();chips()}};
   function draw(){
-    var cur={};current.forEach(function(c){cur[String(c.email).toLowerCase()]=c});
-    var h='<div class="p12sec">Choose friends</div>'+
-      (friends.length?'<div class="p12people">'+friends.map(function(f){var c=cur[String(f.email).toLowerCase()];
-        return '<label class="p12person'+(pick[f.email]?' on':'')+'">'+p12Av(f.name,f.email)+'<span class="p12pn"><b>'+esc(f.name||f.email)+'</b><span>'+esc(f.email)+'</span></span>'+
-          (c?'<span class="p12has">'+(c.role==='writer'?'Can edit':'Can view')+'</span>':'')+'<input type="checkbox" data-f="'+esc(f.email)+'"'+(pick[f.email]?' checked':'')+' aria-label="Share with '+esc(f.name||f.email)+'"></label>'}).join('')+'</div>':'')+
-      ((adding||!friends.length)?'<div class="p12add"><div class="p12addh">'+icon('user','sm')+(friends.length?'Add a friend':'No friends yet. Add one who uses ArNotes.')+'</div>'+
-        '<div class="p12addf"><input class="field" id="fsName" placeholder="Name" autocomplete="off"><input class="field" id="fsMail" type="email" placeholder="Their Google account email" autocomplete="off"><button class="btn" id="fsAdd" data-ic="plus">Add</button></div></div>'
-        :'<button class="btn ghost p12addb" id="fsMore" data-ic="plus">Add a friend</button>')+
-      '<div class="p12sec">They can</div><div class="p12roles" role="radiogroup">'+['reader','writer'].map(function(r){return '<label class="p12role'+(role===r?' on':'')+'"><input type="radio" name="fsRole" value="'+r+'"'+(role===r?' checked':'')+'><span><b>'+ROLES[r][0]+'</b><span>'+ROLES[r][1]+'</span></span></label>'}).join('')+'</div>'+
-      '<div class="p12sec">People with access</div><div class="p12people p12acc">'+
-        '<div class="p12person">'+p12Av(S.user||'You',S.user)+'<span class="p12pn"><b>You</b><span>'+esc(S.user||'')+'</span></span><span class="p12lvl">Owner</span></div>'+
-        current.map(function(c){return '<div class="p12person">'+p12Av(c.name,c.email)+'<span class="p12pn"><b>'+esc(c.name||c.email)+'</b><span>'+(c.via?esc(c.via):esc(c.email))+'</span></span><span class="p12lvl">'+(c.role==='writer'?'Can edit':'Can view')+'</span><button class="btn small ghost p12stop" data-stop="'+esc(c.email)+'" title="Stop sharing with '+esc(c.name||c.email)+'">Remove</button></div>'}).join('')+
-        (current.length?'':'<div class="p12none">Not shared with any friends yet.</div>')+'</div>';
-    $('#fsBody').innerHTML=h;
-    $$('#fsBody [data-f]').forEach(function(cb){cb.onchange=function(){if(cb.checked)pick[cb.dataset.f]=1;else delete pick[cb.dataset.f];cb.closest('.p12person').classList.toggle('on',cb.checked);goLabel()}});
-    $$('#fsBody input[name=fsRole]').forEach(function(r){r.onchange=function(){role=r.value;$$('#fsBody .p12role').forEach(function(l){l.classList.toggle('on',l.contains(r))})}});
-    goLabel();
-    if($('#fsMore'))$('#fsMore').onclick=function(){adding=true;draw();$('#fsName').focus()};
-    if($('#fsAdd')){$('#fsAdd').onclick=function(){var m=$('#fsMail').value.trim(),nm=$('#fsName').value.trim();if(!m){toast('Enter their email');$('#fsMail').focus();return}var b=this;b.disabled=true;
-      call('api_friendAdd',m,nm).then(function(l){friends=l;pick[m.toLowerCase()]=1;adding=false;draw()}).catch(function(e){b.disabled=false;toast(e.message)})};
-    $('#fsMail').onkeydown=function(e){if(e.key==='Enter')$('#fsAdd').click()};}
-    $$('#fsBody [data-stop]').forEach(function(b){b.onclick=function(){b.disabled=true;var em=b.dataset.stop;
-      (o.tag?call('api_unshareTag',o.tag,em):call('api_unshareNotes',o.notes,em)).then(function(l){friends=l;toast('Stopped sharing');refresh()}).catch(function(e){b.disabled=false;toast(e.message)})}});
+    var rows='<div class="p12person">'+p12Av(S.user||'You',S.user)+'<span class="p12pn"><b>You</b><span>'+esc(S.user||'')+'</span></span><span class="p12lvl">Owner</span></div>'+
+      current.map(function(c){return '<div class="p12person">'+p12Av(c.name,c.email)+'<span class="p12pn"><b>'+esc(c.name||c.email)+'</b><span>'+(c.via?esc(c.via):esc(c.email))+'</span></span>'+
+        (c.via?'<span class="p12lvl" title="Change it from the tag">'+(c.role==='writer'?'Can edit':'Can view')+'</span>'
+          :'<select class="p12acc" data-acc="'+esc(c.email)+'" aria-label="Access for '+esc(c.name||c.email)+'"><option value="reader"'+(c.role!=='writer'?' selected':'')+'>Can view</option><option value="writer"'+(c.role==='writer'?' selected':'')+'>Can edit</option><option value="-">Remove</option></select>')+'</div>'}).join('');
+    $('#fsBody').innerHTML='<div class="p12people">'+rows+'</div>';
+    $$('#fsBody [data-acc]').forEach(function(s){s.onchange=function(){var em=s.dataset.acc,v=s.value;s.disabled=true;
+      (v==='-'?(o.tag?call('api_unshareTag',o.tag,em):call('api_unshareNotes',o.notes,em)).then(function(l){friends=l;toast('Stopped sharing')})
+        :(o.tag?call('api_shareTag',o.tag,[em],v):call('api_shareNotes',o.notes,[em],v)).then(function(){toast(v==='writer'?'They can edit now':'View only now')}))
+        .then(refresh).catch(function(e){s.disabled=false;toast(e.message)})}});
   }
   function refresh(){
     var p=[call('api_friends')];
     if(o.notes&&o.notes.length===1)p.push(call('api_noteShares',o.notes[0]).then(function(l){return l.map(function(c){return {email:c.email,name:c.name,role:c.role,via:c.via.filter(function(v){return v!=='note'}).map(function(v){return 'via tag '+v.slice(4)}).join(', ')}})}));
-    Promise.all(p).then(function(r){friends=r[0];
+    return Promise.all(p).then(function(r){friends=r[0];
       current=o.tag?[]:(r[1]||[]);
       if(o.tag)friends.forEach(function(f){(f.tags||[]).forEach(function(t){if(t.tag===o.tag)current.push({email:f.email,name:f.name,role:t.role,via:''})})});
-      draw()}).catch(function(e){$('#fsBody').innerHTML='<p>Could not load: '+esc(e.message)+'</p>'});
+      draw();chips()}).catch(function(e){$('#fsBody').innerHTML='<p>Could not load: '+esc(e.message)+'</p>'});
   }
-  refresh();
-  $('#fsGo').onclick=function(){var em=Object.keys(pick);if(!em.length)return;var b=this;b.disabled=true;b.textContent='Sharing…';
+  refresh(); setTimeout(function(){if(!isPhone())inp.focus()},60);
+  $('#fsGo').onclick=function(){var b=this,p=parse(),first=(p&&pick.indexOf(p.email)<0)?choose(byMail(p.email)?{f:byMail(p.email)}:{add:p}):Promise.resolve();
+    first.then(function(){var em=pick.slice();if(!em.length)return;var role=$('#fsRole').value;b.disabled=true;b.textContent='Sharing…';
     (o.tag?call('api_shareTag',o.tag,em,role):call('api_shareNotes',o.notes,em,role)).then(function(r){b.textContent='Share';
       var msg=r.shared?'Shared'+(o.tag?' '+r.shared+' item'+(r.shared===1?'':'s'):'')+(r.more?' (the rest within 15 minutes)':''):(o.tag?'Sharing set up':'Already shared');
-      if(r.failed&&r.failed.length)msg+=' · '+r.failed.length+' couldn\'t be shared';toast(msg);pick={};refresh();
-      if(r.failed&&r.failed.length)console.log('Not shared:',r.failed)}).catch(function(e){b.disabled=false;b.textContent='Share';toast('Could not share: '+e.message)})};
+      if(r.failed&&r.failed.length)msg+=' · '+r.failed.length+' couldn\'t be shared';toast(msg);pick=[];refresh();
+      if(r.failed&&r.failed.length)console.log('Not shared:',r.failed)}).catch(function(e){b.disabled=false;b.textContent='Share';toast('Could not share: '+e.message)})})};
 }
 /* ---------- Quick edit: a note's text edited inside ArNotes (phones). Pictures and tables stay as they are. ---------- */
 function qeHtml(items){var out='',list=null;
@@ -7492,44 +7552,44 @@ function drawMailSet(){
 function b64u(s){return btoa(unescape(encodeURIComponent(s))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
 function shareUrl(token){return location.origin+location.pathname+'#share='+b64u(CFG.api+'|'+token)}
 function copyText(t,msg){(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){toast(msg||'Copied')}).catch(function(){prompt('Copy this link:',t)})}
+/** P12: a share link written for people: the site, then the end of the token (the whole link is in the tooltip and on Copy). */
+function shareShort(token){var u=shareUrl(token);return location.host+'/…'+String(token).slice(-6)}
 function shareRows(list,showTag){
-  if(!list.length) return '<div class="p12none p12nol">'+icon('link','sm')+'No links yet. Make one below for each person or group.</div>';
+  if(!list.length) return '<div class="p12none p12nol">'+icon('link','sm')+'No links yet</div>';
   return list.map(function(s){var u=shareUrl(s.token);
     return '<div class="shrow p12link'+(s.active?'':' off')+'" data-sid="'+esc(s.id)+'">'+
       '<div class="p12lh"><span class="p12lic">'+icon('link','sm')+'</span><div class="shl"><b>'+esc(s.label)+'</b>'+
-      '<span class="muted">'+(showTag?'#'+esc(s.tag)+' · ':'')+(s.count!=null?s.count+' note'+(s.count===1?'':'s')+' · ':'')+'made '+fmt(s.created)+'</span></div>'+
-      '<button type="button" class="p12sw'+(s.active?' on':'')+'" data-sa="toggle" role="switch" aria-checked="'+(!!s.active)+'" title="'+(s.active?'Switch off: the link stops working':'Switch on: the link works again')+'"><span class="p12swl">'+(s.active?'On':'Off')+'</span><span class="p12swt"></span></button></div>'+
-      (s.active?'<div class="p12url"><input class="p12urlf" readonly value="'+esc(u)+'" aria-label="Link for '+esc(s.label)+'" onclick="this.select()"><button class="btn primary small" data-sa="copy" data-ic="copy">Copy</button></div>'
-        :'<div class="p12offn">'+icon('lock','sm')+'Switched off. Anyone opening this link sees nothing.</div>')+
-      '<div class="shb">'+(s.active&&navigator.share?'<button class="btn small ghost" data-sa="send" data-ic="send">Send…</button>':'')+'<span class="grow"></span><button class="btn small ghost p12del" data-sa="del" data-ic="trash">Delete</button></div></div>';
+      '<span class="muted">'+(showTag?'#'+esc(s.tag)+' · ':'')+(s.count!=null?s.count+' note'+(s.count===1?'':'s')+' · ':'')+fmt(s.created)+'</span></div>'+
+      '<button type="button" class="p12sw'+(s.active?' on':'')+'" data-sa="toggle" role="switch" aria-checked="'+(!!s.active)+'" aria-label="Link on" title="'+(s.active?'On. Switch off to stop the link working':'Off. Anyone opening it sees nothing; switch on to make it work again')+'"><span class="p12swt"></span></button></div>'+
+      '<div class="p12url">'+(s.active?'<span class="p12urlt" title="'+esc(u)+'">'+esc(shareShort(s.token))+'</span><button class="btn primary small" data-sa="copy" data-ic="copy">Copy link</button>'
+        :'<span class="p12urlt p12offt">'+icon('lock','sm')+'Link off</span>')+
+      (s.active&&navigator.share?'<button class="btn small ghost icon" data-sa="send" data-ic="send" title="Send…" aria-label="Send"></button>':'')+
+      '<button class="btn small ghost icon p12del" data-sa="del" data-ic="trash" title="Delete link" aria-label="Delete link"></button></div></div>';
   }).join('');
 }
 function bindShareRows(root,list,after){
   $$(root+' [data-sa]').forEach(function(b){b.onclick=function(){
     var id=b.closest('[data-sid]').dataset.sid, s=list.filter(function(x){return x.id===id})[0], a=b.dataset.sa; if(!s) return;
-    if(a==='copy'){copyText(shareUrl(s.token),'Link copied: send it to '+s.label);b.textContent='Copied';setTimeout(function(){if(b.isConnected)b.textContent='Copy'},1600)}
+    if(a==='copy'){copyText(shareUrl(s.token),'Link copied: send it to '+s.label);b.textContent='Copied';b.dataset.ic='check';setTimeout(function(){if(b.isConnected){b.textContent='Copy link';b.dataset.ic='copy'}},1600)}
     else if(a==='send') navigator.share({title:'ArNotes: '+s.label,text:'Here are the notes I\'m sharing with you:',url:shareUrl(s.token)}).catch(function(){});
     else if(a==='toggle'){b.disabled=true;call('api_updateShare',s.id,{active:!s.active}).then(function(){toast(s.active?'Link switched off':'Link switched on');after()}).catch(function(){b.disabled=false})}
-    else if(a==='del'){if(!b.dataset.arm){b.dataset.arm=1;b.classList.add('danger');b.textContent='Tap again to delete';return}
+    else if(a==='del'){if(!b.dataset.arm){b.dataset.arm=1;b.classList.remove('icon','ghost');b.classList.add('danger');b.textContent='Delete';b.title='Tap again to delete';return}
       b.disabled=true;call('api_deleteShare',s.id).then(function(){toast('Link deleted');after()}).catch(function(){b.disabled=false})}
   }});
 }
 function shareDialog(tag){
   var n=tagNotes(tag).length;
-  modal('Share “'+esc(tag)+'” with a link','Read-only · '+n+' note'+(n===1?'':'s')+', sub-tags included',
-    '<div class="p12what"><span class="p12wic">'+icon('eye')+'</span><div><b>Anyone with the link can view these notes.</b> They can search, print and download attachments, but can\'t change anything, and they don\'t need a Google account. Notes you tag <b>#'+esc(tag)+'</b> later show up for them too.</div></div>'+
-    '<div class="p12sec">New link</div>'+
-    '<div class="p12new"><input class="field" id="shWho" placeholder="Who is it for? e.g. Thomas brewers, or Sam" autocomplete="off" aria-label="Who is the link for"><button class="btn primary" id="shNew" data-ic="link">Create link</button></div>'+
-    '<div class="fhint p12hint">Give each person or group their own link, so you can switch one off without affecting the others.</div>'+
-    '<div class="p12sec">Links</div><div id="shl"><div class="skel block" style="height:84px"></div></div>',
-    '<span class="grow"></span><button class="btn" id="shC">Done</button>');
+  modal('Share “'+esc(tag)+'” with a link','<span class="p12subi" title="They can search, print and download attachments, but can\'t change anything, and need no Google account. Notes you tag #'+esc(tag)+' later show up too. Give each person their own link so you can switch one off.">'+icon('eye','sm')+'Anyone with the link can view '+n+' note'+(n===1?'':'s')+icon('info','sm')+'</span>',
+    '<div class="p12new"><input class="field" id="shWho" placeholder="Who is this link for?" autocomplete="off" aria-label="Who is the link for"><button class="btn primary" id="shNew">Create link</button></div>'+
+    '<div id="shl"><div class="skel block" style="height:96px"></div></div>',
+    '');
   var sh=$('#shade'); if(sh) sh.querySelector('.modal').classList.add('p12m');
-  $('#shC').onclick=closeModal;
   function draw(){call('api_shares').then(function(all){var el=$('#shl');if(!el)return;var list=all.filter(function(s){return s.tag===tag});
     el.innerHTML=shareRows(list,false);bindShareRows('#shl',list,draw)}).catch(function(){})}
   $('#shWho').onkeydown=function(e){if(e.key==='Enter')$('#shNew').click()};
   $('#shNew').onclick=function(){var who=$('#shWho').value.trim();if(!who){$('#shWho').focus();return}var b=this;b.disabled=true;
     call('api_createShare',tag,who).then(function(s){$('#shWho').value='';b.disabled=false;copyText(shareUrl(s.token),'Link for '+who+' copied: paste it into an email or text');draw()}).catch(function(){b.disabled=false})};
+  if(!isPhone())setTimeout(function(){var w=$('#shWho');if(w)w.focus()},60);
   draw();
 }
 
@@ -7560,21 +7620,25 @@ function guestTop(){return '<header class="gtop"><span class="gbrand"><img src="
 function guestBanner(){return G.owner?'<div class="gban">'+icon('info','sm')+'<span>'+(G.owner==='self'?'Preview: this is what people with this share link see.':'Someone shared these notes with you.')+'</span><span class="grow"></span><button class="btn small" id="gBack" data-ic="arrow-left">Back to my notes</button></div>':''}
 function guestFoot(){return '<footer class="gfoot"><span>Shared with <b>ArNotes</b>. You can read, search and print these notes; nothing you do here changes them.</span></footer>'}
 function guestList(){
-  S.view='guest'; S.sel=S.sel||{};
+  S.view='guest'; S.sel=S.sel||{}; G.th=G.th||{};
   var q=G.q.trim().toLowerCase(), arr=G.notes.filter(function(n){return !q||n.title.toLowerCase().indexOf(q)>=0||n.tags.join(' ').toLowerCase().indexOf(q)>=0});
   var last=G.notes.reduce(function(m,n){var d=n.updated||n.created||'';return d>m?d:m},'');
-  $('#main').innerHTML='<div class="gpage">'+guestTop()+guestBanner()+'<div class="ghead"><div class="geb">Shared notes</div><h1>'+esc(G.info.label)+'</h1>'+
-    '<div class="gmeta"><span>'+G.notes.length+' note'+(G.notes.length===1?'':'s')+'</span><span class="gtag">#'+esc(G.info.tag)+'</span>'+(last?'<span>Updated '+fmt(last)+'</span>':'')+'</div></div>'+
+  var row=function(n){var th=G.th[n.id];return rowHtml(n).replace('<div class="rb">','<span class="gth" data-th="'+n.id+'">'+(th?'<img src="'+th+'" alt="">':icon(n.link?'link':'note'))+'</span><div class="rb">')};
+  $('#main').innerHTML='<div class="gpage">'+guestTop()+guestBanner()+'<div class="ghead"><span class="gtagbig">'+icon('tag')+esc(G.info.tag)+'</span><h1>'+esc(G.info.label)+'</h1>'+
+    '<div class="gmeta"><span>'+G.notes.length+' note'+(G.notes.length===1?'':'s')+'</span>'+(last?'<span>Updated '+fmt(last)+'</span>':'')+'<span>Shared with you</span></div></div>'+
     '<div class="gtools"><div class="gsearch"><input class="field" id="gq" type="search" placeholder="Search these notes" value="'+esc(G.q)+'" autocomplete="off" aria-label="Search these notes"></div>'+
-    '<div class="gacts"><button class="btn small ghost" id="gAll">Select all</button><span class="muted" id="gN"></span><button class="btn small" id="gPrint" disabled data-ic="print">Print selected</button></div></div>'+
-    (arr.length?'<div class="list">'+arr.map(rowHtml).join('')+'</div>':'<div class="empty"><div class="em-ic">'+icon('search','lg')+'</div><p>No notes match “'+esc(G.q)+'”.</p></div>')+guestFoot()+'</div>';
+    '<div class="gacts"><button class="btn ghost" id="gAll">Select all</button><button class="btn primary" id="gPrint" data-ic="print">Print all</button></div></div>'+
+    (arr.length?'<div class="list glist">'+arr.map(row).join('')+'</div>':'<div class="empty"><div class="em-ic">'+icon('search','lg')+'</div><p>No notes match “'+esc(G.q)+'”.</p></div>')+guestFoot()+'</div>';
   if($('#gBack')) $('#gBack').onclick=guestExit;
   $('#gq').oninput=function(){G.q=this.value;var p=this.selectionStart;guestList();var f=$('#gq');f.focus();try{f.setSelectionRange(p,p)}catch(e){}};
   $('#gAll').onclick=function(){var all=arr.every(function(n){return S.sel[n.id]});arr.forEach(function(n){if(all)delete S.sel[n.id];else S.sel[n.id]=1});guestList()};
-  $('#gPrint').onclick=function(){printNotes(Object.keys(S.sel))};
+  $('#gPrint').onclick=function(){var k=Object.keys(S.sel);printNotes(k.length?k:arr.map(function(n){return n.id}))};
   bindRows(null,guestNote); guestPaint();
+  var need=arr.filter(function(n){return !(n.id in G.th)}).slice(0,24).map(function(n){return n.id});
+  if(need.length){need.forEach(function(id){G.th[id]=''});gCall('share_thumbs',need).then(function(m){m=m||{};need.forEach(function(id){if(m[id]){G.th[id]=m[id];var e=$('[data-th="'+id+'"]');if(e)e.innerHTML='<img src="'+m[id]+'" alt="">'}})}).catch(function(){})}
 }
-function guestPaint(){var k=Object.keys(S.sel).length;if($('#gPrint')){$('#gPrint').disabled=!k;$('#gN').textContent=k?k+' selected':'';if($('#gAll'))$('#gAll').textContent=G&&G.notes.length&&G.notes.every(function(n){return S.sel[n.id]})?'Clear selection':'Select all'}}
+function guestPaint(){var k=Object.keys(S.sel).length,b=$('#gPrint');if(!b)return;b.disabled=false;b.textContent=k?'Print '+k+' selected':'Print all';
+  if($('#gAll'))$('#gAll').textContent=G&&G.notes.length&&G.notes.every(function(n){return S.sel[n.id]})?'Clear':'Select all'}
 function guestNote(id){
   var n=S.byId[id]; if(!n) return; S.view='guestnote'; window.scrollTo(0,0);
   $('#main').innerHTML='<div class="gpage gnote">'+guestTop()+guestBanner()+'<div class="gcrumb"><button class="btn small ghost" id="gB" data-ic="chevron-left">'+esc(G.info.label)+'</button><span class="grow"></span><button class="btn small" id="gP" data-ic="print">Print</button></div>'+
@@ -8160,7 +8224,7 @@ function showInvite(tok){
     '<div class="pair invite">'+h+'</div><p class="ivfoot">'+icon('lock','sm')+'<span>ArNotes keeps your notes, photos and receipts in <b>your own</b> Google Drive. Nobody else can see them.</span></p></div>'};
   box('<div class="ivhero"><div class="skel circle" style="width:48px;height:48px"></div><div class="skel title" style="margin-top:16px"></div><div class="skel line" style="width:80%"></div></div>');
   var PH=[['ios','iPhone','phone'],['android','Android','phone','Pixel, Samsung…'],['none','No smartphone','settings','Computer or tablet']];
-  var phSel=function(){return '<div class="ivph" role="radiogroup" aria-label="What phone do you have?">'+PH.map(function(o){return '<button type="button" class="ivpho'+(phone===o[0]?' on':'')+'" data-ph="'+o[0]+'" role="radio" aria-checked="'+(phone===o[0])+'">'+icon(o[0]==='none'?'note':'phone')+'<b>'+o[1]+'</b>'+(o[3]?'<span>'+o[3]+'</span>':'')+'</button>'}).join('')+'</div>'};
+  var phSel=function(){return '<div class="ivph" role="radiogroup" aria-label="What phone do you have?">'+PH.map(function(o){return '<button type="button" class="ivpho'+(phone===o[0]?' on':'')+'" data-ph="'+o[0]+'" role="radio" aria-checked="'+(phone===o[0])+'"'+(o[3]?' title="'+o[3]+'"':'')+'>'+icon(o[0]==='none'?'note':'phone')+'<b>'+o[1]+'</b></button>'}).join('')+'</div>'};
   var draw=function(v){
     if(!v){box('<div class="ivhero"><span class="ivbig ivwarn">'+icon('warning','lg')+'</span><h1>This invite link isn\'t valid anymore</h1><p class="ivlead">Ask the person who invited you to send a new one.</p></div>');return}
     var ph=phSel();
@@ -8169,8 +8233,8 @@ function showInvite(tok){
       '<p class="ivlead">ArNotes: notes, photos and receipts, organized by tags and kept in your own Google Drive.</p></div>';
     if(!v.accepted){
       box(hello+'<div class="ivstep"><span class="ivn">1</span><div class="ivsb"><label for="ivAcct">Which Google account will you use for ArNotes?</label><input class="field" id="ivAcct" type="email" value="'+esc(v.contact)+'" autocomplete="email">'+
-        '<p class="ivhint">Everything is kept in this account\'s Google Drive. A free Gmail account is fine. It must be the account you\'ll be signed in to when you set up.</p>'+
-        '<p class="ivhint">Rather keep ArNotes away from your main email and Drive? Make a free Gmail just for ArNotes and enter that one; the next page explains how to share things into it.</p></div></div>'+
+        '<p class="ivhint">Everything is kept in its Google Drive. A free Gmail is fine; use the one you\'ll be signed in to when you set up.</p>'+
+        '<details class="ivmore"><summary>Rather keep ArNotes apart from your main email?</summary><p class="ivhint">Make a free Gmail just for ArNotes and enter that one; the next page explains how to share things into it.</p></details></div></div>'+
         '<div class="ivstep"><span class="ivn">2</span><div class="ivsb"><label>What phone do you have?</label>'+ph+'</div></div><div class="err" id="ivErr" role="alert"></div><button class="btn primary lg ivgo" id="ivGo" data-ic="arrow-right">Continue</button>');
       $$('#main [data-ph]').forEach(function(b){b.onclick=function(){phone=b.dataset.ph;$$('#main [data-ph]').forEach(function(x){x.classList.toggle('on',x===b);x.setAttribute('aria-checked',x===b)})}});
       $('#ivGo').onclick=function(){var a=$('#ivAcct').value.trim();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(a)){$('#ivErr').textContent='Enter your Google account email';return}
