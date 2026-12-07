@@ -4100,7 +4100,7 @@ function srHtml(n,words,tok){
   var meta=[esc(rowDate(d)),esc(n.notebook||'')].filter(Boolean).join(' · ')+(tag?' · <button class="rtag" data-tag="'+esc(tag)+'" title="'+esc(tagPath(tag))+'" tabindex="-1">#'+hl(tag,words)+'</button>':'')+(n.att?' · <span class="ri" title="'+n.att+' attachment'+(n.att>1?'s':'')+'">'+icon('paperclip','sm')+n.att+'</span>':'');
   return '<div class="row nr sr'+(on?' sel':'')+'" data-id="'+n.id+'">'+
     '<span class="cbw" title="Select (Shift-click for a range)"><input type="checkbox" class="cb"'+(on?' checked':'')+' aria-label="Select '+esc(n.title)+'" tabindex="-1"></span>'+
-    '<span class="rk" title="'+k[1]+'">'+icon(k[0],'sm')+'</span>'+
+    (k?'<span class="rk" title="'+k[1]+'">'+icon(k[0],'sm')+'</span>':'')+
     '<div class="srb"><div class="srt"><span class="tt">'+hl(n.title||'Untitled',words)+'</span>'+(n.starred?'<span class="s" title="Bookmarked">'+icon('star-fill','sm')+'</span>':'')+'</div>'+
     '<div class="srl"><span class="srm">'+meta+'</span><span class="qsn"><span class="skel qskel"></span></span></div></div>'+
     '<div class="srth">'+(pic?'<img alt="" loading="lazy" src="'+esc(pic)+'">':'')+'</div></div>';
