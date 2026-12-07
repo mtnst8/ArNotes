@@ -2000,6 +2000,133 @@ body.selmode #pv .pvsel{display:none}
   body[data-view=trash] .list .row .m{flex:1 1 100%;padding-left:32px;white-space:normal;font-size:var(--fs-xs)}
 }
 /* ===== /C1 ===== */
+
+/* ===== P9 Home ===== */
+.home{max-width:1180px;margin:0 auto;padding:0 0 var(--sp-10)}
+.home .grow{flex:1}
+.hhead{display:flex;align-items:flex-end;gap:var(--sp-4);margin:var(--sp-5) 0 var(--sp-6)}
+.hhl{flex:1;min-width:0}
+.hdate{font-size:var(--fs-xs);font-weight:var(--fw-semibold);letter-spacing:var(--tracking-caps);text-transform:uppercase;color:var(--text-3);margin-bottom:var(--sp-1)}
+.home .hhead h1{margin:0;font-size:var(--fs-3xl);font-weight:var(--fw-bold);letter-spacing:-.022em;line-height:var(--lh-tight)}
+.hsum{display:flex;flex-wrap:wrap;align-items:center;gap:2px var(--sp-1);margin-top:var(--sp-2);color:var(--text-2);font-size:var(--fs-base)}
+.hsum .lnk{font-size:var(--fs-base);color:var(--text-2);font-weight:var(--fw-regular);padding:2px 4px;margin:0 -4px}
+.hsum .lnk b{color:var(--accent);font-weight:var(--fw-semibold)}
+.hsum .dot{color:var(--text-3);margin:0 var(--sp-1)}
+#hCust{flex:none;color:var(--text-2)}
+/* grid: notes strip on top, then widgets in 3 / 2 / 1 columns; Tasks and Tags take two */
+.hgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-flow:row dense;gap:var(--sp-4);container-type:inline-size}
+.hw{position:relative;min-width:0;display:flex;flex-direction:column}
+.hw-notes{grid-column:1/-1}
+.hw-tasks,.hw-tags{grid-column:span 2}
+@media (max-width:1180px){.hgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.hw-tags{grid-column:auto}}
+@media (max-width:700px){.hgrid{grid-template-columns:minmax(0,1fr);gap:var(--sp-3)}.hw-tasks,.hw-tags{grid-column:auto}}
+.home .wg{flex:1;background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);padding:var(--sp-4);box-shadow:var(--sh-xs);min-height:0;display:flex;flex-direction:column;min-width:0}
+.home #hpin{min-height:320px}
+.home .wg>.wh{display:flex;align-items:center;gap:var(--sp-2);margin:0 0 var(--sp-3);min-height:28px;cursor:default}
+.home .wg>.wh h3{flex:none;margin:0;font-size:var(--fs-md);font-weight:var(--fw-semibold);color:var(--text);letter-spacing:0}
+.home .wg>.wh .muted{font-size:var(--fs-sm)}
+.home .wg>.wh .lnk{flex:none}
+.home .wg .foot{display:flex;align-items:center;gap:var(--sp-2);margin-top:auto;padding-top:var(--sp-3);font-size:var(--fs-xs);color:var(--text-3)}
+.home .wg .foot .grow{flex:1}
+.home .wg .empty{padding:var(--sp-4) var(--sp-3);font-size:var(--fs-sm)}
+.home .wg .empty .btn{margin-top:var(--sp-1)}
+.home .wg .empty .subtle{font-size:var(--fs-xs);color:var(--text-3)}
+/* hero: the notes strip sits on the page, no box */
+.home .wg.hero{background:none;border:0;box-shadow:none;padding:0;min-height:0}
+.home .wg.hero>.wh{margin-bottom:var(--sp-3)}
+.hsect{margin:0;text-transform:none;color:var(--text);font-size:var(--fs-lg);font-weight:var(--fw-semibold);letter-spacing:-.01em;white-space:nowrap}
+.hcards{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:var(--sp-3)}
+.hcards>.hc:nth-child(n+7){display:none}
+@media (max-width:1300px){.hcards{grid-template-columns:repeat(5,minmax(0,1fr))}.hcards>.hc:nth-child(n+6){display:none}}
+@media (max-width:1120px){.hcards{grid-template-columns:repeat(4,minmax(0,1fr))}.hcards>.hc:nth-child(n+5){display:none}}
+@media (max-width:899px){.hcards{grid-template-columns:repeat(3,minmax(0,1fr))}.hcards>.hc:nth-child(n+4){display:none}}
+@media (max-width:600px){.hcards{grid-template-columns:repeat(2,minmax(0,1fr))}.hcards>.hc:nth-child(n+4){display:flex}.hcards>.hc:nth-child(n+5){display:none}}
+.hcempty{grid-column:1/-1;background:var(--surface);border:1px dashed var(--border-strong);border-radius:var(--r-lg);padding:var(--sp-6)}
+.hc{position:relative;display:flex;flex-direction:column;height:216px;min-width:0;background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);box-shadow:var(--sh-xs);overflow:hidden;cursor:pointer;
+  transition:border-color var(--dur-fast) var(--ease),box-shadow var(--dur) var(--ease),transform var(--dur) var(--ease)}
+.hc:hover{border-color:var(--border-strong);box-shadow:var(--sh-sm);transform:translateY(-1px)}
+.hc:focus-visible{outline:none;box-shadow:var(--focus-ring)}
+.hc .th{flex:none;height:88px;background:var(--surface-2);overflow:hidden;border-bottom:1px solid var(--border)}
+.hc .th img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 30%}
+.hc .th .skel{width:100%;height:100%;border-radius:0}
+.hcb{flex:1;min-height:0;display:flex;flex-direction:column;gap:var(--sp-1);padding:var(--sp-3) var(--sp-3) 0;overflow:hidden}
+.hct{font-size:var(--fs-md);font-weight:var(--fw-semibold);line-height:var(--lh-snug);color:var(--text);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;flex:none}
+.hcs{font-size:var(--fs-sm);line-height:1.45;color:var(--text-2);display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical;overflow:hidden}
+.hc.hasimg .hcs{-webkit-line-clamp:2}
+.hce{flex:1;display:flex;align-items:center;justify-content:center;color:var(--text-disabled);--ic-size:28px}
+.hcf{flex:none;display:flex;align-items:center;gap:var(--sp-1h);padding:var(--sp-2) var(--sp-3) var(--sp-3);font-size:var(--fs-xs);color:var(--text-3);min-width:0;--ic-size:14px}
+.hck{display:flex;color:var(--text-3)}
+.hcd{flex:none;font-variant-numeric:tabular-nums}
+.hctg{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--text-2)}
+.hctg span{color:var(--text-3)}
+.hcst{display:flex;color:var(--star)}.hcin{display:flex;color:var(--text-3)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .hc .th img{filter:brightness(.9)}}
+:root[data-theme=dark] .hc .th img{filter:brightness(.9)}
+/* lists inside boxes */
+.home .mini li{gap:var(--sp-2);padding:7px var(--sp-2);margin:0 calc(-1 * var(--sp-2));border-top:0;border-radius:var(--r-sm);font-size:var(--fs-md);min-height:34px}
+.home .mini li .t{color:var(--text)}
+.home .mini li .d{font-size:var(--fs-xs);color:var(--text-3);font-variant-numeric:tabular-nums}
+.mini .mk{flex:none;display:flex;color:var(--text-3);--ic-size:15px}
+.mini .mk .ic[class]{color:inherit}
+.hw-shortcuts .mini .mk{color:var(--star)}
+.hav{flex:none;width:22px;height:22px;border-radius:50%;background:var(--accent-soft);color:var(--accent-ink);font-size:var(--fs-2xs);font-weight:var(--fw-bold);display:flex;align-items:center;justify-content:center}
+.home .foot.hint{align-items:flex-start;gap:var(--sp-2);color:var(--text-3);line-height:1.45;border-top:1px solid var(--border);margin-top:auto;padding-top:var(--sp-3)}
+.home .foot.hint .ic{flex:none;margin-top:1px}
+.htags{display:flex;flex-wrap:wrap;gap:var(--sp-1h)}
+.htags .chip{margin:0;height:28px;padding:0 10px;font-size:var(--fs-sm)}
+.htags .chip .muted{font-size:var(--fs-xs);color:var(--text-3)}
+/* scratch pad */
+.hst{font-size:var(--fs-xs);color:var(--text-3)}
+.home #scratch.hscr{flex:1;min-height:180px;width:100%;resize:none;border:0;border-radius:var(--r-md);background:var(--surface-2);color:var(--text);padding:var(--sp-3);font:inherit;font-size:var(--fs-md);line-height:1.55;outline:none}
+.home #scratch.hscr:focus{box-shadow:0 0 0 2px var(--focus)}
+.home #scratch.hscr::placeholder{color:var(--text-3)}
+/* pinned note */
+.hpt{display:flex;align-items:center;gap:var(--sp-1h);width:100%;border:0;background:none;padding:0 0 var(--sp-2);margin:0;cursor:pointer;text-align:left;color:var(--text);font:inherit;font-size:var(--fs-base);font-weight:var(--fw-semibold);--ic-size:15px}
+.hpt .ic:first-child{color:var(--accent);flex:none}
+.hpt span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hpt .ic:last-child{color:var(--text-3);flex:none}
+.hpt:hover span{text-decoration:underline;text-underline-offset:2px}
+.hpbody{flex:1;min-height:200px;position:relative;border-top:1px solid var(--border);margin:0 calc(-1 * var(--sp-4)) calc(-1 * var(--sp-4));padding:var(--sp-2) var(--sp-2) 0;overflow:hidden;border-radius:0 0 var(--r-lg) var(--r-lg)}
+.hpbody .reader.hpr{position:absolute;inset:var(--sp-2) var(--sp-2) 0;width:calc(100% - 2 * var(--sp-2));height:calc(100% - var(--sp-2));border:0;border-radius:0;background:transparent}
+.hpbody::after{content:'';position:absolute;left:0;right:0;bottom:0;height:28px;background:linear-gradient(transparent,var(--surface));pointer-events:none}
+/* Tasks box: container only (rows belong to Tasks) */
+.home #htasks{min-height:300px}
+/* customize mode */
+.hcbar{position:sticky;top:0;z-index:var(--z-sticky);display:flex;align-items:center;gap:var(--sp-3);margin:var(--sp-3) 0 0;padding:var(--sp-3) var(--sp-4);background:color-mix(in srgb,var(--accent) 12%,var(--surface));border:1px solid color-mix(in srgb,var(--accent) 35%,transparent);border-radius:var(--r-lg);box-shadow:var(--sh-sm)}
+.hcbt{display:flex;flex-direction:column;gap:2px;min-width:0}.hcbt b{color:var(--accent-ink);font-size:var(--fs-md)}.hcbt span{font-size:var(--fs-sm);color:var(--text-2)}
+.hshelf{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2);margin:var(--sp-3) 0 0}
+.hshelf .section-label{margin:0 var(--sp-2) 0 0}
+.hshelf .chip{margin:0;height:28px;padding:0 10px;background:var(--surface);border:1px dashed var(--border-strong);color:var(--text)}
+.hcust .hw>.wg{pointer-events:none;user-select:none;opacity:.55;filter:saturate(.6)}
+.hcust .hw{outline:2px dashed var(--border-strong);outline-offset:3px;border-radius:var(--r-lg);cursor:grab}
+.hcust .hw:hover{outline-color:var(--accent)}
+.hcz{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);z-index:var(--z-raised);display:flex;align-items:center;gap:2px;padding:3px 4px 3px 2px;background:var(--surface-raised);border:1px solid var(--border);border-radius:var(--r-full);box-shadow:var(--sh-md);white-space:nowrap}
+.hczn{font-size:var(--fs-sm);font-weight:var(--fw-semibold);padding:0 var(--sp-2) 0 2px}
+.hcz .btn.small{height:26px;border-radius:var(--r-full)}
+.hcz [data-hhide]{margin-left:2px}
+.hgrip{width:28px;height:26px;border:0;background:none;color:var(--text-3);cursor:grab;border-radius:var(--r-full);touch-action:none;display:flex;align-items:center;justify-content:center;padding:0}
+.hgrip:hover{background:var(--hover);color:var(--text)}
+.hcust .hw.dragging{opacity:.85;outline-color:var(--accent);outline-style:solid}
+body.hdragging,body.hdragging *{cursor:grabbing!important;user-select:none!important}
+@media (max-width:600px){
+  .hhead{margin:var(--sp-3) 0 var(--sp-4);align-items:flex-start}
+  .home .hhead h1{font-size:var(--fs-2xl)}
+  .hsum{font-size:var(--fs-md)}.hsum .lnk{font-size:var(--fs-md)}
+  .home .wg{min-height:0;padding:var(--sp-3) var(--sp-4) var(--sp-4)}
+  .home #htasks{min-height:0}
+  .wg.hero>.wh{flex-wrap:wrap;row-gap:var(--sp-2)}
+  .wg.hero>.wh .hsect{flex:1 0 100%;order:-1}
+  .wg.hero>.wh>.grow{display:none}
+  .wg.hero>.wh .tabs{flex:1}
+  .hc{height:172px}
+  .hcs{-webkit-line-clamp:4}
+  .hce{--ic-size:22px}
+  .hc .th{height:76px}
+  .home #scratch.hscr{min-height:140px}
+  .hpbody{min-height:240px;height:240px;flex:none}
+  .hcbar{flex-wrap:wrap}.hcbar .grow{display:none}.hcbt{flex:1 0 100%}
+}
+/* ===== /P9 ===== */
 </style>
 </head>
 <body>
@@ -3058,44 +3185,83 @@ function loadThumbs(arr){
     need.forEach(function(n){var c=document.querySelector('.ncard[data-open="'+n.id+'"] .th');if(c&&m[n.id])c.innerHTML='<img alt="" src="'+m[n.id]+'">'});
   }).catch(function(){});
 }
-function cardHtml(n){
-  return '<div class="ncard" data-open="'+n.id+'"><div class="nbk">'+esc(n.notebook)+(n.starred?' · <span class="s" style="color:var(--star)">'+icon('star-fill','sm')+'</span>':'')+'</div>'+
-    '<div class="tt">'+(n.link?icon('link','sm')+' ':'')+(n.sheet?icon('sheet','sm')+' ':'')+esc(n.title)+'</div>'+
-    '<div class="tgs">'+n.tags.slice(0,2).map(function(t){return '<span class="chip">'+esc(t)+'</span>'}).join('')+(n.tags.length>2?'<span class="muted" style="font-size:12px"> +'+(n.tags.length-2)+'</span>':'')+'</div>'+
-    '<div class="th">'+(thumbUrl(n)?'<img alt="" src="'+thumbUrl(n)+'">':'<div class="ph">'+esc((n.title||'?')[0])+'</div>')+'</div>'+
-    '<div class="dt">'+fmt(n.updated||n.created)+(n.att?' · '+icon('paperclip','sm')+n.att:'')+'</div></div>';
+/* P9: Home. A greeting, one strip of real note cards (Recently captured / Inbox / Shortcuts), then widget boxes.
+   Boxes can be hidden, shown and reordered in Customize (arrows or drag); order + hidden boxes are kept on this device. */
+function cardImg(n){   // a picture for the card: a linked Drive file's thumbnail, or the first picture in the note
+  if(n.link) return thumbUrl(n);
+  if(n.sheet) return '';
+  var v=nvGet(n.id); if(!v||!v.html) return '';
+  var m=String(v.html).match(/<img\b[^>]*?\bsrc="([^"]+)"/i); return m?m[1].replace(/&amp;/g,'&'):'';
 }
-function miniList(arr){return '<ul class="mini">'+arr.map(function(n){return '<li data-open="'+n.id+'"><span class="t">'+(n.starred?'<span style="color:var(--star)">'+icon('star-fill','sm')+'</span> ':'')+esc(n.title)+'</span><span class="d">'+fmt(n.updated||n.created)+'</span></li>'}).join('')+'</ul>'}
+function cardHtml(n){
+  var k=rowKind(n)||(n.tags.indexOf(TASK_TAG)>=0?['task','Task']:['note','Note']), img=cardImg(n), sn=n.sheet?'':rowSnip(n), tag=n.tags[0];
+  var cover=img||n.link;   // linked files always get a picture slot (filled when the thumbnail arrives)
+  return '<article class="hc'+(cover?' hasimg':'')+'" data-open="'+n.id+'" tabindex="0" title="'+esc(n.title||'Untitled')+'">'+
+    (cover?'<div class="th">'+(img?'<img alt="" loading="lazy" src="'+esc(img)+'">':'<div class="skel block"></div>')+'</div>':'')+
+    '<div class="hcb"><div class="hct">'+esc(n.title||'Untitled')+'</div>'+
+      (sn?'<div class="hcs">'+esc(sn)+'</div>':(!cover?'<div class="hce">'+icon(k[0],'xl')+'</div>':''))+'</div>'+
+    '<div class="hcf"><span class="hck" title="'+esc(k[1])+'">'+icon(k[0],'sm')+'</span><span class="hcd">'+rowDate(n.updated||n.created)+'</span>'+
+      (tag?'<span class="hctg">#'+esc(tag)+(n.tags.length>1?' <span>+'+(n.tags.length-1)+'</span>':'')+'</span>':'<span class="grow"></span>')+
+      (n.starred?'<span class="hcst" title="In Shortcuts">'+icon('star-fill','sm')+'</span>':'')+
+      (n.notebook==='Inbox'&&S.homeTab!=='inbox'?'<span class="hcin" title="In your Inbox (not filed yet)">'+icon('inbox','sm')+'</span>':'')+'</div></article>';
+}
+function miniList(arr,o){o=o||{};return '<ul class="mini">'+arr.map(function(n){var k=rowKind(n)||['note'];
+  return '<li data-open="'+n.id+'">'+(o.lead?o.lead(n):'<span class="mk">'+icon(n.starred&&o.star?'star-fill':k[0],'sm')+'</span>')+
+    '<span class="t">'+esc(n.title||'Untitled')+'</span><span class="d">'+(o.meta?o.meta(n):rowDate(n.updated||n.created))+'</span></li>'}).join('')+'</ul>'}
+var HOME_NAMES={notes:'Recent notes',tasks:'Tasks',scratch:'Scratch pad',pin:'Pinned note',inbox:'Inbox',shortcuts:'Shortcuts',shared:'Shared with me',tags:'Tags'};
+function homeHidden(){return (store('homeHide')||[]).filter(function(k){return HOME_BOXES.indexOf(k)>=0})}
+function hBox(k,inner,o){o=o||{};
+  return '<section class="hw hw-'+k+'" data-box="'+k+'"><div class="wg'+(o.cls?' '+o.cls:'')+'"'+(o.id?' id="'+o.id+'"':'')+'>'+inner+'</div>'+
+    (S.hcust?'<div class="hcz"><button class="hgrip" title="Drag to move" aria-label="Drag '+esc(HOME_NAMES[k])+' to move it" data-ic="grip"></button><span class="hczn">'+esc(HOME_NAMES[k])+'</span>'+
+      '<button class="btn ghost icon small" data-hmv="-1" title="Move earlier" data-ic="arrow-up"></button><button class="btn ghost icon small" data-hmv="1" title="Move later" data-ic="arrow-down"></button>'+
+      '<button class="btn small" data-hhide title="Hide this box from Home" data-ic="eye">Hide</button></div>':'')+'</section>'}
+function hHead(title,count,act){return '<div class="wh"><h3>'+title+'</h3>'+(count!=null?'<span class="badge">'+count+'</span>':'')+'<span class="grow"></span>'+(act||'')+'</div>'}
 function viewHome(){
   S.homeTab=S.homeTab||'recent';
-  var inbox=inboxList(), bm=bookmarks(), cm=countMap();
-  var topTags=Object.keys(cm).sort(function(a,b){return cm[b]-cm[a]}).slice(0,16);
+  var inbox=inboxList(), bm=bookmarks(), cm=countMap(), hid=homeHidden();
+  var topTags=Object.keys(cm).sort(function(a,b){return cm[b]-cm[a]}).slice(0,18).sort(function(a,b){return a.localeCompare(b,undefined,{sensitivity:'base',numeric:true})});
+  var tasksN=S.parent.hasOwnProperty(TASK_TAG)?S.notes.filter(function(n){return n.tags.indexOf(TASK_TAG)>=0}).length:0;
   var hr=new Date().getHours(), hi=hr<12?'Good morning':hr<17?'Good afternoon':'Good evening';
+  var sh=S.notes.filter(function(n){return n.shared}).sort(function(a,b){return new Date(b.created)-new Date(a.created)});
+  var TL={recent:'Recently captured',inbox:'Waiting in Inbox',shortcuts:'Shortcuts'};
   var box={
-    notes:'<div class="wg w2" data-box="notes"><div class="wh"><h3>Notes</h3><div class="tabs" id="htabs">'+
+    notes:hBox('notes','<div class="wh hsh"><h2 class="hsect" id="hsect">'+TL[S.homeTab]+'</h2><span class="grow"></span><div class="tabs" id="htabs">'+
       ['recent','inbox','shortcuts'].map(function(k){return '<button data-k="'+k+'"'+(S.homeTab===k?' class="on"':'')+'>'+{recent:'Recent',inbox:'Inbox',shortcuts:'Shortcuts'}[k]+'</button>'}).join('')+
-      '</div><button class="lnk" id="hall">See all</button></div><div class="cards" id="hcards"></div></div>',
-    scratch:'<div class="wg" data-box="scratch"><div class="wh"><h3>Scratch pad</h3></div><textarea id="scratch" placeholder="Start writing…"></textarea>'+
-      '<div class="foot"><span class="grow" id="scrSt"></span><button class="btn small" id="scrNote">Save as note → Inbox</button></div></div>',
-    pin:'<div class="wg pin" id="hpin" data-box="pin"></div>',
-    inbox:'<div class="wg" data-box="inbox"><div class="wh"><h3>Inbox</h3><button class="lnk" data-go="inbox">Open</button></div>'+
-      '<div style="display:flex;align-items:baseline;gap:8px;margin-bottom:6px"><span class="bignum">'+inbox.length+'</span><span class="muted">to tag & file</span></div>'+
-      (inbox.length?miniList(inbox.slice(0,5)):'<div class="empty">Inbox is empty. Nice.</div>')+'</div>',
-    tasks:'<div class="wg" id="htasks" data-box="tasks"></div>',
-    shared:(function(){var sh=S.notes.filter(function(n){return n.shared}).sort(function(a,b){return new Date(b.created)-new Date(a.created)});
-      return '<div class="wg" data-box="shared"><div class="wh"><h3>Shared with me</h3><span class="muted">'+sh.length+'</span><button class="lnk" id="hShAll">See all</button></div>'+
-        (sh.length?'<ul class="mini">'+sh.slice(0,7).map(function(n){return '<li data-open="'+n.id+'"><span class="t">'+(n.notebook==='Inbox'?'<b>':'')+esc(n.title)+(n.notebook==='Inbox'?'</b>':'')+'</span><span class="d">'+esc(friendName(n))+'</span></li>'}).join('')+'</ul>'
-        :'<div class="empty">Notes friends share with you show up here. Share yours with <b>Share</b> on a note or a tag.</div>')+'</div>'})(),
-    shortcuts:'<div class="wg" data-box="shortcuts"><div class="wh"><h3>Shortcuts</h3><button class="lnk" data-go="shortcuts">See all</button></div>'+
-      (bm.length?miniList(bm.slice(0,8)):'<div class="empty">Star a note ('+icon('star','sm')+') to add it here.</div>')+'</div>',
-    tags:'<div class="wg" data-box="tags"><div class="wh"><h3>Tags</h3><button class="lnk" data-go="tags">See all</button></div><div>'+
-      topTags.map(function(t){return '<button class="chip" data-tagq="'+esc(t)+'" title="'+esc(tagPath(t))+'">'+esc(t)+' <span class="muted">'+cm[t]+'</span></button>'}).join('')+'</div></div>'
+      '</div><button class="lnk" id="hall">See all</button></div><div class="hcards" id="hcards"></div>',{cls:'hero'}),
+    scratch:hBox('scratch',hHead('Scratch pad',null,'<span class="hst" id="scrSt"></span>')+'<textarea id="scratch" class="hscr" placeholder="Jot something down…" aria-label="Scratch pad"></textarea>'+
+      '<div class="foot"><span class="grow subtle">Saved as you type</span><button class="btn ghost small" id="scrNote" data-ic="note-plus" title="Make a note from the scratch pad (first line is the title) and clear it">Save as note → Inbox</button></div>'),
+    pin:hBox('pin','',{id:'hpin'}),
+    inbox:hBox('inbox',hHead('Inbox',inbox.length||null,'<button class="lnk" data-go="inbox">Open</button>')+
+      (inbox.length?miniList(inbox.slice(0,5))+'<div class="foot"><span class="grow subtle">'+inbox.length+' note'+(inbox.length>1?'s':'')+' to tag &amp; file</span><button class="btn soft small" data-go="inbox">Process inbox</button></div>'
+        :'<div class="empty"><div class="em-ic">'+icon('check')+'</div>Inbox is empty. Everything is filed.</div>')),
+    tasks:hBox('tasks','',{id:'htasks'}),
+    shared:hBox('shared',hHead('Shared with me',sh.length||null,sh.length?'<button class="lnk" id="hShAll">See all</button>':'')+
+      (sh.length?miniList(sh.slice(0,6),{lead:function(n){return '<span class="hav">'+esc((friendName(n)||'?')[0].toUpperCase())+'</span>'},meta:function(n){return esc(friendName(n))}})+
+        (sh.length<4?'<div class="foot hint">'+icon('users','sm')+'<span>Friends’ shared notes land here. Share yours with <b>Share</b> on a note or a tag.</span></div>':'')
+        :'<div class="empty"><div class="em-ic">'+icon('users')+'</div>Notes friends share with you show up here.<span class="subtle">Share yours with <b>Share</b> on a note or a tag.</span></div>')),
+    shortcuts:hBox('shortcuts',hHead('Shortcuts',bm.length||null,'<button class="lnk" data-go="shortcuts">See all</button>')+
+      (bm.length?miniList(bm.slice(0,7),{star:1}):'<div class="empty"><div class="em-ic">'+icon('star')+'</div>Star a note to keep it here.</div>')),
+    tags:hBox('tags',hHead('Tags',null,'<button class="lnk" data-go="tags">All tags</button>')+
+      (topTags.length?'<div class="htags">'+topTags.map(function(t){return '<button class="chip neutral" data-tagq="'+esc(t)+'" title="'+esc(tagPath(t))+'">#'+esc(t)+' <span class="muted">'+cm[t]+'</span></button>'}).join('')+'</div>'
+        :'<div class="empty"><div class="em-ic">'+icon('tag')+'</div>No tags yet.</div>'))
   };
+  var order=homeOrder(), vis=order.filter(function(k){return hid.indexOf(k)<0});
+  var date=new Date().toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'});
+  var sum=[]; sum.push(inbox.length?'<button class="lnk" data-go="inbox"><b>'+inbox.length+'</b> note'+(inbox.length>1?'s':'')+' to file</button>':'<span>Inbox is clear</span>');
+  if(S.parent.hasOwnProperty(TASK_TAG)) sum.push('<button class="lnk" id="hSumTk"><b>'+tasksN+'</b> open task'+(tasksN===1?'':'s')+'</button>');
   $('#main').classList.add('wide');
-  $('#main').innerHTML='<div class="home"><h1>Home</h1><div class="sub">'+hi+' · '+new Date().toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'})+'</div>'+
-   '<div class="wgrid" id="hgrid">'+homeOrder().map(function(k){return box[k]}).join('')+'</div>'+
+  $('#main').innerHTML='<div class="home'+(S.hcust?' hcust':'')+'">'+
+    (S.hcust?'<div class="hcbar" role="region" aria-label="Customize Home"><div class="hcbt"><b>Customize Home</b><span>Drag boxes or use the arrows to move them. Hide the ones you don\'t use.</span></div>'+
+        '<span class="grow"></span><button class="btn ghost small" id="hReset" data-ic="refresh" title="Show every box in the original order">Reset layout</button><button class="btn primary small" id="hDone">Done</button></div>'+
+        (hid.length?'<div class="hshelf"><span class="section-label">Hidden boxes</span>'+hid.map(function(k){return '<button class="chip" data-hshow="'+k+'" data-ic="plus" title="Show on Home">'+esc(HOME_NAMES[k])+'</button>'}).join('')+'</div>':'')
+      :'')+
+    '<div class="hhead"><div class="hhl"><div class="hdate">'+esc(date)+'</div><h1>'+hi+'</h1><div class="hsum">'+sum.join('<span class="dot">·</span>')+'</div></div>'+
+      (S.hcust?'':'<button class="btn ghost small" id="hCust" data-ic="edit" title="Show, hide and reorder the boxes on Home">Customize</button>')+'</div>'+
+    '<div class="hgrid" id="hgrid">'+vis.map(function(k){return box[k]}).join('')+'</div>'+
+    (!vis.length?'<div class="empty"><div class="em-ic">'+icon('home')+'</div>Every box is hidden.<button class="btn" id="hShowAll">Show all boxes</button></div>':'')+
    '</div>';
-  drawCards(); drawPin(); drawTasks(); bindHome(); homeDrag();
+  if($('#hcards')) drawCards(); drawPin(); drawTasks(); bindHome(); homeDrag();
+  var tw=$('#htasks'); if(tw&&tw.style.display==='none') tw.parentNode.style.display='none';
   call('api_homeExtras').then(function(x){S.pinned=x.pinned||'';drawPin();var sc=$('#scratch');if(sc&&!sc.dataset.dirty){sc.value=x.scratch||'';}}).catch(function(){});
 }
 /* ---------- Trash: deleted notes wait 30 days with their tags, then go for good ---------- */
@@ -3131,28 +3297,30 @@ function viewTrash(){
     var ids={};(r.items||[]).forEach(function(x){ids[x.id]=1});
     list.sort(function(a,b){return new Date((info[b.id]||{}).at||0)-new Date((info[a.id]||{}).at||0)});if(S.view==='trash')draw()}).catch(function(){});
 }
-/* ---------- Home boxes: drag a box by its title bar to move it; the order is kept on this device ---------- */
-var HOME_BOXES=['tasks','notes','shared','scratch','pin','inbox','shortcuts','tags'];
+/* ---------- Home boxes: Customize shows, hides and moves boxes (arrows, or drag by the grip); kept on this device ---------- */
+var HOME_BOXES=['notes','tasks','scratch','pin','inbox','shortcuts','shared','tags'];
 function homeOrder(){var o=(store('homeOrder')||[]).filter(function(k){return HOME_BOXES.indexOf(k)>=0});HOME_BOXES.forEach(function(k){if(o.indexOf(k)<0)o.push(k)});return o}
-var HDRAG=null;   // the box being moved: {el, x0, y0, on, timer, touch}
-function homeResetLink(){var g=$('#hgrid');if(!g||$('#hReset'))return;var d=document.createElement('div');d.className='hreset';d.innerHTML='<button class="lnk" id="hReset">Reset box layout</button>';g.after(d);
-  $('#hReset').onclick=function(){try{localStorage.removeItem('arenote.homeOrder')}catch(e){}go('home')}}
+function homeSetOrder(vis){var hid=homeHidden(),o=vis.slice();homeOrder().forEach(function(k){if(o.indexOf(k)<0)o.push(k)});store('homeOrder',o)}
+function homeMove(k,d){var hid=homeHidden(),vis=homeOrder().filter(function(x){return hid.indexOf(x)<0}),i=vis.indexOf(k),j=i+d;if(i<0||j<0||j>=vis.length)return;
+  vis.splice(i,1);vis.splice(j,0,k);homeSetOrder(vis);viewHome();var b=$('#hgrid>[data-box="'+k+'"] [data-hmv="'+d+'"]');if(b)b.focus()}
+function homeHide(k,on){var h=homeHidden().filter(function(x){return x!==k});if(on)h.push(k);store('homeHide',h);viewHome()}
+var HDRAG=null;   // the box being moved: {el, x0, y0, on}
 function homeDrag(){
-  if(store('homeOrder')) homeResetLink();
   if(homeDrag.ready) return; homeDrag.ready=true;   // the listeners below are added once
   function begin(){var d=HDRAG;d.on=true;d.el.classList.add('dragging');document.body.classList.add('hdragging');if(navigator.vibrate&&d.touch)try{navigator.vibrate(15)}catch(e){}}
-  function move(x,y){var g=$('#hgrid'),e=document.elementFromPoint(x,y),t=e&&e.closest('#hgrid>.wg');if(!g||!t||t===HDRAG.el)return;
+  function move(x,y){var g=$('#hgrid'),e=document.elementFromPoint(x,y),t=e&&e.closest('#hgrid>.hw');if(!g||!t||t===HDRAG.el)return;
     var kids=[].slice.call(g.children),i=kids.indexOf(HDRAG.el),j=kids.indexOf(t);g.insertBefore(HDRAG.el,j>i?t.nextSibling:t)}
-  function end(){var d=HDRAG;if(!d)return;HDRAG=null;clearTimeout(d.timer);if(!d.on)return;
+  function end(){var d=HDRAG;if(!d)return;HDRAG=null;if(!d.on)return;
     d.el.classList.remove('dragging');document.body.classList.remove('hdragging');
-    var g=$('#hgrid');if(g){store('homeOrder',[].slice.call(g.children).map(function(e){return e.dataset.box}));homeResetLink()}}
+    var g=$('#hgrid');if(g){homeSetOrder([].slice.call(g.children).map(function(e){return e.dataset.box}))}}
   document.addEventListener('pointerdown',function(e){
-    var h=e.target.closest&&e.target.closest('#hgrid>.wg>.wh'); if(!h||e.target.closest('button,a,input,textarea,select')||e.button>0) return;
-    HDRAG={el:h.parentNode,x0:e.clientX,y0:e.clientY,on:false,touch:e.pointerType!=='mouse'};
-    if(HDRAG.touch) HDRAG.timer=setTimeout(function(){if(HDRAG)begin()},350);   // on a phone: press and hold the title, then drag
+    if(!S.hcust||e.button>0||!e.target.closest) return; var w=e.target.closest('.hcust #hgrid>.hw'); if(!w) return;
+    var grip=e.target.closest('.hgrip'); if(!grip&&e.target.closest('button,a,input,textarea,select')) return;
+    var touch=e.pointerType!=='mouse'; if(touch&&!grip) return;   // on a phone the grip moves a box (the rest of the page scrolls)
+    HDRAG={el:w,x0:e.clientX,y0:e.clientY,on:false,touch:touch}; if(touch){e.preventDefault();begin()}
   });
   document.addEventListener('pointermove',function(e){var d=HDRAG;if(!d)return;
-    if(!d.on){if(Math.abs(e.clientX-d.x0)+Math.abs(e.clientY-d.y0)<6)return;if(d.touch){end();return}begin()}
+    if(!d.on){if(Math.abs(e.clientX-d.x0)+Math.abs(e.clientY-d.y0)<6)return;begin()}
     e.preventDefault();move(e.clientX,e.clientY)});
   document.addEventListener('touchmove',function(e){if(HDRAG&&HDRAG.on)e.preventDefault()},{passive:false});
   document.addEventListener('pointerup',end);document.addEventListener('pointercancel',end);
@@ -3220,21 +3388,41 @@ function whenMenu(btn,id){
   setTimeout(function(){document.addEventListener('click',closeMenu,{once:true})},0);
 }
 function drawCards(){
-  var k=S.homeTab, arr=k==='inbox'?inboxList():k==='shortcuts'?bookmarks():byRecent(S.notes);
-  $('#hcards').innerHTML='<div class="ncard add" data-go="new">'+icon('plus')+' New note</div>'+arr.slice(0,20).map(cardHtml).join('');
-  loadThumbs(arr.slice(0,20));
-  $$('#hcards [data-open]').forEach(function(c){c.onclick=function(){go('note',c.dataset.open)}});
-  $$('#hcards [data-go]').forEach(function(c){c.onclick=function(){go(c.dataset.go)}});
+  var k=S.homeTab, arr=(k==='inbox'?inboxList():k==='shortcuts'?bookmarks():byRecent(S.notes)).slice(0,8), el=$('#hcards'); if(!el) return;
+  var TL={recent:'Recently captured',inbox:'Waiting in Inbox',shortcuts:'Shortcuts'}; if($('#hsect'))$('#hsect').textContent=TL[k];
+  el.innerHTML=arr.length?arr.map(cardHtml).join(''):'<div class="empty hcempty"><div class="em-ic">'+icon(k==='inbox'?'check':k==='shortcuts'?'star':'note')+'</div>'+
+    (k==='inbox'?'Inbox is empty. Everything is filed.':k==='shortcuts'?'Star a note to keep it here.':'No notes yet.')+(k==='recent'?'<button class="btn primary small" data-go="new" data-ic="plus">New note</button>':'')+'</div>';
+  loadThumbs(arr.filter(function(n){return n.link}));
+  var b=el.querySelector('[data-go]'); if(b) b.onclick=function(){go('new')};
+  // fill in snippets and pictures: notes not on this device yet are fetched a few at a time
+  var seq=drawCards.seq=(drawCards.seq||0)+1;
+  arr.filter(function(n){return !n.link&&!n.sheet&&!nvGet(n.id)}).slice(0,8).reduce(function(p,n){return p.then(function(){
+    if(seq!==drawCards.seq||!el.isConnected) return; return nvFetch(n.id).then(function(){var c=el.querySelector('.hc[data-open="'+n.id+'"]');if(c&&c.isConnected)c.outerHTML=cardHtml(n)},function(){})})},Promise.resolve());
+}
+/* the pinned note: its body in smaller type, so the box shows a useful amount of it */
+var PIN_CSS='body{padding:4px 8px 24px!important;max-width:none!important;font-size:14px!important}p,li,div,blockquote{font-size:14px!important;line-height:1.5!important}'+
+  'h1{font-size:17px!important;margin:.1em 0 .35em!important}h2{font-size:16px!important;margin:.8em 0 .3em!important}h3,h4,h5,h6{font-size:15px!important;margin:.7em 0 .25em!important}'+
+  'td,th,td p,th p,td li{font-size:13px!important;padding:4px 8px!important}li[data-ck]{padding-left:26px!important;margin:.2em 0!important}.ck{width:16px!important;height:16px!important;top:.18em!important}img{max-height:180px;width:auto!important}';
+function pinFill(fr,id){
+  function put(v){if(!fr.isConnected)return; if(pdfOf(v)||v.photo){fillReader(fr,id);return}
+    var h='<base target="_blank"><meta name="viewport" content="width=device-width,initial-scale=1">'+appLinks(noteDoc(String(v.html||'')))+'<style>'+PIN_CSS+'</style>';
+    var nf=fr.cloneNode(false); nf.removeAttribute('srcdoc'); nf.srcdoc=h; fr.replaceWith(nf); fr=nf}
+  var c=nvGet(id);
+  if(c){put(c); if(Date.now()-(c._t||0)>120000) nvFetch(id).then(function(v){if(v.html!==c.html)put(v)}).catch(function(){}); return}
+  nvFetch(id).then(put).catch(function(){});
 }
 function drawPin(){
   var el=$('#hpin'); if(!el) return; var n=S.pinned&&S.byId[S.pinned];
-  if(!n){ el.innerHTML='<div class="wh"><h3>Pinned note</h3></div><div class="empty">Pin a note you use often to keep it handy.<button class="btn" id="pinPick">Select a note to pin</button></div>'; }
-  else el.innerHTML='<div class="wh"><h3>Pinned note</h3><button class="lnk" id="pinPick">Change</button><button class="lnk" id="pinOff">Unpin</button></div>'+
-    '<div class="pt" data-open="'+n.id+'">'+esc(n.title)+'</div><div style="margin-bottom:6px">'+n.tags.map(function(t){return '<span class="chip">'+esc(t)+'</span>'}).join('')+'</div>'+
-    readerHtml();
-  $('#pinPick').onclick=pickPin;
-  if(n) fillReader($('#hpin .reader'),n.id);
-  if($('#pinOff')) $('#pinOff').onclick=function(){S.pinned='';drawPin();call('api_setPinned','')};
+  if(!n){ el.innerHTML=hHead('Pinned note')+'<div class="empty"><div class="em-ic">'+icon('pin')+'</div>Pin a note you use often to keep it handy.<button class="btn small" id="pinPick">Choose a note</button></div>'; }
+  else el.innerHTML=hHead('Pinned note',null,'<button class="btn ghost icon small" id="pinMore" title="Pinned note options" data-ic="more"></button>')+
+    '<button class="hpt" data-open="'+n.id+'" title="Open the note">'+icon('pin','sm')+'<span>'+esc(n.title||'Untitled')+'</span>'+icon('chevron-right','sm')+'</button>'+
+    '<div class="hpbody"><iframe class="reader hpr" sandbox="allow-popups allow-popups-to-escape-sandbox allow-top-navigation-by-user-activation" title="'+esc(n.title)+'" srcdoc="'+esc('<p style="font:13px sans-serif;color:#888;padding:8px">Loading…</p>')+'"></iframe></div>';
+  if($('#pinPick')) $('#pinPick').onclick=pickPin;
+  if(n) pinFill($('#hpin .hpr'),n.id);
+  if($('#pinMore')) $('#pinMore').onclick=function(e){e.stopPropagation();moreMenu(this,[
+    {label:'Open note',icon:'external',onClick:function(){go('note',n.id)}},
+    {label:'Pin a different note',icon:'pin',onClick:pickPin},'-',
+    {label:'Unpin',icon:'x',onClick:function(){S.pinned='';drawPin();call('api_setPinned','')}}])};
   $$('#hpin [data-open]').forEach(function(c){c.onclick=function(){go('note',c.dataset.open)}});
 }
 function pickPin(){
@@ -3247,12 +3435,24 @@ function pickPin(){
 }
 function bindHome(){
   $$('#htabs button').forEach(function(b){b.onclick=function(){S.homeTab=b.dataset.k;$$('#htabs button').forEach(function(x){x.classList.toggle('on',x===b)});drawCards()}});
-  $('#hall').onclick=function(){go(S.homeTab==='recent'?'all':S.homeTab)};
-  $$('.home .wg [data-go]').forEach(function(b){if(!b.closest('#hcards'))b.onclick=function(){go(b.dataset.go)}});
+  if($('#hall')) $('#hall').onclick=function(){go(S.homeTab==='recent'?'all':S.homeTab)};
+  var hc=$('#hcards'); if(hc){hc.onclick=function(e){var c=e.target.closest('.hc[data-open]');if(c&&!S.hcust)go('note',c.dataset.open)};
+    hc.onkeydown=function(e){var c=e.target.closest('.hc[data-open]');if(c&&(e.key==='Enter'||e.key===' ')){e.preventDefault();go('note',c.dataset.open)}}}
+  $$('.home [data-go]').forEach(function(b){if(!b.closest('#hcards'))b.onclick=function(){go(b.dataset.go)}});
   $$('.home .mini [data-open]').forEach(function(li){li.onclick=function(){go('note',li.dataset.open)}});
   if($('#hShAll'))$('#hShAll').onclick=function(){if(S.parent.hasOwnProperty('ArNotes Friends'))showTag('ArNotes Friends');else toast('Nothing shared with you yet')};
-  $$('.home [data-tagq]').forEach(function(c){c.onclick=function(){$('#q').value='#'+c.dataset.tagq;runSearch()}});
-  var sc=$('#scratch'), st=$('#scrSt'), tm=null;
+  if($('#hSumTk'))$('#hSumTk').onclick=function(){showTag(TASK_TAG)};
+  $$('.home [data-tagq]').forEach(function(c){c.onclick=function(){$('#q').value=qTagTok(c.dataset.tagq);runSearch()}});
+  // Customize
+  if($('#hCust')) $('#hCust').onclick=function(){S.hcust=true;viewHome();window.scrollTo(0,0);var m=$('#main');if(m)m.scrollTop=0};
+  if($('#hDone')) $('#hDone').onclick=function(){S.hcust=false;viewHome()};
+  if($('#hReset')) $('#hReset').onclick=function(){try{localStorage.removeItem('arenote.homeOrder');localStorage.removeItem('arenote.homeHide')}catch(e){}viewHome();toast('Home layout reset')};
+  if($('#hShowAll')) $('#hShowAll').onclick=function(){store('homeHide',[]);viewHome()};
+  $$('.home [data-hmv]').forEach(function(b){b.onclick=function(){homeMove(b.closest('.hw').dataset.box,+b.dataset.hmv)}});
+  $$('.home [data-hhide]').forEach(function(b){b.onclick=function(){homeHide(b.closest('.hw').dataset.box,true)}});
+  $$('.home [data-hshow]').forEach(function(b){b.onclick=function(){homeHide(b.dataset.hshow,false)}});
+  if(S.hcust){var vs=$$('#hgrid>.hw');if(vs.length){vs[0].querySelector('[data-hmv="-1"]').disabled=true;vs[vs.length-1].querySelector('[data-hmv="1"]').disabled=true}}
+  var sc=$('#scratch'), st=$('#scrSt'), tm=null; if(!sc) return;
   sc.oninput=function(){sc.dataset.dirty=1;st.textContent='Saving…';clearTimeout(tm);tm=setTimeout(function(){call('api_setScratch',sc.value).then(function(){st.textContent='Saved';delete sc.dataset.dirty})},900)};
   $('#scrNote').onclick=function(){var v=sc.value.trim();if(!v){toast('Scratch pad is empty');return}
     var lines=v.split('\n'),title=lines.shift().slice(0,90),b=this;b.disabled=true;
