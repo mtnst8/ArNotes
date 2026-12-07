@@ -819,48 +819,70 @@ main.vin{animation:p1-in var(--dur) var(--ease) both}
 @media (max-width:899px) and (min-width:601px){.moresh .mgrid{grid-template-columns:repeat(4,1fr)}}
 /* ===== /P1 ===== */
 /* ===== P2 Note list & multi-select ===== */
-/* Compact one-line row: [checkbox] [kind icon] Title ★ ····· tags · 📎 · Inbox · date */
+/* Compact one-line row: [✓] [kind] Title ★  preview text…          #Tag  📎  date
+   phone: [✓] Title ★ / date · preview (or #tag) on a second muted line */
 .lgrp{display:flex;align-items:baseline;gap:8px;margin:var(--sp-5) var(--sp-1) var(--sp-2);font-size:var(--fs-sm);font-weight:var(--fw-semibold);color:var(--text);letter-spacing:-.005em}
 .lhead+.lgrp,.crumbs+.lgrp,.subtags+.lgrp,.lgrp:first-child{margin-top:var(--sp-2)}
 .lgrp .lgn{font-weight:var(--fw-regular);color:var(--text-3);font-size:var(--fs-xs);font-variant-numeric:tabular-nums}
-.row.nr{gap:0;padding:0 var(--sp-3) 0 0;min-height:40px;border-top:1px solid var(--border);position:relative}
+.row.nr{gap:0;padding:0 var(--sp-4) 0 0;min-height:42px;border-top:1px solid var(--border);position:relative;align-items:stretch}
 .row.nr:first-child{border-top:0}
-.row.nr .cbw{width:40px;margin:0;padding:0;justify-content:center}
+.row.nr:hover{background:color-mix(in srgb,var(--text) 6%,var(--surface))}
+.row.nr .cbw{width:42px;margin:0;padding:0;justify-content:center;align-self:stretch}
 .row.nr .cb{width:17px;height:17px;border-radius:5px}
-.row.nr .rk{flex:none;width:18px;display:inline-flex;align-items:center;justify-content:center;margin-right:var(--sp-2);color:var(--text-3)}
+.row.nr .rb{flex:1 1 auto;min-width:0;display:flex;align-items:center}
+.row.nr .tl{display:flex;align-items:center;gap:6px;flex:0 1 auto;min-width:0;max-width:64%;font-weight:var(--fw-semibold);font-size:var(--fs-base);letter-spacing:-.008em;color:var(--text)}
+.row.nr .tl .tt{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row.nr .rk{flex:none;display:inline-flex;color:var(--text-3)}
 .row.nr .rk .ic{--ic-size:15px}
-.row.nr .t{display:flex;align-items:center;gap:6px;flex:1 1 auto;min-width:0;font-weight:var(--fw-medium);font-size:var(--fs-base);letter-spacing:-.006em;color:var(--text)}
-.row.nr .t .tt{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.row.nr .t .s{flex:none;display:inline-flex;color:var(--star)}
-.row.nr .t .s .ic{--ic-size:13px;vertical-align:0}
-.row.nr .tg{flex:0 1 auto;max-width:38%;min-width:0;display:flex;align-items:center;gap:4px;margin-left:var(--sp-3);overflow:hidden}
-.row.nr .rtag{flex:0 1 auto;min-width:0;max-width:150px;height:20px;padding:0 7px;border:0;border-radius:var(--r-full);background:var(--surface-2);color:var(--text-2);font-size:var(--fs-xs);font-weight:var(--fw-medium);line-height:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer;transition:background-color var(--dur-fast) var(--ease),color var(--dur-fast) var(--ease)}
-.row.nr .rtag:hover{background:var(--accent-soft);color:var(--accent-ink)}
-.row.nr .rmore{flex:none;font-size:var(--fs-xs);color:var(--text-3);font-variant-numeric:tabular-nums}
-.row.nr .m{flex:none;display:flex;align-items:center;gap:10px;margin-left:var(--sp-3);color:var(--text-3);font-size:var(--fs-sm)}
-.row.nr .ri{display:inline-flex;align-items:center;gap:2px;font-size:var(--fs-xs);font-variant-numeric:tabular-nums}
-.row.nr .ri .ic{--ic-size:13px}
-.row.nr .rib{height:18px;padding:0 6px;border-radius:var(--r-xs);background:var(--info-soft);color:var(--info);font-size:var(--fs-2xs);font-weight:var(--fw-semibold);line-height:18px;letter-spacing:.01em}
-.row.nr .rd{min-width:64px;text-align:right;color:var(--text-2);font-variant-numeric:tabular-nums;white-space:nowrap}
-.row.nr:hover .rk{color:var(--text-2)}
-.row.nr.sel{background:var(--accent-soft)}
+.row.nr .tl .s{flex:none;display:inline-flex;color:var(--star)}
+.row.nr .tl .s .ic{--ic-size:13px;vertical-align:0}
+.row.nr .sn,.row.nr .rmt{flex:1 1 0;min-width:0;margin-left:var(--sp-3);color:var(--text-3);font-size:var(--fs-md);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row.nr .rmt{text-align:right;color:var(--text-2);font-size:var(--fs-sm)}
+.row.nr .rtg{flex:none;width:136px;margin-left:var(--sp-3);text-align:right;white-space:nowrap;overflow:hidden}
+.row.nr .rtag{max-width:100%;border:0;background:none;padding:0;color:var(--text-2);font-size:var(--fs-xs);font-weight:var(--fw-regular);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer;display:inline-block;vertical-align:middle}
+.row.nr .rtag:hover{color:var(--accent-ink);text-decoration:underline;text-underline-offset:2px}
+.row.nr .rtag .rmore{margin-left:4px;color:var(--text-3);font-variant-numeric:tabular-nums}
+.row.nr .ri{flex:none;width:34px;display:flex;align-items:center;justify-content:flex-end;gap:4px;color:var(--text-3)}
+.row.nr .ri>span{display:inline-flex}
+.row.nr .ri .ic{--ic-size:14px}
+.row.nr .rd{flex:none;width:72px;text-align:right;color:var(--text-2);font-size:var(--fs-sm);font-variant-numeric:tabular-nums;white-space:nowrap}
+.row.nr.sel,.row.nr.sel:hover{background:var(--accent-soft)}
+.row.nr.sel:hover{background:var(--accent-soft-2)}
 .row.nr.sel .rk{color:var(--accent-ink)}
-.row.nr.sel .rtag{background:color-mix(in srgb,var(--accent) 14%,var(--surface))}
 .row.nr.sel+.row.nr.sel{border-top-color:color-mix(in srgb,var(--accent) 18%,var(--border))}
-.row.nr.act{box-shadow:inset 3px 0 0 var(--accent)}
+.row.nr.act{box-shadow:inset 3px 0 0 var(--accent);background:var(--accent-soft)}
 .row.nr.kb{box-shadow:inset 0 0 0 2px var(--focus)}
 .row.nr.act.kb{box-shadow:inset 3px 0 0 var(--accent),inset 0 0 0 2px var(--focus)}
 body.guest .row.nr .rtag{pointer-events:none}
-.split .lcol .row.nr .tg{display:none}
-.split .lcol .row.nr .rd{min-width:56px}
+.row.qrow .sn{display:none}                                   /* search shows its own matching-text line */
+.row.qrow .rb{flex:1 1 0}
+.row.qrow.nr .tl{max-width:none;flex:1 1 auto}
+.split .lcol .row.nr .rtg{display:none}
+.split .lcol .row.nr .tl{max-width:none;flex:1 1 auto}
+.split .lcol .row.nr .sn{display:none}                       /* narrow list next to the preview: the title gets the room */
+.row.nr.rmeta .ri{width:auto}
+.row.qrow.nr{padding-top:0;padding-bottom:8px}
+.row.qrow.nr .cbw{margin:0;align-self:flex-start;height:42px}
+.row.qrow.nr .rb{min-height:42px}
+.row.qrow .qsn{padding-left:42px}
+@media (max-width:1080px){.row.nr .rtg{display:none}}
 @media (max-width:600px){
-  .row.nr{min-height:48px;padding-right:var(--sp-3)}
-  .row.nr .cbw{width:44px}
+  .row.nr{min-height:58px;padding-right:var(--sp-4)}
+  .row.nr .cbw{width:46px;align-items:flex-start;padding-top:11px}
   .row.nr .cb{width:20px;height:20px;border-radius:6px}
-  .row.nr .t{font-size:var(--fs-base)}
-  .row.nr .tg{display:none}
-  .row.nr .m{gap:8px;margin-left:var(--sp-2)}
-  .row.nr .rd{min-width:0}
+  .row.nr .rb{display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"tl tl tl" "rd sn ri";column-gap:var(--sp-2);row-gap:2px;align-content:center;padding:9px 0}
+  .row.nr .tl{grid-area:tl;max-width:none;font-size:var(--fs-base)}
+  .row.nr .rd{grid-area:rd;width:auto;text-align:left;font-size:var(--fs-sm)}
+  .row.nr .sn,.row.nr .rmt{grid-area:sn;margin:0;font-size:var(--fs-sm);text-align:left}
+  .row.nr .rmt{grid-column:1/-1}
+  .row.nr .ri{grid-area:ri;width:auto}
+  .row.nr .rtg{grid-area:sn;display:none;width:auto;margin:0;text-align:left}
+  .row.nr:not(.hs) .rtg{display:block}
+  .row.nr:not(.hs) .sn{display:none}
+  .row.nr .rtag{font-size:var(--fs-sm);color:var(--text-3)}
+  .row.qrow .rb{padding-bottom:0}
+  .row.qrow.nr .cbw{height:auto}
+  .row.qrow .qsn{padding-left:46px}
   .lgrp{margin:var(--sp-4) var(--sp-1) var(--sp-1h)}
 }
 /* selection bar: [×] N selected · Select all ······ Tags · File → Cabinet · Bookmark · Delete · More */
@@ -898,6 +920,8 @@ body.guest .row.nr .rtag{pointer-events:none}
   .actbar .abp .lgl{display:none}.actbar .abp .shl{display:inline}
   body.selmode main{padding-bottom:150px}
 }
+body[data-view=trash] .list .row.nr{padding-top:0;padding-bottom:0;flex-wrap:nowrap}
+.row.nr .rwarn{color:var(--danger)}
 /* ===== /P2 ===== */
 /* ===== P3 Note view ===== */
 .nv{--nv-gap:var(--sp-3)}
@@ -2009,7 +2033,7 @@ document.addEventListener('focusout',function(){setTimeout(function(){var t=docu
 function rerender(){ var v=S.view; if(v==='inbox'&&isSplit()&&$('#pv')){refreshSplit();return} if(v==='list'&&S.lastList) viewList(S.lastList); else if(v==='list') runSearch(); else if(v!=='note') go(v) }
 
 /* ---------- lists & selection ---------- */
-/** What kind of note a row is, as one quiet icon in front of the title (same slot for every row, so titles line up). */
+/** What kind of note a row is. Plain text notes get no icon; other kinds get one quiet glyph before the title. */
 function rowKind(n){
   var t=n.tags||[], has=function(x){return t.indexOf(x)>=0};
   if(n.shared) return ['users','Shared with you by a friend'];
@@ -2018,10 +2042,37 @@ function rowKind(n){
   if(has('Business Card')) return ['card',n.link?'Business card photo (linked Drive file)':'Business card'];
   if(n.link&&(has('Photos')||/^photo\b/i.test(n.title))) return ['image','Photo (linked Drive file)'];
   if(n.link) return ['link','Linked Drive file'];
-  return ['note','Note'];
+  return null;
 }
+/** First words of a note's text for its row (only from notes already on this device; see rowSnipFill). */
+var RSNIP_={};
+function rowSnip(n){
+  var v=nvGet(n.id); if(!v||v.html==null) return '';
+  var k=n.id+'|'+(n.updated||'')+'|'+String(v.html).length; if(RSNIP_[k]!=null) return RSNIP_[k];
+  var d=new DOMParser().parseFromString(String(v.html),'text/html');
+  if(n.sheet) return RSNIP_[k]='';                                    // a grid of cells makes no sense as a line of text
+  [].forEach.call(d.querySelectorAll('style,script,title'),function(x){x.remove()});
+  [].forEach.call(d.querySelectorAll('p,li,h1,h2,h3,h4,h5,h6,td,th,div,br,tr'),function(x){x.append(' ')});
+  var tb=[].slice.call(d.querySelectorAll('table')), txt=function(){return d.body?d.body.textContent.replace(/\s+/g,' ').trim():''};
+  if(tb.length){tb.forEach(function(x){x.remove()});if(!/[A-Za-z0-9]/.test(txt()))return RSNIP_[k]=''}   // tables read badly in one line: use the words around them
+  var t=(d.body?d.body.textContent:'').replace(/[☐☑☒✓✔•]/g,' ').replace(/\s+/g,' ').trim(), ti=String(n.title||'').trim();
+  if(ti&&t.toLowerCase().indexOf(ti.toLowerCase())===0) t=t.slice(ti.length).replace(/^[\s:—–-]+/,'');
+  t=t.replace(/[-_=*~]{3,}/g,' ').replace(/\s+/g,' ').trim();
+  if(/^\S+\.(jpe?g|png|heic|gif|webp|pdf|mp4|mov)$/i.test(t)) t='';   // a bare file name says nothing the icon doesn't
+  return RSNIP_[k]=(t.match(/[A-Za-z0-9]/g)||[]).length>=4?t.slice(0,200):'';
+}
+/** Fetch a few notes' text in the background so their rows can show a preview, filling rows in as each arrives. */
+var rowSnipSeq_=0;
+function rowSnipFill(){
+  if(G||!CFG) return; var seq=++rowSnipSeq_;
+  var rows=$$('#main .row.nr[data-id]').filter(function(r){var b=r.querySelector('.sn');return b&&!b.textContent}).slice(0,24);
+  rows.reduce(function(p,r){return p.then(function(){
+    if(seq!==rowSnipSeq_||!r.isConnected) return; var id=r.dataset.id;
+    return (nvGet(id)?Promise.resolve():nvFetch(id)).then(function(){var n=S.byId[id];if(n&&r.isConnected)rowSnipPut(r,rowSnip(n))},function(){})})},Promise.resolve());
+}
+function rowSnipPut(r,s){var b=r.querySelector('.sn');if(!b||!s)return;b.textContent=s;r.classList.add('hs')}
 function day0_(d){var x=new Date(d);x.setHours(0,0,0,0);return x}
-/** Short date for a row: time today, "Yesterday", weekday this week, "Dec 3" this year, "Dec 3, 2025" before. */
+/** Short date for a row: time today, "Yesterday", weekday this week, "Dec 3" this year, "12/3/25" before. */
 function rowDate(d){
   if(!d) return ''; var x=new Date(d); if(isNaN(x)) return '';
   var days=Math.round((day0_(Date.now())-day0_(x))/864e5);
@@ -2029,7 +2080,7 @@ function rowDate(d){
   if(days===1) return 'Yesterday';
   if(days<7) return x.toLocaleDateString(undefined,{weekday:'short'});
   if(x.getFullYear()===new Date().getFullYear()) return x.toLocaleDateString(undefined,{month:'short',day:'numeric'});
-  return x.toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'});
+  return x.toLocaleDateString(undefined,{month:'numeric',day:'numeric',year:'2-digit'});
 }
 /** Date group a note falls in (Apple Notes style): Today, Yesterday, Previous 7 days, Previous 30 days, then months, then years. */
 function rowGroup(d){
@@ -2039,19 +2090,25 @@ function rowGroup(d){
   if(x.getFullYear()===now.getFullYear()) return x.toLocaleDateString(undefined,{month:'long'});
   return String(x.getFullYear());
 }
-function rowHtml(n){
+/** One note row: [✓] [kind] Title ★  preview…        #Tag  📎  date
+    On a phone: title on the first line, date + preview (or #tag) on a second muted line.
+    o (optional): {sel: selection map, meta: html for the info line instead of tag/date (Trash), date, dateTitle} */
+function rowHtml(n,o){
+  o=(o&&typeof o==='object')?o:{};
   var here=S.view==='list'&&S.lastList&&S.lastList.tag, tags=here?n.tags.filter(function(t){return t!==here}):n.tags;   // on a tag's page that tag goes without saying
-  var on=!!S.sel[n.id], k=rowKind(n), d=n.updated||n.created, nt=tags.length, show=tags.slice(0,2);
+  var on=!!(o.sel||S.sel)[n.id], k=rowKind(n), d=o.date||n.updated||n.created, tag=tags[0], sn=o.meta?'':rowSnip(n);
   var full=d?new Date(d).toLocaleString(undefined,{year:'numeric',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}):'';
-  return '<div class="row nr'+(on?' sel':'')+'" data-id="'+n.id+'">'+
+  var inb=n.notebook==='Inbox'&&S.view!=='inbox'&&!o.meta;
+  return '<div class="row nr'+(on?' sel':'')+(sn?' hs':'')+(o.meta?' rmeta':'')+'" data-id="'+n.id+'">'+
     '<span class="cbw" title="Select (Shift-click for a range)"><input type="checkbox" class="cb"'+(on?' checked':'')+' aria-label="Select '+esc(n.title)+'" tabindex="-1"></span>'+
-    '<span class="rk" title="'+k[1]+'">'+icon(k[0],'sm')+'</span>'+
-    '<div class="t"><span class="tt">'+esc(n.title||'Untitled')+'</span>'+(n.starred?'<span class="s" title="Bookmarked (in Shortcuts)">'+icon('star-fill','sm')+'</span>':'')+'</div>'+
-    (nt?'<div class="tg">'+show.map(function(t){return '<button class="rtag" data-tag="'+esc(t)+'" title="'+esc(tagPath(t))+'" tabindex="-1">'+esc(t)+'</button>'}).join('')+(nt>2?'<span class="rmore" title="'+esc(n.tags.slice(2).join(', '))+'">+'+(nt-2)+'</span>':'')+'</div>':'')+
-    '<div class="m">'+
-      (n.att?'<span class="ri" title="'+n.att+' attachment'+(n.att>1?'s':'')+'">'+icon('paperclip','sm')+(n.att>1?n.att:'')+'</span>':'')+
-      (n.notebook==='Inbox'&&S.view!=='inbox'?'<span class="nb rib" title="In your Inbox (not filed yet)">Inbox</span>':'')+
-      '<span class="rd" title="Updated '+esc(full)+(n.notebook&&n.notebook!=='Inbox'?' · '+esc(n.notebook):'')+'">'+rowDate(d)+'</span>'+
+    '<div class="rb">'+
+      '<div class="tl t">'+(k?'<span class="rk" title="'+k[1]+'">'+icon(k[0],'sm')+'</span>':'')+'<span class="tt">'+esc(n.title||'Untitled')+'</span>'+
+        (n.starred?'<span class="s" title="Bookmarked (in Shortcuts)">'+icon('star-fill','sm')+'</span>':'')+'</div>'+
+      (o.meta?'<span class="rmt">'+o.meta+'</span>':'<span class="sn">'+esc(sn)+'</span>')+
+      (o.meta?'':'<span class="rtg">'+(tag?'<button class="rtag" data-tag="'+esc(tag)+'" title="'+esc(tags.length>1?tags.map(function(t){return '#'+t}).join('  '):tagPath(tag))+'" tabindex="-1">#'+esc(tag)+(tags.length>1?'<span class="rmore">+'+(tags.length-1)+'</span>':'')+'</button>':'')+'</span>')+
+      '<span class="ri">'+(n.att?'<span title="'+n.att+' attachment'+(n.att>1?'s':'')+'">'+icon('paperclip','sm')+'</span>':'')+
+        (inb?'<span class="rinb" title="In your Inbox (not filed yet)">'+icon('inbox','sm')+'</span>':'')+'</span>'+
+      (o.meta?'':'<span class="rd" title="'+esc(o.dateTitle||('Updated '+full+(n.notebook?' · '+n.notebook:'')))+'">'+rowDate(d)+'</span>')+
     '</div></div>';
 }
 /** Rows for a list. Lists in most-recent-first order get date groups (Today, Yesterday, …) when there's more than one group. */
@@ -2061,9 +2118,9 @@ function listHtml(arr,opts){
   var recent=opts.group!==false&&arr.length>=6&&arr.every(function(n,i){return !i||key(arr[i-1])>=key(n)});
   if(recent){
     var groups=[],cur=null; arr.forEach(function(n){var g=rowGroup(n.updated||n.created);if(!cur||cur.g!==g){cur={g:g,a:[]};groups.push(cur)}cur.a.push(n)});
-    if(groups.length>1) return groups.map(function(x){return '<div class="lgrp"><span>'+esc(x.g)+'</span><span class="lgn">'+x.a.length+'</span></div><div class="list">'+x.a.map(rowHtml).join('')+'</div>'}).join('');
+    if(groups.length>1) return groups.map(function(x){return '<div class="lgrp"><span>'+esc(x.g)+'</span><span class="lgn">'+x.a.length+'</span></div><div class="list">'+x.a.map(function(n){return rowHtml(n)}).join('')+'</div>'}).join('');
   }
-  return '<div class="list">'+arr.map(rowHtml).join('')+'</div>';
+  return '<div class="list">'+arr.map(function(n){return rowHtml(n)}).join('')+'</div>';
 }
 function section(title,arr,empty,opts){
   opts=opts||{};
@@ -2093,7 +2150,7 @@ function bindRows(ids,onOpen){
     if(onOpen) onOpen(id); else go('note',id);
   }});
   if(S.kbId&&S.listIds.indexOf(S.kbId)<0) S.kbId=null; rowKb(S.kbId,true);
-  paintSel();
+  paintSel(); clearTimeout(bindRows.t); bindRows.t=setTimeout(rowSnipFill,400);
 }
 /** Keyboard cursor in a list (j/k or arrows), shown as a ring on the row. */
 function rowKb(id,quiet){
@@ -2110,7 +2167,7 @@ document.addEventListener('keydown',function(e){
   var tg=(e.target.tagName||'').toLowerCase(); if(tg==='input'&&e.target.classList.contains('cb'))tg='cb';   // a ticked row's checkbox keeps focus: keys still work
   if(tg==='input'||tg==='textarea'||tg==='select'||e.target.isContentEditable) return;
   if($('#menu')) return;                                              // menus handle their own keys (Esc closes them first)
-  var rows=$$('#main .row.nr[data-id]'); if(!rows.length||['note','new','home'].indexOf(S.view)>=0) return;
+  var rows=$$('#main .row.nr[data-id]'); if(!rows.length||['note','new','home','trash'].indexOf(S.view)>=0) return;
   var ids=rows.map(function(r){return r.dataset.id}), nSel=Object.keys(S.sel).length, split=S.view==='inbox'&&isSplit()&&$('#pv');
   var cur=split?S.pv:S.kbId, i=ids.indexOf(cur), k=e.key, mod=e.metaKey||e.ctrlKey;
   if(k==='Escape'&&nSel){e.preventDefault();endSelect();return}
@@ -2216,7 +2273,8 @@ function abMore(btn){
   document.body.appendChild(m);
   var r=btn.getBoundingClientRect(), up=r.top>innerHeight/2;
   m.style.left=Math.max(8,Math.min(r.right-m.offsetWidth,innerWidth-m.offsetWidth-8))+'px';
-  m.style.top=(up?r.top-m.offsetHeight-6:r.bottom+6)+'px'; fitMenu(m);
+  var bar=$('#actbar').getBoundingClientRect(), above=up&&bar.top>innerHeight/2?bar.top:r.top;   // on a phone open above the whole bar, so the count and Select all stay visible
+  m.style.top=(up?above-m.offsetHeight-6:r.bottom+6)+'px'; fitMenu(m);
   m.onclick=function(e){var b=e.target.closest('[data-ab]');if(!b||b.disabled)return;e.stopPropagation();closeMenu();$('#'+b.dataset.ab).click()};
   var f=m.querySelector('button:not(:disabled)'); if(f) f.focus();
   m.onkeydown=function(e){var bs=$$('#menu button:not(:disabled)'),i=bs.indexOf(document.activeElement);
@@ -2525,10 +2583,7 @@ function viewTrash(){
       (list.length?'<div class="setrow" style="gap:6px;flex-wrap:wrap;margin-bottom:10px"><label class="muted" style="display:flex;align-items:center;gap:6px"><input type="checkbox" id="trAll"> All</label><span class="grow"></span>'+
         '<button class="btn small primary" id="trRes" disabled data-ic="restore">Restore</button><button class="btn small danger" id="trDel" disabled>Delete forever</button><button class="btn small" id="trEmpty">Empty trash</button></div>'+
         '<div class="list">'+list.map(function(n){var x=info[n.id],left=x?Math.max(0,days-Math.floor((Date.now()-new Date(x.at))/864e5)):null;
-          return '<div class="row'+(sel[n.id]?' sel':'')+'" data-id="'+n.id+'"><span class="cbw"><input type="checkbox" class="cb"'+(sel[n.id]?' checked':'')+' aria-label="Select note"></span>'+
-            '<div class="t">'+(n.link?'<span class="ti" title="Linked Drive file">'+icon('link','sm')+'</span> ':'')+(n.sheet?'<span class="ti" title="Spreadsheet">'+icon('sheet','sm')+'</span> ':'')+esc(n.title)+'</div>'+
-            '<div class="tg">'+n.tags.slice(0,3).map(function(t){return '<span class="chip">'+esc(t)+'</span>'}).join('')+'</div>'+
-            '<div class="m">'+(x?'Deleted '+fmt(x.at)+' · from '+esc(x.from)+' · '+left+' day'+(left===1?'':'s')+' left':'')+'</div></div>'}).join('')+'</div>'
+          return rowHtml(n,{sel:sel,meta:x?'Deleted '+rowDate(x.at)+' · from '+esc(x.from)+' · <span class="'+(left<=3?'rwarn':'')+'">'+left+' day'+(left===1?'':'s')+' left</span>':''})}).join('')+'</div>'
       :'<div class="empty">Trash is empty.</div>');
     var k=Object.keys(sel).length; if($('#trRes')){$('#trRes').disabled=!k;$('#trDel').disabled=!k;if(k){$('#trRes').textContent='Restore '+k;$('#trDel').textContent='Delete '+k+' forever'}}
     $$('#main .row').forEach(function(r){r.onclick=function(e){var id=r.dataset.id;if(sel[id])delete sel[id];else sel[id]=1;draw()}});
