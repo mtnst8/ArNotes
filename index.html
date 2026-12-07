@@ -705,7 +705,16 @@ main.vin{animation:p1-in var(--dur) var(--ease) both}
   main{transition:margin-left var(--dur) var(--ease)}
   #side header{display:grid;grid-template-columns:1fr auto;align-items:center;row-gap:10px;padding:14px 12px 4px}
   #side header .brand{padding:2px 6px 0;font-size:17px;line-height:1.15;white-space:nowrap}
-  #side header .brand .tagline{font-size:11px;margin-top:1px}
+  #side header .brand .tagline{display:none}
+  #side header .brand{padding:4px 6px}
+  /* content column: centered in the space beside the sidebar; list-type pages fill it, reading/forms pages stay a calm column */
+  body{--content-max:1180px}
+  body[data-view=settings],body[data-view=trash]{--content-max:880px}
+  body[data-view=tags]{--content-max:760px}
+  body[data-view=note]{--content-max:1040px}
+  body[data-view=inbox],body[data-view=all],body[data-view=list],body[data-view=cabinet],body[data-view=shortcuts],body[data-view=photos],body[data-view=receipts]{--content-max:1640px}
+  main,main.wide{max-width:none;box-sizing:border-box;margin-right:0;
+    padding-left:max(28px,calc((100% - var(--side-w) - var(--content-max)) / 2));padding-right:max(28px,calc((100% - var(--side-w) - var(--content-max)) / 2))}
   #side .sidetog{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border:0;border-radius:var(--r-sm);background:none;color:var(--text-3);cursor:pointer;padding:0;align-self:start}
   #side .sidetog:hover{background:var(--hover);color:var(--text)}
   #side header #q{grid-column:1/-1;height:34px;font-size:var(--fs-md);background-color:var(--bg);border-color:var(--border)}
@@ -750,12 +759,18 @@ main.vin{animation:p1-in var(--dur) var(--ease) both}
 
 /* phone & tablet: top search bar, bottom tab bar, one compose button */
 @media (max-width:899px){
-  #side header{padding:8px 12px;gap:10px;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px)}
-  #side header .brand{font-size:17px}
-  #side header #q{height:40px;border-radius:var(--r-full);padding:0 16px 0 38px;background-color:var(--surface);background-position:14px 50%;border-color:var(--border)}
-  #side .cambtn{width:40px;height:40px;background:none;color:var(--text-2);border-radius:50%}
-  #side .cambtn:active{background:var(--hover)}
-  nav#nav{position:fixed;left:0;right:0;bottom:0;z-index:var(--z-actbar);display:grid;grid-template-columns:repeat(5,1fr);gap:0;overflow:visible;
+  #side header{padding:6px 8px 6px 14px;gap:6px;min-height:52px;box-sizing:border-box;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px)}
+  #side header .brand{font-size:17px;flex:none}
+  #side header #q{height:38px;border-radius:var(--r-full);padding:0 14px 0 36px;background-color:var(--surface);background-position:13px 50%;border-color:var(--border)}
+  #side .cambtn,#side .sideq{width:40px;height:40px;flex:none;border:0;background:none;color:var(--text-2);border-radius:50%;padding:0;cursor:pointer;align-items:center;justify-content:center}
+  #side .cambtn:active,#side .sideq:active{background:var(--hover)}
+  #side .sideq{--ic-size:20px}
+  #side .sideq::before{margin:0}
+  /* screens that aren't lists: search folds into an icon so the page gets the room (Apple Notes) */
+  body:is([data-view=note],[data-view=settings],[data-view=tags],[data-view=trash]):not(.qopen) #side header #q{display:none}
+  body:is([data-view=note],[data-view=settings],[data-view=tags],[data-view=trash]):not(.qopen) #side header .sideq{display:inline-flex;margin-left:auto}
+  body.qopen #side header .brand{display:none}
+  nav#nav{position:fixed;left:0;right:0;bottom:0;z-index:var(--z-actbar);display:grid;grid-template-columns:repeat(6,1fr);gap:0;overflow:visible;
     padding:0 4px env(safe-area-inset-bottom);height:calc(var(--tabbar-h) + env(safe-area-inset-bottom));box-sizing:border-box;
     background:color-mix(in srgb,var(--surface) 94%,transparent);backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px);
     border-top:1px solid var(--border);border-bottom:0}
@@ -763,26 +778,26 @@ main.vin{animation:p1-in var(--dur) var(--ease) both}
     color:var(--text-3);font-size:11px;font-weight:var(--fw-medium);padding:0;min-width:0;-webkit-tap-highlight-color:transparent}
   nav#nav button svg{display:block;width:24px;height:24px;padding:4px 16px;box-sizing:content-box;border-radius:var(--r-full);fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;transition:background var(--dur-fast) var(--ease)}
   nav#nav button.on{background:none;color:var(--text);border:0;font-weight:var(--fw-semibold)}
+  nav#nav button:focus-visible{outline:none;box-shadow:none}
+  nav#nav button:focus-visible svg{box-shadow:var(--focus-ring)}
   nav#nav button.on svg{background:var(--accent-soft);color:var(--accent-ink,var(--accent))}
   nav#nav button[data-v=home]{display:flex;order:1}
   nav#nav button[data-v=inbox]{display:flex;order:2}
-  nav#nav button[data-v=cabinet]{display:flex;order:3}
-  nav#nav button[data-v=photos]{display:flex;order:4}
-  nav#nav .navmore{display:flex;order:5}
+  nav#nav .newbtn{order:3}
+  nav#nav button[data-v=cabinet]{display:flex;order:4}
+  nav#nav button[data-v=photos]{display:flex;order:5}
+  nav#nav .navmore{display:flex;order:6}
   nav#nav .nc{display:none}
   nav#nav .nc.hot:not(.z){display:block;position:absolute;top:6px;left:calc(50% + 6px);min-width:18px;height:18px;line-height:18px;padding:0 5px;box-sizing:border-box;border-radius:var(--r-full);
     background:var(--accent);color:var(--on-accent);font-size:11px;font-weight:var(--fw-semibold);text-align:center;box-shadow:0 0 0 2px var(--surface)}
-  /* the one compose button */
-  nav#nav .newbtn{display:flex;position:fixed;right:16px;bottom:calc(var(--tabbar-h) + 16px + env(safe-area-inset-bottom));width:56px;height:56px;border-radius:18px;
-    background:var(--accent);color:var(--on-accent);border:0;box-shadow:var(--sh-lg,var(--sh-md));z-index:var(--z-actbar)}
-  nav#nav .newbtn svg{width:26px;height:26px;padding:0;stroke-width:2.2;background:none!important;color:var(--on-accent)}
+  /* the one compose button: a filled slot in the middle of the tab bar, so it never sits on top of content */
+  nav#nav .newbtn{display:flex;color:var(--on-accent);background:none;border:0;font-weight:var(--fw-medium)}
+  nav#nav .newbtn svg{width:24px;height:24px;padding:8px 14px;border-radius:var(--r-lg);background:var(--accent)!important;color:var(--on-accent);stroke-width:2.2;box-shadow:var(--sh-sm)}
   nav#nav .newbtn span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
   nav#nav .newbtn span:before{content:none}
-  nav#nav .newbtn:active{transform:scale(.96)}
-  body[data-view=note] nav#nav .newbtn,body[data-view=new] nav#nav .newbtn,body[data-view=settings] nav#nav .newbtn{display:none}
-  body[data-view=photos] nav#nav .newbtn{right:52px}
+  nav#nav .newbtn:active svg{transform:scale(.95)}
   body.selmode nav#nav,body.phsel nav#nav,body.typing nav#nav{display:none}
-  main{padding-bottom:calc(var(--tabbar-h) + 96px + env(safe-area-inset-bottom))}
+  main{padding-bottom:calc(var(--tabbar-h) + 28px + env(safe-area-inset-bottom))}
   body:not(.selmode):not(.phsel) .toast{bottom:calc(var(--tabbar-h) + 12px + env(safe-area-inset-bottom))}
   body:not(.phsel) .scrub{bottom:calc(var(--tabbar-h) + 12px + env(safe-area-inset-bottom))}
   /* More sheet */
@@ -1942,27 +1957,29 @@ function go(v,arg){
   var pv=$('#phv'); if(pv&&pv._close) pv._close(true);
   if(v!=='note') S.triage=[];
   if(v!==S.view||v==='note'||v==='new') S.sel={};
-  S.view=v; $('#main').classList.remove('wide','photosv'); document.body.classList.remove('phsel'); navPaint(v);
+  S.view=v; $('#main').classList.remove('wide','photosv'); document.body.classList.remove('phsel'); navPaint(v,arg);
   window.scrollTo(0,0); S.viewArg=arg; viewIn(); closeMore(); sideFloatClose();
   ({home:viewHome,inbox:viewInbox,tags:viewTags,all:viewAll,new:viewNew,note:viewNote,list:viewList,shortcuts:viewShortcuts,cabinet:viewCabinet,settings:viewSettings,photos:viewPhotos,receipts:viewReceipts,trash:viewTrash}[v])(arg);
 }
 $$('#nav button[data-v]').forEach(function(b){b.onclick=function(){go(b.dataset.v)}});
 /* ---------- app shell: nav state, phone More sheet, collapsible sidebar, account block ---------- */
 var NAV_MORE_=['receipts','shortcuts','all','tags','trash','settings'];   // on a phone these live under More
-function navPaint(v){
+function navPaint(v,arg){
+  if(v==='list'&&arg&&arg.tag) v='tags';   // a tag's notes: Tags stays lit (More on a phone)
   $$('#nav button[data-v]').forEach(function(b){var on=b.dataset.v===v;b.classList.toggle('on',on);if(on)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
   var m=$('#navMore'); if(m) m.classList.toggle('on',NAV_MORE_.indexOf(v)>=0);
-  document.body.dataset.view=v||'';
+  document.body.dataset.view=S.view||v||'';
+  document.body.classList.remove('qopen');
   try{refreshInboxCount()}catch(e){}
 }
 /** A short fade as a new view comes in (zero when the device asks for reduced motion). */
 function viewIn(){var m=$('#main');if(!m)return;m.classList.remove('vin');void m.offsetWidth;m.classList.add('vin')}
 function closeMore(){var s=$('#shade');if(s&&s.classList.contains('moresh'))closeModal()}
 function openMore(){
-  var cur=S.view, it=function(v,ic,label,n){return '<button type="button" class="mrow'+(cur===v?' on':'')+'" data-mv="'+v+'">'+icon(ic)+'<span class="ml">'+label+'</span>'+(n?'<span class="nc">'+n+'</span>':'')+'</button>'};
+  var cur=S.view==='list'&&S.viewArg&&S.viewArg.tag?'tags':S.view, it=function(v,ic,label,n){return '<button type="button" class="mrow'+(cur===v?' on':'')+'" data-mv="'+v+'">'+icon(ic)+'<span class="ml">'+label+'</span>'+(n?'<span class="nc">'+n+'</span>':'')+'</button>'};
   var body='<div class="mgrid">'+
-    it('receipts','receipt','Receipts')+it('shortcuts','star','Shortcuts',S.notes.filter(function(n){return n.starred}).length)+
-    it('all','note','All notes',S.notes.length)+it('tags','tag','Tags',(S.tags||[]).length)+'</div>'+
+    it('shortcuts','star','Shortcuts',S.notes.filter(function(n){return n.starred}).length)+it('all','note','All notes',S.notes.length)+
+    it('tags','tag','Tags',(S.tags||[]).length)+it('receipts','receipt','Receipts')+'</div>'+
     '<div class="mlist">'+it('trash','trash','Trash',(S.trashN||[]).length)+it('settings','settings','Settings')+'</div>'+
     (S.user?'<div class="mwho">'+whoHtml()+'</div>':'');
   var sh=modal('More','',body,'');sh.classList.add('moresh');
@@ -1981,7 +1998,8 @@ $('#sideTog').onclick=function(){
   if(sideNarrow()){document.body.classList.toggle('sidefloat');return}
   if(document.body.classList.contains('sidefloat')){sideFloatClose();return}
   store('sideMini',!store('sideMini'));sidePaint()};
-$('#sideQ').onclick=function(){if(document.body.classList.contains('sidemini'))document.body.classList.add('sidefloat');setTimeout(function(){$('#q').focus()},30)};
+$('#sideQ').onclick=function(){if(isSplit()){if(document.body.classList.contains('sidemini'))document.body.classList.add('sidefloat')}else document.body.classList.add('qopen');setTimeout(function(){$('#q').focus()},30)};
+$('#q').addEventListener('blur',function(){setTimeout(function(){if(!$('#q').value&&document.activeElement!==$('#q'))document.body.classList.remove('qopen')},150)});
 document.addEventListener('click',function(e){if(document.body.classList.contains('sidefloat')&&!e.target.closest('#side'))sideFloatClose()});
 window.addEventListener('resize',function(){sidePaint();if(!sideNarrow()&&!document.body.classList.contains('sidemini'))sideFloatClose()});
 sidePaint();
