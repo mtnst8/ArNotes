@@ -2755,6 +2755,136 @@ body.unpaired main{padding-bottom:var(--sp-10)}
   .cbhint{display:none}
 }
 /* ===== /P11 ===== */
+/* ===== P18 Business cards & places ===== */
+/* small map (OSM tiles + pin / circle) */
+.cpmap{position:relative;display:block;overflow:hidden;width:100%;height:100%;background:var(--surface-2);isolation:isolate}
+.cpmap img{position:absolute;width:256px;height:256px;max-width:none!important;max-height:none!important;border-radius:0!important;box-shadow:none!important;user-select:none;-webkit-user-drag:none;pointer-events:none}
+.cpring{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);border-radius:50%;border:2px solid var(--accent);background:color-mix(in srgb,var(--accent) 16%,transparent);box-sizing:border-box;pointer-events:none}
+.cppin{position:absolute;left:50%;top:50%;transform:translate(-50%,-92%);line-height:0;pointer-events:none;filter:drop-shadow(0 2px 2px rgba(0,0,0,.35))}
+.cppin .ic{width:34px;height:34px;fill:#e5483b;stroke:#fff;stroke-width:1.4}.cppin .ic circle{fill:#fff;stroke:none}
+:root[data-theme=dark] .cpmap img{filter:invert(1) hue-rotate(180deg) brightness(.95) contrast(.88) saturate(.7)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .cpmap img{filter:invert(1) hue-rotate(180deg) brightness(.95) contrast(.88) saturate(.7)}}
+/* the block above a note's text */
+.cpx{margin:var(--sp-2) 0 var(--sp-5)}.cpx:empty{display:none}
+#pv .cpx{margin:var(--sp-3) var(--sp-6) var(--sp-2)}
+#pv .cpx .bc,#pv .cpx .pl{max-width:none}
+#spRl{margin-top:var(--sp-4)}
+/* contact card */
+.bc{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-xl);box-shadow:var(--sh-xs);overflow:hidden;max-width:640px}
+.bc-top{display:flex;align-items:center;gap:var(--sp-4);padding:var(--sp-5) var(--sp-5) var(--sp-4)}
+.bc-av{flex:none;width:56px;height:56px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:var(--accent-soft);color:var(--accent-ink);font-size:var(--fs-xl);font-weight:var(--fw-semibold);letter-spacing:.02em}
+.bc-id{flex:1;min-width:0}
+.bc-nm{font-size:var(--fs-xl);font-weight:var(--fw-semibold);line-height:var(--lh-tight);letter-spacing:var(--tracking-tight);color:var(--text);overflow-wrap:anywhere}
+.bc-job{font-size:var(--fs-md);color:var(--text-2);margin-top:3px}
+.bc-co{font-size:var(--fs-md);color:var(--text-2);margin-top:2px;font-weight:var(--fw-medium)}
+.bc-badge{flex:none;align-self:flex-start;display:inline-flex;align-items:center;gap:5px;height:24px;padding:0 9px;border-radius:var(--r-full);background:var(--surface-2);color:var(--text-2);font-size:var(--fs-xs);font-weight:var(--fw-medium)}
+.bc-badge .ic{width:14px;height:14px}
+.bc-rows{border-top:1px solid var(--border)}
+.bc-row{position:relative;display:flex;align-items:center;gap:var(--sp-3);padding:10px var(--sp-5);min-height:56px;box-sizing:border-box}
+.bc-row+.bc-row::before{content:'';position:absolute;top:0;left:72px;right:0;border-top:1px solid var(--border)}
+.bc-ric{flex:none;width:36px;height:36px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:var(--accent-soft);color:var(--accent)}
+.bc-rv{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.bc-rv small{font-size:var(--fs-xs);color:var(--text-3);line-height:1.2}
+.bc-rv a,.bc-rv span{font-size:var(--fs-base);color:var(--text);text-decoration:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bc-rv a:hover{color:var(--accent);text-decoration:underline}
+.bc-ra{flex:none;display:flex;align-items:center;gap:var(--sp-1)}
+.bc-ra a.btn{text-decoration:none}
+.bc-foot{display:flex;align-items:center;flex-wrap:wrap;gap:var(--sp-2);padding:var(--sp-3) var(--sp-5);border-top:1px solid var(--border);background:var(--surface-2)}
+.bc-foot a.btn{text-decoration:none}
+.bc-hint{font-size:var(--fs-sm);color:var(--text-3);margin-left:var(--sp-1)}
+/* place sheet (place note, a photo's spot, a saved place) */
+.pl{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-xl);box-shadow:var(--sh-xs);overflow:hidden;max-width:760px}
+.pl-map{display:block;height:200px;border-bottom:1px solid var(--border);cursor:pointer}
+.pl-b{padding:var(--sp-4) var(--sp-5) var(--sp-5);min-width:0}
+.pl-nm{font-size:var(--fs-xl);font-weight:var(--fw-semibold);line-height:var(--lh-tight);letter-spacing:var(--tracking-tight);color:var(--text)}
+.pl-ad{font-size:var(--fs-md);color:var(--text-2);margin-top:4px}
+.pl-co{font-size:var(--fs-sm);color:var(--text-3);margin-top:3px;font-variant-numeric:tabular-nums}
+.pl-k{display:flex;align-items:center;gap:5px;font-size:var(--fs-xs);font-weight:var(--fw-semibold);letter-spacing:var(--tracking-caps);text-transform:uppercase;color:var(--text-3);margin-bottom:4px}
+.pl-k .ic{width:13px;height:13px}
+.pl-acts{display:flex;flex-wrap:wrap;gap:var(--sp-2);margin-top:var(--sp-4)}
+.pl-acts .btn{border-radius:var(--r-full);text-decoration:none;padding:0 14px}
+.pl-acts .btn.ghost{border:1px solid var(--border)}
+.pl-ph{display:flex;max-width:640px}
+.pl-ph .pl-map{flex:none;width:200px;height:auto;min-height:132px;border-bottom:0;border-right:1px solid var(--border)}
+.pl-ph .pl-b{padding:var(--sp-3) var(--sp-4);align-self:center}
+.pl-ph .pl-nm{font-size:var(--fs-lg)}
+.pl-ph .pl-acts{margin-top:var(--sp-3)}
+.plsheet{max-width:none;margin:var(--sp-2) 0 var(--sp-4)}
+.plsheet .pl-map{height:180px}
+/* Photos → By place: saved places as map cards */
+.plh{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-3);margin:var(--sp-3) 0 var(--sp-2)}
+.plh .section-label{margin:0}
+.plcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:var(--sp-3);margin-bottom:var(--sp-5)}
+.plc{display:flex;flex-direction:column;padding:0;border:1px solid var(--border);border-radius:var(--r-lg);background:var(--surface);overflow:hidden;cursor:pointer;text-align:left;font:inherit;color:inherit;box-shadow:var(--sh-xs);transition:box-shadow var(--dur) var(--ease),border-color var(--dur) var(--ease)}
+.plc:hover{box-shadow:var(--sh-sm);border-color:var(--border-strong)}
+.plc:focus-visible{outline:none;box-shadow:var(--focus-ring)}
+.plc .cpmap{height:110px;border-bottom:1px solid var(--border)}
+.plc-b{display:flex;flex-direction:column;gap:2px;padding:10px 12px 12px}
+.plc-b b{display:flex;align-items:center;gap:6px;font-size:var(--fs-base);font-weight:var(--fw-semibold)}
+.plc-b b .ic{color:var(--star);width:14px;height:14px}
+.plc-b>span{font-size:var(--fs-sm);color:var(--text-2)}
+.plempty{display:flex;align-items:center;gap:var(--sp-3);padding:var(--sp-4);border:1px dashed var(--border-strong);border-radius:var(--r-lg);color:var(--text-2);font-size:var(--fs-sm);margin-bottom:var(--sp-4)}
+.plempty .ic{flex:none;color:var(--text-3)}
+/* Settings → Photo places */
+.plthumb{flex:none;width:56px;height:56px;border-radius:var(--r-md);overflow:hidden;border:1px solid var(--border);display:block}
+.sx-card>.srow:has(>.plthumb)+*::before{left:84px}
+.sx-place .sv{display:flex;align-items:center;gap:var(--sp-1)}
+.sx-place .sv select{width:auto;min-width:140px}
+/* Save as a place dialog */
+.spmap{height:180px;border-radius:var(--r-lg);overflow:hidden;border:1px solid var(--border);margin:0 0 var(--sp-4)}
+.spsz{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--sp-2)}
+.spopt{position:relative;display:block;cursor:pointer}
+.spopt input{position:absolute;opacity:0;pointer-events:none}
+.spopt>span{display:flex;flex-direction:column;gap:2px;height:100%;box-sizing:border-box;padding:10px 12px;border:1px solid var(--border-strong);border-radius:var(--r-md);background:var(--surface);transition:border-color var(--dur-fast),background var(--dur-fast)}
+.spopt b{font-size:var(--fs-md);font-weight:var(--fw-semibold)}
+.spopt small{font-size:var(--fs-xs);color:var(--text-2)}
+.spopt em{font-style:normal;font-size:var(--fs-xs);color:var(--text-3);line-height:var(--lh-snug)}
+.spopt:hover>span{border-color:var(--text-3)}
+.spopt input:checked+span{border-color:var(--accent);background:var(--accent-soft);box-shadow:inset 0 0 0 1px var(--accent)}
+.spopt input:focus-visible+span{box-shadow:var(--focus-ring)}
+/* Business Card tag: card holder */
+.bcbar .tabs [data-ic]::before{margin-right:6px}
+.bch{max-width:760px}
+.bch-top{display:flex;align-items:center;gap:var(--sp-3);margin:0 0 var(--sp-3)}
+.bch-n{flex:1;font-size:var(--fs-base);color:var(--text-2)}.bch-n b{color:var(--text);font-weight:var(--fw-semibold);margin-right:4px}
+.bch-s{display:flex;align-items:center;gap:6px;height:var(--ctl-h);padding:0 10px;border:1px solid var(--border-strong);border-radius:var(--r-md);background:var(--surface);color:var(--text-3);width:220px}
+.bch-s:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px var(--focus)}
+.bch-s input{border:0;outline:0;background:none;font:inherit;font-size:var(--fs-md);color:var(--text);flex:1;min-width:0}
+.bch-list{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);overflow:hidden}
+.bch-l{padding:10px var(--sp-4) 4px;font-size:var(--fs-xs);font-weight:var(--fw-semibold);letter-spacing:var(--tracking-caps);color:var(--text-3);background:var(--surface-2);border-top:1px solid var(--border)}
+.bch-l:first-child{border-top:0}
+.bch-row{display:flex;align-items:center;gap:var(--sp-3);padding:10px var(--sp-4);cursor:pointer;border-top:1px solid var(--border);min-height:68px;box-sizing:border-box}
+.bch-l+.bch-row{border-top:0}
+.bch-row:hover{background:var(--hover)}.bch-row:focus-visible{outline:none;box-shadow:inset 0 0 0 2px var(--focus)}
+.bch-th{flex:none;width:76px;height:48px;border-radius:var(--r-sm);overflow:hidden;background:var(--surface-2);display:inline-flex;align-items:center;justify-content:center;box-shadow:0 0 0 1px var(--border)}
+.bch-th img{width:100%;height:100%;object-fit:cover;transform:scale(1.6)}
+.bch-th .bc-av{width:36px;height:36px;font-size:var(--fs-sm)}
+.bch-tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.bch-tx b{font-size:var(--fs-base);font-weight:var(--fw-semibold);color:var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bch-tx span{font-size:var(--fs-sm);color:var(--text-2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bch-a{flex:none;display:flex;align-items:center;gap:2px;color:var(--text-3)}
+.bch-a a.btn{text-decoration:none}.bch-chev{display:inline-flex;margin-left:4px}
+.bch-none{padding:var(--sp-3) 0}
+.bcres{border-radius:var(--r-md);max-height:52vh;overflow:auto}
+.bcres .bch-th{width:44px;height:44px;border-radius:50%;box-shadow:none;background:none}
+@media (max-width:600px){
+  .bc{border-radius:var(--r-lg)}
+  .bc-top{padding:var(--sp-4) var(--sp-4) var(--sp-3);gap:var(--sp-3)}
+  .bc-av{width:48px;height:48px;font-size:var(--fs-lg)}
+  .bc-badge{display:none}
+  .bc-row{padding:8px var(--sp-4)}.bc-row+.bc-row::before{left:64px}
+  .bc-foot{padding:var(--sp-3) var(--sp-4)}.bc-hint{flex-basis:100%;margin:0}
+  .pl-map{height:160px}
+  .pl-b{padding:var(--sp-3) var(--sp-4) var(--sp-4)}
+  .pl-ph .pl-map{width:112px;min-height:120px}
+  .plcards{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--sp-2)}
+  .plc .cpmap{height:88px}
+  .sx-place{flex-wrap:wrap}.sx-place .sv{flex-basis:100%;padding-left:68px}.sx-place .sv select{flex:1}
+  .spsz em{display:none}
+  .bch-top{flex-wrap:wrap}.bch-s{width:100%;height:40px}
+  .bch-th{width:64px;height:42px}
+}
+/* ===== /P18 ===== */
 </style>
 </head>
 <body>
@@ -2917,6 +3047,7 @@ var ICONS={
   help:'<circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.6a2.5 2.5 0 1 1 3.4 2.3c-.6.3-1 .9-1 1.6v.5M12 17h.01"/>',
   location:'<path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',
   map:'<path d="M9 4.5l-5.5 2v13l5.5-2 6 2 5.5-2v-13l-5.5 2z"/><path d="M9 4.5v13M15 6.5v13"/>',
+  directions:'<path d="M12 2.8l9.2 9.2-9.2 9.2-9.2-9.2z"/><path d="M9.5 14.5v-2.5a1.5 1.5 0 0 1 1.5-1.5h4.5M13.5 8.5l2 2-2 2"/>',
   calendar:'<rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
   clock:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
   refresh:'<path d="M20 11a8 8 0 0 0-14.3-4.9L4 8M4 4v4h4"/><path d="M4 13a8 8 0 0 0 14.3 4.9L20 16M20 20v-4h-4"/>',
@@ -3065,7 +3196,7 @@ function prefetchNotes(ids,max){
 function fillReader(frame,id,fresh){
   if(!frame) return;
   function put(v){var pd=pdfOf(v);if(pd){if(frame.isConnected)frame=pdfView(frame,pd);return}
-    var h=String(v.html||'');
+    var h=String(v.html||'');if(frame.dataset.cp)h=plStrip(h);   // P18: the place card shows above as a map sheet
     var extra='<base target="_blank"><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{max-width:none!important;padding:14px 16px!important;margin:0!important;word-wrap:break-word}img{max-width:100%!important;height:auto!important}</style>';
     h=/<head[^>]*>/i.test(h)?h.replace(/<head[^>]*>/i,function(m){return m+extra}):extra+h;
     h=appLinks(noteDoc(h));
@@ -3492,11 +3623,12 @@ function canCard(n){return !!(n&&!n.shared&&!n.sheet&&n.tags.indexOf('Business C
 function markCard(ids,btn){
   ids=ids.filter(function(id){var n=S.byId[id];return n&&!n.shared&&!n.sheet});
   if(!ids.length){toast('Business card is for your own notes: not spreadsheets or a friend\'s notes');return}
-  var lbl=btn?btn.textContent:'', total=ids.length, left=ids.slice(), ok=0, bad=[], last=null, wasNote=S.view==='note'&&total===1;
+  var lbl=btn?btn.textContent:'', total=ids.length, left=ids.slice(), ok=0, bad=[], last=null, res=[], wasNote=S.view==='note'&&total===1;
   if(btn){btn.disabled=true;btn.textContent='Reading…'}
   toast(total>1?'Reading '+total+' business cards… a few seconds each':'Reading the card…',total*6000);
   function finish(){
     if(btn&&document.body.contains(btn)){btn.disabled=false;btn.textContent=lbl}
+    if(total>1&&ok) bcResults(res,bad); else   // P18: several cards: show what was read
     toast(total===1?(ok?(last.read?'Business card: '+last.title:'Tagged Business Card. No name could be read, so the title stays as it was'):'Couldn\'t do that: '+(bad[0]||'try again')):
       ok+' business card'+(ok===1?'':'s')+' done'+(bad.length?' · '+bad.length+' skipped':''),4000);
     ids.forEach(function(id){delete noteCache[id];try{localStorage.removeItem('arnote.nv.'+id)}catch(e){}});
@@ -3508,11 +3640,158 @@ function markCard(ids,btn){
     call('api_markCard',left.splice(0,4)).then(function(r){
       (r.results||[]).forEach(function(x){
         if(x.error){bad.push(x.error);return}
-        ok++; last=x; var n=S.byId[x.id]; if(n){n.title=x.title;n.tags=x.tags;if(x.updated)n.updated=x.updated}});
+        ok++; last=x; res.push(x); bcStore(x.id,x.fields); var n=S.byId[x.id]; if(n){n.title=x.title;n.tags=x.tags;if(x.updated)n.updated=x.updated}});
       left=(r.left||[]).concat(left); next();
     }).catch(function(e){bad.push((e&&e.message)||'failed');finish()});
   })();
 }
+/* ===== P18 Business cards & places ===== */
+/** A small map: OpenStreetMap tiles around a spot, a pin, and (with o.r, metres) the place's circle. o.w/o.h: the biggest size it is shown at. */
+function cpMap(lat,lng,o){o=o||{};lat=+lat;lng=+lng;if(!isFinite(lat)||!isFinite(lng))return '';
+  var w=o.w||320,h=o.h||160,rd=Math.PI/180,m0=156543.03*Math.cos(lat*rd),z=o.z||15;
+  if(o.r) z=Math.max(3,Math.min(17,Math.floor(Math.log(Math.min(o.vw||w,o.vh||h)*(o.fill||.6)*m0/(2*o.r))/Math.LN2)));
+  var n=Math.pow(2,z),px=(lng+180)/360*n*256,py=(1-Math.log(Math.tan(lat*rd)+1/Math.cos(lat*rd))/Math.PI)/2*n*256,t='';
+  for(var tx=Math.floor((px-w/2)/256);tx<=Math.floor((px+w/2)/256);tx++)for(var ty=Math.floor((py-h/2)/256);ty<=Math.floor((py+h/2)/256);ty++){if(ty<0||ty>=n)continue;
+    t+='<img alt="" draggable="false" loading="lazy" src="https://tile.openstreetmap.org/'+z+'/'+(((tx%n)+n)%n)+'/'+ty+'.png" style="left:calc(50% + '+Math.round(tx*256-px)+'px);top:calc(50% + '+Math.round(ty*256-py)+'px)">'}
+  var d=o.r?Math.round(2*o.r/(m0/n)):0;
+  return '<span class="cpmap'+(o.cls?' '+o.cls:'')+'" aria-hidden="true">'+t+(d?'<i class="cpring" style="width:'+d+'px;height:'+d+'px"></i>':'')+(o.pin===false?'':'<i class="cppin">'+icon('location')+'</i>')+'</span>'}
+function cpMapsUrl(lat,lng,q){return 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(lat!=null&&isFinite(lat)?(+lat).toFixed(6)+','+(+lng).toFixed(6):q||'')}
+function cpDirUrl(lat,lng,q){return 'https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(lat!=null&&isFinite(lat)?(+lat).toFixed(6)+','+(+lng).toFixed(6):q||'')}
+function cpCoord(lat,lng){lat=+lat;lng=+lng;return Math.abs(lat).toFixed(4)+'° '+(lat<0?'S':'N')+', '+Math.abs(lng).toFixed(4)+'° '+(lng<0?'W':'E')}
+function cpSizeText(r){var s=PLACE_SIZES.filter(function(x){return x[0]===+r})[0];return s?s[1]+' · '+s[2].split(' — ')[0]:'about '+placeSizeName(r)+' across'}
+/* --- business cards: what we know about the person --- */
+function bcCache(){try{return JSON.parse(localStorage.getItem('arnote.cardf')||'{}')||{}}catch(e){return {}}}
+function bcStore(id,f){if(!id||!f||G)return;var c=bcCache(),k={};['name','business','title','phone','email','web','address'].forEach(function(x){if(f[x])k[x]=String(f[x]).slice(0,160)});
+  if(!Object.keys(k).length)return;c[id]=k;var ids=Object.keys(c);while(ids.length>400)delete c[ids.shift()];try{localStorage.setItem('arnote.cardf',JSON.stringify(c))}catch(e){}}
+/** Contact details from text lines (a typed-in card, or a note with the card's words in it). */
+function bcFromLines(lines){var all=lines.join('\n'),f={},m;
+  if((m=all.match(/[\w.+-]+@[\w-]+(?:\.[\w-]+)+/)))f.email=m[0];
+  if((m=all.match(/(?:\+?1[-.\s]?)?\(?\b\d{3}\)?[-.\s]\d{3}[-.\s]\d{4}\b/)))f.phone=m[0].trim();
+  if((m=all.replace(/[\w.+-]+@[\w-]+(?:\.[\w-]+)+/g,'').match(/\b(?:https?:\/\/)?(?:www\.)[\w-]+(?:\.[\w-]+)+(?:\/[^\s]*)?|\bhttps?:\/\/[^\s]+/i)))f.web=m[0];
+  lines.forEach(function(l){var t=l.trim();if(!t||t.length>60||/@|https?:|www\./i.test(t))return;
+    if(!f.address&&(/\d+\s+[\w .'-]+\b(rd|road|st|street|ave|avenue|blvd|dr|drive|ln|lane|hwy|highway|pike|way|ct|pl|route|rte)\b\.?/i.test(t)||/,\s*[A-Z]{2}\s+\d{5}\b/.test(t)))f.address=t;
+    else if(!f.title&&!/\d/.test(t)&&/\b(owner|manager|president|director|sales|representative|rep|engineer|technician|consultant|agent|founder|ceo|cfo|coo|vp|partner|supervisor|coordinator|specialist|broker|attorney|designer|estimator|foreman)\b/i.test(t))f.title=t});
+  return f}
+function bcFields(n,html){var f={},t=String(n.title||''),i=t.indexOf(' — ');
+  if(i>0){f.name=t.slice(0,i).trim();f.business=t.slice(i+3).trim()}else if(!/^business card\b/i.test(t))f.name=t.trim();
+  if(html&&!n.link){var d=new DOMParser().parseFromString(String(html),'text/html'),ls=[].map.call(d.querySelectorAll('p,li,h1,h2,h3,h4,td'),function(e){return e.textContent.replace(/\s+/g,' ').trim()}).filter(String);
+    var x=bcFromLines(ls);for(var k in x)if(!f[k])f[k]=x[k]}
+  var c=bcCache()[n.id]||{};for(var k2 in c)if(c[k2]&&(!f[k2]||k2==='phone'||k2==='email'))f[k2]=c[k2];
+  if(f.business&&/ — \d{4}-\d\d-\d\d$/.test(f.business))f.business='';
+  return f}
+function bcInitials(f){var s=(f.name||f.business||'?').replace(/[^\p{L}\p{N}\s'-]/gu,' ').trim().split(/\s+/);return ((s[0]||'?')[0]+(s.length>1?s[s.length-1][0]:'')).toUpperCase()}
+function bcTel(p){return 'tel:'+String(p).replace(/[^\d+]/g,'')}
+function bcWebUrl(w){return /^https?:/i.test(w)?w:'https://'+w}
+/** The contact card shown at the top of a Business Card note (and in the Inbox preview). */
+function bcHtml(f,n,o){o=o||{};
+  var row=function(ic,label,val,href,acts){return '<div class="bc-row"><span class="bc-ric">'+icon(ic,'sm')+'</span><span class="bc-rv"><small>'+label+'</small>'+(href?'<a href="'+esc(href)+'"'+(/^https?:/.test(href)?' target="_blank" rel="noopener"':'')+'>'+esc(val)+'</a>':'<span>'+esc(val)+'</span>')+'</span><span class="bc-ra">'+acts+'</span></div>'};
+  var cp=function(v,what){return '<button class="btn small ghost icon" data-bccp="'+esc(v)+'" data-ic="copy" aria-label="Copy '+what+'" title="Copy '+what+'"></button>'};
+  var rows=(f.phone?row('phone','Phone',f.phone,bcTel(f.phone),'<a class="btn small soft" href="'+esc(bcTel(f.phone))+'" data-ic="phone">Call</a><a class="btn small ghost icon" href="sms:'+esc(String(f.phone).replace(/[^\d+]/g,''))+'" data-ic="message" aria-label="Text message" title="Text message"></a>'+cp(f.phone,'phone number')):'')+
+    (f.email?row('mail','Email',f.email,'mailto:'+f.email,'<a class="btn small soft" href="mailto:'+esc(f.email)+'" data-ic="mail">Email</a>'+cp(f.email,'email address')):'')+
+    (f.web?row('link','Website',f.web.replace(/^https?:\/\//,''),bcWebUrl(f.web),cp(f.web,'website')):'')+
+    (f.address?row('location','Address',f.address,cpMapsUrl(null,null,f.address),'<a class="btn small ghost icon" href="'+esc(cpDirUrl(null,null,f.address))+'" target="_blank" rel="noopener" data-ic="directions" aria-label="Directions" title="Directions"></a>'+cp(f.address,'address')):'');
+  var miss=!f.phone&&!f.email;
+  return '<section class="bc'+(o.cls?' '+o.cls:'')+'" aria-label="Contact details">'+
+    '<div class="bc-top"><span class="bc-av" aria-hidden="true">'+esc(bcInitials(f))+'</span><div class="bc-id">'+
+      '<div class="bc-nm">'+esc(f.name||f.business||'Business card')+'</div>'+(f.title?'<div class="bc-job">'+esc(f.title)+'</div>':'')+(f.name&&f.business?'<div class="bc-co">'+esc(f.business)+'</div>':'')+'</div>'+
+      '<span class="bc-badge">'+icon('card','sm')+'Business card</span></div>'+
+    (rows?'<div class="bc-rows">'+rows+'</div>':'')+
+    '<div class="bc-foot">'+(miss&&!n.shared?'<button class="btn small soft" data-bc="read" data-ic="scan" title="Read the card again to pick up its phone number and email">Read phone &amp; email</button>':'')+
+      '<button class="btn small" data-bc="vcf" data-ic="user" title="A contact file (.vcf): open it to add this person to your phone\'s contacts">Save to contacts</button>'+
+      '<button class="btn small ghost" data-bc="copy" data-ic="copy">Copy details</button>'+
+      (miss?'<span class="bc-hint">'+(n.link?'Only the name was saved from this card.':'No phone or email in this note yet.')+'</span>':'')+'</div></section>'}
+function bcText(f){return [f.name,f.title,f.business,f.phone,f.email,f.web,f.address].filter(Boolean).join('\n')}
+function bcVcf(f){var e=function(s){return String(s||'').replace(/([\;,])/g,'\\$1').replace(/\n/g,'\\n')},nm=String(f.name||'').trim().split(/\s+/),last=nm.length>1?nm.pop():'';
+  var v=['BEGIN:VCARD','VERSION:3.0','N:'+e(last)+';'+e(nm.join(' '))+';;;','FN:'+e(f.name||f.business||'Contact')];
+  if(f.business)v.push('ORG:'+e(f.business));if(f.title)v.push('TITLE:'+e(f.title));if(f.phone)v.push('TEL;TYPE=WORK,VOICE:'+e(f.phone));if(f.email)v.push('EMAIL;TYPE=INTERNET,WORK:'+e(f.email));
+  if(f.web)v.push('URL:'+e(bcWebUrl(f.web)));if(f.address)v.push('ADR;TYPE=WORK:;;'+e(f.address)+';;;;');v.push('NOTE:Saved from ArNotes','END:VCARD');return v.join('\r\n')+'\r\n'}
+function bcBind(el,f,n,redraw){if(!el)return;
+  [].slice.call(el.querySelectorAll('[data-bccp]')).forEach(function(b){b.onclick=function(){copyText(b.dataset.bccp,'Copied')}});
+  var q=function(k){return el.querySelector('[data-bc="'+k+'"]')};
+  if(q('copy'))q('copy').onclick=function(){copyText(bcText(f),'Contact details copied')};
+  if(q('vcf'))q('vcf').onclick=function(){var a=document.createElement('a'),u=URL.createObjectURL(new Blob([bcVcf(f)],{type:'text/vcard'}));a.href=u;a.download=((f.name||f.business||'contact').replace(/[^\w .-]+/g,'').trim()||'contact')+'.vcf';document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},4000);toast('Contact file saved: open it to add to Contacts',3500)};
+  if(q('read'))q('read').onclick=function(){var b=this;b.disabled=true;b.textContent='Reading the card…';
+    call('api_markCard',[n.id]).then(function(r){var x=(r.results||[])[0]||{};if(x.error)throw new Error(x.error);bcStore(n.id,x.fields);if(x.title&&x.read)n.title=x.title;if(x.tags)n.tags=x.tags;
+      var g=bcFields(n,'');toast(g.phone||g.email?'Read: '+[g.phone,g.email].filter(Boolean).join(' · '):'No phone or email could be read from this card',3500);redraw&&redraw()})
+    .catch(function(e){b.disabled=false;b.textContent='Read phone & email';toast('Couldn\'t read it: '+((e&&e.message)||'try again'))})};
+}
+/* --- place notes: the 📍 place card ArNotes puts at the top of a note made from a map link --- */
+function plParse(html){var s=String(html||'');if(!/Open in Maps/.test(s))return null;
+  var d=new DOMParser().parseFromString(s,'text/html'),h=[].filter.call(d.querySelectorAll('h1,h2,h3,p'),function(e){return /^\s*📍/.test(e.textContent)})[0];if(!h)return null;
+  var p={name:h.textContent.replace(/^\s*📍\s*/,'').trim(),address:'',lat:null,lng:null,open:'',els:[h],doc:d},e=h.nextElementSibling,k=0,m;
+  while(e&&k++<9){var t=e.textContent.replace(/\s+/g,' ').trim(),a=e.querySelector('a[href]');
+    if(a&&/^open in maps$/i.test(t)){var u=a.getAttribute('href').replace(/&amp;/g,'&'),g=u.match(/^https:\/\/www\.google\.com\/url\?q=([^&]+)/);if(g)try{u=decodeURIComponent(g[1])}catch(x){}p.open=u}
+    else if((m=t.match(/^(-?\d+\.\d+),\s*(-?\d+\.\d+)$/))){p.lat=+m[1];p.lng=+m[2]}
+    else if(!t&&e.querySelector('img')){}
+    else if(/^Map ©/.test(t)){}
+    else if(!t){if(p.open){p.els.push(e);break}}
+    else if(!p.address&&!p.open)p.address=t;
+    else break;
+    p.els.push(e);e=e.nextElementSibling}
+  if(!p.open)return null;
+  if(p.lat==null&&(m=p.open.match(/query=(-?\d+\.\d+)(?:,|%2C)(-?\d+\.\d+)/i))){p.lat=+m[1];p.lng=+m[2]}
+  return p}
+/** The note's own text without the place card (the app shows it as a map sheet instead). */
+function plStrip(h){var p=plParse(h);if(!p)return h;p.els.forEach(function(e){e.remove()});return '<!DOCTYPE html>'+p.doc.documentElement.outerHTML}
+function plHtml(p){var has=p.lat!=null;
+  return '<section class="pl" aria-label="Place">'+(has?'<a class="pl-map" href="'+esc(cpMapsUrl(p.lat,p.lng))+'" target="_blank" rel="noopener" title="Open in Maps">'+cpMap(p.lat,p.lng,{w:900,h:220,z:15})+'</a>':'')+
+    '<div class="pl-b"><div class="pl-nm">'+esc(p.name)+'</div>'+(p.address?'<div class="pl-ad">'+esc(p.address)+'</div>':'')+(has?'<div class="pl-co">'+cpCoord(p.lat,p.lng)+'</div>':'')+
+    '<div class="pl-acts"><a class="btn small primary" href="'+esc(has?cpDirUrl(p.lat,p.lng):cpDirUrl(null,null,p.address||p.name))+'" target="_blank" rel="noopener" data-ic="directions">Directions</a>'+
+      '<a class="btn small soft" href="'+esc(p.open||cpMapsUrl(p.lat,p.lng,p.address||p.name))+'" target="_blank" rel="noopener" data-ic="map">Open in Maps</a>'+
+      (p.address?'<button class="btn small ghost" data-plcp="'+esc(p.name+'\n'+p.address)+'" data-ic="copy">Copy address</button>':'')+
+      (has?'<button class="btn small ghost" data-plcp="'+esc(p.lat.toFixed(6)+', '+p.lng.toFixed(6))+'" data-ic="location">Copy coordinates</button>':'')+'</div></div></section>'}
+/** Where a photo note's picture was taken: a small map, the named place it's in, Open in Maps / Save as a place. */
+function plPhotoHtml(lat,lng,named){
+  return '<section class="pl pl-ph" aria-label="Where it was taken"><a class="pl-map" href="'+esc(cpMapsUrl(lat,lng))+'" target="_blank" rel="noopener" title="Open in Maps">'+cpMap(lat,lng,{w:240,h:150,z:14})+'</a>'+
+    '<div class="pl-b"><small class="pl-k">'+icon('location','sm')+'Where it was taken</small><div class="pl-nm">'+(named?esc(named):cpCoord(lat,lng))+'</div>'+(named?'<div class="pl-co">'+cpCoord(lat,lng)+'</div>':'')+
+    '<div class="pl-acts"><a class="btn small soft" href="'+esc(cpMapsUrl(lat,lng))+'" target="_blank" rel="noopener" data-ic="map">Open in Maps</a>'+
+      (named?'':'<button class="btn small ghost" data-plsave="1" data-ic="star">Save as a place</button>')+'</div></div></section>'}
+function plBind(el,lat,lng){if(!el)return;[].slice.call(el.querySelectorAll('[data-plcp]')).forEach(function(b){b.onclick=function(){copyText(b.dataset.plcp,'Copied')}});
+  var s=el.querySelector('[data-plsave]');if(s)s.onclick=function(){phSavePlace(lat,lng,'')}}
+/** Note view / Inbox preview: a contact card for a business card, a map sheet for a place note, where a photo was taken.
+ *  `at` is the element the block goes in front of (the reader). */
+function cpMount(n,at){if(!at||!n||n.shared||n.sheet||G)return;
+  var box=document.createElement('div');box.className='cpx';at.parentNode.insertBefore(box,at);
+  var rf=at.matches&&at.matches('iframe')?at:at.querySelector&&at.querySelector('iframe.reader');if(rf&&!n.link)rf.dataset.cp='1';
+  var card=n.tags.indexOf('Business Card')>=0, id=n.id;
+  function live(){return box.isConnected}
+  function drawCard(html){if(!live())return;var f=bcFields(S.byId[id]||n,html);box.innerHTML=bcHtml(f,n);bcBind(box,f,n,function(){drawCard(html)})}
+  if(card&&n.link){drawCard('');return}
+  if(n.link){var lv=nvGet(id);if(lv&&lv.link&&lv.link.mime&&!/^(image|video)\//.test(lv.link.mime))return;
+    phPoints().then(function(pts){var pt=null;for(var i=0;i<pts.length;i++)if(pts[i][0]===n.docId){pt=pts[i];break}
+      if(!pt||!live())return;return phPlaces().catch(function(){}).then(function(){if(!live())return;box.innerHTML=plPhotoHtml(pt[1],pt[2],phNamedAt(pt[1],pt[2]));plBind(box,pt[1],pt[2])})}).catch(function(){});return}
+  var c=nvGet(id);(c?Promise.resolve(c):nvFetch(id)).then(function(v){if(!live())return;var h=String((v&&v.html)||'');
+    if(card)return drawCard(h);
+    var p=plParse(h);if(p){box.innerHTML=plHtml(p);plBind(box,p.lat,p.lng)}}).catch(function(){})}
+/* --- Business Card tag page: Notes list | Card holder --- */
+function bcModeBar(o){var h=$('#main .tghdr');if(!h)return;var on=S.bcMode==='cards';
+  h.insertAdjacentHTML('afterend','<div class="tkbar bcbar"><div class="tabs" role="tablist"><button role="tab" id="bcAsList" class="'+(on?'':'on')+'" aria-selected="'+!on+'" data-ic="list">Notes list</button><button role="tab" id="bcAsCards" class="'+(on?'on':'')+'" aria-selected="'+on+'" data-ic="card">Card holder</button></div></div>');
+  $('#bcAsList').onclick=function(){S.bcMode='';viewList(o)};$('#bcAsCards').onclick=function(){S.bcMode='cards';viewList(o)}}
+function bcHolder(o){
+  var cards=o.notes.map(function(n){return {n:n,f:bcFields(n,(!n.link&&nvGet(n.id)||{}).html)}}).sort(function(a,b){return String(a.f.name||a.f.business||a.n.title).localeCompare(String(b.f.name||b.f.business||b.n.title))});
+  var last='',rows=cards.map(function(c){var n=c.n,f=c.f,L=String(f.name||f.business||'#').charAt(0).toUpperCase(),img=n.link&&n.docId?phThumbUrl(n.docId,320):cardImg(n);
+    var head=L!==last?'<div class="bch-l" data-l="'+esc(L)+'">'+esc(L)+'</div>':'';last=L;
+    return head+'<div class="bch-row" data-open="'+n.id+'" data-q="'+esc([f.name,f.business,f.title,f.phone,f.email,n.title].join(' ').toLowerCase())+'" tabindex="0" role="link">'+
+      '<span class="bch-th">'+(img?'<img alt="" loading="lazy" src="'+esc(img)+'">':'<span class="bc-av">'+esc(bcInitials(f))+'</span>')+'</span>'+
+      '<span class="bch-tx"><b>'+esc(f.name||f.business||n.title)+'</b>'+(f.title?'<span>'+esc(f.title)+'</span>':'')+(f.name&&f.business?'<span>'+esc(f.business)+'</span>':'')+'</span>'+
+      '<span class="bch-a">'+(f.phone?'<a class="btn small ghost icon" href="'+esc(bcTel(f.phone))+'" data-ic="phone" aria-label="Call '+esc(f.name||'')+'" title="Call '+esc(f.phone)+'"></a>':'')+
+        (f.email?'<a class="btn small ghost icon" href="mailto:'+esc(f.email)+'" data-ic="mail" aria-label="Email '+esc(f.name||'')+'" title="Email '+esc(f.email)+'"></a>':'')+'<span class="bch-chev">'+icon('chevron-right','sm')+'</span></span></div>'}).join('');
+  return '<div class="bch"><div class="bch-top"><span class="bch-n"><b>All cards</b> '+cards.length+'</span><label class="bch-s">'+icon('search','sm')+'<input id="bchQ" type="search" placeholder="Search cards" autocomplete="off"></label></div>'+
+    (cards.length?'<div class="bch-list" id="bchL">'+rows+'</div><p class="bch-none muted" id="bchNo" hidden>No card matches.</p>':'<div class="empty"><div class="em-ic">'+icon('card')+'</div><p>No business cards yet. In Photos, pick a card and tap <b>Business card</b>, or use <b>It\'s a business card</b> on any note.</p></div>')+'</div>'}
+function bcHolderBind(){
+  $$('#bchL .bch-row').forEach(function(r){r.onclick=function(e){if(e.target.closest('a'))return;go('note',r.dataset.open)};r.onkeydown=function(e){if(e.key==='Enter')go('note',r.dataset.open)}});
+  var q=$('#bchQ');if(q)q.oninput=function(){var v=q.value.trim().toLowerCase(),any=0;$$('#bchL .bch-row').forEach(function(r){var on=!v||r.dataset.q.indexOf(v)>=0;r.hidden=!on;if(on)any=1});
+    $$('#bchL .bch-l').forEach(function(l){var x=l.nextElementSibling,vis=0;while(x&&!x.classList.contains('bch-l')){if(!x.hidden)vis=1;x=x.nextElementSibling}l.hidden=!vis});$('#bchNo').hidden=!!any}}
+/** After "It's a business card" on several notes: what was read, like a card scanner's results. */
+function bcResults(res,bad){
+  var t=$('#toast');if(t)t.classList.remove('on');
+  var rows=res.map(function(x){var n=S.byId[x.id]||{id:x.id,title:x.title,tags:[]},f=x.read===false?{name:x.title||n.title}:bcFields(n,'');if(x.read!==false)for(var k in (x.fields||{}))if(!f[k]&&x.fields[k])f[k]=x.fields[k];
+    return '<div class="bch-row" data-open="'+esc(x.id)+'" tabindex="0" role="link"><span class="bch-th"><span class="bc-av">'+esc(bcInitials(f))+'</span></span><span class="bch-tx"><b>'+esc(f.name||f.business||x.title)+'</b><span>'+esc(x.read===false?'No name could be read: title kept':[f.name?f.business:'',f.phone,f.email].filter(Boolean).join(' · ')||'Tagged Business Card')+'</span></span><span class="bch-a"><span class="bch-chev">'+icon('chevron-right','sm')+'</span></span></div>'}).join('');
+  modal(res.length+' business card'+(res.length===1?'':'s')+' read',bad.length?bad.length+' couldn\'t be done: '+esc(bad[0]):'Each one is named for the person and business and tagged Business Card.',
+    '<div class="bch-list bcres">'+rows+'</div>','<button class="btn ghost" id="bcrAll" data-ic="card">All business cards</button><span class="grow"></span><button class="btn primary" id="bcrOk">Done</button>');
+  $('#bcrOk').onclick=closeModal;$('#bcrAll').onclick=function(){closeModal();S.bcMode='cards';showTag('Business Card')};
+  $$('.bcres .bch-row').forEach(function(r){r.onclick=function(){closeModal();go('note',r.dataset.open)}})}
+/* ===== /P18 ===== */
 function justPhoto(ids){
   ids=ids.filter(function(id){var n=S.byId[id];return n&&n.link});        // ArNotes checks which ones really are your photos
   if(!ids.length){toast('None of these are photos: Just a photo is for notes made from a photo');return}
@@ -4295,11 +4574,13 @@ function viewAll(){ var arr=byRecent(S.notes), nI=arr.filter(function(n){return 
 function viewList(o){ if(o&&o.search!=null){S.lastList=null;$('#q').value=o.search;runSearch();return} S.lastList=o;
   if(o.tag){ if(!S.parent.hasOwnProperty(o.tag)){go('tags');return} o.notes=tagNotes(o.tag);
     if(o.tag===TASK_TAG&&S.tkMode!=='notes'){viewTasks(o);bindRows();return}   // P10: the Tasks tag is a to-do list
+    if(o.tag==='Business Card'&&S.bcMode==='cards'){$('#main').innerHTML=tagCrumbs(o.tag)+bcHolder(o);$$('#main [data-crumb]').forEach(function(b){b.onclick=function(){var c=b.dataset.crumb;if(c)showTag(c);else go('tags')}});bindNewTag(function(){viewList(o)});bindTagHead(o.tag);bcModeBar(o);bcHolderBind();return}   // P18: card holder
     $('#main').innerHTML=tagCrumbs(o.tag)+(o.notes.length?listHtml(o.notes):'<p class="muted">No notes with this tag yet.</p>');
     $$('#main [data-crumb]').forEach(function(b){b.onclick=function(){var c=b.dataset.crumb;if(c)showTag(c);else go('tags')}});
     bindNewTag(function(){viewList(o)});
     bindTagHead(o.tag);
     if(o.tag===TASK_TAG) tkModeBar(o);
+    if(o.tag==='Business Card') bcModeBar(o);
   } else $('#main').innerHTML=section(esc(o.title),o.notes,o.empty);
   bindRows(); }
 function isSplit(){return window.innerWidth>=900}
@@ -4383,6 +4664,7 @@ function renderPv(){
     (isRc?'<div id="pvRcCard"><p class="muted">Loading receipt…</p></div><div id="pvFull" style="display:none">'+readerHtml()+'</div>':n.shared?'<div id="pvShared" class="pvshared"><div class="pvshl">'+icon('users','sm')+'Shared with you by <b>'+esc(friendName(n))+'</b> · <span id="pvShRole">opening…</span></div><div class="pvshb"><div class="empty"><p>Opening…</p></div></div></div>':readerHtml())+
     '<div class="pvkeys" aria-hidden="true"><span><kbd>↑</kbd><kbd>↓</kbd> next</span><span><kbd>T</kbd> tag</span><span><kbd>F</kbd> file</span>'+(n.link?'':'<span><kbd>E</kbd> edit</span>')+'<span><kbd>Enter</kbd> open</span></div>';
   renderTags(n);
+  if(!isRc&&!n.shared)cpMount(n,$('#pv .reader'));   // P18
   var pf=isRc||n.shared?null:fillReader($('#pv .reader'),n.id);
   if(n.shared) pvShared(n);
   el.onmouseover=(!isRc&&!n.link&&!n.sheet&&!isPhone()&&store('qeAlways')!==false)?function(e){var t=e.target;if(t&&t.tagName==='IFRAME'&&t.classList.contains('reader')&&!t.classList.contains('editor')&&S.pv===n.id&&!$('#qe'))qeLoad(n)}:null;   // the reader frame gets swapped as it loads, so listen on the preview
@@ -5683,6 +5965,7 @@ function viewNote(id,keep){
   var ti=$('#title');function fit(){ti.style.height='auto';ti.style.height=ti.scrollHeight+'px'}fit();setTimeout(fit,60);
   ti.oninput=function(){if(/\n/.test(ti.value))ti.value=ti.value.replace(/\s*\n+\s*/g,' ');fit()};
   ti.onkeydown=function(e){if(e.key==='Enter'){e.preventDefault();ti.blur()}else if(e.key==='Escape'){ti.value=n.title;fit();ti.blur()}};
+  cpMount(n,$('#nbody'));   // P18: contact card / place map / where the photo was taken
   var fr=n.shared?null:fillReader($('#nbody .reader'),id,true);
   if(n.shared)setTimeout(function(){sharedNote(n)},0);   // a friend's note: Google's own viewer
   if(fr) fr.then(function(d){if(d&&d.loc)nInfo.loc=d.loc;if(d&&d.atts)nInfo.atts=d.atts}).catch(function(){});
@@ -6914,14 +7197,16 @@ function drawBackupSet(){
 /* ---------- photo places settings ---------- */
 function drawPlaceSet(){
   phPlaces(true).then(function(pp){var el=$('#plset');if(!el)return;var list=(pp.places||[]).slice();
-    el.innerHTML=sxCard(list.length?list.map(function(p,i){return '<div class="srow sx-place"><span class="sx-ic t-green">'+icon('location','sm')+'</span><div class="sl"><b>'+esc(p.name)+'</b><span>'+((pp.named||{})[p.name]||0)+' photos</span></div><div class="sv">'+
-        '<select class="field" data-pr="'+i+'" aria-label="Size of '+esc(p.name)+'">'+PLACE_SIZES.map(function(s){return '<option value="'+s[0]+'"'+(s[0]===+p.r?' selected':'')+'>'+s[1]+' ('+(s[0]<1000?s[0]+' m':s[0]/1000+' km')+')</option>'}).join('')+
+    el.innerHTML=sxCard(list.length?list.map(function(p,i){var c=(pp.named||{})[p.name]||0;return '<div class="srow sx-place"><a class="plthumb" href="'+esc(cpMapsUrl(p.lat,p.lng))+'" target="_blank" rel="noopener" title="Open '+esc(p.name)+' in Maps">'+cpMap(p.lat,p.lng,{w:96,h:96,vw:56,vh:56,r:p.r,pin:false,fill:.7})+'</a>'+
+        '<div class="sl"><b>'+esc(p.name)+'</b><span>'+c+' photo'+(c===1?'':'s')+' · '+esc(cpSizeText(p.r))+'</span></div><div class="sv">'+
+        '<select class="field" data-pr="'+i+'" aria-label="Size of '+esc(p.name)+'" title="How big the place is: photos taken inside the circle get its name">'+PLACE_SIZES.map(function(s){return '<option value="'+s[0]+'"'+(s[0]===+p.r?' selected':'')+'>'+s[1]+' ('+(s[0]<1000?s[0]+' m':s[0]/1000+' km')+')</option>'}).join('')+
         (PLACE_SIZES.some(function(s){return s[0]===+p.r})?'':'<option selected value="'+p.r+'">'+placeSizeName(p.r)+'</option>')+'</select>'+
-        '<button class="btn small" data-pn="'+i+'">Rename</button><button class="btn small ghost" data-pd="'+i+'">Remove</button></div></div>'}).join(''):sxRow({ic:'location',tone:'gray',t:'No named places yet',s:'Save one from any photo with a location.'}))+
+        '<button class="btn small ghost icon" data-pn="'+i+'" data-ic="edit" aria-label="Rename '+esc(p.name)+'" title="Rename"></button><button class="btn small ghost icon" data-pd="'+i+'" data-ic="trash" aria-label="Remove '+esc(p.name)+'" title="Remove (photos are not touched)"></button></div></div>'}).join(''):sxRow({ic:'location',tone:'gray',t:'No named places yet',s:'Open a photo with a location and tap <b>Save as a place</b>.'}))+
       sxFoot('Photos are grouped by town automatically. Places you name (home, camp, a job site) are listed first in Photos → By place. Save one from any photo with a location. '+pp.withLoc+' photos have a location'+(pp.pending?' · '+pp.pending+' still being read':'')+'. Removing a place doesn\'t touch any photos.');
-    function save(){call('api_places',list).then(function(){return drawPlaceSet()}).catch(function(e){toast(e.message)})}
+    function save(){return call('api_places',list).then(function(){return drawPlaceSet()}).catch(function(e){toast(e.message)})}
     $$('#plset [data-pr]').forEach(function(s){s.onchange=function(){list[+s.dataset.pr].r=+s.value;save()}});
-    $$('#plset [data-pd]').forEach(function(b){b.onclick=function(){list.splice(+b.dataset.pd,1);save()}});
+    $$('#plset [data-pd]').forEach(function(b){b.onclick=function(){var k=+b.dataset.pd,p=list[k];list.splice(k,1);save();
+      undoToast('Removed “'+p.name+'”',function(){list.splice(k,0,p);return save()})}});
     $$('#plset [data-pn]').forEach(function(b){b.onclick=function(){var p=list[+b.dataset.pn],n=prompt('New name for “'+p.name+'”',p.name);if(n&&n.trim()){p.name=n.trim();save()}}});
   }).catch(function(){var el=$('#plset');if(el)el.innerHTML=sxCard(sxRow({ic:'location',tone:'gray',t:'Not available yet'}))});
 }
@@ -7082,18 +7367,22 @@ var PLACE_SIZES=[[300,'Small','about 300 m across — a house and yard, one buil
 function placeSizeName(r){var s=PLACE_SIZES.filter(function(x){return x[0]===+r})[0];return s?s[1]:(r>=1000?(r/1000)+' km':r+' m')}
 /** Save a spot as a named place: name + size. */
 function phSavePlace(lat,lng,town){
-  modal('Save as a place','Photos taken inside the circle show up under this name in Photos → By place. Only the places you save are listed — towns are grouped for you automatically.',
-    '<label class="muted" style="font-size:13px">Name</label><input class="field" id="spN" placeholder="e.g. Home, Camp, Smith job" autocomplete="off" value="">'+
-    '<p class="muted" style="font-size:13px;margin:12px 0 4px">How big is it?</p>'+PLACE_SIZES.map(function(s){return '<label style="display:flex;gap:8px;align-items:center;cursor:pointer;margin:6px 0;font-size:14px"><input type="radio" name="spR" value="'+s[0]+'"'+(s[0]===1000?' checked':'')+' style="margin:0;flex:none"><span><b>'+s[1]+'</b> <span class="muted">'+esc(s[2])+'</span></span></label>'}).join('')+
-    (town?'<p class="muted" style="font-size:12px;margin:8px 0 0">Near '+esc(town)+'. You can change the size later in Settings → Receipts & photos → Photo places.</p>':''),
-    '<span class="grow"></span><button class="btn" id="spC">Cancel</button><button class="btn primary" id="spS">Save</button>');
+  var sizes=function(r){return cpMap(lat,lng,{w:560,h:200,r:r,fill:.55})};
+  modal('Save as a place','Photos taken inside the circle show up under this name in Photos → By place. Only the places you save are listed: towns are grouped for you automatically.',
+    '<div class="spmap" id="spMap">'+sizes(1000)+'</div>'+
+    '<label class="flabel" for="spN">Name</label><input class="field" id="spN" placeholder="e.g. Home, Camp, Smith job" autocomplete="off" value="">'+
+    '<div class="flabel" id="spRl">How big is it?</div><div class="spsz" role="radiogroup" aria-labelledby="spRl">'+PLACE_SIZES.map(function(s){return '<label class="spopt"><input type="radio" name="spR" value="'+s[0]+'"'+(s[0]===1000?' checked':'')+'><span><b>'+s[1]+'</b><small>'+esc(s[2].replace(/^about /,'').split(' — ')[0])+'</small><em>'+esc(s[2].split(' — ')[1]||'')+'</em></span></label>'}).join('')+'</div>'+
+    '<p class="fhint">'+(town?'Near '+esc(town)+'. ':'')+'You can change the size later in Settings → Receipts &amp; photos → Photo places.</p>',
+    '<span class="grow"></span><button class="btn" id="spC">Cancel</button><button class="btn primary" id="spS">Save place</button>');
   setTimeout(function(){var x=$('#spN');if(x)x.focus()},30);
+  $$('input[name=spR]').forEach(function(r){r.onchange=function(){var m=$('#spMap');if(m)m.innerHTML=sizes(+r.value)}});
   $('#spC').onclick=closeModal;
   $('#spN').onkeydown=function(e){if(e.key==='Enter')$('#spS').click()};
-  $('#spS').onclick=function(){var n=$('#spN').value.trim();if(!n){toast('Give it a name');return}
+  $('#spS').onclick=function(){var n=$('#spN').value.trim();if(!n){toast('Give it a name');$('#spN').focus();return}
     var r=+(document.querySelector('input[name=spR]:checked')||{}).value||1000,b=this;b.disabled=true;
     phPlaces().then(function(pp){var list=(pp.places||[]).filter(function(p){return p.name.toLowerCase()!==n.toLowerCase()}).concat([{name:n,lat:lat,lng:lng,r:r}]);
-      return call('api_places',list)}).then(function(){closeModal();toast('Saved “'+n+'”');return phPlaces(true)}).then(function(){if(S.view==='photos'&&P.tab==='place')phTop()}).catch(function(e){b.disabled=false;toast(e.message)})};
+      return call('api_places',list)}).then(function(){closeModal();toast('Saved “'+n+'”');return phPlaces(true)}).then(function(){if(S.view==='photos'&&P.tab==='place')phTop();
+        $$('.pl-ph [data-plsave]').forEach(function(x){var nm=x.closest('.pl-ph').querySelector('.pl-nm');if(nm)nm.textContent=n;x.remove()})}).catch(function(e){b.disabled=false;toast(e.message)})};
 }
 function monthLabel(k){if(!k)return 'No date';var d=new Date(+k.slice(0,4),+k.slice(5,7)-1,1);return d.toLocaleDateString(undefined,{month:'long',year:'numeric'})}
 function viewPhotos(){
@@ -7151,9 +7440,10 @@ function phTop(){
       if(!phPlaceSel()){
         var reg=pp.regions||{}, rn=Object.keys(reg).map(function(r){var t=0;Object.keys(reg[r]).forEach(function(k){t+=reg[r][k]});return [r,t]}).sort(function(a,b){return b[1]-a[1]});
         var nm=(pp.places||[]).map(function(p){return [p.name,(pp.named||{})[p.name]||0]});
-        body+='<p style="margin:8px 0 2px"><b>My places</b> <button class="btn small" id="plMng" style="margin-left:6px">Manage…</button></p>'+
-          (nm.length?'<div class="subtags">'+nm.map(function(x){return chip('data-pl="'+esc(JSON.stringify({named:x[0]}))+'"',icon('star-fill','sm')+' '+esc(x[0]),x[1])}).join('')+'</div>':
-            '<p class="muted" style="font-size:13px;margin:2px 0">None yet. Open a photo taken somewhere you go a lot (home, camp, a job site) and tap <b>Save as a place</b>.</p>')+
+        body+='<div class="plh"><h3 class="section-label">My places</h3><button class="btn small ghost" id="plMng" data-ic="settings">Manage</button></div>'+   // P18: saved places as map cards
+          (nm.length?'<div class="plcards">'+(pp.places||[]).map(function(p){var c=(pp.named||{})[p.name]||0;return '<button class="plc" data-pl="'+esc(JSON.stringify({named:p.name}))+'">'+cpMap(p.lat,p.lng,{w:420,h:160,vw:260,vh:110,r:p.r,pin:false,fill:.6})+
+              '<span class="plc-b"><b>'+icon('star-fill','sm')+esc(p.name)+'</b><span>'+c+' photo'+(c===1?'':'s')+' · '+esc(placeSizeName(p.r))+'</span></span></button>'}).join('')+'</div>':
+            '<div class="plempty">'+icon('location')+'<span>None yet. Open a photo taken somewhere you go a lot (home, camp, a job site) and tap <b>Save as a place</b>.</span></div>')+
           '<p style="margin:12px 0 2px"><b>States &amp; countries</b></p>'+
           (rn.length?'<div class="subtags">'+rn.map(function(x){return chip('data-pl="'+esc(JSON.stringify({region:x[0]}))+'"',esc(x[0]),x[1])}).join('')+'</div>':'<p class="muted" style="font-size:13px;margin:2px 0">No towns named yet.</p>')+
           '<p class="muted" style="font-size:12px;margin:10px 0 0">'+pp.withLoc+' photos have a location'+(pp.none?' · '+chip('data-pl="{&quot;none&quot;:1}"','no location',pp.none):'')+(pp.pending?' · '+pp.pending+' still being read (a few hundred every 15 minutes)':'')+'</p>';
@@ -7161,7 +7451,11 @@ function phTop(){
         var tw=(pp.regions||{})[pl.region]||{};
         body+='<div class="subtags">'+Object.keys(tw).sort(function(a,b){return tw[b]-tw[a]||a.localeCompare(b)}).map(function(t){return chip('data-pl="'+esc(JSON.stringify({region:pl.region,town:t}))+'"',icon('location','sm')+' '+esc(t),tw[t])}).join('')+'</div>';
       }
+      if(pl.named){var np=(pp.places||[]).filter(function(p){return p.name===pl.named})[0],nc=(pp.named||{})[pl.named]||0;   // P18: the place's sheet
+        if(np) body='<section class="pl plsheet"><a class="pl-map" href="'+esc(cpMapsUrl(np.lat,np.lng))+'" target="_blank" rel="noopener" title="Open in Maps">'+cpMap(np.lat,np.lng,{w:1100,h:180,vh:180,vw:700,r:np.r,fill:.7})+'</a><div class="pl-b"><div class="pl-nm">'+esc(np.name)+'</div><div class="pl-ad">'+nc+' photo'+(nc===1?'':'s')+' · '+esc(cpSizeText(np.r))+'</div>'+
+          '<div class="pl-acts"><a class="btn small primary" href="'+esc(cpDirUrl(np.lat,np.lng))+'" target="_blank" rel="noopener" data-ic="directions">Directions</a><a class="btn small soft" href="'+esc(cpMapsUrl(np.lat,np.lng))+'" target="_blank" rel="noopener" data-ic="map">Open in Maps</a><button class="btn small ghost" id="plEdit" data-ic="settings">Size &amp; name</button></div></div></section>'+body}
       el.innerHTML=crumbs+body;
+      if($('#plEdit')) $('#plEdit').onclick=function(){S.setOpen='rp';go('settings');setTimeout(function(){var x=$('#plset');if(x)x.scrollIntoView({block:'start'})},300)};
       $$('#phPl [data-pl]').forEach(function(b){b.onclick=function(){P.pl=JSON.parse(b.dataset.pl);viewPhotos();window.scrollTo(0,0)}});
       if($('#plMng')) $('#plMng').onclick=function(){S.setOpen='rp';go('settings');setTimeout(function(){var x=$('#plset');if(x)x.scrollIntoView({block:'start'})},300)};
     }).catch(function(){var el=$('#phPl');if(el)el.innerHTML='<p class="muted">Places aren\'t ready yet.</p>'});
@@ -7368,7 +7662,7 @@ function phScan(ids,card){   // card: you've said these are business cards, so e
     $('#scInfo').textContent=left.length?'':all.filter(function(r){return r.noteId}).length+' added to the note Inbox';}
   function next(){ if(!left.length){ load(true).then(function(){refreshInboxCount();if(S.view==='photos'){phStats(true).then(function(){viewPhotos()})}}).catch(function(){}); draw(); return }
     var chunk=left.splice(0,6);
-    call(card?'api_cardPhotos':'api_scanPhotos',chunk).then(function(r){all=all.concat(r.results);
+    call(card?'api_cardPhotos':'api_scanPhotos',chunk).then(function(r){all=all.concat(r.results);(r.results||[]).forEach(function(x){if(x.kind==='card'&&x.noteId)bcStore(x.noteId,x.fields)});
       var done={};r.results.forEach(function(x){done[x.id]=1}); chunk.forEach(function(id){if(!done[id])left.unshift(id)}); draw(); next()})
     .catch(function(){draw()});
   }
