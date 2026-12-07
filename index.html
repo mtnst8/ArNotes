@@ -644,6 +644,53 @@ body.guest #actbar,body.guest .row .nb{display:none!important}
 .acrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:6px 0}.acrow .mono{flex:1;min-width:160px}
 .tshare{margin-left:auto}
 #lkWho .chip .muted{color:inherit;opacity:.7}
+/* ===== P5 New note / quick capture ===== */
+.nn{max-width:780px;margin:var(--sp-2) auto 0}
+.nn-from{display:flex;align-items:center;gap:var(--sp-1);flex-wrap:wrap;margin:0 0 var(--sp-3)}
+.nn-lbl{white-space:nowrap;font-size:var(--fs-xs);font-weight:var(--fw-semibold);color:var(--text-3);text-transform:uppercase;letter-spacing:var(--tracking-caps);margin-right:var(--sp-1)}
+.nn-from .btn{color:var(--text-2)}.nn-from .btn:hover{color:var(--text)}
+.nn-paper{background:var(--paper);color:var(--paper-text);border:1px solid var(--border);border-radius:var(--r-lg);box-shadow:var(--sh-sm);display:flex;flex-direction:column;cursor:text}
+.nn-head{position:sticky;top:0;z-index:var(--z-raised);display:flex;align-items:center;gap:var(--sp-3);padding:var(--sp-2) var(--sp-2) var(--sp-2) var(--sp-5);border-bottom:1px solid var(--border);background:var(--paper);border-radius:var(--r-lg) var(--r-lg) 0 0;cursor:default}
+.nn-where{display:inline-flex;align-items:center;gap:var(--sp-1h);font-size:var(--fs-sm);color:var(--text-2);min-width:0}
+.nn-where .ic{color:var(--accent);flex:none}
+.nn-restored{font-size:var(--fs-xs);color:var(--warning);white-space:nowrap}.nn-restored .lnk{font-size:var(--fs-xs)}
+.nn-sp{flex:1}.nn-ws{display:none}.nn-head.rs .nn-wl{display:none}.nn-head.rs .nn-ws{display:inline}
+.nn-act{display:flex;gap:var(--sp-2);flex:none}
+.nn-title{border:0;outline:0;background:transparent;box-shadow:none!important;width:100%;padding:var(--sp-6) var(--sp-8) var(--sp-2);font-size:var(--fs-3xl);font-weight:var(--fw-bold);line-height:var(--lh-tight);letter-spacing:-.02em;color:var(--paper-text)}
+.nn-body{border:0!important;outline:0;background:transparent!important;box-shadow:none!important;resize:none;width:100%;min-height:340px;overflow:hidden;padding:var(--sp-2) var(--sp-8) var(--sp-8);font-size:var(--fs-lg);line-height:1.6;color:var(--paper-text)}
+.nn-title::placeholder{color:var(--text-disabled)}.nn-body::placeholder{color:var(--text-3)}
+.nn-md{display:flex;align-items:center;gap:var(--sp-2);margin:0 var(--sp-8) var(--sp-3);padding:var(--sp-2) var(--sp-3);border-radius:var(--r-md);background:var(--info-soft);color:var(--info);font-size:var(--fs-sm);cursor:default}
+.nn-md[hidden]{display:none}.nn-md span{color:var(--text)}
+.nn-foot{display:flex;align-items:center;flex-wrap:wrap;gap:var(--sp-1);min-height:48px;padding:var(--sp-2) var(--sp-5);border-top:1px solid var(--border);background:var(--paper-2);border-radius:0 0 var(--r-lg) var(--r-lg);cursor:default}
+.nn-foot .chip{margin:0;height:26px;padding:0 6px 0 10px;background:var(--accent-soft);color:var(--accent-ink);font-size:var(--fs-sm)}
+.nn-tagic{display:inline-flex;color:var(--text-3);margin-right:var(--sp-1)}
+.nn-add{color:var(--text-2)}
+.nn-keys{display:flex;flex-wrap:wrap;gap:var(--sp-2) var(--sp-5);justify-content:center;margin:var(--sp-3) 0 0;font-size:var(--fs-xs);color:var(--text-3)}
+@media (pointer:coarse),(max-width:700px){.nn-keys{display:none}}
+@media (max-width:700px){
+  .nn{margin:0 -14px;padding-bottom:calc(72px + env(safe-area-inset-bottom))}
+  .nn-from{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:0 14px;margin-bottom:var(--sp-2)}
+  .nn-from .btn{flex:none;background:var(--surface);border:1px solid var(--border);border-radius:var(--r-full)}
+  .nn-paper{border-radius:0;border-left:0;border-right:0;box-shadow:none;min-height:calc(100vh - 230px)}
+  .nn-head{position:static;padding:var(--sp-2) 14px;border-radius:0;min-height:40px}
+  .nn-act{position:fixed;left:0;right:0;bottom:0;z-index:var(--z-actbar);padding:var(--sp-2) 14px calc(var(--sp-2) + env(safe-area-inset-bottom));background:var(--surface);box-shadow:var(--sh-bar)}
+  .nn-act .btn{flex:1;height:var(--ctl-h-lg)}
+  .nn-title{padding:var(--sp-4) 14px var(--sp-1);font-size:var(--fs-2xl)}
+  .nn-body{padding:var(--sp-2) 14px var(--sp-6);min-height:38vh;font-size:var(--fs-lg)}
+  .nn-md{margin:0 14px var(--sp-3)}
+  .nn-foot{padding:var(--sp-2) 14px;border-radius:0;flex:none;margin-top:auto}
+  .nn-wl{display:none}.nn-ws{display:inline}
+}
+/* upload bar (Inbox) */
+.upbar{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap;margin:var(--sp-1) 0 var(--sp-2);padding:var(--sp-2);border:1px dashed var(--border-strong);border-radius:var(--r-lg);background:var(--surface);font-size:var(--fs-sm)}
+.up-sp{flex:1}
+.up-drop{flex-basis:100%;display:flex;align-items:center;gap:var(--sp-1h);padding:0 var(--sp-1);font-size:var(--fs-xs);color:var(--text-3)}
+.up-drop .ic{color:var(--accent)}.up-drop a{color:var(--text-2)}
+@media (pointer:coarse){.up-drop{display:none}}
+@media (max-width:700px){.upbar{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;border:0;background:none;padding:0;margin:var(--sp-1) -14px var(--sp-2);padding:0 14px}.upbar .btn{flex:none;border-radius:var(--r-full);background:var(--surface);border:1px solid var(--border)}.upbar .up-sp{display:none}}
+#dropov .dropcard{display:flex;flex-direction:column;align-items:center;gap:var(--sp-2);padding:var(--sp-8) var(--sp-10);border-radius:var(--r-xl);background:var(--surface-raised);box-shadow:var(--sh-lg);color:var(--text);font:var(--fw-regular) var(--fs-md) var(--font-sans)}
+#dropov .dropcard .ic{color:var(--accent)}#dropov .dropcard b{font-size:var(--fs-xl);font-weight:var(--fw-semibold)}#dropov .dropcard span{color:var(--text-2)}
+/* ===== /P5 ===== */
 </style>
 </head>
 <body>
@@ -1750,8 +1797,10 @@ function locHtml(loc,n){
     (loc.owner&&!loc.me?'<br><a target="_blank" href="'+esc(linkUrl(n).replace(/([?&])authuser=[^&]*/,'$1authuser='+encodeURIComponent(loc.owner)))+'">Open as '+esc(loc.owner)+' ↗</a> <span class="muted">(to edit it in the owner\'s account)</span>':'')+'</div>';
 }
 function linkUrl(n){var u=n.sourceUrl||('https://drive.google.com/file/d/'+n.docId+'/view');return u+(S.user?(u.indexOf('?')<0?'?':'&')+'authuser='+encodeURIComponent(S.user):'')}
-function upBar(){return '<div class="bar upbar"><button class="btn" id="upBtn" data-ic="plus">Add files</button><button class="btn" id="lnkBtn" data-ic="link">Link Drive files</button><button class="btn" id="mailNow" title="Bring in everything new right now: email, the Drive Drop folder, new files in linked folders, and photos you added of receipts, cards and documents (otherwise every 15 minutes)" data-ic="refresh">Check for new</button><input type="file" id="upIn" multiple hidden>'+
-  '<span class="muted">or drag files here'+(DROP_URL?' · bigger files: <a href="'+DROP_URL+'" target="_blank">Drive Drop folder</a>':'')+'</span></div>'}
+function upBar(){return '<div class="bar upbar">'+
+  '<button class="btn small" id="upBtn" data-ic="plus">Add files</button><button class="btn small" id="lnkBtn" data-ic="link">Link Drive files</button><span class="up-sp"></span>'+
+  '<button class="btn small ghost" id="mailNow" title="Bring in everything new right now: email, the Drive Drop folder, new files in linked folders, and photos you added of receipts, cards and documents (otherwise every 15 minutes)" data-ic="refresh">Check for new</button><input type="file" id="upIn" multiple hidden>'+
+  '<span class="up-drop">'+icon('upload','sm')+'<span>or drag files here'+(DROP_URL?' · bigger files: <a href="'+DROP_URL+'" target="_blank">Drive Drop folder</a>':'')+'</span></span></div>'}
 $('#camBtn').onclick=function(){$('#camIn').click()};
 $('#camIn').onchange=function(){var fs=[].slice.call(this.files);this.value='';if(fs.length)uploadFiles(fs,{open:true})};
 function bindUp(){var b=$('#upBtn'),i=$('#upIn');if(!b)return;b.onclick=function(){i.click()};if($('#lnkBtn'))$('#lnkBtn').onclick=linkDialog;if($('#mailNow'))$('#mailNow').onclick=function(){mailNow(this)};i.onchange=function(){uploadFiles([].slice.call(i.files));i.value=''}}
@@ -2069,7 +2118,7 @@ function uploadFiles(files,opt){
 (function(){var dz=0,ov=null;
   function hasFiles(e){return e.dataTransfer&&[].indexOf.call(e.dataTransfer.types||[],'Files')>=0}
   window.addEventListener('dragenter',function(e){if(!hasFiles(e))return;e.preventDefault();dz++;
-    if(!ov){ov=document.createElement('div');ov.id='dropov';ov.textContent='Drop files to add them to the Inbox';document.body.appendChild(ov)} ov.classList.add('on')});
+    if(!ov){ov=document.createElement('div');ov.id='dropov';ov.innerHTML='<div class="dropcard">'+icon('upload','xl')+'<b>Drop to add to your Inbox</b><span>Each file becomes a note you can tag and file</span></div>';document.body.appendChild(ov)} ov.classList.add('on')});
   window.addEventListener('dragover',function(e){if(hasFiles(e))e.preventDefault()});
   window.addEventListener('dragleave',function(e){if(!hasFiles(e))return;dz=Math.max(0,dz-1);if(!dz&&ov)ov.classList.remove('on')});
   window.addEventListener('drop',function(e){if(!hasFiles(e))return;e.preventDefault();dz=0;if(ov)ov.classList.remove('on');uploadFiles([].slice.call(e.dataTransfer.files))});
@@ -2761,40 +2810,79 @@ function newSheet(title,btn,tags){
   }).catch(function(e){if(w)try{w.close()}catch(x){}if(btn){btn.disabled=false;btn.textContent='Spreadsheet'}toast('Could not make the spreadsheet: '+e.message)});
 }
 function viewNew(){
-  var draft={id:'draft',title:'New note',tags:[]};
-  $('#main').innerHTML='<div class="lhead"><h2 class="page-title">New note</h2></div>'+
-    '<div class="bar newopts" style="margin:6px 0 14px"><button class="btn" id="noLink" data-ic="link">Link Drive files</button><button class="btn" id="noFiles" data-ic="plus">Add files</button><button class="btn" id="noPhoto" data-ic="image">Photos</button><button class="btn" id="noSheet" title="A blank Google Sheet as a note: for quick math, lists and logs" data-ic="sheet">Spreadsheet</button><input type="file" id="noIn" multiple hidden></div>'+
-    '<input class="field" id="nt" placeholder="Title"><div id="ntTags" style="margin:8px 0"></div>'+
-    '<textarea id="nb" rows="10" placeholder="Note"></textarea><br><br>'+
-    '<div class="bar"><button class="btn primary" id="ns">Save → Inbox</button><button class="btn" id="nsC" title="Tagged already: file it straight to the Cabinet">Save → Cabinet</button></div>';
+  var d=S.newDraft||(S.newDraft={title:'',body:'',tags:[]}), restored=!!(d.title||d.body||d.tags.length);
+  var draft={id:'draft',title:'New note',tags:d.tags};
+  var mac=/Mac|iPhone|iPad/.test(navigator.platform||navigator.userAgent), mod=mac?'⌘':'Ctrl';
+  $('#main').innerHTML='<div class="nn">'+
+    '<div class="nn-from"><span class="nn-lbl">New from</span>'+
+      '<button class="btn small ghost" id="noPhoto" data-ic="camera" title="Take or choose photos: each becomes a note in the Inbox">Photos</button>'+
+      '<button class="btn small ghost" id="noFiles" data-ic="upload" title="Upload files from this device: each becomes a note in the Inbox">Add files</button>'+
+      '<button class="btn small ghost" id="noLink" data-ic="link" title="Pick files or folders already in Google Drive">Link Drive files</button>'+
+      '<button class="btn small ghost" id="noSheet" data-ic="sheet" title="A blank Google Sheet as a note: for quick math, lists and logs">Spreadsheet</button>'+
+      '<input type="file" id="noIn" multiple hidden></div>'+
+    '<div class="nn-paper">'+
+      '<div class="nn-head'+(restored?' rs':'')+'"><span class="nn-where" id="nnWhere"></span>'+(restored?'<span class="nn-restored">Unsaved draft <button class="lnk" id="nnClear">Discard</button></span>':'')+
+        '<span class="nn-sp"></span><div class="nn-act">'+
+        '<button class="btn" id="nsC" data-ic="cabinet">Save → Cabinet</button>'+
+        '<button class="btn primary" id="ns" data-ic="inbox" title="Save to the Inbox ('+mod+'+Enter)">Save → Inbox</button></div></div>'+
+      '<input id="nt" class="nn-title" placeholder="Title" autocomplete="off" enterkeyhint="next" aria-label="Title">'+
+      '<textarea id="nb" class="nn-body" placeholder="Start writing, or paste anything: text, a link, Markdown from an AI chat…" aria-label="Note"></textarea>'+
+      '<div class="nn-md" id="nnMd" hidden>'+icon('sparkle','sm')+'<span>Looks like Markdown: headings, lists, tables and bold come out formatted when you save.</span></div>'+
+      '<div class="nn-foot" id="ntTags"></div>'+
+    '</div>'+
+    '<div class="nn-keys"><span><kbd>Enter</kbd> in the title jumps to the note</span><span><kbd>'+mod+'</kbd> <kbd>Enter</kbd> save to Inbox</span><span><kbd>'+mod+'</kbd> <kbd>Shift</kbd> <kbd>Enter</kbd> save to Cabinet (once tagged)</span></div>'+
+  '</div>';
+  var nt=$('#nt'),nb=$('#nb');
+  nt.value=d.title; nb.value=d.body;
+  function grow(){nb.style.height='auto';nb.style.height=Math.max(nb.scrollHeight+2,0)+'px'}
+  function md(){var t=nb.value,n=0;
+    if(/^#{1,6}\s+\S/m.test(t))n+=2; if(/^\s*\|.+\|\s*$\n^\s*\|?\s*:?-{3,}/m.test(t))n+=2; if(/^```/m.test(t))n+=2;
+    if(/\*\*[^*\n]+\*\*/.test(t))n++; if(/^\s*[-*+]\s+\S/m.test(t))n++; if(/^\s*\d+[.)]\s+\S/m.test(t))n++; if(/\[[^\]]+\]\(https?:\/\/[^)]+\)/.test(t))n++;
+    $('#nnMd').hidden=n<2}
+  function where(){var c=draft.tags.length;
+    $('#nnWhere').innerHTML=icon(c?'cabinet':'inbox','sm')+'<span class="nn-wl">'+(c?'Tagged: file it in the Cabinet, or keep it in the Inbox':'Saves to your Inbox. Add tags to file it in the Cabinet')+'</span><span class="nn-ws">'+(c?'Ready for the Cabinet':'Goes to your Inbox')+'</span>';
+    var b=$('#nsC');b.disabled=!c;b.title=c?'Tagged already: file it straight to the Cabinet ('+mod+'+Shift+Enter)':'Add a tag first: Cabinet notes are found by their tags'}
   function drawTags(){
-    $('#ntTags').innerHTML=draft.tags.map(function(t,i){return '<button class="chip" data-i="'+i+'" title="'+esc(tagPath(t))+' (click to remove)">'+esc(t)+icon('x','sm')+'</button>'}).join('')+
-      '<button class="btn small" id="ntAdd" data-ic="tag">'+(draft.tags.length?'Tags…':'Add tags')+'</button>';
+    $('#ntTags').innerHTML='<span class="nn-tagic" aria-hidden="true">'+icon('tag','sm')+'</span>'+
+      draft.tags.map(function(t,i){return '<button class="chip" data-i="'+i+'" title="'+esc(tagPath(t))+' (click to remove)">'+esc(t)+icon('x','sm')+'</button>'}).join('')+
+      '<button class="btn small ghost nn-add" id="ntAdd" data-ic="plus">'+(draft.tags.length?'Tags…':'Add tags')+'</button>';
     $$('#ntTags .chip[data-i]').forEach(function(c){c.onclick=function(){draft.tags.splice(+c.dataset.i,1);drawTags()}});
     $('#ntAdd').onclick=pickTags;
-    $('#nsC').style.display=draft.tags.length?'':'none';
+    where();
   }
   function pickTags(){
-    draft.title=$('#nt').value.trim()||'New note';
-    openTagPanel(['draft'],null,null,null,{items:{draft:draft},noun:'note',apply:function(d){
-      draft.tags=draft.tags.filter(function(t){return d.rem.indexOf(t)<0});
-      d.add.forEach(function(t){if(draft.tags.indexOf(t)<0)draft.tags.push(t)});
-      drawTags()}});
+    draft.title=nt.value.trim()||'New note';
+    openTagPanel(['draft'],null,null,null,{items:{draft:draft},noun:'note',apply:function(x){
+      draft.tags=draft.tags.filter(function(t){return x.rem.indexOf(t)<0});
+      x.add.forEach(function(t){if(draft.tags.indexOf(t)<0)draft.tags.push(t)});
+      d.tags=draft.tags; drawTags()}});
   }
-  drawTags();
+  drawTags(); grow(); md();
+  function keep(){d.title=nt.value;d.body=nb.value;d.tags=draft.tags}
+  nt.oninput=keep;
+  nb.oninput=function(){keep();grow();md()};
+  nb.addEventListener('paste',function(){setTimeout(function(){keep();grow();md()},0)});
+  if($('#nnClear')) $('#nnClear').onclick=function(){S.newDraft=null;viewNew()};
   $('#noLink').onclick=linkDialog;
   $('#noFiles').onclick=function(){$('#noIn').click()};
   $('#noIn').onchange=function(){var f=[].slice.call(this.files);this.value='';uploadFiles(f,{open:true})};
   $('#noPhoto').onclick=function(){$('#camIn').click()};
-  $('#noSheet').onclick=function(){newSheet($('#nt').value,this,draft.tags.slice())};
-  if(window.innerWidth>=700) $('#nt').focus();
-  $('#nt').onkeydown=function(e){if(e.key==='Enter'){e.preventDefault();$('#nb').focus()}};
-  function save(nb,b){ $('#ns').disabled=$('#nsC').disabled=true; b.textContent='Saving…';
-    call('api_createNote',$('#nt').value,$('#nb').value,draft.tags.slice(),nb).then(function(){return load()})
-      .then(function(){toast(nb==='Cabinet'?'Saved to Cabinet':'Saved to Inbox');go(nb==='Cabinet'?'cabinet':'inbox')})
-      .catch(function(e){$('#ns').disabled=$('#nsC').disabled=false;$('#ns').textContent='Save → Inbox';$('#nsC').textContent='Save → Cabinet';toast('Couldn\'t save: '+e.message)}) }
+  $('#noSheet').onclick=function(){newSheet(nt.value,this,draft.tags.slice())};
+  $('#nnWhere').parentNode.parentNode.onclick=function(e){if(e.target===this||e.target.classList.contains('nn-foot'))nb.focus()};
+  if(window.innerWidth>=700){ if(restored&&nt.value){nb.focus();nb.setSelectionRange(nb.value.length,nb.value.length)} else nt.focus() }
+  nt.onkeydown=function(e){if(e.key==='Enter'&&!(e.ctrlKey||e.metaKey)){e.preventDefault();nb.focus();nb.setSelectionRange(0,0)}};
+  $('#main .nn').addEventListener('keydown',function(e){
+    if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();if(e.shiftKey&&draft.tags.length)$('#nsC').click();else $('#ns').click()}});
+  function save(where,b){
+    if(!nt.value.trim()&&!nb.value.trim()){toast('Type a title or some text first');nt.focus();return}
+    if($('#ns').disabled&&$('#nsC').disabled)return;
+    $('#ns').disabled=$('#nsC').disabled=true; b.textContent='Saving…';
+    call('api_createNote',nt.value,nb.value,draft.tags.slice(),where).then(function(){S.newDraft=null;return load()})
+      .then(function(){toast(where==='Cabinet'?'Saved to Cabinet':'Saved to Inbox');go(where==='Cabinet'?'cabinet':'inbox')})
+      .catch(function(e){$('#ns').disabled=false;$('#ns').textContent='Save → Inbox';$('#nsC').textContent='Save → Cabinet';where_();toast('Couldn\'t save: '+e.message)}) }
+  var where_=where;
   $('#ns').onclick=function(){save('Inbox',this)};
-  $('#nsC').onclick=function(){save('Cabinet',this)};
+  $('#nsC').onclick=function(){if(draft.tags.length)save('Cabinet',this)};
 }
 
 /* ---------- settings ---------- */
