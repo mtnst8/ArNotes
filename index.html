@@ -3144,6 +3144,128 @@ body.unpaired main{padding-bottom:var(--sp-10)}
 .modal .mf .btn.primary.busy:disabled{--b-bg:var(--accent);--b-fg:var(--on-accent);--b-bd:var(--accent);opacity:.85;cursor:progress}
 .modal .mf .btn.busy::before{-webkit-mask:none;mask:none;background:none;border:2px solid currentColor;border-top-color:transparent;border-radius:50%;width:12px;height:12px;box-sizing:border-box;animation:spin .8s linear infinite}
 /* ===== /P14 ===== */
+/* ===== P16 Photo viewer ===== */
+body.pvon{overflow:hidden}
+body.pvon .menu{z-index:calc(var(--z-overlay) + 4)}
+.pv{--pv-bar:60px;--pv-panel:360px;--pv-sheet:min(62vh,560px);display:block;background:none;user-select:none;-webkit-user-select:none;overflow:hidden;animation:fade-in var(--dur) var(--ease)}
+.pv::before{content:"";position:absolute;inset:0;background:var(--media-bg);opacity:var(--pv-bg,1)}
+.pv .grow{flex:1}
+.pv-stage{position:absolute;inset:0;overflow:hidden;touch-action:none;transition:right var(--dur-slow) var(--ease),bottom var(--dur-slow) var(--ease)}
+.pv.pv-zoomed .pv-stage{cursor:grab}
+.pv.pv-off .pv-stage{cursor:none}
+.pv-track{position:absolute;inset:0;will-change:transform}
+.pv-slide{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;will-change:transform}
+.pv-slide:first-child{transform:translateX(calc(-100% - 24px))}.pv-slide:last-child{transform:translateX(calc(100% + 24px))}
+.pv-img{width:100%;height:100%;object-fit:contain;transform-origin:50% 50%;-webkit-user-drag:none;pointer-events:none;display:block}
+.pv-slide.vid{padding:var(--pv-bar) 88px 24px}
+.pv-vid{width:100%;height:100%;border:0;background:var(--media-bg);border-radius:var(--r-md)}
+.pv-play{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:var(--media-scrim);color:var(--on-media);display:flex;align-items:center;justify-content:center}
+/* top bar: back, date/place, icon actions, ⋯ */
+.pv-top{position:absolute;top:0;left:0;right:0;z-index:2;display:flex;align-items:center;gap:2px;height:var(--pv-bar);padding:env(safe-area-inset-top) 10px 0;box-sizing:border-box;color:var(--on-media);
+  background:linear-gradient(rgba(0,0,0,.62),rgba(0,0,0,.28) 60%,rgba(0,0,0,0));transition:opacity var(--dur-slow) var(--ease),right var(--dur-slow) var(--ease)}
+.pv-ic{width:44px;height:44px;flex:none;border-radius:50%;border:0;background:transparent;color:var(--on-media);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;--ic-size:21px;transition:background-color var(--dur-fast) var(--ease)}
+.pv-ic::before{margin:0!important}
+.pv-ic:hover{background:var(--media-glass)}.pv-ic.on{background:var(--media-glass-2)}
+.pv-ic:focus-visible,.pv-nav:focus-visible,.pv-bot button:focus-visible{outline:2px solid var(--on-media);outline-offset:-2px}
+.pv-when{display:flex;flex-direction:column;min-width:0;margin-left:6px;line-height:1.3;text-shadow:0 1px 2px rgba(0,0,0,.4)}
+.pv-when b{font-size:var(--fs-base);font-weight:var(--fw-semibold);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pv-when span{font-size:var(--fs-sm);opacity:.8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pv-when span:empty{display:none}
+/* previous / next */
+.pv-nav{position:absolute;top:50%;z-index:2;width:48px;height:48px;margin-top:-24px;border-radius:50%;border:0;background:rgba(0,0,0,.38);color:var(--on-media);--ic-size:26px;
+  display:flex;align-items:center;justify-content:center;cursor:pointer;transition:opacity var(--dur-slow) var(--ease),background-color var(--dur-fast) var(--ease)}
+.pv-nav::before{margin:0!important}
+.pv-nav:hover{background:rgba(0,0,0,.62)}
+.pv-nav.l{left:18px}.pv-nav.r{right:18px}
+.pv-nav[hidden]{display:none!important}
+.pv.pv-off .pv-chrome,.pv.pv-off .pv-nav{opacity:0;pointer-events:none}
+.pv.pv-drag .pv-chrome,.pv.pv-drag .pv-nav{opacity:0}
+/* phone bottom bar */
+.pv-bot{display:none}
+.pv-bot button{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;background:none;border:0;color:var(--on-media);font:inherit;font-size:var(--fs-xs);font-weight:var(--fw-medium);padding:8px 0 6px;border-radius:var(--r-lg);cursor:pointer;position:relative}
+.pv-bot button:active{background:var(--media-glass)}
+.pv-bi{--ic-size:23px;display:inline-flex}.pv-bi::before{margin:0!important}
+.pv-n{position:absolute;top:3px;left:calc(50% + 6px);min-width:16px;height:16px;padding:0 4px;box-sizing:border-box;border-radius:8px;background:var(--accent);color:var(--on-accent);font-size:10px;font-style:normal;font-weight:var(--fw-bold);line-height:16px;text-align:center}
+.pv-n:empty{display:none}
+/* Info: side panel (computer) / bottom sheet (phone) */
+.pv-info{position:absolute;top:0;right:0;bottom:0;z-index:3;width:var(--pv-panel);box-sizing:border-box;display:flex;flex-direction:column;background:var(--surface);color:var(--text);border-left:1px solid var(--border);
+  transform:translateX(100%);visibility:hidden;transition:transform var(--dur-slow) var(--ease),visibility 0s linear var(--dur-slow);user-select:text;-webkit-user-select:text}
+.pv.pv-info-on .pv-info{transform:none;visibility:visible;transition:transform var(--dur-slow) var(--ease)}
+.pv.pv-info-on .pv-stage,.pv.pv-info-on .pv-top{right:var(--pv-panel)}
+.pv-grab{display:none}
+.pv-ih{display:flex;align-items:center;gap:8px;height:var(--pv-bar);flex:none;padding:0 10px 0 20px;box-sizing:border-box}
+.pv-ih b{font-size:var(--fs-lg);font-weight:var(--fw-semibold)}
+.pv-ibody{flex:1;overflow:auto;padding:0 20px 28px;overscroll-behavior:contain}
+.pv .pv-info .btn{--b-bg:var(--surface);--b-fg:var(--text);--b-bd:var(--border);--b-hover:var(--hover)}
+.pv .pv-info .btn.ghost{--b-bg:transparent;--b-fg:var(--text-2);--b-bd:transparent}
+.pv-sec{padding:16px 0;border-top:1px solid var(--border)}.pv-sec:first-child{border-top:0;padding-top:2px}
+.pv-sh{display:flex;align-items:center;min-height:28px;margin-bottom:6px}.pv-sh .section-label{margin:0}
+.pv-chips{display:flex;flex-wrap:wrap;gap:6px}
+.pv .pv-tag{height:30px;padding:0;margin:0;gap:0;background:var(--accent-soft);color:var(--accent-ink);font-size:var(--fs-sm);--ic-size:14px;overflow:hidden}
+.pv-tag button{border:0;background:none;color:inherit;font:inherit;height:100%;display:inline-flex;align-items:center;gap:5px;cursor:pointer;min-width:0}
+.pv-tn{padding:0 4px 0 10px;max-width:220px}.pv-tx{padding:0 8px 0 4px;opacity:.65}
+.pv-tag button:hover{background:var(--accent-soft-2)}.pv-tx:hover{opacity:1}
+.pv-none{margin:0;color:var(--text-3);font-size:var(--fs-sm)}
+.pv .pv-tin{display:flex;width:100%;margin-top:10px;position:relative}
+.pv .pv-tin>.ic{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--text-3);pointer-events:none}
+.pv .pv-tin input{width:100%;height:40px;box-sizing:border-box;padding:0 12px 0 34px;border-radius:var(--r-md);background:var(--surface);color:var(--text);border:1px solid var(--border-strong);font:inherit;font-size:var(--fs-base);outline:none}
+.pv .pv-tin input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.pv .pv-tin .tagsug{top:calc(100% + 4px);bottom:auto;left:0;right:0;min-width:0}
+.pv-rec{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:10px}
+.pv-rec:empty{display:none}
+.pv .pv-rec .chip.ghost{margin:0;height:28px;padding:0 10px;font-size:var(--fs-sm);color:var(--text-2);border-color:var(--border-strong);background:none}
+.pv .pv-rec .chip.ghost:hover{background:var(--hover);color:var(--text)}
+.pv-rl{font-size:var(--fs-xs);color:var(--text-3);margin-right:2px}
+.pv-row{display:flex;align-items:flex-start;gap:14px;width:100%;padding:8px 0;text-align:left;border:0;background:none;color:var(--text);font:inherit;box-sizing:border-box}
+.pv-row>.ic{flex:none;color:var(--text-3);margin-top:2px;--ic-size:20px}
+.pv-rt{display:flex;flex-direction:column;min-width:0;flex:1}
+.pv-rt b{font-weight:var(--fw-medium);font-size:var(--fs-md);overflow-wrap:anywhere}
+.pv-rt span{font-size:var(--fs-sm);color:var(--text-2)}
+.pv-row.act{cursor:pointer;border-radius:var(--r-md);margin:0 -8px;padding:8px;width:calc(100% + 16px)}
+.pv-row.act:hover{background:var(--hover)}
+.pv-row .pv-chev{color:var(--text-3);align-self:center}
+.pv-map{position:relative;display:block;width:100%;height:150px;padding:0;margin:2px 0 8px;border:1px solid var(--border);border-radius:var(--r-lg);overflow:hidden;background:var(--surface-2);cursor:pointer}
+.pv-map .tw{position:absolute;left:50%;top:50%}
+.pv-map .t{position:absolute;width:256px;height:256px;max-width:none}
+.pv-pin{position:absolute;left:50%;top:50%;width:40px;height:40px;margin:-46px 0 0 -20px;border-radius:50%;background:var(--surface);padding:2px;box-shadow:var(--sh-md);box-sizing:border-box}
+.pv-pin::after{content:"";position:absolute;left:50%;bottom:-6px;margin-left:-6px;border:6px solid transparent;border-bottom:0;border-top-color:var(--surface)}
+.pv-pin img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block}
+.pv-attr{position:absolute;right:0;bottom:0;padding:1px 5px;font-size:10px;color:var(--text-2);background:color-mix(in srgb,var(--surface) 80%,transparent);border-top-left-radius:var(--r-sm)}
+.pv-map:hover{border-color:var(--border-strong)}
+:root[data-theme=dark] .pv-map .t{filter:invert(.92) hue-rotate(180deg) brightness(.95) contrast(.9)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .pv-map .t{filter:invert(.92) hue-rotate(180deg) brightness(.95) contrast(.9)}}
+#pvNamed .btn{margin-top:6px}
+.pv .tagsug .sg.sgnew{display:block}
+/* share sheet */
+.pv-shp{display:flex;align-items:center;gap:12px;padding:4px 0 14px}
+.pv-shp img{width:64px;height:64px;border-radius:var(--r-md);object-fit:cover;flex:none;background:var(--surface-2)}
+.pv-shp div{display:flex;flex-direction:column;min-width:0}.pv-shp span{color:var(--text-2);font-size:var(--fs-sm)}
+.pv-sht{display:grid;grid-template-columns:repeat(auto-fit,minmax(76px,1fr));gap:8px}
+.pv-st{display:flex;flex-direction:column;align-items:center;gap:8px;padding:10px 4px;border:0;background:none;color:var(--text);font:inherit;font-size:var(--fs-sm);border-radius:var(--r-lg);cursor:pointer}
+.pv-st:hover{background:var(--hover)}
+.pv-st>span{width:52px;height:52px;border-radius:50%;background:var(--accent-soft);color:var(--accent-ink);display:flex;align-items:center;justify-content:center;--ic-size:22px}
+.pv-st.wait{opacity:.5;pointer-events:none}
+.pv-shn{display:flex;gap:8px;align-items:flex-start;margin:14px 0 0;font-size:var(--fs-sm);color:var(--text-2)}.pv-shn .ic{flex:none;margin-top:2px}
+/* phone */
+@media (max-width:899px){
+  .pv-wide{display:none}
+  .pv-top{padding:env(safe-area-inset-top) 4px 0}
+  .pv-bot{position:absolute;left:0;right:0;bottom:0;z-index:2;display:flex;padding:18px 6px calc(6px + env(safe-area-inset-bottom));background:linear-gradient(rgba(0,0,0,0),rgba(0,0,0,.55) 45%,rgba(0,0,0,.7));transition:opacity var(--dur-slow) var(--ease)}
+  .pv-nav{display:none}
+  .pv.pv-vidcur .pv-nav{display:flex;top:auto;bottom:88px;margin:0;width:44px;height:44px}
+  .pv-slide.vid{padding:var(--pv-bar) 0 84px}
+  .pv-info{top:auto;left:0;width:auto;height:var(--pv-sheet);border-left:0;border-radius:var(--r-xl) var(--r-xl) 0 0;box-shadow:var(--sh-lg);transform:translateY(100%)}
+  .pv.pv-info-on .pv-stage{right:0;bottom:calc(var(--pv-sheet) - 8px)}
+  .pv.pv-info-on .pv-top{right:0}
+  .pv.pv-info-on .pv-bot{opacity:0;pointer-events:none}
+  .pv-grab{display:flex;justify-content:center;padding:8px 0 2px;touch-action:none;cursor:grab;flex:none}
+  .pv-grab span{width:36px;height:4px;border-radius:2px;background:var(--border-strong)}
+  .pv-ih{height:40px;padding:0 6px 0 20px}
+  .pv-ibody{padding-bottom:calc(24px + env(safe-area-inset-bottom))}
+  .pv .pv-tin input{height:44px;font-size:16px}
+  .pv .tagsug .sg{min-height:40px;box-sizing:border-box}
+}
+/* ===== /P16 ===== */
 </style>
 </head>
 <body>
@@ -3296,6 +3418,7 @@ var ICONS={
   upload:'<path d="M12 20V9M7 14l5-5 5 5M5 4h14"/>',
   mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5l8.5 6 8.5-6"/>',
   send:'<path d="M21 3L10 14"/><path d="M21 3l-7 18-4-7-7-4z"/>',
+  share:'<circle cx="17.5" cy="5.5" r="2.5"/><circle cx="6.5" cy="12" r="2.5"/><circle cx="17.5" cy="18.5" r="2.5"/><path d="M8.7 10.7l6.6-3.9M8.7 13.3l6.6 3.9"/>',
   merge:'<path d="M6 3.5V8a4 4 0 0 0 4 4h2M18 3.5V8a4 4 0 0 1-4 4h-2v8.5"/><path d="M9 17.5l3 3 3-3"/>',
   sparkle:'<path d="M11 3.5l1.7 4.8 4.8 1.7-4.8 1.7L11 16.5l-1.7-4.8L4.5 10l4.8-1.7z"/><path d="M18.5 14.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/>',
   link:'<path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1.2 1.2"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1.2-1.2"/>',
@@ -8088,61 +8211,266 @@ function phDelete(ids){
 window.addEventListener('pagehide',function(){(S.pendingPhTrash||[]).forEach(function(j){if(j.done)return;j.done=true;
   try{fetch(CFG.api,{method:'POST',keepalive:true,body:JSON.stringify({k:CFG.key,fn:'api_photoDelete',a:[j.ids]})})}catch(e){}})});
 window.addEventListener('popstate',function(){if(P.popSkip){P.popSkip=0;return}var v=$('#phv');if(v&&v._close)v._close(true)});
-/** Full-screen viewer: ← → (or swipe), type a tag, F files, Esc closes. */
-function phViewer(id,swapping){
-  var old=$('#phv'); if(old) old.remove();
-  if(!swapping||!(history.state&&history.state.phv)) history.pushState({phv:1},'');   // phone/browser Back closes the photo and leaves you where you were
-  var p=P.byId[id]; if(!p) return; var flat=phFlat(), i=flat.findIndex(function(x){return x.id===id});
-  var v=document.createElement('div'); v.className='phv'; v.id='phv';
-  var d=p.taken?new Date(p.taken):null, isVid=/^video/.test(p.mime);
-  v.innerHTML='<div class="top"><b style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:50vw">'+esc(p.name)+'</b><span style="opacity:.7;font-size:13px">'+(d&&!isNaN(d)?d.toLocaleDateString(undefined,{weekday:'short',year:'numeric',month:'short',day:'numeric'}):'')+(p.folder?' · '+esc(p.folder):'')+'</span><span id="pvLoc" class="pvloc"></span><span class="grow"></span><span id="pvInfo" style="opacity:.6;font-size:12px"></span><a class="btn small" id="pvOpen" target="_blank" href="https://drive.google.com/file/d/'+encodeURIComponent(id)+'/view'+(S.user?'?authuser='+encodeURIComponent(S.user):'')+'">Open in Drive ↗</a><button class="btn small" id="pvX" aria-label="Close" data-ic="x"></button></div>'+
-    '<div class="img">'+(isVid?'<iframe id="pvVid" src="https://drive.google.com/file/d/'+encodeURIComponent(id)+'/preview'+(S.user?'?authuser='+encodeURIComponent(S.user):'')+'" allow="autoplay; fullscreen" allowfullscreen></iframe>':'<img id="pvImg" src="'+(P.thumbs[id]||phThumbUrl(id,400))+'">')+(i>0?'<button class="nav l" id="pvL" aria-label="Previous" data-ic="chevron-left"></button>':'')+(i<flat.length-1?'<button class="nav r" id="pvR" aria-label="Next" data-ic="chevron-right"></button>':'')+'</div>'+
-    '<div class="bot"><span id="pvTags"></span><span class="tagbox"><input id="pvIn" placeholder="Add tag (T)" autocomplete="off"><div class="tagsug" id="pvSug"></div></span><span id="pvRec"></span>'+
-    '<button class="btn small" id="pvNote" title="A new note with this photo in it, ready for you to write" data-ic="note-plus">Note with this photo</button><button class="btn small" id="pvTask2" title="Put this photo on your to-do list (Tasks on Home)" data-ic="task">Add to Tasks</button>'+(isVid?'':'<button class="btn small" id="phvCard" title="This is a business card: read it and make a Business Card note in the Inbox, named for the person and business" data-ic="card">Business card</button>')+'<button class="btn small" id="pvDl" title="Download the original" data-ic="download">Download</button><button class="btn small" id="pvDel" title="Delete (Del)" data-ic="trash">Delete</button></div>';
-  document.body.appendChild(v);
-  if($('#phvCard'))$('#phvCard').onclick=function(){close();phScan([id],true)};
-  function tags(){var q=P.byId[id];$('#pvTags').innerHTML=q.tags.map(function(t){return '<button class="chip" data-x="'+esc(t)+'" title="Remove">'+esc(t)+icon('x','sm')+'</button>'}).join(' ');
-    $$('#pvTags [data-x]').forEach(function(b){b.onclick=function(){phUpdate([id],{removeTags:[b.dataset.x]},'Removed “'+b.dataset.x+'”',tags)}});
-    var rec=(store('recentTags')||[]).filter(function(t){return S.parent.hasOwnProperty(t)&&q.tags.indexOf(t)<0}).slice(0,5);
-    $('#pvRec').innerHTML=rec.map(function(t){return '<button class="chip ghost" data-r="'+esc(t)+'">'+icon('plus','sm')+esc(t)+'</button>'}).join(' ');
-    $$('#pvRec [data-r]').forEach(function(b){b.onclick=function(){rememberTags([b.dataset.r]);phUpdate([id],{addTags:[b.dataset.r]},'Tagged “'+b.dataset.r+'”',tags)}})}
-  tags();
-  tagInput($('#pvIn'),$('#pvSug'),function(t){rememberTags([t]);phUpdate([id],{addTags:[t]},'Tagged “'+t+'”',tags);setTimeout(function(){var x=$('#pvIn');if(x)x.focus()},50)});
-  // full-size picture straight from Drive; the server version if the browser can't
-  if(!isVid){var big=new Image(); big.onload=function(){var im=$('#pvImg');if(im&&document.body.contains(v))im.src=big.src};
-  big.onerror=function(){call('api_photoView',id).then(function(r){var im=$('#pvImg');if(im&&r.src)im.src=r.src}).catch(function(){})};
-  big.src=phThumbUrl(id,2000);}
-  call('api_photoView',id,true).then(function(r){if(!document.body.contains(v))return;$('#pvInfo').textContent=r.camera||''}).catch(function(){});
-  // where it was taken: town (tap to see every photo from there), your named place, and "Save as a place"
-  (function(){var lat=+p.lat,lng=+p.lng; if(typeof p.lat!=='number'||!isFinite(lat)) return;
-    phPlaces().then(function(){var el=$('#pvLoc');if(!el||!document.body.contains(v))return;var nm=phNamedAt(lat,lng);
-      el.innerHTML=(nm?'<button class="chip ghost" data-gl="'+esc(JSON.stringify({named:nm}))+'" title="All photos at this place" data-ic="star">'+esc(nm)+'</button>':'')+
-        (p.town?'<button class="chip ghost" data-gl="'+esc(JSON.stringify({region:p.region,town:p.town}))+'" title="All photos from this town">'+icon('location','sm')+' '+esc(p.town)+(p.region?', '+esc(p.region):'')+'</button>':'<span style="opacity:.7;font-size:12px">'+icon('location','sm')+' town being looked up</span>')+
-        '<button class="chip ghost" id="pvMap" title="Show on the ArNotes map" data-ic="map">Map</button>'+
-        (nm?'':'<button class="chip ghost" id="pvSp" data-ic="plus">Save as a place</button>');
-      $$('#pvLoc [data-gl]').forEach(function(b){b.onclick=function(){var pl=JSON.parse(b.dataset.gl);close();P.tab='place';P.pl=pl;P.q='';viewPhotos();window.scrollTo(0,0)}});
-      if($('#pvSp')) $('#pvSp').onclick=function(){phSavePlace(lat,lng,p.town)};
-      $('#pvMap').onclick=function(){close();P.tab='map';P.box=null;P.mapView={c:{lat:lat,lng:lng},z:17};viewPhotos();window.scrollTo(0,0)};
-    }).catch(function(){})})();
-  [flat[i+1],flat[i-1]].forEach(function(n){if(n){var pre=new Image();pre.src=phThumbUrl(n.id,2000)}});   // ready before you get there
-  function swap(){v.remove();document.removeEventListener('keydown',key)}
-  function close(fromBack){if(!document.body.contains(v))return;swap();if(!fromBack&&history.state&&history.state.phv){P.popSkip=1;history.back()}}
-  v._close=close;
-  function go2(j){var f=phFlat();if(j<0)return;if(j>=f.length){var nx=P.secs.findIndex(function(s){return !s.items});if(nx>=0)phLoadSec(nx).then(function(){go2(j)});return}swap();phViewer(f[j].id,true)}
-  function key(e){var tg=(e.target.tagName||'').toLowerCase();if(tg==='input')return;
-    if(e.key==='Escape')close();else if(e.key==='ArrowLeft')go2(i-1);else if(e.key==='ArrowRight')go2(i+1);
-    else if(e.key==='t'||e.key==='T'){e.preventDefault();$('#pvIn').focus()}
-    else if(e.key==='Delete'||e.key==='Backspace'){e.preventDefault();$('#pvDel').click()}}
+/* ===== P16 Photo viewer ===== */
+/** Full-screen photo viewer, like Google Photos: black full-bleed photo; the bars fade away (tap the photo on a phone, stop
+ *  moving the mouse on a computer). ← → or swipe (with momentum) between photos, pinch / double-tap / Ctrl+wheel zoom,
+ *  swipe up or I for Info, swipe down or Esc to close, T to tag, Del to delete.
+ *  Info is a side panel on a computer and a bottom sheet on a phone: tags (type + Enter; recent tags one tap), date, file,
+ *  folder and where it was taken, with a little map. */
+function phViewer(id){
+  var ex=$('#phv'); if(ex&&ex._show){ex._show(id);return}
+  if(ex) ex.remove();
+  if(!(history.state&&history.state.phv)) history.pushState({phv:1},'');   // phone/browser Back closes the photo and leaves you where you were
+  P.big=P.big||{};
+  var GAP=24, V={id:null,i:-1,p:null,z:{s:1,x:0,y:0},meta:{},pend:null};
+  function wide(){return innerWidth>=900}
+  V.info=wide()?(P.pvInfo!=null?P.pvInfo:innerWidth>=1100):false;
+  var v=document.createElement('div'); v.className='phv pv'; v.id='phv'; v.setAttribute('role','dialog'); v.setAttribute('aria-label','Photo');
+  function ib(i,ic,tip,cls){return '<button type="button" class="pv-ic'+(cls?' '+cls:'')+'" id="'+i+'" data-ic="'+ic+'" data-tip="'+tip+'" aria-label="'+tip+'"></button>'}
+  function bb(i,ic,lb){return '<button type="button" id="'+i+'"><span class="pv-bi" data-ic="'+ic+'"></span>'+lb+'</button>'}
+  v.innerHTML='<div class="pv-stage" id="pvStage"><div class="pv-track" id="pvTrack"><div class="pv-slide"></div><div class="pv-slide"></div><div class="pv-slide"></div></div>'+
+      '<button type="button" class="pv-nav l" id="pvL" data-ic="chevron-left" aria-label="Previous photo (←)"></button><button type="button" class="pv-nav r" id="pvR" data-ic="chevron-right" aria-label="Next photo (→)"></button></div>'+
+    '<div class="pv-top pv-chrome">'+ib('pvX','arrow-left','Back (Esc)')+'<div class="pv-when"><b id="pvDate"></b><span id="pvSub"></span></div><span class="grow"></span>'+
+      ib('pvShare','share','Share','pv-wide')+ib('pvTagB','tag','Tag (T)','pv-wide')+ib('pvInfoB','info','Info (I)','pv-wide')+ib('pvDlB','download','Download','pv-wide')+ib('pvDelB','trash','Delete (Del)','pv-wide')+ib('pvMore','more-v','More')+'</div>'+
+    '<div class="pv-bot pv-chrome">'+bb('pvShare2','share','Share')+bb('pvTag2','tag','Tag<i class="pv-n" id="pvTagN"></i>')+bb('pvInfo2','info','Info')+bb('pvDel2','trash','Delete')+'</div>'+
+    '<aside class="pv-info" id="pvPanel" aria-label="Info"><div class="pv-grab" id="pvGrab"><span></span></div>'+
+      '<div class="pv-ih"><b>Info</b><span class="grow"></span><button type="button" class="btn ghost icon" id="pvIX" data-ic="x" title="Close info (I)"></button></div>'+
+      '<div class="pv-ibody" id="pvBody"></div></aside>';
+  document.body.appendChild(v); document.body.classList.add('pvon');
+  var stage=$('#pvStage'), track=$('#pvTrack'), slides=[].slice.call(v.querySelectorAll('.pv-slide'));
+  function isVid(p){return !!p&&/^video/.test(p.mime||'')}
+  function driveUrl(i){return 'https://drive.google.com/file/d/'+encodeURIComponent(i)+'/view'+(S.user?'?authuser='+encodeURIComponent(S.user):'')}
+  function moreToLoad(){return P.secs.some(function(s){return !s.items})}
+  function hasLoc(p){return typeof p.lat==='number'&&isFinite(p.lat)&&typeof p.lng==='number'&&isFinite(p.lng)}
+  function taken(p){var d=p&&p.taken?new Date(p.taken):null;return d&&!isNaN(d)?d:null}
+
+  /* ----- slides: previous, current, next ----- */
+  function slideHtml(p,cur){if(!p) return '';
+    if(isVid(p)&&cur) return '<iframe class="pv-vid" src="https://drive.google.com/file/d/'+encodeURIComponent(p.id)+'/preview'+(S.user?'?authuser='+encodeURIComponent(S.user):'')+'" allow="autoplay; fullscreen" allowfullscreen title="'+esc(p.name)+'"></iframe>';
+    return '<img class="pv-img" draggable="false" alt="'+esc(p.name)+'" src="'+esc(P.big[p.id]||P.thumbs[p.id]||phThumbUrl(p.id,400))+'">'+(isVid(p)?'<span class="pv-play">'+icon('video','lg')+'</span>':'')}
+  function setBig(pid,src){P.big[pid]=src;slides.forEach(function(sl){if(sl.dataset.id===pid){var im=sl.querySelector('img.pv-img');if(im)im.src=src}})}
+  function upgrade(p,cur){if(!p||isVid(p)||P.big[p.id])return;var big=new Image();      // full size straight from Drive; the server's copy if the browser can't
+    big.onload=function(){setBig(p.id,big.src)};
+    big.onerror=function(){if(cur)call('api_photoView',p.id).then(function(r){if(r.src)setBig(p.id,r.src)}).catch(function(){})};
+    big.src=phThumbUrl(p.id,2000)}
+  function show(pid){
+    var f=phFlat(), i=f.findIndex(function(x){return x.id===pid}); if(i<0){close();return}
+    var p=f[i]; V.id=pid; V.i=i; V.p=p; V.pend=null; clearTimeout(V.tt);
+    [f[i-1],p,f[i+1]].forEach(function(q,k){var sl=slides[k];sl.dataset.id=q?q.id:'';sl.innerHTML=slideHtml(q,k===1);sl.classList.toggle('vid',isVid(q));sl.style.transform='';sl.style.transition=''});
+    track.style.transition='none'; track.style.transform=''; V.z={s:1,x:0,y:0}; v.classList.remove('pv-zoomed');
+    v.classList.toggle('pv-vidcur',isVid(p));
+    upgrade(p,true); upgrade(f[i+1]); upgrade(f[i-1]);
+    $('#pvL').hidden=i<=0; $('#pvR').hidden=i>=f.length-1&&!moreToLoad();
+    header(); drawInfo();
+    if(!V.meta[pid]) call('api_photoView',pid,true).then(function(r){V.meta[pid]=r;if(V.id===pid)details()}).catch(function(){});
+    if(i>=f.length-3&&moreToLoad()){var nx=P.secs.findIndex(function(s){return !s.items});if(nx>=0)phLoadSec(nx).then(function(){if(V.id===pid&&v.isConnected)$('#pvR').hidden=false}).catch(function(){})}
+  }
+  function header(){var p=V.p,d=taken(p);
+    $('#pvDate').textContent=d?d.toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric',year:'numeric'}):p.name;
+    $('#pvSub').textContent=[d?d.toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'}):'',p.town?p.town+(p.region?', '+p.region:''):''].filter(Boolean).join(' · ')}
+  /** Move to photo j: slide over (duration from the swipe's speed), then redraw around it. */
+  function go2(j){var f=phFlat();
+    if(V.pend){var t=V.pend;show(t);f=phFlat()}                   // a second press while sliding: land the first one now
+    if(j<0){snap();return}
+    if(j>=f.length){var nx=P.secs.findIndex(function(s){return !s.items});if(nx>=0)phLoadSec(nx).then(function(){go2(j)});else snap();return}
+    var dir=j>V.i?1:-1, target=f[j].id, dur=V.dur||300; V.dur=0;
+    if(Math.abs(j-V.i)!==1){show(target);return}
+    if(slides[1].querySelector('iframe')) slides[1].innerHTML='';   // stop the video playing
+    track.style.transition='transform '+dur+'ms cubic-bezier(.2,.75,.25,1)';
+    track.style.transform='translateX('+(-dir*(stage.clientWidth+GAP))+'px)';
+    V.pend=target; V.tt=setTimeout(function(){if(V.pend===target)show(target)},dur+20)}
+  function snap(){track.style.transition='transform 220ms var(--ease-out)';track.style.transform=''}
+
+  /* ----- zoom ----- */
+  function img(){return slides[1].querySelector('img.pv-img')}
+  function applyZ(anim){var im=img();if(!im)return;im.style.transition=anim?'transform 240ms var(--ease-out)':'none';
+    im.style.transform=V.z.s>1.001?'translate('+V.z.x+'px,'+V.z.y+'px) scale('+V.z.s+')':'';v.classList.toggle('pv-zoomed',V.z.s>1.01)}
+  function bounds(){var im=img(),sw=stage.clientWidth,sh=stage.clientHeight;if(!im)return {x:0,y:0};
+    var nw=V.p.w||im.naturalWidth||sw,nh=V.p.h||im.naturalHeight||sh,r=Math.min(sw/nw,sh/nh),cw=nw*r*V.z.s,ch=nh*r*V.z.s;
+    return {x:Math.max(0,(cw-sw)/2),y:Math.max(0,(ch-sh)/2)}}
+  function clampZ(anim){if(V.z.s<1.02){V.z={s:1,x:0,y:0}}else{var b=bounds();V.z.x=Math.max(-b.x,Math.min(b.x,V.z.x));V.z.y=Math.max(-b.y,Math.min(b.y,V.z.y))}applyZ(anim)}
+  function zoomAt(s,cx,cy,anim){var r=stage.getBoundingClientRect(),px=cx-r.left-r.width/2,py=cy-r.top-r.height/2,s0=V.z.s;s=Math.max(1,Math.min(6,s));
+    V.z.x=px-(px-V.z.x)*(s/s0);V.z.y=py-(py-V.z.y)*(s/s0);V.z.s=s;clampZ(anim)}
+  function zoomCenter(s){var r=stage.getBoundingClientRect();zoomAt(s,r.left+r.width/2,r.top+r.height/2,true)}
+
+  /* ----- gestures: swipe (momentum), pinch, pan, double-tap, swipe up for Info, swipe down to close ----- */
+  var pts={}, g=null, lastTap=0, tapT=null;
+  function dist(a,b){return Math.hypot(a.x-b.x,a.y-b.y)} function mid(a,b){return {x:(a.x+b.x)/2,y:(a.y+b.y)/2}}
+  stage.addEventListener('pointerdown',function(e){
+    if(e.button>0||e.target.closest('.pv-nav')) return;
+    pts[e.pointerId]={x:e.clientX,y:e.clientY}; try{stage.setPointerCapture(e.pointerId)}catch(_){}
+    var k=Object.keys(pts);
+    if(k.length===2){var a=pts[k[0]],b=pts[k[1]];snap();g={type:'pinch',d0:dist(a,b)||1,m0:mid(a,b),s0:V.z.s,x0:V.z.x,y0:V.z.y};return}
+    if(k.length===1) g={type:'?',sx:e.clientX,sy:e.clientY,x0:V.z.x,y0:V.z.y,h:[[Date.now(),e.clientX,e.clientY]]}});
+  stage.addEventListener('pointermove',function(e){if(!pts[e.pointerId]||!g)return;pts[e.pointerId]={x:e.clientX,y:e.clientY};
+    if(g.type==='pinch'){var k=Object.keys(pts);if(k.length<2)return;var a=pts[k[0]],b=pts[k[1]],m=mid(a,b),r=stage.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
+      var s=Math.max(1,Math.min(6,g.s0*dist(a,b)/g.d0));V.z.s=s;V.z.x=(m.x-cx)-((g.m0.x-cx)-g.x0)*(s/g.s0);V.z.y=(m.y-cy)-((g.m0.y-cy)-g.y0)*(s/g.s0);applyZ(false);return}
+    var dx=e.clientX-g.sx, dy=e.clientY-g.sy; g.h.push([Date.now(),e.clientX,e.clientY]); if(g.h.length>8) g.h.shift();
+    if(g.type==='?'){if(Math.abs(dx)<8&&Math.abs(dy)<8)return;
+      g.type=V.z.s>1.01?'pan':Math.abs(dx)>Math.abs(dy)?'swipe':dy<0?'up':'down'; clearTimeout(tapT)}
+    if(g.type==='pan'){V.z.x=g.x0+dx;V.z.y=g.y0+dy;applyZ(false)}
+    else if(g.type==='swipe'){var edge=(dx>0&&V.i<=0)||(dx<0&&V.i>=phFlat().length-1&&!moreToLoad());track.style.transition='none';track.style.transform='translateX('+(edge?dx/3:dx)+'px)'}
+    else if(g.type==='down'&&!(V.info&&!wide())){var k2=Math.max(0,dy);slides[1].style.transition='none';slides[1].style.transform='translateY('+k2+'px) scale('+(1-Math.min(k2,400)/1400)+')';
+      v.style.setProperty('--pv-bg',String(Math.max(.25,1-k2/420)));v.classList.add('pv-drag')}});
+  function end(e){if(!pts[e.pointerId])return;delete pts[e.pointerId];if(!g)return;
+    var left=Object.keys(pts);
+    if(g.type==='pinch'){if(!left.length){clampZ(true);g=null}else{var r0=pts[left[0]];g={type:'pan',sx:r0.x,sy:r0.y,x0:V.z.x,y0:V.z.y,h:[]}}return}
+    var now=Date.now(), dx=e.clientX-g.sx, dy=e.clientY-g.sy, h=g.h, vx=0, vy=0;
+    if(h.length>1){var a=h[0],b=h[h.length-1];for(var q=0;q<h.length;q++){if(now-h[q][0]<110){a=h[q];break}}var dt=Math.max(1,b[0]-a[0]);vx=(b[1]-a[1])/dt;vy=(b[2]-a[2])/dt}
+    if(g.type==='?') tap(e,now);
+    else if(g.type==='pan') clampZ(true);
+    else if(g.type==='swipe'){var w=stage.clientWidth,dir=0;
+      if(dx<-w*.22||vx<-.4)dir=1;else if(dx>w*.22||vx>.4)dir=-1;
+      if(dir&&Math.sign(vx)===dir&&Math.abs(vx)>.15&&Math.abs(dx)<w*.22){dir=0}                  // flung back the other way: stay
+      var to=V.i+dir;if(!dir||to<0||(to>=phFlat().length&&!moreToLoad())){snap()}
+      else{var rem=w+GAP-Math.abs(dx);V.dur=Math.round(Math.max(150,Math.min(340,rem/Math.max(Math.abs(vx),1.1))));go2(to)}}
+    else if(g.type==='down'){v.classList.remove('pv-drag');
+      if(V.info&&!wide()){if(dy>40)setInfo(false)}
+      else if(dy>110||(dy>40&&vy>.5)) close();
+      else{slides[1].style.transition='transform 220ms var(--ease-out)';slides[1].style.transform='';v.style.removeProperty('--pv-bg')}}
+    else if(g.type==='up'){if(dy<-40||vy<-.4)setInfo(true)}
+    g=null}
+  stage.addEventListener('pointerup',end); stage.addEventListener('pointercancel',end);
+  function tap(e,now){
+    if(now-lastTap<300&&Math.hypot(e.clientX-V.tx,e.clientY-V.ty)<40){clearTimeout(tapT);lastTap=0;if(V.z.s>1.01){V.z={s:1,x:0,y:0};applyZ(true)}else zoomAt(2.5,e.clientX,e.clientY,true);return}
+    lastTap=now;V.tx=e.clientX;V.ty=e.clientY;
+    if(e.pointerType!=='mouse'){clearTimeout(tapT);tapT=setTimeout(function(){chrome(v.classList.contains('pv-off'))},280)}}
+  stage.addEventListener('wheel',function(e){if(!img())return;
+    if(e.ctrlKey){e.preventDefault();zoomAt(V.z.s*Math.exp(-e.deltaY*.01),e.clientX,e.clientY,false)}
+    else if(V.z.s>1.01){e.preventDefault();V.z.x-=e.deltaX;V.z.y-=e.deltaY;clampZ(false)}},{passive:false});
+  stage.addEventListener('dblclick',function(e){e.preventDefault()});
+
+  /* ----- bars fade away: tap on a phone, mouse idle on a computer ----- */
+  var idle=null;
+  function chrome(on){v.classList.toggle('pv-off',!on);if(on)clearTimeout(idle)}
+  v.addEventListener('mousemove',function(e){if(e.movementX===0&&e.movementY===0)return;chrome(true);clearTimeout(idle);
+    if(e.target.closest('.pv-chrome,.pv-info,.pv-nav'))return;
+    idle=setTimeout(function(){if($('#menu')||$('#shade')||(document.activeElement&&v.contains(document.activeElement)&&document.activeElement.tagName==='INPUT'))return;chrome(false)},2800)});
+
+  /* ----- Info: side panel / bottom sheet ----- */
+  function setInfo(on){V.info=!!on;if(wide())P.pvInfo=V.info;v.classList.toggle('pv-info-on',V.info);$('#pvInfoB').classList.toggle('on',V.info);$('#pvInfoB').setAttribute('aria-pressed',V.info);if(V.info)chrome(true);
+    setTimeout(function(){if(V.z.s>1.01)clampZ(false)},260)}
+  setInfo(V.info);
+  function focusTag(){setInfo(true);setTimeout(function(){var x=$('#pvIn');if(x)x.focus()},wide()?30:260)}
+  function drawInfo(){var b=$('#pvBody');if(!b)return;
+    b.innerHTML='<section class="pv-sec"><div class="pv-sh"><span class="section-label">Tags</span><span class="grow"></span><button type="button" class="btn small ghost" id="pvAll" data-ic="tag" title="Pick from the whole tag tree">All tags…</button></div>'+
+        '<div class="pv-chips" id="pvTags"></div>'+
+        '<div class="tagbox pv-tin">'+icon('plus','sm')+'<input id="pvIn" placeholder="Add a tag" autocomplete="off" enterkeyhint="done" aria-label="Add a tag"><div class="tagsug" id="pvSug"></div></div>'+
+        '<div class="pv-rec" id="pvRec"></div></section>'+
+      '<section class="pv-sec"><div class="pv-sh"><span class="section-label">Details</span></div><div id="pvDet"></div></section>'+
+      '<section class="pv-sec" id="pvPlace"></section>';
+    tags(); details(); place();
+    var pid=V.id;
+    tagInput($('#pvIn'),$('#pvSug'),function(t){rememberTags([t]);phUpdate([pid],{addTags:[t]},'Tagged “'+t+'”',tags);setTimeout(function(){var x=$('#pvIn');if(x)x.focus()},50)});
+    $('#pvAll').onclick=function(){phTag([pid],tags)}}
+  var PIN_TAGS=Object.keys(TAG_IC_);
+  function tags(){var q=P.byId[V.id],el=$('#pvTags');if(!q||!el)return;
+    var list=q.tags.slice().sort(function(a,b){var pa=PIN_TAGS.indexOf(a),pb=PIN_TAGS.indexOf(b);pa=pa<0?99:pa;pb=pb<0?99:pb;return pa-pb||a.localeCompare(b,undefined,{numeric:true,sensitivity:'base'})});
+    el.innerHTML=list.length?list.map(function(t){return '<span class="chip pv-tag"><button type="button" class="pv-tn" data-t="'+esc(t)+'" title="'+esc(tagPath(t))+': all photos with this tag">'+tagIcon(t)+'<span class="truncate">'+esc(t)+'</span></button><button type="button" class="pv-tx" data-x="'+esc(t)+'" aria-label="Remove '+esc(t)+'" title="Remove “'+esc(t)+'”">'+icon('x','sm')+'</button></span>'}).join('')
+      :'<p class="pv-none">No tags yet. Type one below, or tap a recent tag.</p>';
+    $$('#pvTags [data-x]').forEach(function(b){b.onclick=function(){phUpdate([V.id],{removeTags:[b.dataset.x]},'Removed “'+b.dataset.x+'”',tags)}});
+    $$('#pvTags [data-t]').forEach(function(b){b.onclick=function(){var t=b.dataset.t;close();P.tab='tag';P.tag=t;P.q='';viewPhotos();window.scrollTo(0,0)}});
+    var rec=(store('recentTags')||[]).filter(function(t){return S.parent.hasOwnProperty(t)&&q.tags.indexOf(t)<0}).slice(0,6), lbl='Recent';
+    if(rec.length<3){var st=(P.stats||{}).tags||{};lbl=rec.length?'Recent':'Suggested';
+      rec=rec.concat(Object.keys(st).filter(function(t){return S.parent.hasOwnProperty(t)&&q.tags.indexOf(t)<0&&rec.indexOf(t)<0}).sort(function(a,b){return st[b]-st[a]||a.localeCompare(b)}).slice(0,6-rec.length))}
+    $('#pvRec').innerHTML=rec.length?'<span class="pv-rl">'+lbl+'</span>'+rec.map(function(t){return '<button type="button" class="chip ghost" data-r="'+esc(t)+'" title="Add “'+esc(tagPath(t))+'”" data-ic="plus">'+esc(t)+'</button>'}).join(''):'';
+    $$('#pvRec [data-r]').forEach(function(b){b.onclick=function(){rememberTags([b.dataset.r]);phUpdate([V.id],{addTags:[b.dataset.r]},'Tagged “'+b.dataset.r+'”',tags)}});
+    var n=$('#pvTagN');if(n)n.textContent=q.tags.length||'';}
+  function row(ic,main,sub,attrs){return '<'+(attrs?'button type="button" '+attrs:'div')+' class="pv-row'+(attrs?' act':'')+'">'+icon(ic)+'<span class="pv-rt"><b>'+main+'</b>'+(sub?'<span>'+sub+'</span>':'')+'</span>'+(attrs?icon('chevron-right','sm pv-chev'):'')+'</'+(attrs?'button':'div')+'>'}
+  function details(){var p=V.p,el=$('#pvDet');if(!el)return;var d=taken(p),m=V.meta[p.id]||{};
+    var mp=p.w&&p.h?(p.w*p.h/1e6):0, size=[p.w&&p.h?p.w+' × '+p.h:'',mp>=.1?mp.toFixed(1)+' MP':'',m.camera||''].filter(Boolean).join(' · ');
+    el.innerHTML=row('calendar',d?esc(d.toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric',year:'numeric'})):'No date',d?esc(d.toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'})):'')+
+      row(isVid(p)?'video':'image',esc(p.name),esc(size))+
+      (p.folder?row('folder',esc(p.folder),'In ArNotes Photos · show this folder','id="pvFold" title="All photos in this folder"'):'');
+    if($('#pvFold'))$('#pvFold').onclick=function(){var fo=p.folder;close();P.tab='folder';P.folder=fo;P.q='';viewPhotos();window.scrollTo(0,0)}}
+  /** Where it was taken: a little map (OpenStreetMap tiles, no library), town, your named place, Save as a place. */
+  function place(){var p=V.p,el=$('#pvPlace');if(!el)return;
+    if(!hasLoc(p)){el.innerHTML='<div class="pv-sh"><span class="section-label">Place</span></div>'+row('location','No location','This photo has no GPS position');return}
+    var lat=+p.lat,lng=+p.lng,Z=13,n=Math.pow(2,Z),X=(lng+180)/360*n*256,rl=lat*Math.PI/180,Y=(1-Math.log(Math.tan(rl)+1/Math.cos(rl))/Math.PI)/2*n*256,tl='';
+    for(var tx=Math.floor((X-320)/256);tx<=Math.floor((X+320)/256);tx++)for(var ty=Math.floor((Y-110)/256);ty<=Math.floor((Y+110)/256);ty++)
+      tl+='<img class="t" alt="" draggable="false" src="https://a.tile.openstreetmap.org/'+Z+'/'+((tx%n+n)%n)+'/'+ty+'.png" style="left:'+Math.round(tx*256-X)+'px;top:'+Math.round(ty*256-Y)+'px">';
+    el.innerHTML='<div class="pv-sh"><span class="section-label">Place</span></div>'+
+      '<button type="button" class="pv-map" id="pvMap" title="Show on the Photos map" aria-label="Show on the Photos map"><span class="tw">'+tl+'</span><span class="pv-pin"><img alt="" src="'+esc(P.thumbs[p.id]||phThumbUrl(p.id,160))+'"></span><span class="pv-attr">© OpenStreetMap</span></button>'+
+      '<div id="pvTown">'+row('location',p.town?esc(p.town+(p.region?', '+p.region:'')):'Town being looked up',p.town?'All photos from this town':lat.toFixed(4)+', '+lng.toFixed(4),p.town?'id="pvTownB"':'')+'</div>'+
+      '<div id="pvNamed"></div>';
+    $('#pvMap').onclick=function(){close();P.tab='map';P.box=null;P.mapView={c:{lat:lat,lng:lng},z:17};viewPhotos();window.scrollTo(0,0)};
+    if($('#pvTownB'))$('#pvTownB').onclick=function(){close();P.tab='place';P.pl={region:p.region,town:p.town};P.q='';viewPhotos();window.scrollTo(0,0)};
+    var pid=p.id;
+    phPlaces().then(function(){var nb=$('#pvNamed');if(!nb||V.id!==pid)return;var nm=phNamedAt(lat,lng);
+      nb.innerHTML=nm?row('star',esc(nm),'Your saved place · all photos there','id="pvNm"'):'<button type="button" class="btn small" id="pvSp" data-ic="plus">Save as a place</button>';
+      if($('#pvNm'))$('#pvNm').onclick=function(){close();P.tab='place';P.pl={named:nm};P.q='';viewPhotos();window.scrollTo(0,0)};
+      if($('#pvSp'))$('#pvSp').onclick=function(){phSavePlace(lat,lng,p.town)}}).catch(function(){})}
+
+  /* ----- actions ----- */
+  function del(){var i=V.i;phDelete([V.id]);var f=phFlat();if(!f.length){close();return}show(f[Math.min(i,f.length-1)].id)}
+  function mkNote(){var pid=V.id;toast('Making the note… (a few seconds)');
+    call('api_photoToNote',pid).then(function(r){return addMadeNote(r).then(function(){close(true);openMadeNote(r,'Note made: write away. It\'s in your Inbox.')})}).catch(function(e){toast('Could not make the note: '+e.message)})}
+  function moreMenuOpen(){var p=V.p,pid=V.id;
+    moreMenu($('#pvMore'),[
+      {label:'Note with this photo',icon:'note-plus',title:'A new note with this photo in it, ready for you to write',onClick:mkNote},
+      {label:'Add to Tasks',icon:'task',title:'Put this photo on your to-do list (Tasks on Home)',onClick:function(){photosToTasks([pid])}},
+      isVid(p)?null:{label:'Business card',icon:'card',title:'This is a business card: read it and make a Business Card note in the Inbox',onClick:function(){close();phScan([pid],true)}},
+      '-',
+      {label:'Share…',icon:'share',onClick:share},
+      {label:'Tags…',icon:'tag',title:'Pick from the whole tag tree',onClick:function(){phTag([pid],tags)}},
+      {label:'Download original',icon:'download',onClick:function(){downloadPhotos([pid])}},
+      {label:'Open in Drive',icon:'external',onClick:function(){window.open(driveUrl(pid),'_blank')}},
+      hasLoc(p)?{label:'Show on map',icon:'map',onClick:function(){$('#pvMap')?$('#pvMap').click():0}}:null,
+      {label:(V.info?'Hide':'Show')+' info',icon:'info',onClick:function(){setInfo(!V.info)}},
+      '-',
+      {label:'Delete',icon:'trash',danger:true,title:'Move to Drive trash (Undo for a few seconds)',onClick:del}
+    ],{align:'right'})}
+  /** Share sheet: send the photo itself to another app (phone), copy the Drive link, download, open in Drive. */
+  function share(){var p=V.p,pid=p.id,url=driveUrl(pid),file=null,canFiles=!!(navigator.canShare&&navigator.share),d=taken(p);
+    var tile=function(i,ic,lb){return '<button type="button" class="pv-st" id="'+i+'"><span>'+icon(ic)+'</span>'+lb+'</button>'};
+    modal('Share','',
+      '<div class="pv-shp"><img alt="" src="'+esc(P.big[pid]||P.thumbs[pid]||phThumbUrl(pid,400))+'"><div><b class="truncate">'+esc(p.name)+'</b><span>'+esc([d?d.toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'}):'',p.town||''].filter(Boolean).join(' · '))+'</span></div></div>'+
+      '<div class="pv-sht">'+(navigator.share?tile('pvSS','send',canFiles?'Send photo':'Send link'):'')+tile('pvSL','link','Copy link')+tile('pvSD','download','Download')+tile('pvSO','external','Open in Drive')+'</div>'+
+      '<p class="pv-shn">'+icon('lock','sm')+'<span>The link opens the photo in your Google Drive. Only people it\'s shared with in Drive can see it.</span></p>','');
+    if(canFiles&&!isVid(p)){var b=$('#pvSS');b.classList.add('wait');   // get the file ready now: sharing must happen right on the tap
+      call('api_dlMeta',[pid]).then(function(m){var x=m[0]||{};if(x.error||x.google)throw new Error('no file');var parts=[];
+        function step(off){return call('api_dlChunk',pid,off).then(function(r){parts.push(b64Bytes(r.b64));return r.next!=null?step(r.next):null})}
+        return step(0).then(function(){var f=new File(parts,safeName(x.name||p.name),{type:x.mime||p.mime||'image/jpeg'});try{if(navigator.canShare({files:[f]}))file=f}catch(e){}})})
+      .catch(function(){}).then(function(){if(b)b.classList.remove('wait')})}
+    if($('#pvSS'))$('#pvSS').onclick=function(){(file?navigator.share({files:[file],title:p.name}):navigator.share({title:p.name,url:url})).then(closeModal).catch(function(e){if(e&&e.name!=='AbortError')toast('Couldn\'t share: '+e.message)})};
+    $('#pvSL').onclick=function(){(navigator.clipboard?navigator.clipboard.writeText(url):Promise.reject()).then(function(){closeModal();toast('Link copied')}).catch(function(){toast(url,8000)})};
+    $('#pvSD').onclick=function(){closeModal();downloadPhotos([pid])};
+    $('#pvSO').onclick=function(){closeModal();window.open(url,'_blank')}}
+  $('#pvX').onclick=function(){close()};
+  $('#pvL').onclick=function(){go2(V.i-1)}; $('#pvR').onclick=function(){go2(V.i+1)};
+  $('#pvShare').onclick=$('#pvShare2').onclick=share;
+  $('#pvTagB').onclick=$('#pvTag2').onclick=focusTag;
+  $('#pvInfoB').onclick=function(){setInfo(!V.info)}; $('#pvInfo2').onclick=function(){setInfo(true)}; $('#pvIX').onclick=function(){setInfo(false)};
+  $('#pvDlB').onclick=function(){downloadPhotos([V.id])};
+  $('#pvDelB').onclick=$('#pvDel2').onclick=del;
+  $('#pvMore').onclick=function(e){e.stopPropagation();if($('#menu')){closeMenu();return}moreMenuOpen()};
+  (function(){var gy=null,grab=$('#pvGrab');            // drag the sheet's handle down to close it
+    grab.addEventListener('pointerdown',function(e){gy=e.clientY;try{grab.setPointerCapture(e.pointerId)}catch(_){}});
+    grab.addEventListener('pointermove',function(e){if(gy==null)return;var dy=Math.max(0,e.clientY-gy);$('#pvPanel').style.transition='none';$('#pvPanel').style.transform='translateY('+dy+'px)'});
+    grab.addEventListener('pointerup',function(e){if(gy==null)return;var dy=e.clientY-gy;gy=null;var pn=$('#pvPanel');pn.style.transition='';pn.style.transform='';if(dy>50||Math.abs(dy)<4)setInfo(false)});
+    grab.addEventListener('pointercancel',function(){gy=null;$('#pvPanel').style.transition='';$('#pvPanel').style.transform=''})})();
+
+  /* ----- keys ----- */
+  function key(e){if($('#shade')||e.defaultPrevented)return;var tg=(e.target.tagName||'').toLowerCase();if(tg==='input'||tg==='textarea'||e.target.isContentEditable)return;
+    if(e.ctrlKey||e.metaKey||e.altKey)return;
+    if($('#menu')){if(e.key==='Escape')closeMenu();return}
+    var k=e.key;
+    if(k==='Escape'){if(V.z.s>1.01){V.z={s:1,x:0,y:0};applyZ(true)}else if(V.info&&!wide())setInfo(false);else close()}
+    else if(k==='ArrowLeft'){e.preventDefault();go2(V.i-1)}else if(k==='ArrowRight'){e.preventDefault();go2(V.i+1)}
+    else if(k==='t'||k==='T'){e.preventDefault();focusTag()}
+    else if(k==='i'||k==='I'){e.preventDefault();setInfo(!V.info)}
+    else if(k==='Delete'||k==='Backspace'){e.preventDefault();del()}
+    else if(k==='+'||k==='='){e.preventDefault();zoomCenter(V.z.s*1.5)}else if(k==='-'){e.preventDefault();zoomCenter(V.z.s/1.5)}else if(k==='0'){V.z={s:1,x:0,y:0};applyZ(true)}
+    chrome(true)}
   document.addEventListener('keydown',key);
-  $('#pvX').onclick=close; if($('#pvL'))$('#pvL').onclick=function(){go2(i-1)}; if($('#pvR'))$('#pvR').onclick=function(){go2(i+1)};
-  var sx=null; $('#phv .img').addEventListener('touchstart',function(e){sx=e.touches[0].clientX},{passive:true});
-  $('#phv .img').addEventListener('touchend',function(e){if(sx==null)return;var dx=e.changedTouches[0].clientX-sx;sx=null;if(Math.abs(dx)>60)go2(dx<0?i+1:i-1)});
-  $('#pvDl').onclick=function(){downloadPhotos([id])};
-  $('#pvTask2').onclick=function(){photosToTasks([id],this)};
-  $('#pvNote').onclick=function(){var b=this;b.disabled=true;b.textContent='Making the note… (a few seconds)';
-    call('api_photoToNote',id).then(function(r){return addMadeNote(r).then(function(){openMadeNote(r,'Note made: write away. It\'s in your Inbox.')})}).catch(function(){b.disabled=false;b.textContent='Note with this photo'})};
-  $('#pvDel').onclick=function(){var nextI=i;phDelete([id]);var f=phFlat();if(!f.length){close();return}swap();phViewer(f[Math.min(nextI,f.length-1)].id,true)};
+  function close(fromBack){if(!v.isConnected)return;document.removeEventListener('keydown',key);clearTimeout(idle);clearTimeout(V.tt);v.remove();document.body.classList.remove('pvon');
+    var c=$('.pc[data-id="'+V.id+'"]');if(c&&c.scrollIntoView)c.scrollIntoView({block:'nearest'});      // back in the grid where you are
+    if(!fromBack&&history.state&&history.state.phv){P.popSkip=1;history.back()}}
+  v._close=close; v._show=show;
+  window.addEventListener('resize',function rs(){if(!v.isConnected){window.removeEventListener('resize',rs);return}if(V.z.s>1.01)clampZ(false)});
+  show(id);
 }
+/* ===== /P16 ===== */
 
 /* ---------- pairing ---------- */
 function parsePair(s){
