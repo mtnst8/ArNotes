@@ -1742,6 +1742,121 @@ body.selmode #pv .pvsel{display:none}
   body[data-view=trash] .list .row .m{flex:1 1 100%;padding-left:32px;white-space:normal;font-size:var(--fs-xs)}
 }
 /* ===== /C1 ===== */
+/* ===== P14 Trash, downloads, print, export, merge ===== */
+/* Trash page */
+.txhead{align-items:baseline;gap:var(--sp-2)}
+.txhead h2{flex:0 1 auto}
+.txhead .grow{flex:1}
+.txhint{color:var(--text-3);font-size:var(--fs-sm)}
+.txhead .txn{color:var(--text-3);font-size:var(--fs-md);font-variant-numeric:tabular-nums}
+.txhead .txempty{align-self:center;color:var(--danger)}
+.txhead .txempty:hover{background:var(--danger-soft);color:var(--danger)}
+.txban{display:flex;gap:var(--sp-3);align-items:flex-start;padding:var(--sp-3) var(--sp-4);margin:0 0 var(--sp-4);border-radius:var(--r-lg);background:var(--surface-2);border:1px solid var(--border);color:var(--text-2);font-size:var(--fs-sm);line-height:var(--lh-snug)}
+.txban>.ic{--ic-size:20px;color:var(--text-3);margin-top:1px}
+.txban b{display:block;color:var(--text);font-size:var(--fs-md);font-weight:var(--fw-semibold);margin-bottom:2px}
+.txbar{display:flex;align-items:center;gap:var(--sp-2);min-height:40px;margin:0 0 var(--sp-2);padding:0 0 0 13px}
+.txall{display:inline-flex;align-items:center;gap:10px;cursor:pointer;color:var(--text-2);font-size:var(--fs-sm);font-weight:var(--fw-medium);user-select:none}
+.txall input{width:17px;height:17px;margin:0}
+.txbar.on .txall{color:var(--text);font-weight:var(--fw-semibold)}
+.txact{display:flex;align-items:center;gap:var(--sp-1h)}
+.txbar:not(.on) .txact{display:none}
+.txbar.on .txhint{display:none}
+.txlist .row.nr .rmt{display:flex;align-items:center;justify-content:flex-end;gap:var(--sp-3);overflow:hidden}
+.txlist .txm{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.txleft{flex:none;display:inline-flex;align-items:center;height:20px;padding:0 8px;border-radius:var(--r-full);background:var(--surface-2);color:var(--text-2);font-size:var(--fs-xs);font-weight:var(--fw-medium);font-variant-numeric:tabular-nums;white-space:nowrap}
+.txleft.warn{background:var(--danger-soft);color:var(--danger)}
+.row.nr.sel .txleft:not(.warn){background:color-mix(in srgb,var(--accent) 14%,transparent);color:var(--accent-ink)}
+.txra{flex:none;display:flex;gap:2px;margin-left:var(--sp-2);width:0;overflow:hidden;opacity:0;transition:opacity var(--dur-fast) var(--ease)}
+.txra .txd{color:var(--danger)}
+.txra .txd:hover{background:var(--danger-soft)}
+@media (hover:hover) and (min-width:900px){
+  .txlist .row.nr:hover .txra,.txlist .row.nr:focus-within .txra{width:auto;opacity:1}
+  .txlist .row.nr:hover .txleft{display:none}
+}
+.txzero{min-height:52vh}
+.txzero .em-ic{width:56px;height:56px;--ic-size:26px}
+.txzero b{color:var(--text);font-size:var(--fs-lg);font-weight:var(--fw-semibold)}
+.txzero span{max-width:320px}
+@media (max-width:899px),(hover:none){.txra{display:none}}
+@media (max-width:600px){
+  .txhint{display:none}
+  .txlist .row.nr .rmt{justify-content:flex-start;gap:var(--sp-2)}
+  .txlist .row.nr .rmt .txleft{margin-left:auto}
+  .txban{padding:var(--sp-3)}
+}
+/* phone: when notes are ticked, Restore / Delete forever move to an Apple-Notes style bar at the bottom (over the tab bar) */
+@media (max-width:899px){
+  body[data-view=trash].txsel nav#nav{display:none}
+  body[data-view=trash].txsel main{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+  body[data-view=trash].txsel .toast{bottom:calc(84px + env(safe-area-inset-bottom))}
+  .txbar.on .txact{position:fixed;left:0;right:0;bottom:0;z-index:var(--z-actbar);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:var(--sp-2);padding:var(--sp-2) var(--sp-3) calc(var(--sp-2) + env(safe-area-inset-bottom));
+    background:color-mix(in srgb,var(--surface) 94%,transparent);-webkit-backdrop-filter:saturate(1.4) blur(14px);backdrop-filter:saturate(1.4) blur(14px);border-top:1px solid var(--border);box-shadow:var(--sh-bar)}
+  .txbar.on .txact .btn{height:var(--ctl-h-lg);font-size:var(--fs-md);padding:0 var(--sp-3)}
+  .txbar.on .txact .txclr{width:var(--ctl-h-lg);padding:0;--ic-size:20px}
+  .txbar.on .txact .txclr span{display:none}
+  .txbar.on .txact #trRes{--b-bg:var(--accent);--b-fg:var(--on-accent);--b-bd:var(--accent);--b-hover:var(--accent-hover)}
+  .txbar:not(.on) .txact{display:none}
+}
+/* "get it ready" dialogs: download, print, export for AI, merge */
+.jb{display:flex;flex-direction:column;gap:var(--sp-3)}
+.jb .field{width:100%;box-sizing:border-box}
+.jb .flabel{margin-bottom:-6px}
+.jb .jbsub{margin-top:var(--sp-1)}
+.jblist{list-style:none;margin:0;padding:var(--sp-1) 0;border:1px solid var(--border);border-radius:var(--r-md);background:var(--surface);max-height:188px;overflow:auto}
+.jblist li{display:flex;align-items:center;gap:var(--sp-2);padding:5px var(--sp-3);font-size:var(--fs-md);color:var(--text);min-width:0}
+.jblist li .ic{color:var(--text-3);flex:none}
+.jblist li span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.jblist li.more{color:var(--text-3);font-size:var(--fs-sm);padding-left:calc(var(--sp-3) + 14px + var(--sp-2))}
+.jbprog{display:flex;flex-direction:column;gap:var(--sp-2);padding:var(--sp-1) 0}
+.jbrow{display:flex;align-items:center;gap:var(--sp-2);font-size:var(--fs-md);color:var(--text)}
+.jbrow .spinner{width:16px;height:16px;flex:none}
+.jbrow .jbl{flex:1;min-width:0}
+.jbrow .jbn{color:var(--text-2);font-size:var(--fs-sm);white-space:nowrap}
+.jbbar{height:6px;border-radius:var(--r-full);background:var(--surface-2);overflow:hidden;position:relative}
+.jbbar i{display:block;height:100%;width:0;border-radius:inherit;background:var(--accent);transition:width var(--dur) var(--ease)}
+.jbbar.ind i{width:35%!important;animation:jb-ind 1.3s var(--ease) infinite}
+@keyframes jb-ind{from{transform:translateX(-100%)}to{transform:translateX(300%)}}
+@media (prefers-reduced-motion:reduce){.jbbar.ind i{animation:none;width:100%!important;opacity:.4}}
+.jbok{display:flex;flex-direction:column;gap:var(--sp-2);animation:jb-in var(--dur) var(--ease-out)}
+@keyframes jb-in{from{opacity:0;transform:translateY(4px)}}
+.jbfile{display:flex;align-items:center;gap:var(--sp-3);padding:var(--sp-3);border:1px solid var(--border);border-radius:var(--r-lg);background:var(--surface);min-width:0}
+.jbfi{flex:none;width:40px;height:40px;border-radius:var(--r-md);background:var(--accent-soft);color:var(--accent-ink);display:flex;align-items:center;justify-content:center;--ic-size:20px}
+.jbfm{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.jbfm b{font-weight:var(--fw-semibold);font-size:var(--fs-md);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.jbfm span{color:var(--text-2);font-size:var(--fs-sm);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.jbfm .jbbad{color:var(--danger)}
+.jbck{flex:none;width:24px;height:24px;border-radius:50%;background:var(--accent);color:var(--on-accent);display:flex;align-items:center;justify-content:center}
+.jbck .ic{stroke-width:2.5}
+.jbmsg{margin:var(--sp-1) 0 0;color:var(--text-2);font-size:var(--fs-sm);line-height:var(--lh-snug)}
+.jbmsg b{color:var(--text);font-weight:var(--fw-semibold)}
+.jbpv summary{cursor:pointer;color:var(--text-2);font-size:var(--fs-sm);padding:var(--sp-1) 0;width:max-content}
+.jbpv summary:hover{color:var(--text)}
+.jbpv textarea{display:block;width:100%;height:160px;margin-top:var(--sp-1);box-sizing:border-box;font:var(--fs-xs)/1.5 var(--font-mono);color:var(--text-2);background:var(--surface-2);border:1px solid var(--border);border-radius:var(--r-md);padding:var(--sp-2) var(--sp-3);resize:vertical}
+.jberr,.jbwarn,.jbnote{display:flex;gap:var(--sp-2);align-items:flex-start;padding:var(--sp-2) var(--sp-3);border-radius:var(--r-md);font-size:var(--fs-sm);line-height:var(--lh-snug)}
+.jberr .ic,.jbwarn .ic,.jbnote .ic{flex:none;margin-top:2px}
+.jberr{background:var(--danger-soft);color:var(--danger)}
+.jbwarn{background:var(--danger-soft);color:var(--text)}
+.jbwarn .ic{color:var(--danger)}
+.jbnote{background:var(--surface-2);color:var(--text-2)}
+.jbnote .ic{color:var(--text-3)}
+.modal:has(.jbwarn) .jblist{margin-bottom:0}
+/* merge: numbered order list */
+.mglist{list-style:none;margin:0;padding:0;border:1px solid var(--border);border-radius:var(--r-md);background:var(--surface);overflow:hidden}
+.mgrow{display:flex;align-items:center;gap:var(--sp-3);padding:var(--sp-2) var(--sp-2) var(--sp-2) var(--sp-3);border-top:1px solid var(--border);min-width:0}
+.mgrow:first-child{border-top:0}
+.mgrow.keep{background:var(--accent-soft)}
+.mgn{flex:none;width:22px;height:22px;border-radius:50%;background:var(--surface-2);color:var(--text-2);font-size:var(--fs-xs);font-weight:var(--fw-semibold);display:flex;align-items:center;justify-content:center}
+.mgrow.keep .mgn{background:var(--accent);color:var(--on-accent)}
+.mgt{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.mgt b{font-weight:var(--fw-semibold);font-size:var(--fs-md);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:var(--lh-snug)}
+.mgt span{color:var(--text-2);font-size:var(--fs-xs);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mgt em{font-style:normal;color:var(--accent-ink);font-weight:var(--fw-semibold)}
+.mgt .ic{vertical-align:-.2em;margin-right:1px}
+.mgmv{flex:none;display:flex;gap:2px}
+.mgmv .btn:disabled{visibility:hidden}
+.modal .mf .btn.primary.busy:disabled{--b-bg:var(--accent);--b-fg:var(--on-accent);--b-bd:var(--accent);opacity:.85;cursor:progress}
+.modal .mf .btn.busy::before{-webkit-mask:none;mask:none;background:none;border:2px solid currentColor;border-top-color:transparent;border-radius:50%;width:12px;height:12px;box-sizing:border-box;animation:spin .8s linear infinite}
+/* ===== /P14 ===== */
 </style>
 </head>
 <body>
@@ -2554,26 +2669,37 @@ $('#aMerge').onclick=function(){
   if(ids.length<2){toast('Select two or more notes to merge');return}
   ids.sort(function(a,b){return String(S.byId[a].created).localeCompare(String(S.byId[b].created))});   // oldest first
   function draw(){
-    $('#mgl').innerHTML=ids.map(function(id,i){var n=S.byId[id];return '<div class="trow" data-i="'+i+'"><span class="nm">'+(i?'':'<b>Keeps → </b>')+esc(n.title)+' <span class="path">'+fmt(n.created)+(n.tags.length?' · '+esc(n.tags.join(', ')):'')+'</span></span>'+
-      '<button class="tadd" data-up="'+i+'" title="Move up"'+(i?'':' disabled style="visibility:hidden"')+' data-ic="arrow-up"></button></div>'}).join('');
-    $$('#mgl [data-up]').forEach(function(b){b.onclick=function(){var i=+b.dataset.up;if(!i)return;var x=ids[i];ids[i]=ids[i-1];ids[i-1]=x;
-      if(i===1&&!$('#mgt').dataset.edited)$('#mgt').value=S.byId[ids[0]].title;draw()}});
+    $('#mgl').innerHTML=ids.map(function(id,i){var n=S.byId[id];
+      return '<li class="mgrow'+(i?'':' keep')+'"><span class="mgn tnum">'+(i+1)+'</span><div class="mgt"><b>'+esc(n.title||'Untitled')+'</b><span>'+(i?'':'<em>Kept · </em>')+fmt(n.created)+(n.tags.length?' · '+esc(n.tags.map(function(t){return '#'+t}).join(' ')):'')+(n.att?' · '+icon('paperclip','sm')+n.att:'')+'</span></div>'+
+        '<span class="mgmv"><button type="button" class="btn ghost icon small" data-up="'+i+'" data-ic="arrow-up" title="Move up"'+(i?'':' disabled')+'></button><button type="button" class="btn ghost icon small" data-dn="'+i+'" data-ic="arrow-down" title="Move down"'+(i<ids.length-1?'':' disabled')+'></button></span></li>'}).join('');
+    function swap(i){if(i<1||i>=ids.length)return;var x=ids[i];ids[i]=ids[i-1];ids[i-1]=x;if(i===1&&!$('#mgt').dataset.edited)$('#mgt').value=S.byId[ids[0]].title;draw()}
+    $$('#mgl [data-up]').forEach(function(b){b.onclick=function(){swap(+b.dataset.up)}});
+    $$('#mgl [data-dn]').forEach(function(b){b.onclick=function(){swap(+b.dataset.dn+1)}});
   }
-  modal('Merge '+ids.length+' notes','They become one note, in this order. Tags and attachments are combined; the other notes go to Trash (Restore puts them back for 30 days).',
-    '<label class="muted" style="font-size:12px">Title of the merged note</label><input class="field" id="mgt" style="margin:4px 0 10px"><div id="mgl"></div>',
-    '<span class="grow"></span><button class="btn" id="mgc">Cancel</button><button class="btn primary" id="mgo">Merge</button>');
+  modal('Merge '+ids.length+' notes','They become one note, in this order. Tags and attachments are combined.',
+    '<div class="jb"><label class="flabel" for="mgt">Title of the merged note</label><input class="field" id="mgt" autocomplete="off">'+
+    '<div class="flabel jbsub">Order <span class="muted">· the first note is kept, the others are added below it</span></div><ol class="mglist" id="mgl"></ol>'+
+    '<div class="jbnote">'+icon('trash','sm')+'<span>The other '+(ids.length-1)+' note'+(ids.length>2?'s go':' goes')+' to Trash, where Restore puts '+(ids.length>2?'them':'it')+' back for 30 days.</span></div></div>',
+    '<span class="grow"></span><button class="btn" id="mgc">Cancel</button><button class="btn primary" id="mgo" data-ic="merge">Merge '+ids.length+' notes</button>');
   $('#mgt').value=S.byId[ids[0]].title; $('#mgt').oninput=function(){this.dataset.edited=1};
   draw();
+  var sheets=ids.filter(function(id){return S.byId[id].sheet});
+  function mgErr(msg){var e=$('#mgE');if(!e){$('#shade .jb').insertAdjacentHTML('beforeend','<div id="mgE"></div>');e=$('#mgE')}e.innerHTML=jbErr(msg)}
+  if(sheets.length){mgErr('Spreadsheet notes can\'t be merged: '+jbNames(sheets).join(', ')+'. Untick '+(sheets.length>1?'them':'it')+' and try again.');$('#mgo').disabled=true}
   $('#mgc').onclick=closeModal;
-  $('#mgo').onclick=function(){var b=this;b.disabled=true;b.textContent='Merging…';
+  $('#mgo').onclick=function(){var b=this;b.disabled=true;b.classList.add('busy');b.textContent='Merging…';$('#mgc').disabled=true;
     var title=$('#mgt').value.trim();
     call('api_mergeNotes',ids,title).then(function(r){
-      closeModal();
       var keep=S.byId[r.id]; keep.title=r.title; keep.tags=r.tags; keep.starred=r.starred; keep.att=r.att; keep.updated=r.updated;
       ids.slice(1).forEach(function(id){var n=S.byId[id];if(n){n.notebook='Trash';S.trashN=(S.trashN||[]).filter(function(x){return x.id!==id});S.trashN.unshift(n)}delete S.byId[id]}); S.notes=S.notes.filter(function(n){return S.byId[n.id]});
       S.sel={}; refreshInboxCount(); rerender(); paintSel();
-      toast('Merged '+ids.length+' notes into “'+r.title+'”. The other '+(ids.length-1)+' are in Trash if you need them back.');
-    }).catch(function(){b.disabled=false;b.textContent='Merge'});
+      var mb_=$('#shade .mb'), mh=$('#shade .mh'); if(!mb_){toast('Merged '+ids.length+' notes into “'+r.title+'”');return}
+      if(mh)mh.innerHTML='Merged';
+      mb_.innerHTML='<div class="jb jbok">'+jbFile('merge',r.title,ids.length+' notes in one'+(r.tags&&r.tags.length?' · '+esc(r.tags.map(function(t){return '#'+t}).join(' ')):''))+
+        '<p class="jbmsg">The other '+(ids.length-1)+' note'+(ids.length>2?'s are':' is')+' in Trash if you need '+(ids.length>2?'them':'it')+' back.</p></div>';
+      jbFoot('<span class="grow"></span><button class="btn" id="mgX">Done</button><button class="btn primary" id="mgOpen" data-ic="note">Open note</button>');
+      $('#mgX').onclick=closeModal; $('#mgOpen').onclick=function(){closeModal();go('note',r.id)}; $('#mgOpen').focus();
+    }).catch(function(e){b.disabled=false;b.classList.remove('busy');b.textContent='Merge '+ids.length+' notes';$('#mgc').disabled=false;mgErr('Could not merge: '+(e&&e.message||'try again'))});
   };
 };
 function batch(ch,msg,ids,noUndo){
@@ -2810,37 +2936,60 @@ function viewHome(){
   drawCards(); drawPin(); drawTasks(); bindHome(); homeDrag();
   call('api_homeExtras').then(function(x){S.pinned=x.pinned||'';drawPin();var sc=$('#scratch');if(sc&&!sc.dataset.dirty){sc.value=x.scratch||'';}}).catch(function(){});
 }
-/* ---------- Trash: deleted notes wait 30 days with their tags, then go for good ---------- */
+/* ---------- Trash: deleted notes wait 30 days with their tags, then go for good (P14) ---------- */
 function viewTrash(){
   var list=(S.trashN||[]).slice(), sel={}, info={};
+  function pl(n,w){return n+' '+w+(n===1?'':'s')}
+  function days(){return (S.trashInfo&&S.trashInfo.days)||30}
+  function left(id){var x=info[id];return x?Math.max(0,days()-Math.floor((Date.now()-new Date(x.at))/864e5)):null}
+  function meta(n){var x=info[n.id],l=left(n.id);if(!x)return '';
+    return '<span class="txm">Deleted '+rowDate(x.at)+' · from '+esc(x.from||'Inbox')+'</span><span class="txleft'+(l<=3?' warn':'')+'" title="Deleted for good '+(l?'in '+pl(l,'day'):'today')+'">'+(l?pl(l,'day')+' left':'Last day')+'</span>'}
   function draw(){
-    var days=(S.trashInfo&&S.trashInfo.days)||30;
-    $('#main').innerHTML='<div class="lhead"><h2 class="page-title">Trash ('+list.length+')</h2></div>'+
-      '<p class="muted" style="margin:-4px 0 12px">Deleted notes wait here for '+days+' days with their tags, then are deleted for good. Restore puts a note back where it was.</p>'+
-      (list.length?'<div class="setrow" style="gap:6px;flex-wrap:wrap;margin-bottom:10px"><label class="muted" style="display:flex;align-items:center;gap:6px"><input type="checkbox" id="trAll"> All</label><span class="grow"></span>'+
-        '<button class="btn small primary" id="trRes" disabled data-ic="restore">Restore</button><button class="btn small danger" id="trDel" disabled>Delete forever</button><button class="btn small" id="trEmpty">Empty trash</button></div>'+
-        '<div class="list">'+list.map(function(n){var x=info[n.id],left=x?Math.max(0,days-Math.floor((Date.now()-new Date(x.at))/864e5)):null;
-          return rowHtml(n,{sel:sel,meta:x?'Deleted '+rowDate(x.at)+' · from '+esc(x.from)+' · <span class="'+(left<=3?'rwarn':'')+'">'+left+' day'+(left===1?'':'s')+' left</span>':''})}).join('')+'</div>'
-      :'<div class="empty">Trash is empty.</div>');
-    var k=Object.keys(sel).length; if($('#trRes')){$('#trRes').disabled=!k;$('#trDel').disabled=!k;if(k){$('#trRes').textContent='Restore '+k;$('#trDel').textContent='Delete '+k+' forever'}}
-    $$('#main .row').forEach(function(r){r.onclick=function(e){var id=r.dataset.id;if(sel[id])delete sel[id];else sel[id]=1;draw()}});
-    if($('#trAll')){$('#trAll').checked=k&&k===list.length;$('#trAll').onchange=function(){sel={};if(this.checked)list.forEach(function(n){sel[n.id]=1});draw()}}
-    if($('#trRes')) $('#trRes').onclick=function(){var ids=Object.keys(sel);if(!ids.length)return;
-      ids.forEach(function(id){var n=list.filter(function(x){return x.id===id})[0];if(!n)return;n.notebook=(info[id]&&info[id].from)||'Inbox';if(!S.byId[id]){S.byId[id]=n;S.notes.push(n)}});
-      S.trashN=S.trashN.filter(function(n){return !sel[n.id]});list=S.trashN.slice();sel={};refreshInboxCount();draw();
-      toast('Restored '+ids.length+' note'+(ids.length>1?'s':''));call('api_trashRestore',ids).catch(function(e){toast('Could not restore: '+e.message);load(true).then(function(){if(S.view==='trash')viewTrash()})})};
-    function purge(ids,what){if(!ids.length)return;
-      modal(what,'This deletes '+ids.length+' note'+(ids.length>1?'s':'')+' for good. Their Google Docs go to Google Drive\'s trash, where Google keeps them 30 days, but ArNotes forgets their tags.','',
-        '<span class="grow"></span><button class="btn" id="pgNo">Cancel</button><button class="btn danger" id="pgYes">Delete forever</button>');
-      $('#pgNo').onclick=closeModal;
-      $('#pgYes').onclick=function(){closeModal();var want={};ids.forEach(function(id){want[id]=1});S.trashN=S.trashN.filter(function(n){return !want[n.id]});list=S.trashN.slice();sel={};draw();
-        toast('Deleted for good');call('api_trashPurge',ids).catch(function(e){toast('Could not delete: '+e.message);load(true).then(function(){if(S.view==='trash')viewTrash()})})}}
-    if($('#trDel')) $('#trDel').onclick=function(){purge(Object.keys(sel),'Delete forever?')};
-    if($('#trEmpty')) $('#trEmpty').onclick=function(){purge(list.map(function(n){return n.id}),'Empty the trash?')};
+    var k=Object.keys(sel).length, all=!!k&&k===list.length;
+    $('#main').innerHTML='<div class="lhead txhead"><h2 class="page-title">Trash</h2>'+(list.length?'<span class="txn">'+pl(list.length,'note')+'</span>':'')+'<span class="grow"></span>'+
+        (list.length?'<button class="btn small ghost txempty" id="trEmpty" data-ic="trash">Empty trash</button>':'')+'</div>'+
+      (list.length?
+        '<div class="txban" role="note">'+icon('clock')+'<div><b>Notes are deleted for good after '+days()+' days.</b><span>They keep their tags while they wait here. Restore puts a note back where it was.</span></div></div>'+
+        '<div class="txbar'+(k?' on':'')+'"><label class="txall" title="'+(all?'Select none':'Select all')+'"><input type="checkbox" id="trAll"'+(all?' checked':'')+'><span>'+(k?k+' selected':'Select all')+'</span></label><span class="grow"></span><span class="txhint">Tick notes to restore them or delete them forever</span>'+
+          '<div class="txact"><button class="btn small" id="trRes" data-ic="restore"'+(k?'':' disabled')+'>'+(k>1?'Restore '+k:'Restore')+'</button>'+
+          '<button class="btn small danger" id="trDel" data-ic="trash"'+(k?'':' disabled')+'>'+(k>1?'Delete '+k+' forever':'Delete forever')+'</button>'+
+          '<button class="btn small ghost txclr" id="trClr" data-ic="x" title="Cancel"><span>Cancel</span></button></div></div>'+
+        '<div class="list txlist">'+list.map(function(n){return rowHtml(n,{sel:sel,meta:meta(n)})}).join('')+'</div>'
+      :'<div class="empty txzero"><div class="em-ic">'+icon('trash')+'</div><b>Trash is empty</b><span>Notes you delete wait here for '+days()+' days, with their tags, so you can get them back.</span></div>');
+    document.body.classList.toggle('txsel',k>0);
+    /* one-tap actions on each row (desktop hover); on a phone tick rows and use the bar */
+    $$('#main .txlist .row').forEach(function(r){var id=r.dataset.id;
+      var rb=r.querySelector('.rb'); if(rb) rb.insertAdjacentHTML('beforeend','<span class="txra"><button class="btn ghost icon small" data-txr="'+id+'" data-ic="restore" title="Restore"></button><button class="btn ghost icon small txd" data-txd="'+id+'" data-ic="trash" title="Delete forever"></button></span>');
+      r.onclick=function(e){var b=e.target.closest('[data-txr],[data-txd]');
+        if(b){e.stopPropagation();if(b.dataset.txr)restore([id]);else purge([id]);return}
+        if(sel[id])delete sel[id];else sel[id]=1;draw()}});
+    if($('#trAll')) $('#trAll').indeterminate=k>0&&!all;
+    if($('#trAll')) $('#trAll').onchange=function(){sel={};if(this.checked)list.forEach(function(n){sel[n.id]=1});draw()};
+    if($('#trClr')) $('#trClr').onclick=function(){sel={};draw()};
+    if($('#trRes')) $('#trRes').onclick=function(){restore(Object.keys(sel))};
+    if($('#trDel')) $('#trDel').onclick=function(){purge(Object.keys(sel))};
+    if($('#trEmpty')) $('#trEmpty').onclick=function(){purge(list.map(function(n){return n.id}),true)};
   }
+  function restore(ids){if(!ids.length)return;
+    var where={};
+    ids.forEach(function(id){var n=list.filter(function(x){return x.id===id})[0];if(!n)return;n.notebook=(info[id]&&info[id].from)||'Inbox';where[n.notebook]=1;if(!S.byId[id]){S.byId[id]=n;S.notes.push(n)}});
+    var want={};ids.forEach(function(id){want[id]=1;delete sel[id]});
+    S.trashN=S.trashN.filter(function(n){return !want[n.id]});list=S.trashN.slice();refreshInboxCount();draw();
+    var one=ids.length===1&&S.byId[ids[0]], w=Object.keys(where);
+    toast((one?'Restored “'+one.title+'”':'Restored '+pl(ids.length,'note'))+(w.length===1?' to '+w[0]:''),3200);
+    call('api_trashRestore',ids).catch(function(e){toast('Could not restore: '+e.message);load(true).then(function(){if(S.view==='trash')viewTrash()})})}
+  function purge(ids,everything){if(!ids.length)return;
+    var names=ids.map(function(id){var n=list.filter(function(x){return x.id===id})[0];return n?n.title||'Untitled':''}).filter(Boolean);
+    modal(everything?'Empty the trash?':(ids.length===1?'Delete this note forever?':'Delete '+ids.length+' notes forever?'),
+      everything?'All '+pl(ids.length,'note')+' in Trash will be deleted for good.':'',
+      '<div class="jb">'+jbList(names,6)+
+      '<div class="jbwarn">'+icon('warning','sm')+'<span>You can\'t undo this in ArNotes, and '+(ids.length===1?'its tags are':'their tags are')+' forgotten. '+(ids.length===1?'The Google Doc goes':'The Google Docs go')+' to Google Drive\'s trash, where Google keeps '+(ids.length===1?'it':'them')+' for 30 days.</span></div></div>',
+      '<span class="grow"></span><button class="btn" id="pgNo">Cancel</button><button class="btn danger primary" id="pgYes" data-ic="trash">'+(everything?'Empty trash':'Delete forever')+'</button>');
+    $('#pgNo').onclick=closeModal; setTimeout(function(){var b=$('#pgNo');if(b)b.focus()},30);
+    $('#pgYes').onclick=function(){closeModal();var want={};ids.forEach(function(id){want[id]=1;delete sel[id]});S.trashN=S.trashN.filter(function(n){return !want[n.id]});list=S.trashN.slice();refreshInboxCount();draw();
+      toast(ids.length===1?'Deleted for good':'Deleted '+ids.length+' notes for good');call('api_trashPurge',ids).catch(function(e){toast('Could not delete: '+e.message);load(true).then(function(){if(S.view==='trash')viewTrash()})})}}
   draw();
   call('api_trashList').then(function(r){S.trashInfo=r;(r.items||[]).forEach(function(x){info[x.id]=x});
-    var ids={};(r.items||[]).forEach(function(x){ids[x.id]=1});
     list.sort(function(a,b){return new Date((info[b.id]||{}).at||0)-new Date((info[a.id]||{}).at||0)});if(S.view==='trash')draw()}).catch(function(){});
 }
 /* ---------- Home boxes: drag a box by its title bar to move it; the order is kept on this device ---------- */
@@ -3272,27 +3421,46 @@ function linkDialog(){
 }
 function load_all(){return load()}
 /* ---------- print ---------- */
+/* ---------- P14: "get it ready" dialogs (download, print, export, merge) share one look:
+   what's included → a progress bar → a ready card, with the main action in the dialog footer ---------- */
+function jbList(names,max){max=max||4;if(!names.length)return '';var more=names.length-max;
+  return '<ul class="jblist">'+names.slice(0,more>1?max:names.length).map(function(t){return '<li>'+icon('note','sm')+'<span>'+esc(t)+'</span></li>'}).join('')+(more>1?'<li class="more">and '+more+' more</li>':'')+'</ul>'}
+function jbNames(ids){return ids.map(function(id){var n=S.byId[id];return n?(n.title||'Untitled'):''}).filter(Boolean)}
+function jbProg(label,done,total){var pct=total?Math.round(100*done/total):0;
+  return '<div class="jbprog" aria-live="polite"><div class="jbrow"><span class="spinner"></span><span class="jbl">'+label+'</span><span class="jbn tnum">'+(total?done+' of '+total:'')+'</span></div><div class="jbbar'+(total?'':' ind')+'"><i style="width:'+pct+'%"></i></div></div>'}
+function jbSet(label,done,total,extra){var w=$('#shade .jbprog');if(!w)return;
+  if(label!=null)w.querySelector('.jbl').textContent=label;
+  if(total){w.querySelector('.jbn').textContent=done+' of '+total+(extra?' · '+extra:'');var b=w.querySelector('.jbbar');b.classList.remove('ind');b.firstChild.style.width=Math.round(100*done/total)+'%'}}
+function jbFile(ic,name,meta,right){return '<div class="jbfile"><span class="jbfi">'+icon(ic)+'</span><div class="jbfm"><b>'+esc(name)+'</b><span>'+meta+'</span></div>'+(right||'<span class="jbck" title="Ready">'+icon('check','sm')+'</span>')+'</div>'}
+function jbErr(msg){return '<div class="jberr">'+icon('warning','sm')+'<span>'+esc(msg)+'</span></div>'}
+function jbFoot(html){var f=$('#shade .mf');if(f)f.innerHTML=html}
+function jbKB(n){return n<1048576?Math.max(1,Math.round(n/1024))+' KB':mb(n)}
 /** Selected notes as one Markdown file an AI assistant can read: download it or copy it. */
 function exportForAI(ids){
   ids=ids.filter(function(id){return S.byId[id]}); if(!ids.length){toast('Select some notes first');return}
   if(ids.length>200){toast('Up to 200 notes at a time');return}
-  modal('Export '+ids.length+' note'+(ids.length>1?'s':'')+' for AI','One Markdown file: titles, tags, dates and full text, with links to attachments.','<div id="aiw"><p class="muted">Reading notes… <span id="aiN">0</span> of '+ids.length+'</p></div>','<span class="grow"></span><button class="btn" id="aiC">Close</button>');
-  $('#aiC').onclick=closeModal;
+  var fname=(ids.length===1?String(S.byId[ids[0]].title||'Note').replace(/[\\/:*?"<>|]+/g,' ').slice(0,80).trim():'ArNotes export '+today())+'.md';
+  modal('Export '+(ids.length>1?ids.length+' notes':'note')+' for AI','One Markdown file with titles, tags, dates and full text, and links to attachments.',
+    '<div id="aiw" class="jb">'+jbList(jbNames(ids))+jbProg('Reading notes…',0,ids.length)+'</div>','<span class="grow"></span><button class="btn" id="aiC">Cancel</button>');
+  var stop=false; $('#aiC').onclick=function(){stop=true;closeModal()};
   var parts=[],i=0,chunk=20;
   (function next(){
-    if(i>=ids.length) return done();
-    call('api_exportMarkdown',ids.slice(i,i+chunk)).then(function(md){parts.push(md);i+=chunk;var n=$('#aiN');if(n)n.textContent=Math.min(i,ids.length);next()}).catch(function(e){var w=$('#aiw');if(w)w.innerHTML='<p class="err">'+esc(e.message)+'</p>'});
+    if(stop||!$('#aiw')) return; if(i>=ids.length) return done();
+    call('api_exportMarkdown',ids.slice(i,i+chunk)).then(function(md){parts.push(md);i+=chunk;jbSet(null,Math.min(i,ids.length),ids.length);next()}).catch(function(e){var w=$('#aiw');if(w)w.innerHTML=jbErr('Could not read the notes: '+e.message);jbFoot('<span class="grow"></span><button class="btn" id="aiC2">Close</button>');$('#aiC2').onclick=closeModal});
   })();
   function done(){
     var head='# ArNotes export: '+ids.length+' note'+(ids.length>1?'s':'')+' ('+today()+')\n\nExported from ArNotes, a notes app that keeps notes as Google Docs organized by tags. Each note below starts with its title, then its tags, notebook (Inbox = not yet filed, Cabinet = filed) and dates, then its full text.\n\n---\n\n';
     var md=head+parts.join('\n'), w=$('#aiw'); if(!w) return;
-    var kb=Math.round(new Blob([md]).size/1024);
-    w.innerHTML='<p style="margin:0 0 8px">Ready: '+kb+' KB. Attach the file to a chat with Claude, ChatGPT or Gemini, or paste the text, then ask your question.</p>'+
-      '<div class="setrow"><button class="btn primary" id="aiDl" data-ic="download">Download .md</button><button class="btn" id="aiCp">Copy text</button></div>'+
-      '<textarea readonly id="aiT" style="width:100%;height:180px;margin-top:8px;font:12px monospace;box-sizing:border-box"></textarea>';
+    var size=new Blob([md]).size;
+    w.innerHTML='<div class="jbok">'+jbFile('file',fname,(ids.length>1?ids.length+' notes · ':'')+jbKB(size)+' · Markdown')+
+      '<p class="jbmsg">Attach the file to a chat with Claude, ChatGPT or Gemini, or copy the text and paste it in. Then ask your question.</p>'+
+      '<details class="jbpv"><summary>Preview the text</summary><textarea readonly id="aiT" spellcheck="false"></textarea></details></div>';
     $('#aiT').value=md;
-    $('#aiDl').onclick=function(){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([md],{type:'text/markdown'}));a.download=(ids.length===1?String(S.byId[ids[0]].title||'Note').replace(/[\\/:*?"<>|]+/g,' ').slice(0,80).trim():'ArNotes export '+today())+'.md';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},1000)};
-    $('#aiCp').onclick=function(){var t=$('#aiT');(navigator.clipboard?navigator.clipboard.writeText(md):Promise.reject()).then(function(){toast('Copied: paste it into your AI chat')}).catch(function(){t.focus();t.select();try{document.execCommand('copy');toast('Copied')}catch(e){toast('Select the text and copy it')}})};
+    jbFoot('<span class="grow"></span><button class="btn" id="aiCp" data-ic="copy">Copy text</button><button class="btn primary" id="aiDl" data-ic="download">Download .md</button>');
+    $('#aiDl').onclick=function(){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([md],{type:'text/markdown'}));a.download=fname;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},1000);
+      this.textContent='Downloaded';this.dataset.ic='check';toast('Saved '+fname)};
+    $('#aiCp').onclick=function(){var t=$('#aiT'),b=this,ok=function(m){b.textContent='Copied';b.dataset.ic='check';toast(m||'Copied: paste it into your AI chat')};
+      (navigator.clipboard?navigator.clipboard.writeText(md):Promise.reject()).then(function(){ok()}).catch(function(){t.closest('details').open=true;t.focus();t.select();try{document.execCommand('copy');ok('Copied')}catch(e){toast('Select the text and copy it')}})};
   }
 }
 /* ---------- Downloads: originals of photos/videos, notes as PDF; several at once → share to phone or one .zip ---------- */
@@ -3302,33 +3470,38 @@ function safeName(n){return String(n||'file').replace(/[\\/:*?"<>|]+/g,' ').repl
 function isPhone(){return /iPhone|iPad|Android/.test(navigator.userAgent)||(/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1)}
 function mb(n){return (n/1048576).toFixed(n<10485760?1:0)+' MB'}
 /** jobs: [{path, id?, size?, mime?, bytes?}] → fetch, then offer Save to phone / Download. */
-function dlRun(title,jobs,zipName){
+function dlRun(title,jobs,zipName,names){
   var total=jobs.reduce(function(a,j){return a+(+j.size||0)},0), lim=isPhone()?300*1048576:800*1048576;
   if(total>lim){toast('That\'s '+mb(total)+': select fewer at a time (up to '+mb(lim)+' on this device)');return}
-  modal(title,'','<div id="dlw"><p class="muted" id="dlp">Getting files ready…</p></div>','<span class="grow"></span><button class="btn" id="dlC">Close</button>');
+  var need=jobs.filter(function(j){return !j.bytes}).length;
+  modal(title,'','<div id="dlw" class="jb">'+jbList(names||[])+jbProg('Getting files ready…',0,jobs.length)+'</div>','<span class="grow"></span><button class="btn" id="dlC">Cancel</button>');
   var stop=false; $('#dlC').onclick=function(){stop=true;closeModal()};
   var got=0, files=[];
-  var prog=function(){var e=$('#dlp');if(e)e.textContent='Downloading '+(files.length+1>jobs.length?jobs.length:files.length+1)+' of '+jobs.length+(total?' · '+mb(got)+' of '+mb(total):'')+'…'};
+  var prog=function(){jbSet(need?'Downloading…':'Getting files ready…',files.length,jobs.length,total?mb(got)+' of '+mb(total):'')};
   (function next(i){
-    if(stop) return; if(i>=jobs.length) return ready();
+    if(stop||!$('#dlw')) return; if(i>=jobs.length) return ready();
     var j=jobs[i]; prog();
     var p=j.bytes?Promise.resolve([j.bytes]):(function(){var parts=[];function step(off){return call('api_dlChunk',j.id,off).then(function(r){if(stop)return;var u=b64Bytes(r.b64);parts.push(u);got+=u.length;prog();return r.next!=null?step(r.next):null})}return step(0).then(function(){return parts})})();
-    p.then(function(parts){if(stop)return;if(j.bytes)got+=j.bytes.length;files.push(new File(parts,j.path.split('/').pop(),{type:j.mime||'application/octet-stream'}));files[files.length-1]._path=j.path;next(i+1)}).catch(function(e){var w=$('#dlw');if(w)w.innerHTML='<p class="err">'+esc(e.message)+'</p>'});
+    p.then(function(parts){if(stop)return;if(j.bytes)got+=j.bytes.length;files.push(new File(parts,j.path.split('/').pop(),{type:j.mime||'application/octet-stream'}));files[files.length-1]._path=j.path;next(i+1)}).catch(function(e){var w=$('#dlw');if(w)w.innerHTML=jbErr('Download stopped: '+e.message);jbFoot('<span class="grow"></span><button class="btn" id="dlC2">Close</button>');$('#dlC2').onclick=closeModal});
   })(0);
   function save(blob,name){var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},4000)}
+  function saved(b){var m=$('#dlw .jbmsg');if(m)m.innerHTML='Saved to your <b>Downloads</b>. Didn\'t see it? Press <b>'+(b&&b.id==='dlZ'?'Download .zip':'Download')+'</b> again.';if(b){b.textContent='Download again';b.classList.remove('primary');var x=$('#dlX');if(x){x.classList.add('primary');x.parentNode.appendChild(x)}}}
   function zip(){var b=$('#dlZ');if(b){b.disabled=true;b.textContent='Zipping…'}
     return loadZip().then(function(Z){var z=new Z(),seen={};files.forEach(function(f){var pth=f._path,k=pth.toLowerCase(),n=1;while(seen[k]){n++;pth=f._path.replace(/(\.[^./]*)?$/,' ('+n+')$1');k=pth.toLowerCase()}seen[k]=1;z.file(pth,f)});
-      return z.generateAsync({type:'blob',compression:'STORE'})}).then(function(blob){save(blob,zipName+'.zip');if(b){b.disabled=false;b.textContent='Download .zip'}}).catch(function(e){toast(e.message)})}
+      return z.generateAsync({type:'blob',compression:'STORE'})}).then(function(blob){save(blob,zipName+'.zip');if(b){b.disabled=false;saved(b)}}).catch(function(e){if(b){b.disabled=false;b.textContent='Download .zip'}toast(e.message)})}
   function ready(){var w=$('#dlw');if(!w)return;
     var share=isPhone()&&navigator.canShare&&files.length<=10&&(function(){try{return navigator.canShare({files:files})}catch(e){return false}})();
     var one=files.length===1&&files[0]._path.indexOf('/')<0;
-    w.innerHTML='<p style="margin:0 0 8px">Ready: '+files.length+' file'+(files.length>1?'s':'')+(got?' · '+mb(got):'')+'.'+(share?' <b>Save to phone</b> opens your phone\'s share menu: choose <b>Save Image</b> (or Save to Files).':'')+'</p><div class="setrow">'+
-      (share?'<button class="btn primary" id="dlS" data-ic="phone">Save to phone</button>':'')+
-      (one?'<button class="btn'+(share?'':' primary')+'" id="dlD" data-ic="download">Download</button>':'<button class="btn'+(share?'':' primary')+'" id="dlZ" data-ic="download">Download .zip</button>')+'</div>';
+    var nm=one?files[0].name:zipName+'.zip', ic=one?(/^image\//.test(files[0].type)?'image':/^video\//.test(files[0].type)?'video':'file'):'folder';
+    w.innerHTML='<div class="jbok">'+jbFile(ic,nm,(one?'':files.length+' files · ')+(got?mb(got):'')+(one?'':' · zip'))+
+      '<p class="jbmsg">'+(share?'<b>Save to phone</b> opens your phone\'s share menu: choose <b>Save Image</b> or <b>Save to Files</b>.':'Saving to your <b>Downloads</b>…')+'</p></div>';
+    jbFoot('<span class="grow"></span>'+(share?'<button class="btn" id="'+(one?'dlD':'dlZ')+'" data-ic="download">'+(one?'Download':'Download .zip')+'</button><button class="btn primary" id="dlS" data-ic="phone">Save to phone</button>'
+      :'<button class="btn" id="dlX">Done</button><button class="btn primary" id="'+(one?'dlD':'dlZ')+'" data-ic="download">'+(one?'Download':'Download .zip')+'</button>'));
+    if($('#dlX'))$('#dlX').onclick=closeModal;
     if($('#dlS'))$('#dlS').onclick=function(){navigator.share({files:files}).catch(function(e){if(e&&e.name!=='AbortError')toast('Couldn\'t share: '+e.message)})};
-    if($('#dlD'))$('#dlD').onclick=function(){save(files[0],files[0].name)};
+    if($('#dlD'))$('#dlD').onclick=function(){save(files[0],files[0].name);saved(this)};
     if($('#dlZ'))$('#dlZ').onclick=zip;
-    if(!share){if(one)save(files[0],files[0].name);else zip()}
+    if(!share){if(one){save(files[0],files[0].name);saved($('#dlD'))}else zip()}
   }
 }
 function downloadPhotos(ids){
@@ -3337,7 +3510,7 @@ function downloadPhotos(ids){
   call('api_dlMeta',ids).then(function(m){
     var ok=m.filter(function(x){return !x.error&&!x.google});
     if(!ok.length){toast('Nothing to download');return}
-    dlRun('Download '+ok.length+' photo'+(ok.length>1?'s':''),ok.map(function(x){return {path:safeName(x.name),id:x.id,size:x.size,mime:x.mime}}),'ArNotes photos '+today());
+    dlRun('Download '+ok.length+' photo'+(ok.length>1?'s':''),ok.map(function(x){return {path:safeName(x.name),id:x.id,size:x.size,mime:x.mime}}),'ArNotes photos '+today(),ok.length>1?[]:[ok[0].name]);
   });
 }
 /* ---------- send notes by email (from your own Gmail) ---------- */
@@ -3383,20 +3556,21 @@ function sendNotes(ids){
 function downloadNotes(ids){
   ids=ids.filter(function(id){return S.byId[id]}); if(!ids.length) return;
   if(ids.length>50){toast('Up to 50 notes at a time');return}
-  modal('Download '+ids.length+' note'+(ids.length>1?'s':'')+' as PDF','','<p class="muted" id="dnp">Making PDFs… 0 of '+ids.length+'</p>','<span class="grow"></span><button class="btn" id="dnC">Close</button>');
+  var title='Download '+(ids.length>1?ids.length+' notes':'note')+' as PDF', names=jbNames(ids);
+  modal(title,'','<div class="jb" id="dnw">'+jbList(names)+jbProg('Making PDFs…',0,ids.length)+'</div>','<span class="grow"></span><button class="btn" id="dnC">Cancel</button>');
   var stop=false; $('#dnC').onclick=function(){stop=true;closeModal()};
-  var jobs=[], i=0, multi=ids.length>1;
+  var jobs=[], i=0;
   (function next(){
-    if(stop) return;
-    if(i>=ids.length){closeModal();dlRun('Download '+ids.length+' note'+(ids.length>1?'s':''),jobs,ids.length>1?'ArNotes notes '+today():safeName(S.byId[ids[0]].title));return}
+    if(stop||!$('#dnw')) return;
+    if(i>=ids.length){dlRun(title,jobs,ids.length>1?'ArNotes notes '+today():safeName(S.byId[ids[0]].title),names);return}
     var id=ids[i];
     call('api_notePdf',id).then(function(r){
-      var base=safeName(S.byId[id].title), withAtts=r.atts&&r.atts.length, dir=(multi||withAtts)?'':'';
+      var base=safeName(S.byId[id].title);
       if(r.b64) jobs.push({path:base+'.pdf',bytes:b64Bytes(r.b64),mime:'application/pdf'});
       else if(r.fileId) jobs.push({path:safeName(r.name||base),id:r.fileId});
       (r.atts||[]).forEach(function(a){jobs.push({path:base+' files/'+safeName(a.name),id:a.id})});
-      i++; var e=$('#dnp'); if(e) e.textContent='Making PDFs… '+i+' of '+ids.length; next();
-    }).catch(function(e){var p=$('#dnp');if(p)p.textContent=e.message});
+      i++; jbSet(null,i,ids.length); next();
+    }).catch(function(e){var w=$('#dnw');if(w)w.innerHTML=jbErr('Could not make the PDF of “'+(S.byId[id].title||'Untitled')+'”: '+e.message);jbFoot('<span class="grow"></span><button class="btn" id="dnC2">Close</button>');$('#dnC2').onclick=closeModal});
   })();
 }
 /* ---------- help text kept by Brian as notes (read from his ArNotes; public how-to) ---------- */
@@ -3442,19 +3616,22 @@ function whatsNew(rel,notes){
 function printNotes(ids){
   ids=ids.filter(function(id){return S.byId[id]}); if(!ids.length) return;
   var pr=G?gCall('share_print',ids):call('api_printPdf',ids);
-  modal('Print '+ids.length+' note'+(ids.length>1?'s':''),'Getting PDFs ready…','<div id="prl"><p class="muted">This can take a few seconds per note.</p></div>','<span class="grow"></span><button class="btn" id="prC">Close</button>');
+  modal('Print '+(ids.length>1?ids.length+' notes':'note'),'','<div class="jb" id="prl">'+jbList(jbNames(ids))+jbProg('Making a PDF to print… this takes a few seconds per note',0,0)+'</div>','<span class="grow"></span><button class="btn" id="prC">Cancel</button>');
   $('#prC').onclick=closeModal;
   pr.then(function(r){
     var el=$('#prl'); if(!el) return;
-    el.innerHTML=(r.files||[]).map(function(f,i){
-      var label=esc(f.name)+(f.count>1?' <span class="muted">('+f.count+' notes in one file)</span>':'');
-      if(f.b64) return '<div class="setrow"><button class="btn primary" data-pf="'+i+'">Open</button><span>'+label+'</span></div>';
-      return '<div class="setrow"><a class="btn" target="_blank" href="'+esc(f.url||'#')+'">Open in Drive</a><span>'+label+' <span class="muted">'+(f.tooBig?'(too big to open here)':esc(f.error||''))+'</span></span></div>';
-    }).join('')+'<p class="muted" style="font-size:12px;margin-top:8px">Each file opens in a new tab; print from there (Ctrl+P, or Share → Print on a phone).</p>';
-    $$('#prl [data-pf]').forEach(function(b){b.onclick=function(){var f=r.files[+b.dataset.pf];
-      var bin=atob(f.b64),u8=new Uint8Array(bin.length);for(var k=0;k<bin.length;k++)u8[k]=bin.charCodeAt(k);
-      var url=URL.createObjectURL(new Blob([u8],{type:f.mime||'application/pdf'}));window.open(url,'_blank');}});
-  }).catch(function(e){var el=$('#prl');if(el)el.innerHTML='<p class="muted">Could not prepare the PDFs.'+(G?' '+esc(e.message):'')+'</p>'});
+    var fs=r.files||[], one=fs.length===1&&fs[0].b64;
+    function open(f){var bin=atob(f.b64),u8=new Uint8Array(bin.length);for(var k=0;k<bin.length;k++)u8[k]=bin.charCodeAt(k);
+      window.open(URL.createObjectURL(new Blob([u8],{type:f.mime||'application/pdf'})),'_blank')}
+    el.innerHTML='<div class="jbok">'+fs.map(function(f,i){
+      var meta=(f.count>1?f.count+' notes in one file':'PDF')+(f.b64?'':' · <span class="'+(f.error?'jbbad':'')+'">'+(f.tooBig?'too big to open here':esc(f.error||'in Google Drive'))+'</span>');
+      var btn=one?'':(f.b64?'<button class="btn small" data-pf="'+i+'" data-ic="external">Open</button>':'<a class="btn small" target="_blank" href="'+esc(f.url||'#')+'" data-ic="external">Open in Drive</a>');
+      return jbFile('print',f.name,meta,btn||undefined)}).join('')+
+      '<p class="jbmsg">The PDF opens in a new tab. Print from there with <b>Ctrl+P</b> (on a phone: <b>Share → Print</b>).</p></div>';
+    jbFoot('<span class="grow"></span>'+(one?'<button class="btn" id="prX">Done</button><button class="btn primary" id="prO" data-ic="external">Open PDF</button>':'<button class="btn primary" id="prX">Done</button>'));
+    $('#prX').onclick=closeModal; if($('#prO'))$('#prO').onclick=function(){open(fs[0])};
+    $$('#prl [data-pf]').forEach(function(b){b.onclick=function(){open(fs[+b.dataset.pf])}});
+  }).catch(function(e){var el=$('#prl');if(el)el.innerHTML=jbErr('Could not make the PDF.'+(G&&e&&e.message?' '+e.message:' Try again in a moment.'));jbFoot('<span class="grow"></span><button class="btn" id="prX">Close</button>');$('#prX').onclick=closeModal});
 }
 /** A 1600 px JPEG of a photo, made on the phone, so the note shows the picture even when Google Docs won't take the original (too many megapixels, HEIC, WebP). */
 function photoPreview(f){
