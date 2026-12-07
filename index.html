@@ -2156,6 +2156,31 @@ body.hdragging,body.hdragging *{cursor:grabbing!important;user-select:none!impor
   .hpbody{min-height:240px;height:240px;flex:none}
   .hcbar{flex-wrap:wrap}.hcbar .grow{display:none}.hcbt{flex:1 0 100%}
 }
+
+/* round 2: masonry rows, rich card previews, customize strip */
+@media (min-width:701px){.hgrid{grid-auto-rows:4px;row-gap:0}.hgrid>.hw{align-self:start}.hgrid>.hw-tags{grid-column:auto}}
+.home #scratch.hscr{min-height:150px;max-height:340px}
+.hcl{display:flex;flex-direction:column;gap:6px;padding-top:4px}.hcl .skel.line{height:9px}
+.hcs1{-webkit-line-clamp:1!important;flex:none}
+.hck{display:flex;flex-direction:column;gap:5px;padding-top:2px;min-height:0;overflow:hidden}
+.hci{display:flex;align-items:flex-start;gap:7px;font-size:var(--fs-sm);line-height:1.35;color:var(--text-2);min-width:0}
+.hci>span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.hci.on>span:last-child{color:var(--text-3)}
+.hcb2{flex:none;width:14px;height:14px;margin-top:1px;border:1.5px solid var(--border-strong);border-radius:4px;display:flex;align-items:center;justify-content:center;box-sizing:border-box;--ic-size:10px}
+.hci.on .hcb2{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.hpg{display:flex;align-items:center;gap:8px;margin-top:auto;padding-top:6px;font-size:var(--fs-xs);color:var(--text-3);font-variant-numeric:tabular-nums}
+.hpgb{flex:1;height:4px;border-radius:2px;background:var(--surface-2);overflow:hidden}.hpgb i{display:block;height:100%;background:var(--accent);border-radius:2px}
+.hmt{width:100%;border-collapse:collapse;table-layout:fixed;font-size:var(--fs-xs);color:var(--text-2);font-variant-numeric:tabular-nums;margin-top:2px}
+.hmt td{border:1px solid var(--border);padding:3px 5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hmt tr:first-child td{background:var(--surface-2);font-weight:var(--fw-semibold);color:var(--text-2)}
+.hctags{display:flex;flex-wrap:wrap;gap:4px}.hctags .chip{margin:0;font-size:var(--fs-xs)}
+.hcust .hw{padding:var(--sp-2);border:2px dashed var(--border-strong);border-radius:calc(var(--r-lg) + 4px);outline:0;gap:var(--sp-2)}
+.hcust .hw:hover{border-color:var(--accent)}
+.hcust .hw.dragging{border-style:solid;border-color:var(--accent);outline:0}
+.hcz{position:static;transform:none;display:flex;align-items:center;gap:2px;padding:2px 4px 2px 2px;background:var(--surface-raised);border:1px solid var(--border);border-radius:var(--r-md);box-shadow:none;white-space:nowrap}
+.hczn{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.hcz .btn.small{border-radius:var(--r-sm)}
+@media (max-width:899px){.home{padding-bottom:calc(var(--tabbar-h,60px) + 16px)}}
 /* ===== /P9 ===== */
 /* ===== P10 Tasks ===== */
 /* quick add: a + in the check column, so it reads as the next row */
@@ -3972,13 +3997,35 @@ function cardImg(n){   // a picture for the card: a linked Drive file's thumbnai
   var v=nvGet(n.id); if(!v||!v.html) return '';
   var m=String(v.html).match(/<img\b[^>]*?\bsrc="([^"]+)"/i); return m?m[1].replace(/&amp;/g,'&'):'';
 }
+/* the preview inside a card: checklist (with progress), the first rows of a table, or the first lines of text */
+var HPREV_={};
+function cardPrev(n,small){
+  var v=nvGet(n.id);
+  if(!v||v.html==null) return n.link?'':'<div class="hcl"><div class="skel line"></div><div class="skel line"></div><div class="skel line" style="width:60%"></div></div>';
+  var key=n.id+'|'+(n.updated||'')+'|'+String(v.html).length+'|'+(small?1:0); if(HPREV_[key]!=null) return HPREV_[key];
+  var d=new DOMParser().parseFromString(String(v.html),'text/html'); [].forEach.call(d.querySelectorAll('style,script,title'),function(x){x.remove()});
+  var tx=function(e){return (e.textContent||'').replace(/\s+/g,' ').trim()};
+  var ck=[].slice.call(d.querySelectorAll('li')).map(function(li){var t=tx(li),m=t.match(/^([☐☑☒])\s*/);return m?{on:m[1]!=='☐',t:t.slice(m[0].length)}:null}).filter(Boolean);
+  var out='';
+  if(ck.length>=2){var done=ck.filter(function(c){return c.on}).length, sh=ck.filter(function(c){return !c.on}).concat(ck.filter(function(c){return c.on})).slice(0,small?2:4);
+    out='<div class="hck">'+sh.map(function(c){return '<div class="hci'+(c.on?' on':'')+'"><span class="hcb2">'+(c.on?icon('check','sm'):'')+'</span><span>'+esc(c.t)+'</span></div>'}).join('')+'</div>'+
+      '<div class="hpg" title="'+done+' of '+ck.length+' done"><span class="hpgb"><i style="width:'+Math.round(100*done/ck.length)+'%"></i></span><span>'+done+'/'+ck.length+' done</span></div>'}
+  else{var tb=d.querySelector('table'), sn=n.sheet?'':rowSnip(n);
+    if(tb&&(!sn||sn.length<70)){var all=[].slice.call(tb.querySelectorAll('tr')).filter(function(r){return tx(r)}).map(function(r){return [].slice.call(r.children).map(tx)});
+      if(all.length&&all[0].every(function(c){return !c||/^[A-Z]{1,2}$/.test(c)}))all.shift();   // a sheet's A B C header row
+      if(all.length&&all.every(function(r){return /^\d*$/.test(r[0]||'')}))all=all.map(function(r){return r.slice(1)});   // and its 1 2 3 row numbers
+      var rows=all.slice(0,small?2:4);
+      out=(sn&&!small?'<div class="hcs hcs1">'+esc(sn)+'</div>':'')+'<table class="hmt">'+rows.map(function(r){return '<tr>'+r.slice(0,3).map(function(c){return '<td>'+esc(c)+'</td>'}).join('')+'</tr>'}).join('')+'</table>'}
+    else if(sn) out='<div class="hcs">'+esc(sn)+'</div>';
+    else{var tg=n.tags.slice(0,3);out=tg.length?'<div class="hctags">'+tg.map(function(t){return '<span class="chip neutral">#'+esc(t)+'</span>'}).join('')+'</div>':'<div class="hcs subtle">Empty note</div>'}}
+  return HPREV_[key]=out;
+}
 function cardHtml(n){
-  var k=rowKind(n)||(n.tags.indexOf(TASK_TAG)>=0?['task','Task']:['note','Note']), img=cardImg(n), sn=n.sheet?'':rowSnip(n), tag=n.tags[0];
+  var k=rowKind(n)||(n.tags.indexOf(TASK_TAG)>=0?['task','Task']:['note','Note']), img=cardImg(n), tag=n.tags[0];
   var cover=img||n.link;   // linked files always get a picture slot (filled when the thumbnail arrives)
   return '<article class="hc'+(cover?' hasimg':'')+'" data-open="'+n.id+'" tabindex="0" title="'+esc(n.title||'Untitled')+'">'+
     (cover?'<div class="th">'+(img?'<img alt="" loading="lazy" src="'+esc(img)+'">':'<div class="skel block"></div>')+'</div>':'')+
-    '<div class="hcb"><div class="hct">'+esc(n.title||'Untitled')+'</div>'+
-      (sn?'<div class="hcs">'+esc(sn)+'</div>':(!cover?'<div class="hce">'+icon(k[0],'xl')+'</div>':''))+'</div>'+
+    '<div class="hcb"><div class="hct">'+esc(n.title||'Untitled')+'</div>'+cardPrev(n,!!cover)+'</div>'+
     '<div class="hcf"><span class="hck" title="'+esc(k[1])+'">'+icon(k[0],'sm')+'</span><span class="hcd">'+rowDate(n.updated||n.created)+'</span>'+
       (tag?'<span class="hctg">#'+esc(tag)+(n.tags.length>1?' <span>+'+(n.tags.length-1)+'</span>':'')+'</span>':'<span class="grow"></span>')+
       (n.starred?'<span class="hcst" title="In Shortcuts">'+icon('star-fill','sm')+'</span>':'')+
@@ -3990,16 +4037,17 @@ function miniList(arr,o){o=o||{};return '<ul class="mini">'+arr.map(function(n){
 var HOME_NAMES={notes:'Recent notes',tasks:'Tasks',scratch:'Scratch pad',pin:'Pinned note',inbox:'Inbox',shortcuts:'Shortcuts',shared:'Shared with me',tags:'Tags'};
 function homeHidden(){return (store('homeHide')||[]).filter(function(k){return HOME_BOXES.indexOf(k)>=0})}
 function hBox(k,inner,o){o=o||{};
-  return '<section class="hw hw-'+k+'" data-box="'+k+'"><div class="wg'+(o.cls?' '+o.cls:'')+'"'+(o.id?' id="'+o.id+'"':'')+'>'+inner+'</div>'+
+  return '<section class="hw hw-'+k+'" data-box="'+k+'">'+
     (S.hcust?'<div class="hcz"><button class="hgrip" title="Drag to move" aria-label="Drag '+esc(HOME_NAMES[k])+' to move it" data-ic="grip"></button><span class="hczn">'+esc(HOME_NAMES[k])+'</span>'+
       '<button class="btn ghost icon small" data-hmv="-1" title="Move earlier" data-ic="arrow-up"></button><button class="btn ghost icon small" data-hmv="1" title="Move later" data-ic="arrow-down"></button>'+
-      '<button class="btn small" data-hhide title="Hide this box from Home" data-ic="eye">Hide</button></div>':'')+'</section>'}
+      '<button class="btn small" data-hhide title="Hide this box from Home" data-ic="eye">Hide</button></div>':'')+
+    '<div class="wg'+(o.cls?' '+o.cls:'')+'"'+(o.id?' id="'+o.id+'"':'')+'>'+inner+'</div></section>'}
 function hHead(title,count,act){return '<div class="wh"><h3>'+title+'</h3>'+(count!=null?'<span class="badge">'+count+'</span>':'')+'<span class="grow"></span>'+(act||'')+'</div>'}
 function viewHome(){
   S.homeTab=S.homeTab||'recent';
   var inbox=inboxList(), bm=bookmarks(), cm=countMap(), hid=homeHidden();
   var topTags=Object.keys(cm).sort(function(a,b){return cm[b]-cm[a]}).slice(0,18).sort(function(a,b){return a.localeCompare(b,undefined,{sensitivity:'base',numeric:true})});
-  var tasksN=S.parent.hasOwnProperty(TASK_TAG)?S.notes.filter(function(n){return n.tags.indexOf(TASK_TAG)>=0}).length:0;
+  var tasksN=S.parent.hasOwnProperty(TASK_TAG)?(typeof tkOpen==='function'?tkOpen():S.notes.filter(function(n){return n.tags.indexOf(TASK_TAG)>=0})).length:0;
   var hr=new Date().getHours(), hi=hr<12?'Good morning':hr<17?'Good afternoon':'Good evening';
   var sh=S.notes.filter(function(n){return n.shared}).sort(function(a,b){return new Date(b.created)-new Date(a.created)});
   var TL={recent:'Recently captured',inbox:'Waiting in Inbox',shortcuts:'Shortcuts'};
@@ -4027,7 +4075,7 @@ function viewHome(){
   var order=homeOrder(), vis=order.filter(function(k){return hid.indexOf(k)<0});
   var date=new Date().toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'});
   var sum=[]; sum.push(inbox.length?'<button class="lnk" data-go="inbox"><b>'+inbox.length+'</b> note'+(inbox.length>1?'s':'')+' to file</button>':'<span>Inbox is clear</span>');
-  if(S.parent.hasOwnProperty(TASK_TAG)) sum.push('<button class="lnk" id="hSumTk"><b>'+tasksN+'</b> open task'+(tasksN===1?'':'s')+'</button>');
+  if(S.parent.hasOwnProperty(TASK_TAG)) sum.push('<button class="lnk" id="hSumTk"><b>'+tasksN+'</b><span> open task'+(tasksN===1?'':'s')+'</span></button>');
   $('#main').classList.add('wide');
   $('#main').innerHTML='<div class="home'+(S.hcust?' hcust':'')+'">'+
     (S.hcust?'<div class="hcbar" role="region" aria-label="Customize Home"><div class="hcbt"><b>Customize Home</b><span>Drag boxes or use the arrows to move them. Hide the ones you don\'t use.</span></div>'+
@@ -4041,6 +4089,9 @@ function viewHome(){
    '</div>';
   if($('#hcards')) drawCards(); drawPin(); drawTasks(); bindHome(); homeDrag();
   var tw=$('#htasks'); if(tw&&tw.style.display==='none') tw.parentNode.style.display='none';
+  if(tw&&window.MutationObserver){var mo=new MutationObserver(function(){var b=$('#hSumTk b');if(!b)return;var c=(typeof tkOpen==='function'?tkOpen():S.notes.filter(function(n){return n.tags.indexOf(TASK_TAG)>=0})).length;
+    b.textContent=c;b.parentNode.lastChild.textContent=' open task'+(c===1?'':'s')});mo.observe(tw,{childList:true})}
+  homeMasonry();
   call('api_homeExtras').then(function(x){S.pinned=x.pinned||'';drawPin();var sc=$('#scratch');if(sc&&!sc.dataset.dirty){sc.value=x.scratch||'';}}).catch(function(){});
 }
 /* ---------- Trash: deleted notes wait 30 days with their tags, then go for good ---------- */
@@ -4083,6 +4134,11 @@ function homeSetOrder(vis){var hid=homeHidden(),o=vis.slice();homeOrder().forEac
 function homeMove(k,d){var hid=homeHidden(),vis=homeOrder().filter(function(x){return hid.indexOf(x)<0}),i=vis.indexOf(k),j=i+d;if(i<0||j<0||j>=vis.length)return;
   vis.splice(i,1);vis.splice(j,0,k);homeSetOrder(vis);viewHome();var b=$('#hgrid>[data-box="'+k+'"] [data-hmv="'+d+'"]');if(b)b.focus()}
 function homeHide(k,on){var h=homeHidden().filter(function(x){return x!==k});if(on)h.push(k);store('homeHide',h);viewHome()}
+/* masonry: on 2+ columns each box spans as many 4px rows as its content needs, so boxes stack without dead space */
+function homeMasonry(){var g=$('#hgrid'); if(homeMasonry.ro){homeMasonry.ro.disconnect();homeMasonry.ro=null} if(!g) return;
+  var raf=0; function fit(){raf=0; if(!g.isConnected) return; var one=getComputedStyle(g).gridTemplateColumns.split(' ').length<2;
+    [].forEach.call(g.children,function(w){w.style.gridRowEnd=one?'':'span '+Math.ceil((w.getBoundingClientRect().height+16)/4)})}
+  fit(); if(window.ResizeObserver){var ro=homeMasonry.ro=new ResizeObserver(function(){if(!raf)raf=requestAnimationFrame(fit)});[].forEach.call(g.children,function(w){ro.observe(w)});ro.observe(g)}}
 var HDRAG=null;   // the box being moved: {el, x0, y0, on}
 function homeDrag(){
   if(homeDrag.ready) return; homeDrag.ready=true;   // the listeners below are added once
@@ -4091,7 +4147,7 @@ function homeDrag(){
     var kids=[].slice.call(g.children),i=kids.indexOf(HDRAG.el),j=kids.indexOf(t);g.insertBefore(HDRAG.el,j>i?t.nextSibling:t)}
   function end(){var d=HDRAG;if(!d)return;HDRAG=null;if(!d.on)return;
     d.el.classList.remove('dragging');document.body.classList.remove('hdragging');
-    var g=$('#hgrid');if(g){homeSetOrder([].slice.call(g.children).map(function(e){return e.dataset.box}))}}
+    var g=$('#hgrid');if(g){homeSetOrder([].slice.call(g.children).map(function(e){return e.dataset.box}));homeMasonry()}}
   document.addEventListener('pointerdown',function(e){
     if(!S.hcust||e.button>0||!e.target.closest) return; var w=e.target.closest('.hcust #hgrid>.hw'); if(!w) return;
     var grip=e.target.closest('.hgrip'); if(!grip&&e.target.closest('button,a,input,textarea,select')) return;
@@ -4277,7 +4333,7 @@ function drawCards(){
   var b=el.querySelector('[data-go]'); if(b) b.onclick=function(){go('new')};
   // fill in snippets and pictures: notes not on this device yet are fetched a few at a time
   var seq=drawCards.seq=(drawCards.seq||0)+1;
-  arr.filter(function(n){return !n.link&&!n.sheet&&!nvGet(n.id)}).slice(0,8).reduce(function(p,n){return p.then(function(){
+  arr.filter(function(n){return !n.link&&!nvGet(n.id)}).slice(0,8).reduce(function(p,n){return p.then(function(){
     if(seq!==drawCards.seq||!el.isConnected) return; return nvFetch(n.id).then(function(){var c=el.querySelector('.hc[data-open="'+n.id+'"]');if(c&&c.isConnected)c.outerHTML=cardHtml(n)},function(){})})},Promise.resolve());
 }
 /* the pinned note: its body in smaller type, so the box shows a useful amount of it */
