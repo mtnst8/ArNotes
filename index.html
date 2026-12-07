@@ -2175,7 +2175,7 @@ body.hdragging,body.hdragging *{cursor:grabbing!important;user-select:none!impor
 /* rows */
 #htasks .tklist{display:block;max-height:min(440px,62vh);overflow-y:auto;overscroll-behavior:contain;margin:0 -6px;padding:0 6px}
 .tk{display:flex;align-items:flex-start;gap:10px;padding:6px 2px 6px 6px;border-radius:var(--r-sm);position:relative;transition:background var(--dur-fast) var(--ease)}
-.tk:hover{background:var(--hover)}
+@media (hover:hover){.tk:hover{background:var(--hover)}}
 .tkck{flex:none;position:relative;width:20px;height:20px;margin:0;padding:0;border-radius:50%;border:1.5px solid var(--border-strong);background:none;cursor:pointer;display:grid;place-items:center;
   transition:background var(--dur) var(--ease),border-color var(--dur) var(--ease),transform var(--dur) var(--ease-out)}
 .tkck::after{content:"";position:absolute;inset:-10px}
@@ -2251,6 +2251,64 @@ body.hdragging,body.hdragging *{cursor:grabbing!important;user-select:none!impor
 }
 @media (max-width:700px){#htasks .tklist{max-height:none;overflow:visible}.tkpage{padding-bottom:88px}.tkgo{width:32px;padding:0;justify-content:center}.tkgo span{display:none}.tkgo::before{display:inline-block}.tkpage .tkg+.tkg{margin-top:var(--sp-4)}}
 @media (prefers-reduced-motion:reduce){.tk.ticking .tkck{animation:none}.tk.leaving{transition:none}}
+/* --- P10 r2: tighter rows, one-row Tasks header, note pane, date chips, flash --- */
+.tkck{width:18px;height:18px}.tkck svg{width:12px;height:12px}
+.tk{padding:5px 2px 5px 6px;gap:10px;align-items:flex-start}
+.tkt{text-wrap:pretty}
+.tk .tkck{margin-top:1px}
+.tkpage .tk{padding:8px 4px 8px 8px}
+.tkpage .tkt{font-size:var(--fs-md);line-height:20px}
+.tkpage .tkck{margin-top:1px}
+@media (min-width:701px){
+  .tkpage .tkb{flex-direction:row;align-items:baseline;gap:12px}
+  .tkpage .tkb .tkt{flex:1 1 auto;width:auto}
+  .tkpage .tkx{flex:0 1000 auto;min-width:72px;max-width:45%;justify-content:flex-end;margin-left:auto}
+}
+.tkx{display:flex;align-items:center;gap:8px;min-width:0}
+.tkx .tks{min-width:0}
+.tkdt{flex:none;display:inline-flex;align-items:center;gap:4px;height:20px;padding:0 7px;border-radius:var(--r-full);background:var(--surface-2);color:var(--text-2);font-size:var(--fs-xs);font-weight:var(--fw-medium);white-space:nowrap;font-variant-numeric:tabular-nums}
+.tkdt .ic{width:12px;height:12px}
+.tkdt.soon{background:var(--warning-soft);color:var(--warning)}
+.tkdt.past{background:var(--danger-soft);color:var(--danger)}
+.tk.cur{background:var(--accent-soft)}
+.tk.cur .tkt{color:var(--accent-ink)}
+.tk.flash{animation:tk-flash 1.6s var(--ease)}
+@keyframes tk-flash{0%,35%{background:var(--accent-soft-2)}100%{background:transparent}}
+.tk.cur.flash{animation:none}
+.tkhead{display:flex;align-items:center;gap:10px;margin:0 0 var(--sp-3)}
+.tkhead .page-title{margin:0}
+.tkhn{font-size:var(--fs-sm);color:var(--text-3);font-variant-numeric:tabular-nums;align-self:flex-end;padding-bottom:5px}
+.tkaddrow{display:flex;align-items:flex-start;gap:6px;margin-bottom:var(--sp-4)}
+.tkaddrow .tkadd{flex:1;min-width:0;margin:0}
+.tkaddrow .tkmb{display:none;height:44px;width:44px}
+.tkpage{max-width:none}
+.tkcol{max-width:760px;min-width:0}
+.tksplit{display:grid;grid-template-columns:minmax(380px,1fr) minmax(420px,1.15fr);gap:28px;align-items:start}
+.tksplit .tkcol{max-width:none}
+.tkpane{position:sticky;top:20px;background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);overflow:hidden;display:flex;flex-direction:column;height:calc(100vh - 40px);min-height:420px}
+.tkph{padding:12px 16px 10px;border-bottom:1px solid var(--border)}
+.tkpm{display:flex;align-items:center;gap:8px;font-size:var(--fs-xs);color:var(--text-3);min-height:28px}
+.tkpb{display:inline-flex;align-items:center;gap:4px;height:20px;padding:0 8px;border-radius:var(--r-full);background:var(--accent-soft);color:var(--accent-ink);font-weight:var(--fw-semibold)}
+.tkpb .ic{width:12px;height:12px}
+.tkpt{margin:6px 0 0;font-size:var(--fs-xl);line-height:1.3;font-weight:var(--fw-bold);letter-spacing:var(--tracking-tight);text-wrap:pretty}
+.tkpane .reader{flex:1;width:100%;border:0;min-height:0;background:var(--paper)}
+.tkpe{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:var(--text-3);font-size:var(--fs-sm)}
+.tkpe .ic{width:28px;height:28px;color:var(--border-strong)}
+@media (max-width:899px){
+  .tkhead{display:none}
+  .tkaddrow .tkmb{display:inline-flex}
+  body[data-view=list]:has(#tkPage):not(.qopen) #side header #q{display:none}
+  body[data-view=list]:has(#tkPage):not(.qopen) #side header .sideq{visibility:visible}
+}
+@media (pointer:coarse){
+  .tkck{width:20px;height:20px}.tkck svg{width:13px;height:13px}
+  .tk,.tkpage .tk{padding:8px 2px 8px 6px;gap:12px}
+  .tkt,.tkpage .tkt{font-size:var(--fs-base);line-height:21px}
+  .tks{font-size:12px}
+  .tk .tkck,.tkpage .tkck{margin-top:0}
+  .tkdt{margin-top:0}
+}
+@media (prefers-reduced-motion:reduce){.tk.flash{animation:none;background:var(--accent-soft)}}
 /* ===== /P10 ===== */
 /* ===== P12 Sharing ===== */
 /* people: initials avatars (colour fixed per person) */
@@ -4121,12 +4179,23 @@ function tkOpen(){return byRecent(S.notes.filter(function(n){return n.tags.index
 function tkDoneList(){return S.parent.hasOwnProperty(DONE_TAG)?byRecent(S.notes.filter(function(n){return n.tags.indexOf(DONE_TAG)>=0&&n.tags.indexOf(TASK_TAG)<0})):[]}
 /** Muted context under a task (like a Things project): its first tag that isn't a When tag. */
 function tkSub(n){var w=whenTags();var t=n.tags.filter(function(x){return w.indexOf(x)<0&&x!==TASK_TAG&&x!=='When'});return t.length?t.slice(0,2).join(' · '):''}
+/** A date written in the title ("due Dec 20", "before Jan 15", "12/20") — shown as a chip; nothing is stored. */
+var TK_MON_={jan:0,feb:1,mar:2,apr:3,may:4,jun:5,jul:6,aug:7,sep:8,sept:8,oct:9,nov:10,dec:11};
+function tkDate(title){var s=String(title||''),m,mo,d;
+  if((m=s.match(/\b(jan|feb|mar|apr|may|jun|jul|aug|sept?|oct|nov|dec)[a-z]*\.?\s+(\d{1,2})(?:st|nd|rd|th)?\b/i))){mo=TK_MON_[m[1].toLowerCase()];d=+m[2]}
+  else if((m=s.match(/(?:^|[\s(])(\d{1,2})\/(\d{1,2})(?:[\s),.]|$)/))){mo=+m[1]-1;d=+m[2]}
+  if(mo==null||mo<0||mo>11||!d||d>31) return null;
+  var now=new Date(),t0=new Date(now.getFullYear(),now.getMonth(),now.getDate()),x=new Date(now.getFullYear(),mo,d);
+  if(x-t0<-183*864e5)x.setFullYear(x.getFullYear()+1); else if(x-t0>183*864e5)x.setFullYear(x.getFullYear()-1);
+  var days=Math.round((x-t0)/864e5);
+  return {days:days,label:days===0?'Today':days===1?'Tomorrow':x.toLocaleDateString(undefined,{month:'short',day:'numeric'}),cls:days<0?'past':days<=3?'soon':''}}
 var TK_CHECK='<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5.6 10.4l2.9 2.9 5.9-6.4"/></svg>';
 /** One task row: round check, full title (wraps), optional context line, a ⋯ for When / open / delete. */
-function tkRow(n,o){o=o||{};var done=!!o.done,sub=o.sub?tkSub(n):'',pend=!!n.pending;
-  return '<div class="tk'+(done?' done':'')+(pend?' pend':'')+'" data-id="'+esc(n.id)+'"'+(o.drag&&!pend?' draggable="true"':'')+'>'+
+function tkRow(n,o){o=o||{};var done=!!o.done,sub=o.sub?tkSub(n):'',pend=!!n.pending,dt=done?null:tkDate(n.title);
+  return '<div class="tk'+(done?' done':'')+(pend?' pend':'')+(S.tkCur===n.id&&o.pane?' cur':'')+(S.tkFlash===n.id?' flash':'')+'" data-id="'+esc(n.id)+'"'+(o.drag&&!pend?' draggable="true"':'')+'>'+
     '<button class="tkck" type="button" role="checkbox" aria-checked="'+done+'" aria-label="'+(done?'Not done: ':'Done: ')+esc(n.title||'Untitled')+'" title="'+(done?'Mark as not done':'Mark as done')+'"'+(pend?' disabled':'')+'>'+TK_CHECK+'</button>'+
-    '<div class="tkb"><span class="tkt"'+(pend?'':' data-open="'+esc(n.id)+'"')+'>'+esc(n.title||'Untitled')+'</span>'+(sub?'<span class="tks">'+esc(sub)+'</span>':'')+'</div>'+
+    '<div class="tkb"><span class="tkt"'+(pend?'':' data-open="'+esc(n.id)+'"')+'>'+esc(n.title||'Untitled')+'</span>'+
+      (sub||dt?'<span class="tkx">'+(sub?'<span class="tks">'+esc(sub)+'</span>':'')+(dt?'<span class="tkdt '+dt.cls+'" title="Date written in the task">'+icon('calendar','sm')+esc(dt.label)+'</span>':'')+'</span>':'')+'</div>'+
     (o.badge&&!done?'<span class="tkbg">'+esc(tkBucket(n))+'</span>':'')+
     (pend?'<span class="spinner tksp"></span>':'<button class="tkm" type="button" data-ic="more" aria-label="When, open or delete: '+esc(n.title||'Untitled')+'" title="Move to Next, Soon… · open · delete"></button>')+
   '</div>'}
@@ -4160,7 +4229,8 @@ function bindTkAdd(root){
 function bindTkRows(root){
   [].slice.call(root.querySelectorAll('.tk')).forEach(function(r){var id=r.dataset.id;
     var c=r.querySelector('.tkck'); if(c) c.onclick=function(e){e.stopPropagation();if(r.classList.contains('done'))tkUndone(id,r);else tkComplete(id,r)};
-    var t=r.querySelector('[data-open]'); if(t) t.onclick=function(){S.editNow=id;go('note',id)};   // a task opens ready to edit
+    var t=r.querySelector('[data-open]'); if(t) t.onclick=function(e){if($('#tkPane')){e.stopPropagation();tkPick(id);return}S.editNow=id;go('note',id)};   // a task opens ready to edit (desktop: in the pane)
+    if($('#tkPane')&&!r.classList.contains('pend')){r.onclick=function(e){if(e.target.closest('button'))return;tkPick(id)};r.ondblclick=function(e){if(e.target.closest('button'))return;go('note',id)}}
     var m=r.querySelector('.tkm'); if(m) m.onclick=function(e){e.stopPropagation();whenMenu(m,id)};
     if(r.draggable){
       r.ondragstart=function(e){e.dataTransfer.effectAllowed='move';e.dataTransfer.setData('text/plain',id);r.classList.add('drag');setTimeout(function(){root.classList.add('tkdrag')},0)};
@@ -4175,7 +4245,13 @@ function bindTkRows(root){
       var to=g.dataset.when; if(n.tags.indexOf(TASK_TAG)>=0&&tkBucket(n)===to)return; setWhen([id],to)};
   });
 }
-function tkRedraw(focus){if(focus)S.tkFocus=true;if(S.view==='home')drawTasks();else if(S.view==='list'&&S.lastList&&S.lastList.tag===TASK_TAG)viewList(S.lastList)}
+function tkRedraw(focus){if(focus)S.tkFocus=true;if(S.view==='home')drawTasks();else if(S.view==='list'&&S.lastList&&S.lastList.tag===TASK_TAG&&S.tkMode!=='notes')viewList(S.lastList);tkShowFlash()}
+/** Bring the task that just moved or was added into view (above the toast) and let its highlight fade. */
+function tkShowFlash(){var id=S.tkFlash;if(!id)return;var r=$('.tk[data-id="'+id+'"]');if(!r)return;
+  var b=r.getBoundingClientRect(),bot=innerHeight-(innerWidth<900?150:90);
+  if(b.top<70||b.bottom>bot){var sc=r.closest('.tklist');if(sc&&sc.scrollHeight>sc.clientHeight)r.scrollIntoView({block:'nearest'});else window.scrollBy({top:b.top-Math.max(90,(bot-b.height)/2),behavior:'smooth'})}
+  clearTimeout(S.tkFlashT);S.tkFlashT=setTimeout(function(){S.tkFlash=null;$$('.tk.flash').forEach(function(x){x.classList.remove('flash')})},1600)}
+window.tkOpenCount=function(){return tkOpen().length};   // hook for Home's header count
 /* ✓: the circle fills and the title strikes through; after a beat the row folds away. Ticks close together go as one change (one Undo). */
 S.tkQ=[];
 function tkComplete(id,r){
@@ -4206,21 +4282,39 @@ function drawTasks(){
 /** The Tasks tag page: quick add, open tasks grouped Now / Next / Soon…, Completed folded at the bottom.
     "Notes list" shows the usual note list (checkboxes, batch actions) for the same tag. */
 function viewTasks(o){
-  var list=(S.tkPend||[]).concat(tkOpen()), done=tkDoneList(), drag=matchMedia('(hover:hover)').matches;
-  $('#main').innerHTML=tagCrumbs(TASK_TAG)+
-    '<div class="tkbar"><div class="tabs" role="tablist"><button class="on" role="tab" aria-selected="true">Tasks</button><button role="tab" id="tkAsNotes" aria-selected="false">Notes list</button></div>'+
-      (drag?'<span class="tkhint">Drag a task onto Next, Soon… to move it</span>':'')+'</div>'+
-    '<div class="tkpage" id="tkPage">'+tkAddHtml()+
-      (list.length?tkGroups(list,{drag:drag,sub:true,heads:true,all:true}):'<div class="tkempty">'+icon('check-circle','lg')+'<b>All clear</b><span>Type above to add a task.</span></div>')+
-      (done.length?'<section class="tkdone'+(S.tkShowDone?' open':'')+'" data-when="'+DONE_TAG+'"><button class="tkdh" id="tkDoneH" aria-expanded="'+!!S.tkShowDone+'">'+icon('chevron-right','sm')+'<span>Completed</span><span class="n">'+done.length+'</span></button>'+
-        '<div class="tkgl">'+(S.tkShowDone?done.slice(0,200).map(function(n){return tkRow(n,{done:true,sub:true})}).join(''):'')+'</div></section>'
-        :(S.parent.hasOwnProperty(DONE_TAG)?'<section class="tkdone tkdz0" data-when="'+DONE_TAG+'"><div class="tkdz">Drop here to complete</div></section>':''))+
-    '</div>';
-  $$('#main [data-crumb]').forEach(function(b){b.onclick=function(){var c=b.dataset.crumb;if(c)showTag(c);else go('tags')}});
-  bindNewTag(function(){viewList(o)}); bindTagHead(TASK_TAG);
-  $('#tkAsNotes').onclick=function(){S.tkMode='notes';viewList(o)};
+  var list=(S.tkPend||[]).concat(tkOpen()), done=tkDoneList(), drag=matchMedia('(hover:hover)').matches, pane=innerWidth>=1100;
+  if(pane){var ids=list.filter(function(n){return !n.pending}).map(function(n){return n.id});if(!S.tkCur||(ids.indexOf(S.tkCur)<0&&!(S.byId[S.tkCur]&&S.tkShowDone&&done.indexOf(S.byId[S.tkCur])>=0)))S.tkCur=ids[0]||null}
+  var more='<button class="btn ghost icon tkmb" type="button" data-ic="more" aria-haspopup="menu" aria-label="Tasks options" title="Notes list, completed, share, tag options"></button>';
+  var lst='<div class="tkhead"><h2 class="page-title">Tasks</h2><span class="tkhn">'+tkOpen().length+' open</span><span class="grow"></span>'+more+'</div>'+
+    '<div class="tkaddrow">'+tkAddHtml()+more+'</div>'+
+    (list.length?tkGroups(list,{drag:drag,sub:true,heads:true,pane:pane}):'<div class="tkempty">'+icon('check-circle','lg')+'<b>All clear</b><span>Type above to add a task.</span></div>')+
+    (done.length?'<section class="tkdone'+(S.tkShowDone?' open':'')+'" data-when="'+DONE_TAG+'"><button class="tkdh" id="tkDoneH" aria-expanded="'+!!S.tkShowDone+'">'+icon('chevron-right','sm')+'<span>Completed</span><span class="n">'+done.length+'</span></button>'+
+      '<div class="tkgl">'+(S.tkShowDone?done.slice(0,200).map(function(n){return tkRow(n,{done:true,sub:true,pane:pane})}).join(''):'')+'</div></section>'
+      :(S.parent.hasOwnProperty(DONE_TAG)?'<section class="tkdone tkdz0" data-when="'+DONE_TAG+'"><div class="tkdz">Drop here to complete</div></section>':''));
+  $('#main').innerHTML='<div class="tkpage'+(pane?' tksplit':'')+'" id="tkPage"><div class="tkcol">'+lst+'</div>'+(pane?'<aside class="tkpane" id="tkPane"></aside>':'')+'</div>';
+  $$('#tkPage .tkmb').forEach(function(b){b.onclick=function(e){e.stopPropagation();tkPageMenu(b,o)}});
   if($('#tkDoneH')) $('#tkDoneH').onclick=function(){S.tkShowDone=!S.tkShowDone;viewTasks(o)};
-  var pg=$('#tkPage'); bindTkAdd(pg); bindTkRows(pg);
+  var pg=$('#tkPage'); bindTkAdd(pg); bindTkRows(pg); if(pane) tkPaneFill();
+}
+/** ⋯ on the Tasks page: the switch to the notes list, Completed, sharing and the tag's own actions. */
+function tkPageMenu(b,o){
+  moreMenu(b,[{label:'Notes list (select, tag, file…)',icon:'note',onClick:function(){S.tkMode='notes';viewList(o)}},
+    {label:S.tkShowDone?'Hide completed':'Show completed',icon:'check-circle',onClick:function(){S.tkShowDone=!S.tkShowDone;viewTasks(o)}},'-',
+    {label:'Share with friends…',icon:'users',onClick:function(){friendShare({tag:TASK_TAG})}},
+    {label:'Share a link…',icon:'link',onClick:function(){shareDialog(TASK_TAG)}},
+    {label:'New sub-tag…',icon:'plus',onClick:function(){tagDialog('new',TASK_TAG)}},
+    {label:'Tag options (rename, nest under…)',icon:'tag',onClick:function(){setTimeout(function(){tagMenu(TASK_TAG,b)},0)}}],{align:'right'})}
+function tkPick(id){if(S.tkCur===id)return;S.tkCur=id;$$('#tkPage .tk.cur').forEach(function(x){x.classList.remove('cur')});var r=$('#tkPage .tk[data-id="'+id+'"]');if(r)r.classList.add('cur');tkPaneFill()}
+/** Desktop: the picked task's note on the right (like Things / Evernote), read-only here; Edit opens it in the editor. */
+function tkPaneFill(){var p=$('#tkPane');if(!p)return;var n=S.byId[S.tkCur];
+  if(!n){p.innerHTML='<div class="tkpe">'+icon('check-circle','lg')+'<span>Pick a task to see its note here.</span></div>';return}
+  var done=n.tags.indexOf(TASK_TAG)<0, ctx=tkSub(n), dt=done?null:tkDate(n.title);
+  p.innerHTML='<div class="tkph"><div class="tkpm"><span class="tkpb">'+(done?icon('check-circle','sm')+'Completed':esc(tkBucket(n)))+'</span>'+(ctx?'<span>'+esc(ctx)+'</span>':'')+(dt?'<span class="tkdt '+dt.cls+'">'+icon('calendar','sm')+esc(dt.label)+'</span>':'')+'<span class="grow"></span>'+
+      '<button class="btn small" id="tkPEdit" data-ic="edit">Edit</button><button class="btn small ghost icon" id="tkPWhen" data-ic="more" aria-label="Move, complete, delete" title="Move to Next, Soon… · complete · delete"></button></div>'+
+    '<h3 class="tkpt">'+esc(n.title||'Untitled')+'</h3></div>'+readerHtml();
+  $('#tkPEdit').onclick=function(){S.editNow=n.id;go('note',n.id)};
+  $('#tkPWhen').onclick=function(e){e.stopPropagation();whenMenu(this,n.id)};
+  fillReader(p.querySelector('.reader'),n.id).catch(function(){});
 }
 /** A new task: a note tagged Tasks (+ the chosen bucket), filed in the Cabinet. It shows at once; the line stays ready for the next one. */
 function addTask(title,open){
@@ -4231,8 +4325,8 @@ function addTask(title,open){
     S.tkPend=(S.tkPend||[]).filter(function(x){return x!==tmp});
     var now=new Date().toISOString(), n={id:r.id,title:r.title||title,notebook:'Cabinet',tags:tags.slice(),created:now,updated:now,docId:r.docId,starred:false,att:0,sourceUrl:'',link:false};
     if(!S.byId[n.id]){S.notes.unshift(n);S.byId[n.id]=n}
-    if(open){S.editNow=n.id;go('note',n.id)} else {var f=document.activeElement&&document.activeElement.id==='tkNew',v=f?$('#tkNew').value:'';tkRedraw(f);if(f&&v){var ni=$('#tkNew');ni.value=v;ni.oninput()}
-      toast(to==='Now'?'Task added':'Task added to '+to)}
+    if(open){S.editNow=n.id;go('note',n.id)} else {var f=document.activeElement&&document.activeElement.id==='tkNew',v=f?$('#tkNew').value:'';S.tkFlash=n.id;tkRedraw(f);if(f&&v){var ni=$('#tkNew');ni.value=v;ni.oninput()}
+      undoToast('Added to '+to,function(){return call('api_batchTrash',[n.id]).then(function(){dropLocalNote(n.id);if(S.tkCur===n.id)S.tkCur=null;tkRedraw()})},5000)}
   }).catch(function(e){S.tkPend=(S.tkPend||[]).filter(function(x){return x!==tmp});toast('Could not add the task: '+e.message);tkRedraw(false)});
 }
 /** Put notes on the to-do list (the Tasks tag), or take them off. */
@@ -4253,7 +4347,8 @@ function setWhen(ids,to,done){
   var w=whenTags(), rem={}; ids.forEach(function(id){var n=S.byId[id];if(n)n.tags.forEach(function(t){if(w.indexOf(t)>=0&&t!==to&&(done||t!==TASK_TAG))rem[t]=1})});
   var add=done?[DONE_TAG]:to==='Now'?[TASK_TAG]:[TASK_TAG,to];
   var n=ids.length, msg=done?(n===1?'Task completed':'Tasks completed'):'Moved to '+to;
-  var p=batch({addTags:add,removeTags:Object.keys(rem)},msg,ids); tkRedraw(); return p.then(function(){tkRedraw()});
+  if(!done) S.tkFlash=ids[0];
+  var p=batch({addTags:add,removeTags:Object.keys(rem)},msg,ids); tkRedraw(); return p;
 }
 /** The compact When picker for one task (⋯ on a row): buckets, Completed, open, delete. */
 function whenMenu(btn,id){
