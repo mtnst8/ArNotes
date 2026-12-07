@@ -860,7 +860,7 @@ main.vin{animation:p1-in var(--dur) var(--ease) both}
 .row.nr{gap:0;padding:0 var(--sp-2) 0 0;min-height:38px;border:0;border-radius:var(--r-md);position:relative;align-items:stretch}
 .row.nr+.row.nr::before{content:"";position:absolute;left:40px;right:var(--sp-2);top:0;border-top:1px solid var(--border);pointer-events:none}
 .row.nr:hover+.row.nr::before,.row.nr:hover::before,.row.nr.sel::before,.row.nr.sel+.row.nr::before,.row.nr.act::before,.row.nr.act+.row.nr::before{border-top-color:transparent}
-.row.nr:hover{background:var(--hover)}
+.row.nr:hover{background:color-mix(in srgb,var(--text) 7%,transparent)}
 .row.nr .cbw{width:40px;margin:0;padding:0;justify-content:center;align-self:stretch}
 .row.nr .cb{width:16px;height:16px;border-radius:5px;border-color:color-mix(in srgb,var(--border-strong) 65%,transparent);background:transparent;transition:border-color var(--dur-fast) var(--ease),background-color var(--dur-fast) var(--ease)}
 .row.nr:hover .cb,.row.nr.kb .cb,.row.nr .cb:focus-visible{border-color:var(--text-3);background:var(--surface)}
@@ -872,23 +872,23 @@ main.vin{animation:p1-in var(--dur) var(--ease) both}
 .row.nr .rk .ic{--ic-size:14px}
 .row.nr .tl .s{flex:none;display:inline-flex;color:var(--star)}
 .row.nr .tl .s .ic{--ic-size:12px;vertical-align:0}
-.row.nr .sn,.row.nr .rmt{flex:1 1 0;min-width:0;color:var(--text-3);font-size:var(--fs-md);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row.nr .sn,.row.nr .rmt{flex:1 1 0;min-width:0;margin-right:var(--sp-6);color:var(--text-3);font-size:var(--fs-md);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .row.nr .rmt{text-align:right;color:var(--text-2);font-size:var(--fs-sm)}
 .row.nr:not(.hs) .sn{flex:1 1 0}
 /* meta cluster: one right-aligned muted run — #Tag · 📎 · ⌂ · date */
 .row.nr .rtg,.row.nr .ri,.row.nr .rd{flex:none;color:var(--text-3);font-size:var(--fs-sm);white-space:nowrap}
-.row.nr .rtg{max-width:150px;overflow:hidden}
-.row.nr .rtg:empty,.row.nr .ri:empty{display:none}
-.row.nr .rb>.rtg+.ri,.row.nr .rb>.ri+.rd,.row.nr .rb>.rtg+.rd{margin-left:calc(var(--sp-3) * -1 + 8px)}
+.row.nr .rtg{width:132px;overflow:hidden;text-align:left}
+.row.nr .rtg:empty,.row.nr .ri:empty{visibility:hidden}   /* keep the slot so tags and dates line up down the list */
 .row.nr .rtag{max-width:100%;border:0;background:none;padding:0;color:inherit;font:inherit;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer;display:inline-block;vertical-align:bottom}
 .row.nr .rtag:hover{color:var(--accent-ink);text-decoration:underline;text-underline-offset:2px}
 .row.nr .rtag .rmore{margin-left:3px;opacity:.8;font-variant-numeric:tabular-nums}
-.row.nr .ri{display:flex;align-items:center;gap:6px}
+.row.nr .ri{display:flex;align-items:center;justify-content:flex-end;gap:6px;width:34px}
 .row.nr .ri>span{display:inline-flex}
 .row.nr .ri .ic{--ic-size:13px}
-.row.nr .rd{min-width:52px;text-align:right;color:var(--text-2);font-variant-numeric:tabular-nums}
-.row.nr.sel,.row.nr.act{background:var(--accent-soft)}
-.row.nr.sel:hover{background:var(--accent-soft-2)}
+.row.nr .rd{width:64px;text-align:right;color:var(--text-2);font-variant-numeric:tabular-nums}
+.row.nr.sel,.row.nr.act{background:var(--accent-soft-2)}
+.row.nr.sel:hover{background:color-mix(in srgb,var(--accent) 26%,var(--surface))}
+.row.nr.act:not(.sel){background:var(--accent-soft)}
 .row.nr.sel .rk{color:var(--accent-ink)}
 .row.nr.act{box-shadow:inset 3px 0 0 var(--accent)}
 .row.nr.kb{box-shadow:inset 0 0 0 2px var(--focus)}
@@ -913,10 +913,11 @@ body.guest .row.nr .rtag{pointer-events:none}
   .row.nr .cbw{width:44px;align-items:flex-start;padding-top:10px}
   .row.nr .rb{flex-wrap:wrap;align-content:center;column-gap:var(--sp-2);row-gap:1px;padding:8px 0}
   .row.nr .tl{flex:0 0 100%;max-width:100%}
-  .row.nr .rd{order:1;min-width:0;text-align:left;margin:0!important}
-  .row.nr .rtg{order:2;display:block;max-width:130px;margin:0!important}
-  .row.nr .sn,.row.nr .rmt{order:3;flex:1 1 0;font-size:var(--fs-sm);text-align:left}
-  .row.nr .ri{order:4;margin:0!important}
+  .row.nr .rd{order:1;width:auto;text-align:left;margin:0!important}
+  .row.nr .rtg:empty,.row.nr .ri:empty{display:none}
+  .row.nr .rtg{order:2;display:block;width:auto;max-width:130px;margin:0!important}
+  .row.nr .sn,.row.nr .rmt{order:3;flex:1 1 0;margin-right:0;font-size:var(--fs-sm);text-align:left}
+  .row.nr .ri{order:4;width:auto;margin:0!important}
   .row.qrow .rb{padding-bottom:0}
   .row.qrow.nr .cbw{height:auto}
   .row.qrow .qsn{padding-left:44px}
@@ -937,8 +938,10 @@ body.guest .row.nr .rtag{pointer-events:none}
 .actbar #aDel.armed{--b-bg:var(--danger);--b-fg:var(--on-danger);--b-bd:var(--danger);--b-hover:var(--danger)}
 .actbar #aMore{padding:0 9px}
 .abmenu{min-width:220px}
+.actbar .cnt{color:var(--accent-ink)}
+.actbar .cnt::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--accent);margin-right:8px;vertical-align:1px}
 @media (min-width:900px){
-  .actbar{padding:0 var(--sp-4);height:52px;display:none;align-items:center}
+  .actbar{padding:0 var(--sp-4);height:52px;display:none;align-items:center;background:color-mix(in srgb,var(--accent) 7%,var(--surface));border-bottom:1px solid color-mix(in srgb,var(--accent) 28%,var(--border))}
   .actbar.on{display:flex}
   .actbar .in{width:100%}
   .actbar .abp .btn{height:30px}
@@ -946,7 +949,7 @@ body.guest .row.nr .rtag{pointer-events:none}
 }
 /* phone: Apple-Notes style bulk bar at the bottom: count line, then big icon-over-label actions */
 @media (max-width:899px){
-  .actbar{padding:6px 8px calc(6px + env(safe-area-inset-bottom));border-top:1px solid var(--border);background:color-mix(in srgb,var(--surface) 94%,transparent);-webkit-backdrop-filter:saturate(1.4) blur(14px);backdrop-filter:saturate(1.4) blur(14px)}
+  .actbar{padding:6px 8px calc(6px + env(safe-area-inset-bottom));border-top:1px solid var(--border);background:var(--surface);box-shadow:var(--sh-bar);-webkit-backdrop-filter:none;backdrop-filter:none}
   .actbar .in{flex-direction:column;align-items:stretch;gap:2px}
   .actbar .abh{padding:0 2px}
   .actbar .abh #aAll{margin-left:auto}
@@ -963,6 +966,12 @@ body.guest .row.nr .rtag{pointer-events:none}
 }
 body[data-view=trash] .list .row.nr{padding-top:0;padding-bottom:0;flex-wrap:nowrap}
 .row.nr .rwarn{color:var(--danger)}
+/* desktop (mouse): row checkboxes show on hover / keyboard focus, and on every row once anything is ticked (owner's call).
+   The click area stays, so clicking the left edge or Shift-clicking a range works as before. Touch screens always show them. */
+@media (hover:hover) and (pointer:fine){
+  .row.nr .cb{opacity:0;transition:opacity var(--dur-fast) var(--ease),border-color var(--dur-fast) var(--ease)}
+  .row.nr:hover .cb,.row.nr.kb .cb,.row.nr .cb:focus-visible,.row.nr.sel .cb,body.selmode .row.nr .cb,.row.nr .cbw:hover .cb{opacity:1}
+}
 /* ===== /P2 ===== */
 /* ===== P3 Note view ===== */
 .nv{max-width:860px;margin:0 auto}
@@ -3379,13 +3388,26 @@ function rowSnip(n){
   return RSNIP_[k]=(t.match(/[A-Za-z0-9]/g)||[]).length>=4?t.slice(0,200):'';
 }
 /** Fetch a few notes' text in the background so their rows can show a preview, filling rows in as each arrives. */
-var rowSnipSeq_=0;
+/* Previews load only for rows that scroll into view, at most 3 at a time, each note once per session;
+   the text lands in the note cache (nvFetch), so opening the note later costs nothing extra. */
+var RSN_={io:null,q:[],run:0,tried:{}};
 function rowSnipFill(){
-  if(G||!CFG) return; var seq=++rowSnipSeq_;
-  var rows=$$('#main .row.nr[data-id]').filter(function(r){var b=r.querySelector('.sn');return b&&!b.textContent}).slice(0,24);
-  rows.reduce(function(p,r){return p.then(function(){
-    if(seq!==rowSnipSeq_||!r.isConnected) return; var id=r.dataset.id;
-    return (nvGet(id)?Promise.resolve():nvFetch(id)).then(function(){var n=S.byId[id];if(n&&r.isConnected)rowSnipPut(r,rowSnip(n))},function(){})})},Promise.resolve());
+  if(G||!CFG) return;
+  if(RSN_.io) RSN_.io.disconnect(); RSN_.q=[];
+  var rows=$$('#main .row.nr[data-id]').filter(function(r){var b=r.querySelector('.sn');return b&&!b.textContent});
+  if(!window.IntersectionObserver){rows.slice(0,8).forEach(rowSnipWant);return}
+  RSN_.io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){RSN_.io.unobserve(e.target);rowSnipWant(e.target)}})},{rootMargin:'120px 0px'});
+  rows.forEach(function(r){RSN_.io.observe(r)});
+}
+function rowSnipWant(r){var id=r.dataset.id,n=S.byId[id];if(!n)return;
+  if(nvGet(id)){rowSnipPut(r,rowSnip(n));return}
+  if(RSN_.tried[id]) return; RSN_.q.push(id); rowSnipPump()}
+function rowSnipPump(){
+  while(RSN_.run<3&&RSN_.q.length){(function(id){
+    if(RSN_.tried[id]) return; RSN_.tried[id]=1; RSN_.run++;
+    nvFetch(id).then(function(){var n=S.byId[id];if(n)$$('#main .row.nr[data-id="'+id+'"]').forEach(function(r){rowSnipPut(r,rowSnip(n))})},function(){})
+      .then(function(){RSN_.run--;rowSnipPump()});
+  })(RSN_.q.shift())}
 }
 function rowSnipPut(r,s){var b=r.querySelector('.sn');if(!b||!s)return;b.textContent=s;r.classList.add('hs')}
 function day0_(d){var x=new Date(d);x.setHours(0,0,0,0);return x}
@@ -3422,7 +3444,7 @@ function rowHtml(n,o){
       '<div class="tl t">'+(k?'<span class="rk" title="'+k[1]+'">'+icon(k[0],'sm')+'</span>':'')+'<span class="tt">'+esc(n.title||'Untitled')+'</span>'+
         (n.starred?'<span class="s" title="Bookmarked (in Shortcuts)">'+icon('star-fill','sm')+'</span>':'')+'</div>'+
       (o.meta?'<span class="rmt">'+o.meta+'</span>':'<span class="sn">'+esc(sn)+'</span>')+
-      (o.meta?'':'<span class="rtg">'+(tag?'<button class="rtag" data-tag="'+esc(tag)+'" title="'+esc(tags.length>1?tags.map(function(t){return '#'+t}).join('  '):tagPath(tag))+'" tabindex="-1">#'+esc(tag)+(tags.length>1?'<span class="rmore">+'+(tags.length-1)+'</span>':'')+'</button>':'')+'</span>')+
+      (o.meta||here?'':'<span class="rtg">'+(tag?'<button class="rtag" data-tag="'+esc(tag)+'" title="'+esc(tags.length>1?tags.map(function(t){return '#'+t}).join('  '):tagPath(tag))+'" tabindex="-1">#'+esc(tag)+(tags.length>1?'<span class="rmore">+'+(tags.length-1)+'</span>':'')+'</button>':'')+'</span>')+
       '<span class="ri">'+(n.att?'<span title="'+n.att+' attachment'+(n.att>1?'s':'')+'">'+icon('paperclip','sm')+'</span>':'')+
         (inb?'<span class="rinb" title="In your Inbox (not filed yet)">'+icon('inbox','sm')+'</span>':'')+'</span>'+
       (o.meta?'':'<span class="rd" title="'+esc(o.dateTitle||('Updated '+full+(n.notebook?' · '+n.notebook:'')))+'">'+rowDate(d)+'</span>')+
@@ -3579,7 +3601,7 @@ function paintSel(){
   var n=Object.keys(S.sel).length; if(G){guestPaint();}
   $$('.row[data-id]').forEach(function(r){var on=!!S.sel[r.dataset.id];r.classList.toggle('sel',on);var c=r.querySelector('.cb');if(c)c.checked=on});
   $('#actbar').classList.toggle('on',n>0); document.body.classList.toggle('selmode',n>0); pvLock();
-  $('#selN').textContent=n+' selected';
+  $('#selN').textContent=n+' note'+(n===1?'':'s')+' selected';
   ['aTags','aFile','aInbox','aTask','aFShare','aStar','aUnstar','aDel','aPrint','aCard'].forEach(function(k){$('#'+k).disabled=!n});
   $('#aMerge').disabled=n<2; $('#aMerge').title=n<2?'Select two or more notes to merge':'Combine the selected notes into one';
   var all=S.listIds.length, everyOn=!!n&&S.listIds.every(function(id){return S.sel[id]});
