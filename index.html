@@ -1146,6 +1146,171 @@ body.guest .row.nr .rtag{pointer-events:none}
 #dropov .dropcard{display:flex;flex-direction:column;align-items:center;gap:var(--sp-2);padding:var(--sp-8) var(--sp-10);border-radius:var(--r-xl);background:var(--surface-raised);box-shadow:var(--sh-lg);color:var(--text);font:var(--fw-regular) var(--fs-md) var(--font-sans)}
 #dropov .dropcard .ic{color:var(--accent)}#dropov .dropcard b{font-size:var(--fs-xl);font-weight:var(--fw-semibold)}#dropov .dropcard span{color:var(--text-2)}
 /* ===== /P5 ===== */
+/* ===== P7 Tags ===== */
+/* Tags page */
+.tgpage{max-width:760px}
+.tghead{display:flex;align-items:center;gap:var(--sp-3);margin:var(--sp-2) 0 var(--sp-4)}
+.tghead .page-title{margin:0}
+.tgsub{font-size:var(--fs-sm);color:var(--text-2);margin-top:2px}
+.tgtools{display:flex;align-items:center;gap:var(--sp-1);margin-bottom:var(--sp-3)}
+.tgsearch{position:relative;flex:1;display:block;min-width:0}
+.tgsearch>.ic,.tgsearch>span>.ic{position:absolute;left:11px;top:50%;transform:translateY(-50%);color:var(--text-3);pointer-events:none}
+.tgsearch .field{padding-left:34px;margin:0}
+.tgsearch input[type=search]::-webkit-search-cancel-button{cursor:pointer}
+.tgtree{padding:var(--sp-1) var(--sp-1) var(--sp-2);border-radius:var(--r-lg);box-shadow:var(--sh-xs)}
+.tgsec{font-size:var(--fs-2xs);font-weight:var(--fw-semibold);letter-spacing:.06em;text-transform:uppercase;color:var(--text-3);padding:14px 12px 4px}
+.tgsec:first-child{padding-top:8px}
+.trow.tg{gap:4px;min-height:36px;padding:0 6px 0 4px;border-radius:var(--r-md);cursor:pointer;font-size:var(--fs-base);outline:none;transition:background-color var(--dur-fast) var(--ease)}
+.trow.tg:focus-visible{box-shadow:inset 0 0 0 2px var(--accent)}
+.trow.tg.top .nm{font-weight:var(--fw-medium)}
+.trow .ind{flex:none;width:20px;align-self:stretch;position:relative}
+.trow .ind::before{content:"";position:absolute;left:10px;top:0;bottom:0;border-left:1px solid var(--border)}
+.trow.tg .tw{width:22px;height:22px}
+.trow .tgi{flex:none;display:inline-flex;width:20px;justify-content:center;color:var(--text-3);--ic-size:16px}
+.trow.tg.top .tgi{color:var(--accent)}
+.trow.tg:hover .tgi{color:var(--accent)}
+.trow.tg .nm{display:flex;align-items:baseline;gap:8px;padding:0 2px}
+.trow .desc{font-size:var(--fs-sm);color:var(--text-3);font-weight:var(--fw-regular)}
+.trow .tpath{color:var(--text-3);font-weight:var(--fw-regular)}
+.trow .mypin{color:var(--text-3);display:inline-flex;align-self:center;--ic-size:13px}
+.trow .tn{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.trow mark{background:var(--accent-soft-2);color:inherit;border-radius:3px;padding:0 1px}
+.trow.tg .c{flex:none;min-width:26px;height:20px;padding:0 7px;border-radius:var(--r-full);background:var(--surface-2);color:var(--text-2);font-size:var(--fs-xs);font-weight:var(--fw-medium);display:inline-flex;align-items:center;justify-content:center}
+.trow.tg .c.z{background:none;color:var(--text-3)}
+.trow.tg:hover .c{background:var(--accent-soft);color:var(--accent-ink)}
+.trow.tg .more{visibility:visible;opacity:0;transition:opacity var(--dur-fast) var(--ease)}
+.trow.tg:hover .more,.trow.tg:focus .more,.trow.tg:focus-within .more,.trow.tg .more:focus{opacity:1}
+@media (hover:none){.trow.tg .more{opacity:.7}}
+.tgempty{display:flex;align-items:center;gap:var(--sp-3);flex-wrap:wrap;padding:14px 12px;color:var(--text-2);font-size:var(--fs-md)}
+.tghint{font-size:var(--fs-sm);color:var(--text-3);margin:var(--sp-3) 2px;line-height:1.6}
+.tghint .ic{vertical-align:-3px}
+@media (hover:none),(max-width:700px){.kbonly{display:none}}
+@media (max-width:700px){
+  .tghead{margin-top:var(--sp-1)}
+  .tgtools .btn.ghost{padding:0;width:40px;height:40px;--ic-size:20px}.tgtools .btn.ghost span{display:none}
+  .tgsearch .field{height:42px}
+  .tgtree{border-radius:var(--r-lg);padding:2px 2px 6px}
+  .trow.tg{min-height:46px;font-size:var(--fs-base)}
+  .trow .desc{display:none}
+  .trow .ind{width:16px}.trow .ind::before{left:8px}
+}
+/* Tag ⋯ menu */
+.menu .tmhead{display:flex;justify-content:space-between;gap:12px;text-transform:none;letter-spacing:0;font-size:var(--fs-sm);color:var(--text);font-weight:var(--fw-semibold);max-width:280px}
+.menu .tmhead span{color:var(--text-3);font-weight:var(--fw-regular);white-space:nowrap}
+.menu .mnote{display:flex;align-items:center;gap:10px;padding:6px 10px;font-size:var(--fs-sm);color:var(--text-3);--ic-size:15px}
+/* Tag note list header */
+.crumbs.tghdr{display:block;position:relative;margin:var(--sp-2) 0 var(--sp-4)}
+.tghdr .tgpath{display:flex;flex-wrap:wrap;align-items:center;gap:0 2px;font-size:var(--fs-sm);margin:0 0 2px -6px}
+.tghdr .tgpath .cr{color:var(--text-2);font-weight:var(--fw-medium);gap:5px}
+.tghdr .tgpath .cr:hover{color:var(--accent);background:var(--hover)}
+.tghdr .sep{display:inline-flex;color:var(--text-3);--ic-size:13px}
+.tghdr .tgtitle{display:flex;align-items:center;gap:10px;margin:2px 0 0;padding-right:300px}
+.tghdr .tgtitle .tgi{display:inline-flex;color:var(--accent);--ic-size:24px}
+.tghdr .tgtitle b{font-weight:inherit;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tghdr .tgsub{margin:2px 0 0}
+.tghdr .tgact{position:absolute;right:0;top:22px;display:flex;gap:6px;align-items:center}
+.tghdr .tgact .tshare{margin-left:0}
+.tghdr .tmore{order:9}
+.tghdr .subtags{margin:var(--sp-3) 0 0;display:flex;flex-wrap:wrap;gap:6px}
+.tghdr .subtags .chip{margin:0;height:28px;padding:0 10px;font-size:var(--fs-sm);gap:6px}
+.tghdr .subtags .chip.neutral{background:var(--surface);color:var(--text);box-shadow:inset 0 0 0 1px var(--border)}
+.tghdr .subtags .chip.neutral:hover{background:var(--accent-soft);box-shadow:inset 0 0 0 1px transparent;color:var(--accent-ink)}
+.tghdr .subtags .cn{color:var(--text-3);font-size:var(--fs-xs);font-variant-numeric:tabular-nums}
+.tghdr .subtags .chip.ghost{height:28px;padding:0 10px;font-size:var(--fs-sm)}
+.tghdr .subtags .tagbox input{height:28px}
+@media (max-width:700px){
+  .tghdr .tgtitle{padding-right:0;font-size:var(--fs-2xl)}
+  .crumbs.tghdr{display:flex;flex-direction:column;align-items:stretch}
+  .tghdr .tgpath,.tghdr .tgtitle,.tghdr .tgsub{order:1}.tghdr .subtags{order:3}
+  .tghdr .tgact{order:2;position:static;margin:12px 0 0;flex-wrap:nowrap}
+  .tghdr .tgact .btn{flex:1 1 auto}.tghdr .tgact .tmore{flex:none}
+  .tghdr .subtags{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:-16px;padding-right:16px}
+  .tghdr .subtags::-webkit-scrollbar{display:none}
+  .tghdr .subtags .chip{flex:none;height:32px}
+}
+/* Dialogs: labels, hints, preview */
+.modal .flabel{display:block;font-size:var(--fs-sm);font-weight:var(--fw-medium);color:var(--text);margin:0 0 6px}
+.modal .flabel .muted{font-weight:var(--fw-regular)}
+.modal .fhint{font-size:var(--fs-xs);color:var(--text-3);margin:6px 0 16px}
+.modal .tdprev{display:flex;align-items:center;gap:6px;min-width:0;color:var(--text-2);font-size:var(--fs-sm);--ic-size:14px}
+.modal .tdprev span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.modal .tdprev .bad{color:var(--danger);display:inline-flex;align-items:center;gap:6px}
+/* Parent picker */
+.pp .ppcur{display:flex;align-items:center;gap:6px;font-size:var(--fs-sm);color:var(--text-2);margin-bottom:8px;--ic-size:14px}
+.pp .tgsearch .field{height:34px}
+.pp .pptree{padding:4px;margin-top:8px;border-radius:var(--r-md);background:var(--surface)}
+.pp .trow{min-height:32px;padding:0 6px 0 2px;gap:4px;border-radius:var(--r-sm);cursor:pointer}
+.pp .trow .path{font-size:var(--fs-xs);color:var(--text-3)}
+.pp .trow.on{background:var(--accent);color:var(--on-accent)}
+.pp .trow.on .tgi,.pp .trow.on .tw,.pp .trow.on .path,.pp .trow.on .muted{color:var(--on-accent)}
+.pp .trow.pptop .tw{display:none}
+.pp .ppck{display:inline-flex;--ic-size:15px}
+/* Tag picker panel */
+.modal.tpanel{max-width:560px}
+.tpanel .mh .pwhy{display:inline-flex;align-items:center;gap:6px;color:var(--danger);--ic-size:14px}
+.tpanel .pqwrap .field{height:40px;font-size:var(--fs-base)}
+.tpanel .pon{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 2px;min-height:26px;align-items:center}
+.tpanel .pon .chip{margin:0;height:26px;padding:0 6px 0 10px;font-size:var(--fs-sm);background:var(--accent);color:var(--on-accent)}
+.tpanel .pon .chip:hover{background:var(--accent-hover)}
+.tpanel .pon .chip.mixed{background:var(--accent-soft);color:var(--accent-ink);box-shadow:inset 0 0 0 1px var(--accent);border:0}
+.tpanel .pnone{font-size:var(--fs-sm);color:var(--text-3)}
+.tpanel .pnomatch{padding:10px 8px}
+.tpanel .recent{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 4px}
+.tpanel .recent .chip{margin:0;height:28px;padding:0 10px 0 8px;font-size:var(--fs-sm)}
+.tpanel .recent .chip.neutral{background:var(--surface-2);color:var(--text)}
+.tpanel .recent .chip.neutral:hover{background:var(--accent-soft);color:var(--accent-ink)}
+.tpanel .recent .chip.on{background:var(--accent);color:var(--on-accent)}
+.tpanel .sect{margin:14px 0 4px;font-size:var(--fs-2xs);letter-spacing:.06em;color:var(--text-3)}
+.tpanel .pbody .trow{min-height:34px;padding:0 6px 0 2px;gap:6px;border-radius:var(--r-sm);cursor:pointer}
+.tpanel .pbody .trow .nm{display:flex;align-items:baseline;gap:8px}
+.tpanel .pbody .trow .path{margin:0;font-size:var(--fs-xs);color:var(--text-3)}
+.tpanel .pbody .trow .c{font-size:var(--fs-xs);color:var(--text-3);min-width:20px;text-align:right}
+.tpanel .pbody .trow.hi{background:var(--accent-soft)}
+.tpanel .pbody .trow.pcreate{color:var(--accent-ink)}
+.tpanel .pbody .trow.pcreate .tgi{color:var(--accent)}
+.tpanel .pbody .trow.newrow{background:var(--accent-soft);padding:4px 6px 4px 2px}
+.tpanel .pbody .trow input[type=checkbox]{margin:0 2px}
+.tpanel .pfoot{display:flex;flex-direction:column;gap:2px;font-size:var(--fs-sm)}
+.tpanel #pinfo.dirty{color:var(--accent-ink);font-weight:var(--fw-medium)}
+.tpanel .pkeys{font-size:var(--fs-2xs);color:var(--text-3)}
+.tpanel .pkeys kbd{margin:0 1px}
+@media (hover:none),(max-width:700px){.tpanel .pkeys{display:none}.tpanel .pbody .trow{min-height:44px}.tpanel .pbody .trow .tadd{opacity:.8}}
+/* Tag chips on a note */
+#tagbar.ntags{gap:6px;margin:6px 0 10px}
+.ntags .chip{margin:0}
+.ntags .ntag{height:26px;padding:0;gap:0;font-size:var(--fs-sm);overflow:hidden}
+.ntags .ntag button{border:0;background:none;color:inherit;font:inherit;cursor:pointer;height:100%;display:inline-flex;align-items:center}
+.ntags .ntag .ntn{padding:0 4px 0 10px}
+.ntags .ntag .ntn::before{content:"#";opacity:.45;margin-right:1px}
+.ntags .ntag .ntx{padding:0 7px 0 3px;opacity:.45;--ic-size:13px;border-radius:0 var(--r-full) var(--r-full) 0}
+.ntags .ntag:hover{background:var(--accent-soft-2)}
+.ntags .ntag .ntx:hover{opacity:1;background:color-mix(in srgb,var(--accent) 22%,transparent)}
+.ntags .tagadd{display:inline-flex;align-items:center;position:relative;--ic-size:14px}
+.ntags .tagadd>.ic{position:absolute;left:9px;color:var(--text-3);pointer-events:none}
+.ntags #tagIn{height:26px;border-radius:var(--r-full);padding:0 10px 0 27px;width:120px;font-size:var(--fs-sm);border-style:dashed;background:transparent;transition:width var(--dur) var(--ease)}
+.ntags #tagIn:focus{width:220px;border-style:solid;background:var(--surface)}
+.ntags .chip.ghost{height:26px;padding:0 10px;font-size:var(--fs-sm);color:var(--text-2);border-color:var(--border-strong)}
+.ntags .chip.ghost::before{content:"+";margin-right:2px;color:var(--text-3)}
+.ntags .chip.ghost:hover{color:var(--accent-ink)}
+.ntags #etags{height:26px;color:var(--text-2)}
+.tagsug{min-width:280px;padding:4px}
+.tagsug .sghd{font-size:var(--fs-2xs);color:var(--text-3);padding:6px 8px 4px}
+.tagsug .sgt .nm{display:flex;align-items:center;gap:7px;padding:6px 8px;font-size:var(--fs-md);--ic-size:14px}
+.tagsug .sgt .nm>.ic:first-child{color:var(--text-3)}
+.tagsug .sg{display:flex;align-items:center;gap:8px;padding:7px 10px;border-radius:var(--r-sm);font-size:var(--fs-md);--ic-size:14px}
+.tagsug .sg>.ic{color:var(--text-3);flex:none}
+.tagsug .sg .sgn{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tagsug .sg .sgp{font-size:var(--fs-xs);color:var(--text-3);white-space:nowrap}
+.tagsug .sg mark{background:none;color:var(--accent-ink);font-weight:var(--fw-semibold)}
+.tagsug .sg.sgnew{color:var(--accent-ink);border-top:1px solid var(--border);border-radius:0 0 var(--r-sm) var(--r-sm)}
+.tagsug .sg.sgnew:first-child{border-top:0}
+.tagsug .sg.sgnew>.ic{color:var(--accent)}
+@media (pointer:coarse){.ntags .ntag,.ntags #tagIn,.ntags .chip.ghost,.ntags #etags{height:32px}.ntags .ntag .ntx{padding:0 10px 0 4px}.ntags .ntag .ntx{opacity:.7}.tagsug .sg,.tagsug .sgt .nm{min-height:40px}}
+.tghead .grow{flex:1;min-width:0}
+.tgsearch .ic{--ic-size:16px}
+.trow .tgi .ic{--ic-size:16px}
+.pp .trow .tgi .ic,.tpanel .trow .tgi .ic{--ic-size:15px}
+/* ===== /P7 ===== */
 </style>
 </head>
 <body>
@@ -1556,17 +1721,23 @@ function syncNow(force){
 document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')syncNow(Date.now()-(S.lastSync||0)>5000)});
 window.addEventListener('focus',function(){syncNow(Date.now()-(S.lastSync||0)>5000)});
 setInterval(function(){syncNow(false)},60000);
+/* Top-level tags ArNotes pins in a fixed order: the Who/What/When/Where groups, then ArNotes' own tags. */
+var TAG_W4_=['Who','What','When','Where'], TAG_OWN_=['Receipt','Business Card','Document','Photos','ArNotes Friends','Expense Categories','Google Drive Accounts'];
+var TAG_SYS_=TAG_W4_.concat(TAG_OWN_);
+function isSysTag(t){return TAG_SYS_.indexOf(t)>=0&&!S.parent[t]}
 var SHIP_ORDER_={When:['Now','Next','Soon','Later','Someday','Waiting','Completed']};
 function setTags(tags){
   S.tags=tags; S.children={}; S.parent={};
   tags.forEach(function(t){if(S.parent.hasOwnProperty(t.name))return;S.parent[t.name]=t.parent;(S.children[t.parent]=S.children[t.parent]||[]).push(t.name)});
   var ord={}; tags.forEach(function(t){ord[t.name]=+t.order||0});
-  // Order: at the top level, tags kept at top (in their order) then A–Z. Under a parent, always A–Z, except the
-  // tags ArNotes ships in a fixed order (When: Now → Completed), which come first in that order.
+  // Order: at the top level Who/What/When/Where first (fixed), then ArNotes' own tags (fixed), then any tags you
+  // keep at top (in your order), then A–Z. Under a parent, always A–Z, except the tags ArNotes ships in a fixed
+  // order (When: Now → Completed), which come first in that order.
   var az=function(a,b){return a.localeCompare(b,undefined,{numeric:true,sensitivity:'base'})};
+  var rank=function(t){var i=TAG_SYS_.indexOf(t);return i>=0?i:ord[t]?100+ord[t]:1e9};
   Object.keys(S.children).forEach(function(k){var fixed=SHIP_ORDER_[k]||[];
     S.children[k].sort(function(a,b){
-      if(!k) return (ord[a]||1e9)-(ord[b]||1e9)||az(a,b);
+      if(!k) return rank(a)-rank(b)||az(a,b);
       var ia=fixed.indexOf(a),ib=fixed.indexOf(b); ia=ia<0?1e9:ia; ib=ib<0?1e9:ib;
       return ia-ib||az(a,b)})});
   S.tagOrd=ord;
@@ -1574,6 +1745,8 @@ function setTags(tags){
 function tagPath(t){var p=[],x=t,g=0;while(x&&g++<12){p.unshift(x);x=S.parent[x]}return p.join(' › ')}
 function descendants(t){var out=[t];(S.children[t]||[]).forEach(function(c){out=out.concat(descendants(c))});return out}
 function countMap(){var direct={};S.notes.forEach(function(n){n.tags.forEach(function(g){direct[g]=(direct[g]||0)+1})});return direct}
+/** Notes per tag, counting notes in its sub-tags too (each note once per tag): one pass instead of tagCount() per row. */
+function tagCountMap(){var m={};S.notes.forEach(function(n){var seen={};n.tags.forEach(function(g){var x=g,k=0;while(x&&k++<12&&!seen[x]){seen[x]=1;m[x]=(m[x]||0)+1;x=S.parent[x]}})});return m}
 function tagCount(t){var set={};descendants(t).forEach(function(x){set[x]=1});return S.notes.filter(function(n){return n.tags.some(function(g){return set[g]})}).length}
 function refreshInboxCount(){
   var cnt=function(sel,n){var e=$(sel);if(e){e.textContent=n?(n>999?'999+':n):'';e.classList.toggle('z',!n)}};
@@ -2320,6 +2493,7 @@ function viewList(o){ S.lastList=o;
     bindNewTag(function(){viewList(o)});
     $('#tShare').onclick=function(){shareDialog(o.tag)};
     $('#tFShare').onclick=function(){friendShare({tag:o.tag})};
+    if($('#tMore')) $('#tMore').onclick=function(e){e.stopPropagation();tagMenu(o.tag,this)};
   } else $('#main').innerHTML=section(esc(o.title),o.notes,o.empty);
   bindRows(); }
 function isSplit(){return window.innerWidth>=900}
@@ -2805,52 +2979,86 @@ function viewInbox(){
 }
 
 /* ---------- Tags page: collapsible tree with manage menu ---------- */
+var TAG_DESC_={Who:'people',What:'things & projects',When:'timing',Where:'places'};
+var TAG_IC_={Who:'user',What:'folder',When:'clock',Where:'location',Receipt:'receipt','Business Card':'card',Document:'file',Photos:'image','ArNotes Friends':'users','Expense Categories':'receipt','Google Drive Accounts':'cabinet'};
+/** Icon for a tag: ArNotes' own top-level tags have their own, everything else is a tag. */
+function tagIcon(t){return icon((!S.parent[t]&&TAG_IC_[t])||'tag','sm')}
+function hlMatch(txt,f){var i=f?txt.toLowerCase().indexOf(f):-1;return '<span class="tn">'+(i<0?esc(txt):esc(txt.slice(0,i))+'<mark>'+esc(txt.slice(i,i+f.length))+'</mark>'+esc(txt.slice(i+f.length)))+'</span>'}
 function viewTags(){
   var f=(S.tagFilter||'');
-  $('#main').innerHTML='<div class="lhead"><h2 class="page-title">Tags ('+S.tags.length+')</h2>'+
-    '<button class="btn small" id="tExp">Expand all</button><button class="btn small" id="tCol">Collapse all</button><button class="btn small primary" id="tNew" data-ic="plus">New tag</button></div>'+
-    '<input class="field" id="tf" placeholder="Filter tags…" value="'+esc(f)+'" style="margin-bottom:8px"><div class="tree" id="ttree"></div>'+
-    '<p class="muted" style="font-size:13px">Counts include sub-tags. Use the '+icon('more','sm')+' menu to rename, merge, move or delete a tag.</p>';
+  $('#main').innerHTML='<div class="tgpage"><div class="tghead"><div class="grow"><h2 class="page-title">Tags</h2><div class="tgsub">'+S.tags.length+' tags · counts include sub-tags</div></div>'+
+    '<button class="btn primary" id="tNew" data-ic="plus">New tag</button></div>'+
+    '<div class="tgtools"><label class="tgsearch">'+icon('search','sm')+'<input class="field" id="tf" type="search" placeholder="Filter tags" value="'+esc(f)+'" autocomplete="off" aria-label="Filter tags"></label>'+
+    '<button class="btn small ghost" id="tExp" title="Open every tag that has sub-tags" aria-label="Expand all" data-ic="chevron-down"><span>Expand all</span></button><button class="btn small ghost" id="tCol" title="Close every tag" aria-label="Collapse all" data-ic="chevron-up"><span>Collapse all</span></button></div>'+
+    '<div class="tree tgtree" id="ttree" role="tree" aria-label="Tags"></div>'+
+    '<p class="tghint">Click a tag to see its notes. Use '+icon('more','sm')+' to rename or merge, nest under another tag, share or delete.<span class="kbonly"> Keyboard: arrow keys move and open sub-tags, Enter shows notes.</span></p></div>';
   $('#tf').oninput=function(){S.tagFilter=this.value;drawTagTree()};
+  $('#tf').onkeydown=function(e){if(e.key==='ArrowDown'){e.preventDefault();var r=$('#ttree .trow[data-tag]');if(r)r.focus()}
+    else if(e.key==='Enter'){e.preventDefault();var r1=$('#ttree .trow[data-tag]');if(r1)showTag(r1.dataset.tag);else if($('#tfNew'))$('#tfNew').click()}
+    else if(e.key==='Escape'&&this.value){e.stopPropagation();this.value='';S.tagFilter='';drawTagTree()}};
   $('#tExp').onclick=function(){S.tags.forEach(function(t){S.open[t.name]=1});drawTagTree()};
   $('#tCol').onclick=function(){S.open={};drawTagTree()};
   $('#tNew').onclick=function(){tagDialog('new','')};
   drawTagTree();
 }
-function drawTagTree(){
-  var f=(S.tagFilter||'').trim().toLowerCase(), html='';
+function drawTagTree(focusTag){
+  var f=(S.tagFilter||'').trim().toLowerCase(), html='', tree=$('#ttree'); if(!tree) return; TCM_=tagCountMap();
   if(f){
-    S.tags.filter(function(t){return t.name.toLowerCase().indexOf(f)>=0}).sort(function(a,b){return a.name.localeCompare(b.name)}).forEach(function(t){
-      html+=tagRow(t.name,0,false,'<span class="path">'+esc(tagPath(t.parent))+'</span>')});
-    if(!html) html='<div class="trow muted">No tags match.</div>';
+    S.tags.filter(function(t){return t.name.toLowerCase().indexOf(f)>=0}).sort(function(a,b){
+      var ai=a.name.toLowerCase().indexOf(f),bi=b.name.toLowerCase().indexOf(f);return (ai?1:0)-(bi?1:0)||a.name.localeCompare(b.name)}).forEach(function(t){
+      html+=tagRow(t.name,0,false,'',f)});
+    if(!html) html='<div class="tgempty">No tag matches “'+esc(S.tagFilter.trim())+'”.<button class="btn small soft" id="tfNew" data-ic="plus">Create “'+esc(S.tagFilter.trim())+'”</button></div>';
   } else {
-    (function walk(p,d){(S.children[p]||[]).forEach(function(t){var kids=(S.children[t]||[]).length;html+=tagRow(t,d,kids?(S.open[t]?'open':'closed'):false,'');if(kids&&S.open[t])walk(t,d+1)})})('',0);
+    var top=S.children['']||[], groups=[['Main groups',top.filter(function(t){return TAG_W4_.indexOf(t)>=0})],['ArNotes tags',top.filter(function(t){return TAG_OWN_.indexOf(t)>=0})],['Your tags',top.filter(function(t){return TAG_SYS_.indexOf(t)<0})]];
+    groups.forEach(function(g){if(!g[1].length)return; html+='<div class="tgsec" role="presentation">'+g[0]+'</div>';
+      (function walk(list,d){list.forEach(function(t){var kids=(S.children[t]||[]).length;html+=tagRow(t,d,kids?(S.open[t]?'open':'closed'):false,'');if(kids&&S.open[t])walk(S.children[t],d+1)})})(g[1],0)});
   }
-  $('#ttree').innerHTML=html;
-  $$('#ttree .tw').forEach(function(b){b.onclick=function(){var t=b.closest('.trow').dataset.tag;if(S.open[t])delete S.open[t];else S.open[t]=1;drawTagTree()}});
-  $$('#ttree .nm').forEach(function(el){el.onclick=function(){showTag(el.closest('.trow').dataset.tag)}});
+  tree.innerHTML=html;
+  var rows=$$('#ttree .trow[data-tag]');
+  rows.forEach(function(r){var t=r.dataset.tag;
+    r.onclick=function(e){if(e.target.closest('.more,.tw'))return;showTag(t)};
+    r.onkeydown=function(e){var i=rows.indexOf(r),k=e.key;
+      if(k==='ArrowDown'||k==='ArrowUp'){e.preventDefault();var n=rows[i+(k==='ArrowDown'?1:-1)];if(n)n.focus();else if(k==='ArrowUp')$('#tf').focus()}
+      else if(k==='ArrowRight'){e.preventDefault();if((S.children[t]||[]).length&&!S.open[t]){S.open[t]=1;drawTagTree(t)}else if(rows[i+1])rows[i+1].focus()}
+      else if(k==='ArrowLeft'){e.preventDefault();if(S.open[t]&&!f){delete S.open[t];drawTagTree(t)}else if(S.parent[t]&&!f){var pr=tree.querySelector('.trow[data-tag="'+cssq(S.parent[t])+'"]');if(pr)pr.focus()}}
+      else if(k==='Enter'){e.preventDefault();showTag(t)}
+      else if(k==='ContextMenu'||(k==='F10'&&e.shiftKey)){e.preventDefault();tagMenu(t,r.querySelector('.more'))}};
+    r.oncontextmenu=function(e){e.preventDefault();tagMenu(t,r.querySelector('.more'))};
+  });
+  if(rows[0]) rows[0].tabIndex=0;
+  $$('#ttree .tw').forEach(function(b){b.onclick=function(e){e.stopPropagation();var t=b.closest('.trow').dataset.tag;if(S.open[t])delete S.open[t];else S.open[t]=1;drawTagTree(t)}});
   $$('#ttree .more').forEach(function(b){b.onclick=function(e){e.stopPropagation();tagMenu(b.closest('.trow').dataset.tag,b)}});
+  if($('#tfNew')) $('#tfNew').onclick=function(){tagDialog('new','',S.tagFilter.trim())};
+  if(focusTag){var fr=tree.querySelector('.trow[data-tag="'+cssq(focusTag)+'"]');if(fr){rows.forEach(function(r){r.tabIndex=-1});fr.tabIndex=0;fr.focus({preventScroll:true})}}
 }
-function tagRow(t,d,state,extra){
-  return '<div class="trow" data-tag="'+esc(t)+'" style="padding-left:'+(10+d*20)+'px">'+
-    '<button class="tw'+(state?'':' leaf')+'" aria-label="expand">'+icon(state==='open'?'chevron-down':'chevron-right','sm')+'</button>'+
-    '<span class="nm">'+(!S.parent[t]&&(S.tagOrd||{})[t]?'<span title="Kept at the top" style="margin-right:4px;color:var(--text-3)">'+icon('pin','sm')+'</span>':'')+esc(t)+extra+'</span><span class="c">'+tagCount(t)+'</span><button class="more" aria-label="tag actions" data-ic="more"></button></div>';
+function cssq(v){return String(v).replace(/["\\]/g,'\\$&')}
+var TCM_=null;
+function tagRow(t,d,state,extra,f){
+  var n=TCM_?(TCM_[t]||0):tagCount(t), par=f?S.parent[t]:'', mine=!S.parent[t]&&!isSysTag(t)&&(S.tagOrd||{})[t];
+  var ind=''; for(var i=0;i<d;i++) ind+='<i class="ind"></i>';
+  return '<div class="trow tg'+(d?'':' top')+'" role="treeitem" tabindex="-1" aria-level="'+(d+1)+'"'+(state?' aria-expanded="'+(state==='open')+'"':'')+' data-tag="'+esc(t)+'">'+ind+
+    '<button class="tw'+(state?'':' leaf')+'" tabindex="-1" aria-label="'+(state==='open'?'Close':'Open')+' '+esc(t)+'">'+icon(state==='open'?'chevron-down':'chevron-right','sm')+'</button>'+
+    '<span class="tgi">'+tagIcon(t)+'</span>'+
+    '<span class="nm">'+(par?'<span class="tpath">'+esc(tagPath(par))+' › </span>':'')+hlMatch(t,f||'')+(!d&&!f&&TAG_DESC_[t]?'<span class="desc">'+TAG_DESC_[t]+'</span>':'')+
+      (mine?'<span class="mypin" title="Kept at the top (⋯ → Unpin from top)">'+icon('pin','sm')+'</span>':'')+extra+'</span>'+
+    '<span class="c'+(n?'':' z')+'" title="'+n+' note'+(n===1?'':'s')+'">'+n+'</span><button class="more" tabindex="-1" aria-label="Actions for '+esc(t)+'" title="Rename, nest under, share, delete…" data-ic="more"></button></div>';
 }
 function tagNotes(t){var set={};descendants(t).forEach(function(x){set[x]=1});
   return byRecent(S.notes.filter(function(n){return n.tags.some(function(g){return set[g]})}))}
 function showTag(t){go('list',{tag:t,title:'#'+tagPath(t),notes:tagNotes(t)})}
-/** Clickable path for a tag list: Tags › Parent › Child, plus the sub-tags to drill into. */
+/** Header for a tag's note list: clickable path (Tags › Parent), the tag as the title with its count, and the sub-tags to drill into.
+ *  Callers may add buttons by replacing the first '</div>' (the actions slot is the first closing div). */
 function tagCrumbs(t){
-  var chain=[],x=t,g=0; while(x&&g++<12){chain.unshift(x);x=S.parent[x]}
-  var kids=(S.children[t]||[]);
-  return '<div class="crumbs"><button class="cr" data-crumb="">Tags</button>'+chain.map(function(c,i){
-      return '<span class="sep">›</span>'+(i<chain.length-1?'<button class="cr" data-crumb="'+esc(c)+'">'+esc(c)+'</button>':'<b>'+esc(c)+'</b>')}).join('')+
-    ' <span class="muted">('+tagNotes(t).length+')</span></div>'+
-    '<div class="subtags">'+kids.map(function(k){return '<button class="chip" data-crumb="'+esc(k)+'">'+esc(k)+' <span class="muted">'+tagCount(k)+'</span></button>'}).join('')+newTagChip(t)+'</div>';
+  var chain=[],x=S.parent[t],g=0; while(x&&g++<12){chain.unshift(x);x=S.parent[x]}
+  var kids=(S.children[t]||[]), n=tagNotes(t).length;
+  return '<div class="crumbs tghdr"><div class="tgact"><button class="btn small ghost icon tmore" id="tMore" aria-label="Tag actions" title="Rename, nest under, delete…" data-ic="more"></button></div>'+
+    '<div class="tgpath"><button class="cr" data-crumb="">'+icon('tag','sm')+'Tags</button>'+chain.map(function(c){return '<span class="sep">'+icon('chevron-right','sm')+'</span><button class="cr" data-crumb="'+esc(c)+'">'+esc(c)+'</button>'}).join('')+'</div>'+
+    '<h2 class="page-title tgtitle"><b>'+esc(t)+'</b></h2><div class="tgsub">'+n+' note'+(n===1?'':'s')+(kids.length?' · includes '+kids.length+' sub-tag'+(kids.length===1?'':'s'):'')+'</div>'+
+    '<div class="subtags">'+kids.map(function(k){var c=tagCount(k);return '<button class="chip neutral" data-crumb="'+esc(k)+'">'+esc(k)+'<span class="cn">'+c+'</span></button>'}).join('')+newTagChip(t)+'</div>';
 }
 /* "＋ New Tag": create a tag under the one you're looking at, right where you are. */
 S.newTags={};
-function newTagChip(parent){return '<button class="chip ghost" data-nt="'+esc(parent||'')+'" title="'+(parent?'New tag under '+esc(parent):'New top-level tag')+'" data-ic="plus">New Tag</button>'}
+function newTagChip(parent){return '<button class="chip ghost" data-nt="'+esc(parent||'')+'" title="'+(parent?'New tag nested under '+esc(parent):'New top-level tag')+'" data-ic="plus">'+(parent?'New sub-tag':'New tag')+'</button>'}
 function bindNewTag(after){
   $$('#main [data-nt]').forEach(function(b){b.onclick=function(){var par=b.dataset.nt;
     var w=document.createElement('span');w.className='tagbox';w.innerHTML='<input placeholder="'+(par?'New tag under '+esc(par):'New top-level tag')+'" autocomplete="off">';
@@ -2868,27 +3076,29 @@ function bindNewTag(after){
 function tagMenu(t,anchor){
   closeMenu();
   var m=document.createElement('div');m.className='menu';m.id='menu';
-  m.innerHTML='<button data-a="open" data-ic="note">Show notes</button><button data-a="fshare" data-ic="users">Share with friends…</button><button data-a="share" data-ic="link">Share a link…</button><hr><button data-a="sub" data-ic="plus">New sub-tag…</button><button data-a="rename" data-ic="edit">Rename / merge…</button><button data-a="move" data-ic="tag">Change parent tag…</button>'+tagOrderItems(t)+'<hr><button data-a="delete" data-ic="trash" style="color:var(--danger)">Delete tag…</button>';
+  m.innerHTML='<div class="mlabel tmhead">'+esc(tagPath(t))+'<span>'+tagCount(t)+' notes</span></div><button data-a="open" data-ic="note">Show notes</button><button data-a="fshare" data-ic="users">Share with friends…</button><button data-a="share" data-ic="link">Share a link…</button><hr><button data-a="sub" data-ic="plus">New tag nested under this…</button><button data-a="rename" data-ic="edit">Rename / merge…</button><button data-a="move" data-ic="tag">Nest under… (parent tag)</button>'+tagOrderItems(t)+'<hr><button data-a="delete" data-ic="trash" style="color:var(--danger)">Delete tag…</button>';
   document.body.appendChild(m);
   var r=anchor.getBoundingClientRect();m.style.top=Math.min(r.bottom+4,window.innerHeight-200)+'px';m.style.left=Math.max(8,Math.min(r.right-170,window.innerWidth-180))+'px';fitMenu(m);
-  m.onclick=function(e){var a=e.target.dataset.a;if(!a)return;closeMenu();
+  m.onclick=function(e){var bt=e.target.closest('button');var a=bt&&bt.dataset.a;if(!a)return;closeMenu();
     if(a==='pin'||a==='unpin'||a==='up'||a==='down'){tagOrderDo(t,a);return}
     if(a==='open')showTag(t); else if(a==='fshare')friendShare({tag:t}); else if(a==='share')shareDialog(t); else if(a==='sub')tagDialog('new',t); else tagDialog(a,t)};
   setTimeout(function(){document.addEventListener('click',closeMenu,{once:true})},0);
 }
 /* tag order: pinned top-level tags come first (in your order); under a parent, ↑ ↓ set the order */
 function tagOrderItems(t){var p=S.parent[t]||'', pinned=!!(S.tagOrd||{})[t];
+  if(isSysTag(t)) return '<div class="mnote">'+icon('pin','sm')+'Kept at the top by ArNotes</div>';
   if(!p) return (pinned?'<button data-a="up" data-ic="arrow-up">Move up</button><button data-a="down" data-ic="arrow-down">Move down</button><button data-a="unpin" data-ic="pin">Unpin from top</button>':'<button data-a="pin" data-ic="pin">Keep at top</button>');
   return ''}                                  // under a parent tags stay A–Z, so there's nothing to move
 function tagOrderDo(t,a){
   var p=S.parent[t]||'', sibs=(S.children[p]||[]).slice(), ord=S.tagOrd||{};
-  var list=p?sibs:sibs.filter(function(x){return ord[x]});                   // top level: only the pinned ones have an order
+  var list=p?sibs:sibs.filter(function(x){return ord[x]&&!isSysTag(x)});   // top level: only the tags you pinned have an order (ArNotes' own are fixed)
   var i=list.indexOf(t);
   if(a==='pin'&&i<0) list.push(t);
   else if(a==='unpin') list=list.filter(function(x){return x!==t});
   else if(a==='up'&&i>0){list.splice(i,1);list.splice(i-1,0,t)}
   else if(a==='down'&&i>=0&&i<list.length-1){list.splice(i,1);list.splice(i+1,0,t)}
   else return;
+  if(!p) list=sibs.filter(isSysTag).concat(list);                          // keep ArNotes' fixed ones first in the stored order too
   var pos={};list.forEach(function(x,k){pos[x]=k+1});
   S.tags.forEach(function(x){if((S.parent[x.name]||'')===p)x.order=pos[x.name]||0});
   setTags(S.tags); rerender();
@@ -2932,27 +3142,31 @@ function parentOptions(exclude,sel){
   return o;
 }
 /** Expandable, searchable tree for choosing a parent tag (replaces the long drop-down). Value goes in #dp. */
-function parentPicker(){return '<div class="pp"><input type="hidden" id="dp"><div class="ppcur">Selected: <b id="ppCur"></b></div>'+
-  '<input class="field" id="ppf" placeholder="Find a tag…" autocomplete="off"><div class="tree pptree" id="ppt"></div></div>'}
-function bindParentPicker(exclude,sel){
+function parentPicker(){return '<div class="pp"><input type="hidden" id="dp"><div class="ppcur">'+icon('check','sm')+'Selected: <b id="ppCur"></b></div>'+
+  '<label class="tgsearch"><span>'+icon('search','sm')+'</span><input class="field" id="ppf" placeholder="Find a parent tag…" autocomplete="off"></label><div class="tree pptree" id="ppt" role="tree"></div></div>'}
+/** Wire up a parentPicker(). onChange(value) after each pick. Returns {set(value)} to select a tag from code. */
+function bindParentPicker(exclude,sel,onChange){
   var bad={}; if(exclude) descendants(exclude).forEach(function(x){bad[x]=1});
   var open={}, x=S.parent[sel], g=0; while(x&&g++<12){open[x]=1;x=S.parent[x]} if(sel) open[sel]=1;
-  function setSel(v){sel=v;$('#dp').value=v;$('#ppCur').textContent=v?tagPath(v):'(top level, no parent)'}
-  function row(t,d,state,extra){return '<div class="trow'+(t===sel?' on':'')+'" data-tag="'+esc(t)+'" style="padding-left:'+(10+d*20)+'px">'+
-    '<button type="button" class="tw'+(state?'':' leaf')+'">'+icon(state==='open'?'chevron-down':'chevron-right','sm')+'</button><span class="nm">'+(t?esc(t):'<i>(top level, no parent)</i>')+extra+'</span></div>'}
+  function setSel(v){sel=v;$('#dp').value=v;$('#ppCur').textContent=v?tagPath(v):'nothing (top level)';if(onChange)onChange(v)}
+  function row(t,d,state,extra,f){var ind='';for(var i=0;i<d;i++)ind+='<i class="ind"></i>';
+    return '<div class="trow'+(t===sel?' on':'')+(t?'':' pptop')+'" data-tag="'+esc(t)+'" role="treeitem" aria-selected="'+(t===sel)+'">'+ind+
+    '<button type="button" class="tw'+(state?'':' leaf')+'" tabindex="-1">'+icon(state==='open'?'chevron-down':'chevron-right','sm')+'</button><span class="tgi">'+(t?tagIcon(t):icon('arrow-up','sm'))+'</span><span class="nm">'+(t?hlMatch(t,f||''):'Top level <span class="muted">(no parent tag)</span>')+extra+'</span>'+(t===sel?'<span class="ppck">'+icon('check','sm')+'</span>':'')+'</div>'}
   function draw(){
     var f=$('#ppf').value.trim().toLowerCase(), h=row('',0,false,'');
     if(f) S.tags.filter(function(t){return !bad[t.name]&&t.name.toLowerCase().indexOf(f)>=0}).sort(function(a,b){return a.name.localeCompare(b.name)})
-      .forEach(function(t){h+=row(t.name,0,false,t.parent?'<span class="path">'+esc(tagPath(t.parent))+'</span>':'')});
+      .forEach(function(t){h+=row(t.name,0,false,t.parent?'<span class="path">'+esc(tagPath(t.parent))+'</span>':'',f)});
     else (function walk(p,d){(S.children[p]||[]).forEach(function(t){if(bad[t])return;var kids=(S.children[t]||[]).filter(function(k){return !bad[k]}).length;
       h+=row(t,d,kids?(open[t]?'open':'closed'):false,'');if(kids&&open[t])walk(t,d+1)})})('',0);
     $('#ppt').innerHTML=h;
-    $$('#ppt .tw').forEach(function(b){b.onclick=function(){var t=b.closest('.trow').dataset.tag;if(open[t])delete open[t];else open[t]=1;draw()}});
+    $$('#ppt .tw').forEach(function(b){b.onclick=function(e){e.stopPropagation();var t=b.closest('.trow').dataset.tag;if(open[t])delete open[t];else open[t]=1;draw()}});
     $$('#ppt .nm').forEach(function(el){el.onclick=function(){setSel(el.closest('.trow').dataset.tag);draw()}});
+    $$('#ppt .trow').forEach(function(r){r.onclick=function(e){if(e.target.closest('.tw,.nm'))return;setSel(r.dataset.tag);draw()}});
     var on=$('#ppt .trow.on'); if(on&&!f) on.scrollIntoView({block:'nearest'});
   }
   $('#ppf').oninput=draw; $('#ppf').onkeydown=function(e){if(e.key==='Enter'){e.preventDefault();var r=$$('#ppt .trow')[1];if(r){setSel(r.dataset.tag);$('#ppf').value='';open[S.parent[r.dataset.tag]]=1;draw()}}};
   setSel(sel||''); draw();
+  return {set:function(v){var y=S.parent[v],k=0;while(y&&k++<12){open[y]=1;y=S.parent[y]}if(!bad[v]){setSel(v);draw()}}};
 }
 function modal(title,sub,body,foot){
   closeModal();
@@ -2966,38 +3180,63 @@ function modal(title,sub,body,foot){
 function closeModal(){var s=$('#shade');if(s)s.remove()}
 document.addEventListener('keydown',function(e){if(e.key==='Escape'){closeMenu();closeModal()}});
 
-function tagDialog(kind,t){
-  var cnt=t?tagCount(t):0, body='', foot='<button class="btn" id="dc">Cancel</button>';
+function tagDialog(kind,t,name){
+  var cnt=t?tagCount(t):0, body='', foot='<span class="grow tdprev" id="dprev"></span><button class="btn" id="dc">Cancel</button>', pk=null;
   if(kind==='new'){
-    body='<label class="muted" style="font-size:13px">Name</label><input class="field" id="dn" autocomplete="off"><br><br><label class="muted" style="font-size:13px">Nest under</label>'+parentPicker();
-    foot+='<button class="btn primary" id="dok">Create</button>';
+    body='<label class="flabel" for="dn">Name</label><input class="field" id="dn" autocomplete="off" placeholder="e.g. Brewery" value="'+esc(name||'')+'">'+
+      '<div class="fhint" id="dnh">Tip: type <b>Parent/Child</b> (like <i>Jobs/Brewery</i>) to nest it in one go.</div>'+
+      '<label class="flabel">Nest under <span class="muted">(parent tag)</span></label>'+parentPicker();
+    foot+='<button class="btn primary" id="dok">Create tag</button>';
     modal('New tag','',body,foot);
   } else if(kind==='rename'){
-    body='<input class="field" id="dn" value="'+esc(t)+'" autocomplete="off"><p class="muted" style="font-size:13px">Typing the name of an existing tag merges “'+esc(t)+'” into it ('+cnt+' notes).</p>';
+    body='<label class="flabel" for="dn">Name</label><input class="field" id="dn" value="'+esc(t)+'" autocomplete="off"><div class="fhint" id="dnh">Typing the name of another tag merges “'+esc(t)+'” into it ('+cnt+' note'+(cnt===1?'':'s')+').</div>';
     foot+='<button class="btn primary" id="dok">Save</button>';
     modal('Rename tag',esc(tagPath(t)),body,foot);
   } else if(kind==='move'){
     body=parentPicker();
-    foot+='<button class="btn primary" id="dok">Move</button>';
-    modal('Move “'+esc(t)+'”','Parent tag (nest under)',body,foot);
+    foot+='<button class="btn primary" id="dok">Nest here</button>';
+    modal('Nest “'+esc(t)+'” under…','Pick its parent tag. Its sub-tags and notes come along.',body,foot);
   } else if(kind==='delete'){
-    body='<p>Remove “'+esc(t)+'” from '+cnt+' note'+(cnt===1?'':'s')+'? The notes themselves stay. Any sub-tags move up one level.</p>';
-    foot+='<button class="btn primary" id="dok" style="background:var(--danger);border-color:var(--danger)">Delete tag</button>';
+    body='<p style="margin:0">Remove “'+esc(t)+'” from '+cnt+' note'+(cnt===1?'':'s')+'? The notes themselves stay. Any sub-tags move up one level.</p>';
+    foot+='<button class="btn danger" id="dok" data-ic="trash">Delete tag</button>';
     modal('Delete tag',esc(tagPath(t)),body,foot);
   }
   $('#dc').onclick=closeModal;
-  if($('#ppt')) bindParentPicker(kind==='move'?t:'',kind==='move'?(S.parent[t]||''):(t||''));
-  var dn=$('#dn'); if(dn){dn.focus();dn.select();dn.onkeydown=function(e){if(e.key==='Enter')$('#dok').click()}}
-  $('#dok').onclick=function(){
+  if($('#ppt')) pk=bindParentPicker(kind==='move'?t:'',kind==='move'?(S.parent[t]||''):(t||''),kind==='new'?prev:null);
+  var dn=$('#dn'), ok=$('#dok');
+  function exists(nm){nm=nm.toLowerCase();return S.tags.filter(function(x){return x.name.toLowerCase()===nm})[0]}
+  /* live check + preview: where the tag will go, or that it already exists / will merge */
+  function prev(){var pv=$('#dprev'); if(!pv||!dn) return;
+    var raw=dn.value.trim(), sp=kind==='new'?tagSplitPath(raw):null, nm=sp?sp.name:raw, ex=nm&&exists(nm), h=$('#dnh');
+    if(kind==='new'){
+      if(sp&&pk&&$('#dp').value!==sp.parent) pk.set(sp.parent);
+      var par=$('#dp').value;
+      pv.innerHTML=!nm?'':ex?'<span class="bad">'+icon('warning','sm')+'“'+esc(ex.name)+'” already exists'+(ex.parent?' under '+esc(tagPath(ex.parent)):'')+'</span>':
+        icon('tag','sm')+'<span>'+(par?esc(tagPath(par))+' › ':'')+'<b>'+esc(nm)+'</b></span>';
+      ok.disabled=!nm||!!ex;
+    } else if(kind==='rename'){
+      var merge=ex&&ex.name!==t;
+      pv.innerHTML=merge?icon('merge','sm')+'<span>Merges into <b>'+esc(tagPath(ex.name))+'</b></span>':'';
+      ok.textContent=merge?'Merge':'Save'; ok.disabled=!raw;
+    }
+  }
+  if(dn){dn.focus();if(kind==='rename')dn.select();else{var L=dn.value.length;dn.setSelectionRange(L,L)}
+    dn.oninput=prev; dn.onkeydown=function(e){if(e.key==='Enter'){e.preventDefault();if(!ok.disabled)ok.click()}}}
+  if(kind==='move'&&$('#ppf')) setTimeout(function(){$('#ppf').focus()},30);
+  prev();
+  ok.onclick=function(){
     var b=this;b.disabled=true;
-    var p;
-    if(kind==='new'){var nm=$('#dn').value.trim();if(!nm){b.disabled=false;return}p=call('api_createTag',nm,$('#dp').value)}
+    var p, after=null;
+    if(kind==='new'){var raw=$('#dn').value.trim(),sp=tagSplitPath(raw),nm=sp?sp.name:raw,par=sp?sp.parent:$('#dp').value;if(!nm||exists(nm)){b.disabled=false;return}
+      p=call('api_createTag',nm,par);var x0=par;while(x0){S.open[x0]=1;x0=S.parent[x0]}after=function(){toast('Created “'+nm+'”'+(par?' under '+par:''));if(S.view==='tags')drawTagTree(nm)}}
     else if(kind==='rename'){var nn=$('#dn').value.trim();if(!nn||nn===t){closeModal();return}
       S.notes.forEach(function(n){var i=n.tags.indexOf(t);if(i>=0){n.tags.splice(i,1);if(n.tags.indexOf(nn)<0)n.tags.splice(i,0,nn)}});
-      if(S.open[t])S.open[nn]=1; p=call('api_renameTag',t,nn)}
+      if(S.open[t])S.open[nn]=1; p=call('api_renameTag',t,nn); after=function(){if(S.view==='list'&&S.lastList&&S.lastList.tag===t)showTag(nn)}}
     else if(kind==='move'){p=call('api_moveTag',t,$('#dp').value);var np=$('#dp').value;var x=np;while(x){S.open[x]=1;x=S.parent[x]}}
-    else if(kind==='delete'){S.notes.forEach(function(n){n.tags=n.tags.filter(function(g){return g!==t})});p=call('api_deleteTag',t)}
-    p.then(function(){return call('api_bootstrap')}).then(function(bt){setTags(bt.tags);closeModal();toast('Tags updated');if(S.view==='tags')drawTagTree()}).catch(function(){b.disabled=false});
+    else if(kind==='delete'){S.notes.forEach(function(n){n.tags=n.tags.filter(function(g){return g!==t})});p=call('api_deleteTag',t);after=function(){if(S.view==='list'&&S.lastList&&S.lastList.tag===t)go('tags')}}
+    p.then(function(){return call('api_bootstrap')}).then(function(bt){setTags(bt.tags);closeModal();
+      if(after)after(); if(kind!=='new')toast('Tags updated');
+      if(S.view==='tags'&&kind!=='new')drawTagTree(); else if(S.view==='list'&&S.lastList&&S.lastList.tag&&S.parent.hasOwnProperty(S.lastList.tag)&&kind!=='rename')viewList(S.lastList)}).catch(function(){b.disabled=false});
   };
 }
 
@@ -3010,38 +3249,51 @@ function openTagPanel(ids,onDone,why,prefill,ext){
   Object.keys(have).forEach(function(t){orig[t]=state[t]=have[t]===N?1:0.5});
   var po={}; Object.keys(have).forEach(function(t){var x=S.parent[t];while(x){po[x]=1;x=S.parent[x]}});
   var title=N===1?'Tags':'Tags for '+N+' '+noun, sub=N===1?esc(src[ids[0]].title):'Click a tag to add it to all; click again to remove it from all.';
-  if(why) sub='<b style="color:var(--danger)">'+esc(why)+'</b><br>'+sub;
-  modal(title,sub,
-    '<input class="field" id="pq" placeholder="Search or create a tag…" autocomplete="off" style="margin-bottom:6px"><div id="pbody"></div>',
-    '<span class="grow" id="pinfo"></span><button class="btn" id="pc">Cancel</button><button class="btn primary" id="pa">Apply</button>');
-  var q=$('#pq'); if(prefill) q.value=prefill; setTimeout(function(){q.focus()},30);
-  function cb(t){var s=state[t]||0;return '<input type="checkbox" data-t="'+esc(t)+'"'+(s===1?' checked':'')+'>'}
+  if(why) sub='<b class="pwhy">'+icon('warning','sm')+esc(why)+'</b><br>'+sub;
+  var sh=modal(title,sub,
+    '<label class="tgsearch pqwrap">'+icon('search','sm')+'<input class="field" id="pq" placeholder="Search or create a tag…" autocomplete="off" role="combobox" aria-controls="pbody"></label><div id="pon" class="pon"></div><div id="pbody" class="pbody"></div>',
+    '<span class="grow pfoot"><span id="pinfo"></span><span class="pkeys"><kbd>↑</kbd><kbd>↓</kbd> pick · <kbd>Enter</kbd> tick · <kbd>'+(/Mac|iP/.test(navigator.platform)?'⌘':'Ctrl')+'</kbd><kbd>Enter</kbd> apply</span></span><button class="btn" id="pc">Cancel</button><button class="btn primary" id="pa">Apply</button>');
+  sh.querySelector('.modal').classList.add('tpanel');
+  var q=$('#pq'), hi=0; if(prefill) q.value=prefill; setTimeout(function(){q.focus()},30);
+  var cnt=tagCountMap();
+  function cb(t){var s=state[t]||0;return '<input type="checkbox" tabindex="-1" data-t="'+esc(t)+'"'+(s===1?' checked':'')+' aria-label="'+esc(t)+'">'}
+  function cn(t){var c=cnt[t]||0;return c?'<span class="c">'+c+'</span>':''}
+  /* tags on the note(s) now, as removable chips above the list */
+  function drawOn(){
+    var on=Object.keys(state).filter(function(t){return state[t]}).sort(function(a,b){return a.localeCompare(b)});
+    $('#pon').innerHTML=on.length?on.map(function(t){return '<button class="chip'+(state[t]===0.5?' mixed':'')+'" data-on="'+esc(t)+'" title="'+esc(tagPath(t))+(state[t]===0.5?' — on some of these':'')+' — click to remove">'+esc(t)+icon('x','sm')+'</button>'}).join(''):
+      '<span class="pnone">'+(N===1?'No tags on this note yet':'None of the tags are on all of them')+'</span>';
+    $$('#pon [data-on]').forEach(function(b){b.onclick=function(){state[b.dataset.on]=0;draw()}});
+  }
   function draw(){
     var f=q.value.trim().toLowerCase(), html='';
+    drawOn();
     if(f){
       var hits=S.tags.filter(function(t){return t.name.toLowerCase().indexOf(f)>=0}).sort(function(a,b){
-        var ai=a.name.toLowerCase().indexOf(f),bi=b.name.toLowerCase().indexOf(f);return ai-bi||a.name.localeCompare(b.name)}).slice(0,60);
-      hits.forEach(function(t){html+='<div class="trow" data-tag="'+esc(t.name)+'">'+cb(t.name)+'<span class="nm">'+esc(t.name)+'<span class="path">'+esc(tagPath(t.parent))+'</span></span></div>'});
-      var exact=S.tags.some(function(t){return t.name.toLowerCase()===f});
-      if(!exact) html+='<div class="trow"><span class="nm" style="cursor:default">+ New tag “'+esc(q.value.trim())+'”</span><button class="btn small primary" id="pnew">Create… choose where</button></div>';
+        var ai=a.name.toLowerCase().indexOf(f),bi=b.name.toLowerCase().indexOf(f);return (ai?1:0)-(bi?1:0)||ai-bi||a.name.localeCompare(b.name)}).slice(0,60);
+      var raw=q.value.trim(), sp=tagSplitPath(raw), exact=S.tags.some(function(t){return t.name.toLowerCase()===(sp?sp.name.toLowerCase():f)});
+      var mk=!exact?'<div class="trow pcreate" data-new="1"><span class="tgi">'+icon('plus','sm')+'</span><span class="nm">'+(sp?'Create <b>“'+esc(sp.name)+'”</b> nested under '+esc(tagPath(sp.parent)):'Create tag <b>“'+esc(raw)+'”</b>')+'</span><button class="btn small primary" id="pnew" tabindex="-1">'+(sp?'Create':'Choose parent tag…')+'</button></div>':'';
+      if(!hits.length) html+=mk+(sp?'':'<div class="pnone pnomatch">No tag matches “'+esc(raw)+'”. Tip: type <b>Parent/Child</b> to nest it right away.</div>');
+      hits.forEach(function(t){html+='<div class="trow" data-tag="'+esc(t.name)+'">'+cb(t.name)+'<span class="nm">'+hlMatch(t.name,f)+(t.parent?'<span class="path">'+esc(tagPath(t.parent))+'</span>':'')+'</span>'+cn(t.name)+'</div>'});
+      if(hits.length) html+=mk;
     } else {
-      var rec=(store('recentTags')||[]).filter(function(t){return S.parent[t]!==undefined});
-      if(rec.length) html+='<div class="sect">Recent</div><div class="recent">'+rec.map(function(t){return '<button class="chip" data-rt="'+esc(t)+'"'+(state[t]===1?' style="background:var(--accent);color:var(--on-accent)"':'')+'>'+esc(t)+'</button>'}).join('')+'</div>';
-      var on=Object.keys(state).filter(function(t){return state[t]}).sort();
-      if(on.length) html+='<div class="sect">On '+(N===1?'this note':'these notes')+'</div>'+on.map(function(t){return '<div class="trow" data-tag="'+esc(t)+'">'+cb(t)+'<span class="nm">'+esc(t)+'<span class="path">'+esc(tagPath(S.parent[t]))+(state[t]===0.5?' · on some':'')+'</span></span></div>'}).join('');
+      var rec=(store('recentTags')||[]).filter(function(t){return S.parent[t]!==undefined}), lbl='Recent';
+      if(!rec.length){lbl='Most used';var dc=countMap();rec=Object.keys(dc).filter(function(t){return S.parent.hasOwnProperty(t)&&!(S.children[t]||[]).length}).sort(function(a,b){return dc[b]-dc[a]||a.localeCompare(b)}).slice(0,8)}
+      if(rec.length) html+='<div class="sect">'+lbl+'</div><div class="recent">'+rec.map(function(t){var o=state[t]===1;return '<button class="chip'+(o?' on':' neutral')+'" data-rt="'+esc(t)+'" title="'+esc(tagPath(t))+'">'+(o?icon('check','sm'):icon('plus','sm'))+esc(t)+'</button>'}).join('')+'</div>';
       html+='<div class="sect">All tags</div>';
-      (function walk(p,d){(S.children[p]||[]).forEach(function(t){var kids=(S.children[t]||[]).length,open=po[t]||S.popen&&S.popen[t];
-        html+='<div class="trow" data-tag="'+esc(t)+'" style="padding-left:'+(4+d*20)+'px"><button class="tw'+(kids?'':' leaf')+'">'+icon(open?'chevron-down':'chevron-right','sm')+'</button>'+cb(t)+'<span class="nm">'+esc(t)+'</span><button class="tadd" title="New tag under '+esc(t)+'" data-ic="plus"></button></div>';
+      (function walk(p,d){(S.children[p]||[]).forEach(function(t){var kids=(S.children[t]||[]).length,open=po[t]||S.popen&&S.popen[t],ind='';for(var i=0;i<d;i++)ind+='<i class="ind"></i>';
+        html+='<div class="trow" data-tag="'+esc(t)+'">'+ind+'<button class="tw'+(kids?'':' leaf')+'" tabindex="-1">'+icon(open?'chevron-down':'chevron-right','sm')+'</button>'+cb(t)+'<span class="nm">'+esc(t)+'</span>'+cn(t)+'<button class="tadd" tabindex="-1" title="New tag nested under '+esc(t)+'" aria-label="New tag nested under '+esc(t)+'" data-ic="plus"></button></div>';
         if(addUnder===t) html+=newRow(t,d+1);
         if(kids&&open)walk(t,d+1)})})('',0);
       html+=addUnder===''?newRow('',0):'<button class="ptop" id="ptop" data-ic="plus">New top-level tag</button>';
     }
     $('#pbody').innerHTML=html;
     $$('#pbody input[type=checkbox]').forEach(function(c){var t=c.dataset.t;c.indeterminate=state[t]===0.5;c.onclick=function(e){e.stopPropagation();toggle(t)}});
-    $$('#pbody .trow .nm').forEach(function(n){var r=n.closest('.trow');if(r.dataset.tag)n.onclick=function(){toggle(r.dataset.tag)}});
-    $$('#pbody .tw').forEach(function(b){b.onclick=function(){var t=b.closest('.trow').dataset.tag;S.popen=S.popen||{};if(po[t]||S.popen[t]){delete po[t];delete S.popen[t]}else S.popen[t]=1;draw()}});
+    $$('#pbody .trow[data-tag]').forEach(function(r){r.onclick=function(e){if(e.target.closest('.tw,.tadd,input'))return;toggle(r.dataset.tag)}});
+    $$('#pbody .tw').forEach(function(b){b.onclick=function(e){e.stopPropagation();var t=b.closest('.trow').dataset.tag;S.popen=S.popen||{};if(po[t]||S.popen[t]){delete po[t];delete S.popen[t]}else S.popen[t]=1;draw()}});
     $$('#pbody [data-rt]').forEach(function(b){b.onclick=function(){toggle(b.dataset.rt)}});
-    if($('#pnew')) $('#pnew').onclick=createNew;
+    if($('#pnew')) $('#pnew').onclick=function(e){e.stopPropagation();createNew()};
+    if($('#pbody .pcreate')) $('#pbody .pcreate').onclick=createNew;
     $$('#pbody .tadd').forEach(function(b){b.onclick=function(e){e.stopPropagation();var t=b.closest('.trow').dataset.tag;addUnder=t;po[t]=1;draw()}});
     if($('#ptop')) $('#ptop').onclick=function(){addUnder='';draw()};
     var nu=$('#pnu');
@@ -3049,9 +3301,13 @@ function openTagPanel(ids,onDone,why,prefill,ext){
       nu.onkeydown=function(e){e.stopPropagation();if(e.key==='Enter'){e.preventDefault();createUnder(nu.value,addUnder)}else if(e.key==='Escape'){e.preventDefault();addUnder=null;draw()}};
       $('#pnuOk').onclick=function(){createUnder(nu.value,addUnder)};
       $('#pnuX').onclick=function(){addUnder=null;draw()}; }
-    info();
+    paintHi(); info();
   }
-  function newRow(par,d){return '<div class="trow newrow" style="padding-left:'+(4+d*20+28)+'px"><input class="field" id="pnu" placeholder="'+(par?'New tag under '+esc(par):'New top-level tag')+'" autocomplete="off">'+
+  /* keyboard highlight over the rows you can pick (search results + "Create") */
+  function pickRows(){return q.value.trim()?$$('#pbody .trow[data-tag],#pbody .trow[data-new]'):[]}
+  function paintHi(){var rs=pickRows(); if(hi>=rs.length) hi=Math.max(0,rs.length-1);
+    rs.forEach(function(r,i){r.classList.toggle('hi',i===hi)}); if(rs[hi]) rs[hi].scrollIntoView({block:'nearest'})}
+  function newRow(par,d){var ind='';for(var i=0;i<d;i++)ind+='<i class="ind"></i>';return '<div class="trow newrow">'+ind+'<span class="tgi">'+icon('tag','sm')+'</span><input class="field" id="pnu" placeholder="'+(par?'New tag nested under '+esc(par):'New top-level tag')+'" autocomplete="off">'+
       '<button class="btn small primary" id="pnuOk">Add</button><button class="btn small" id="pnuX" aria-label="Cancel" data-ic="x"></button></div>'}
   function createUnder(name,par){name=String(name||'').trim();if(!name)return;
     var ex=S.tags.filter(function(t){return t.name.toLowerCase()===name.toLowerCase()})[0];
@@ -3066,8 +3322,8 @@ function openTagPanel(ids,onDone,why,prefill,ext){
   function createNew(){var name=q.value.trim();if(!name)return;
     var sp=tagSplitPath(name);if(sp){q.value='';createUnder(sp.name,sp.parent);return}
     cm=true;
-    $('#pbody').innerHTML='<div class="sect">New tag “<span id="cmName">'+esc(name)+'</span>” — put it under:</div>'+parentPicker()+
-      '<div class="bar" style="margin-top:8px"><button class="btn" id="cmBack">Back</button><span class="grow"></span><button class="btn primary" id="cmGo">Create here</button></div>';
+    $('#pbody').innerHTML='<div class="sect">Where should “<span id="cmName">'+esc(name)+'</span>” go?</div>'+parentPicker()+
+      '<div class="bar" style="margin-top:8px"><button class="btn" id="cmBack" data-ic="chevron-left">Back</button><span class="grow"></span><button class="btn primary" id="cmGo">Create and tick</button></div>';
     bindParentPicker(null,'');
     $('#cmBack').onclick=function(){cm=false;draw()};
     $('#cmGo').onclick=cmCreate;
@@ -3077,12 +3333,18 @@ function openTagPanel(ids,onDone,why,prefill,ext){
     if(ex){cm=false;state[ex.name]=1;var y=ex.parent;while(y){po[y]=1;y=S.parent[y]}q.value='';draw();toast('“'+ex.name+'” already exists'+(ex.parent?' under '+ex.parent:'')+' — ticked it');return}
     var b=$('#cmGo');b.disabled=true;b.textContent='Creating…';
     call('api_createTag',name,par).then(function(){S.tags.push({name:name,parent:par});setTags(S.tags);state[name]=1;cm=false;q.value='';var x=par;while(x){po[x]=1;x=S.parent[x]}draw();
-      toast('Created “'+name+'”'+(par?' under '+par:' at the top level')+' and ticked it — press Apply')}).catch(function(e){b.disabled=false;b.textContent='Create here';toast(e.message)})}
+      toast('Created “'+name+'”'+(par?' under '+par:' at the top level')+' and ticked it — press Apply')}).catch(function(e){b.disabled=false;b.textContent='Create and tick';toast(e.message)})}
   function diff(){var add=[],rem=[];Object.keys(state).forEach(function(t){var s=state[t],o=orig[t]||0;if(s===o)return;if(s===1)add.push(t);else if(s===0)rem.push(t)});return{add:add,rem:rem}}
-  function info(){var d=diff();$('#pinfo').textContent=(d.add.length?'+'+d.add.length+' ':'')+(d.rem.length?'−'+d.rem.length:'')||'No changes';$('#pa').disabled=!d.add.length&&!d.rem.length}
-  q.oninput=function(){if(cm){var c=$('#cmName');if(c)c.textContent=q.value.trim();return}draw()};
+  function info(){var d=diff(),w=[];if(d.add.length)w.push(d.add.length+' to add');if(d.rem.length)w.push(d.rem.length+' to remove');
+    $('#pinfo').textContent=w.join(' · ')||'No changes';$('#pinfo').classList.toggle('dirty',!!w.length);$('#pa').disabled=!d.add.length&&!d.rem.length}
+  q.oninput=function(){if(cm){var c=$('#cmName');if(c)c.textContent=q.value.trim();return}hi=0;draw()};
   q.onkeydown=function(e){if(cm){if(e.key==='Enter'){e.preventDefault();cmCreate()}return}
-    if(e.key==='Enter'){e.preventDefault();var first=$('#pbody .trow[data-tag]');if(first&&q.value.trim()){toggle(first.dataset.tag);q.select()}else if($('#pnew'))createNew();else $('#pa').click()}};
+    if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();if(!$('#pa').disabled)$('#pa').click();return}
+    var rs=pickRows();
+    if(e.key==='ArrowDown'||e.key==='ArrowUp'){if(!rs.length)return;e.preventDefault();hi=(hi+(e.key==='ArrowDown'?1:-1)+rs.length)%rs.length;paintHi();return}
+    if(e.key==='Backspace'&&!q.value){var on=Object.keys(state).filter(function(t){return state[t]===1&&orig[t]!==1});if(on.length){e.preventDefault();state[on[on.length-1]]=0;draw()}return}
+    if(e.key==='Enter'){e.preventDefault();var r=rs[hi];
+      if(r&&r.dataset.tag){toggle(r.dataset.tag);q.select()}else if(r&&r.dataset.new)createNew();else if(!q.value.trim()&&!$('#pa').disabled)$('#pa').click()}};
   $('#pc').onclick=closeModal;
   $('#pa').onclick=function(){var d=diff();closeModal();rememberTags(d.add);
     if(ext){ext.apply(d);return}
@@ -3571,11 +3833,14 @@ function addText(id,after){
 function renderTags(n){
   var bar=$('#tagbar'); if(!bar) return;
   var recent=(store('recentTags')||[]).filter(function(t){return n.tags.indexOf(t)<0&&S.parent.hasOwnProperty(t)}).slice(0,4);
-  bar.innerHTML=n.tags.map(function(t,i){return '<button class="chip" title="'+esc(tagPath(t))+' — click to remove" data-i="'+i+'">'+esc(t)+icon('x','sm')+'</button>'}).join('')+
-    '<span class="tagadd"><input id="tagIn" placeholder="Add tag…" autocomplete="off"><div id="tagSug" class="tagsug"></div></span>'+
-    recent.map(function(t){return '<button class="chip ghost" data-r="'+esc(t)+'" title="'+esc(tagPath(t))+'">'+icon('plus','sm')+esc(t)+'</button>'}).join('')+
-    '<button class="btn small" id="etags">Browse…</button>';
-  bar.querySelectorAll('.chip[data-i]').forEach(function(c){c.onclick=function(){var t=n.tags[+c.dataset.i];batch({removeTags:[t]},'Removed “'+t+'”',[n.id]);renderTags(n)}});
+  bar.classList.add('ntags');
+  bar.innerHTML=n.tags.map(function(t,i){return '<span class="chip ntag" data-i="'+i+'"><button class="ntn" title="'+esc(tagPath(t))+' — show notes with this tag">'+esc(t)+'</button><button class="ntx" title="Remove “'+esc(t)+'” from this note" aria-label="Remove '+esc(t)+'">'+icon('x','sm')+'</button></span>'}).join('')+
+    '<span class="tagadd">'+icon('plus','sm')+'<input id="tagIn" placeholder="Add tag" autocomplete="off" aria-label="Add a tag"><div id="tagSug" class="tagsug"></div></span>'+
+    recent.map(function(t){return '<button class="chip ghost" data-r="'+esc(t)+'" title="Add “'+esc(tagPath(t))+'” (recent)">'+esc(t)+'</button>'}).join('')+
+    '<button class="btn small ghost" id="etags" title="Pick tags from the whole tag tree" data-ic="tag">All tags…</button>';
+  bar.querySelectorAll('.ntag').forEach(function(c){var t=n.tags[+c.dataset.i];
+    c.querySelector('.ntn').onclick=function(){showTag(t)};
+    c.querySelector('.ntx').onclick=function(e){e.stopPropagation();batch({removeTags:[t]},'Removed “'+t+'”',[n.id]);renderTags(n)}});
   bar.querySelectorAll('.chip[data-r]').forEach(function(c){c.onclick=function(){addTagTo(n,c.dataset.r,false)}});
   $('#etags').onclick=function(){openTagPanel([n.id])};
   var inp=$('#tagIn'), sug=$('#tagSug'), items=[], k=0;
@@ -3583,19 +3848,19 @@ function renderTags(n){
     var q=inp.value.trim().toLowerCase(); items=[]; k=0;
     if(!q){                                                         // nothing typed: show the whole tag tree to pick from
       var h='';(function walk(p,d){(S.children[p]||[]).forEach(function(t){var kids=(S.children[t]||[]).length,op=S.tagOpen[t],has=n.tags.indexOf(t)>=0;
-        h+='<div class="sgt'+(has?' has':'')+'" style="padding-left:'+(4+d*16)+'px"><span class="tw" data-tw="'+esc(t)+'">'+(kids?icon(op?'chevron-down':'chevron-right','sm'):'')+'</span><span class="nm" data-t="'+esc(t)+'">'+esc(t)+(has?' '+icon('check','sm'):'')+'</span></div>';
+        h+='<div class="sgt'+(has?' has':'')+'" style="padding-left:'+(4+d*16)+'px"><span class="tw" data-tw="'+esc(t)+'">'+(kids?icon(op?'chevron-down':'chevron-right','sm'):'')+'</span><span class="nm" data-t="'+esc(t)+'">'+tagIcon(t)+'<span>'+esc(t)+'</span>'+(has?icon('check','sm'):'')+'</span></div>';
         if(kids&&op)walk(t,d+1)})})('',0);
-      sug.innerHTML='<div class="muted" style="font-size:11px;padding:4px 8px">Pick a tag, or type to search</div>'+h; sug.classList.add('on');
+      sug.innerHTML='<div class="sghd">Pick a tag, or type to search · <b>Parent/Child</b> makes a nested one</div>'+h; sug.classList.add('on');
       sug.querySelectorAll('[data-tw]').forEach(function(b){b.onmousedown=function(e){e.preventDefault();var t=b.dataset.tw;if(S.tagOpen[t])delete S.tagOpen[t];else S.tagOpen[t]=1;draw()}});
       sug.querySelectorAll('[data-t]').forEach(function(b){b.onmousedown=function(e){e.preventDefault();var t=b.dataset.t;if(n.tags.indexOf(t)<0)addTagTo(n,t,true)}});
       return}
     var names=S.tags.map(function(t){return t.name}).filter(function(t){return n.tags.indexOf(t)<0&&t.toLowerCase().indexOf(q)>=0});
     names.sort(function(a,b){var pa=a.toLowerCase().indexOf(q)===0?0:1,pb=b.toLowerCase().indexOf(q)===0?0:1;return pa-pb||a.localeCompare(b,undefined,{numeric:true,sensitivity:'base'})});
-    items=names.slice(0,8).map(function(t){return {t:t,label:esc(t)+(S.parent[t]?' <span class="muted">'+esc(tagPath(S.parent[t]))+'</span>':'')}});
+    items=names.slice(0,8).map(function(t){return {t:t,label:tagIcon(t)+'<span class="sgn">'+hlMatch(t,q)+'</span>'+(S.parent[t]?'<span class="sgp">'+esc(tagPath(S.parent[t]))+'</span>':'')}});
     var exact=S.tags.some(function(t){return t.name.toLowerCase()===q});
     if(!exact){var raw=inp.value.trim(),sp=tagSplitPath(raw);
-      items.push({t:raw,neu:true,label:sp?'Create “'+esc(sp.name)+'” under '+esc(tagPath(sp.parent)):'Create tag “'+esc(raw)+'”… <span class="muted">(choose where it goes)</span>'}); }
-    sug.innerHTML=items.map(function(it,i){return '<div class="sg'+(i===k?' on':'')+'" data-i="'+i+'">'+it.label+'</div>'}).join('');
+      items.push({t:raw,neu:true,label:icon('plus','sm')+'<span class="sgn">'+(sp?'Create <b>“'+esc(sp.name)+'”</b> nested under '+esc(tagPath(sp.parent)):'Create tag <b>“'+esc(raw)+'”</b>…')+'</span>'+(sp?'':'<span class="sgp">choose parent tag</span>')}); }
+    sug.innerHTML=items.map(function(it,i){return '<div class="sg'+(it.neu?' sgnew':'')+(i===k?' on':'')+'" data-i="'+i+'">'+it.label+'</div>'}).join('');
     sug.classList.add('on');
     sug.querySelectorAll('.sg').forEach(function(d){d.onmousedown=function(e){e.preventDefault();pick(+d.dataset.i)}});
   }
@@ -4745,9 +5010,9 @@ function tagInput(inp,sug,onPick){
     if(!q){sug.classList.remove('on');sug.innerHTML='';return}
     var names=S.tags.map(function(t){return t.name}).filter(function(t){return t.toLowerCase().indexOf(q)>=0});
     names.sort(function(a,b){var pa=a.toLowerCase().indexOf(q)===0?0:1,pb=b.toLowerCase().indexOf(q)===0?0:1;return pa-pb||a.localeCompare(b,undefined,{numeric:true,sensitivity:'base'})});
-    items=names.slice(0,8).map(function(t){return {t:t,label:esc(t)+(S.parent[t]?' <span class="muted">'+esc(tagPath(S.parent[t]))+'</span>':'')}});
+    items=names.slice(0,8).map(function(t){return {t:t,label:tagIcon(t)+'<span class="sgn">'+hlMatch(t,q)+'</span>'+(S.parent[t]?'<span class="sgp">'+esc(tagPath(S.parent[t]))+'</span>':'')}});
     if(!S.tags.some(function(t){return t.name.toLowerCase()===q})){var raw=inp.value.trim(),sp=tagSplitPath(raw);items.push({t:raw,neu:true,label:sp?'Create “'+esc(sp.name)+'” under '+esc(tagPath(sp.parent)):'Create tag “'+esc(raw)+'”… <span class="muted">(choose where it goes)</span>'})}
-    sug.innerHTML=items.map(function(it,i){return '<div class="sg'+(i===k?' on':'')+'" data-i="'+i+'">'+it.label+'</div>'}).join('');sug.classList.add('on');
+    sug.innerHTML=items.map(function(it,i){return '<div class="sg'+(it.neu?' sgnew':'')+(i===k?' on':'')+'" data-i="'+i+'">'+it.label+'</div>'}).join('');sug.classList.add('on');
     [].slice.call(sug.querySelectorAll('.sg')).forEach(function(d){d.onmousedown=function(e){e.preventDefault();pick(+d.dataset.i)}})}
   function hi(){[].slice.call(sug.querySelectorAll('.sg')).forEach(function(d,i){d.classList.toggle('on',i===k)})}
   function pick(i){var it=items[i];if(!it||!it.t)return;inp.value='';draw();if(it.neu)newTagDialog(it.t,onPick);else onPick(it.t)}
