@@ -1315,6 +1315,94 @@ body.guest .row.nr .rtag{pointer-events:none}
 .tgsearch .ic{--ic-size:16px}
 .trow .tgi .ic{--ic-size:16px}
 .pp .trow .tgi .ic,.tpanel .trow .tgi .ic{--ic-size:15px}
+/* --- P7 round 2 --- */
+/* Tags page: wide = tree + notes of the chosen tag */
+.tgpage.split{max-width:none;display:grid;grid-template-columns:minmax(340px,400px) 1fr;gap:var(--sp-6);align-items:start}
+.tgpage.split .tgleft{position:sticky;top:var(--sp-2);max-height:calc(100vh - 24px);display:flex;flex-direction:column;min-height:0}
+.tgpage.split .tgtree{overflow:auto;min-height:0;flex:1 1 auto}
+.tgpage.split .trow .desc{display:none}
+.tgdetail{min-width:0;padding-top:var(--sp-1)}
+.tgdetail .crumbs.tghdr{margin-top:var(--sp-2)}
+.tgnone{display:flex;flex-direction:column;align-items:center;gap:6px;padding:56px 16px;border:1px dashed var(--border-strong);border-radius:var(--r-lg);color:var(--text-2);text-align:center;--ic-size:28px}
+.tgnone .ic{color:var(--text-3);margin-bottom:4px}.tgnone span{font-size:var(--fs-sm);color:var(--text-3)}
+.tgtools .btn.ghost{white-space:nowrap}
+/* richer tree rows (Bear): 38px, 15px, 18px icons, filled selected row */
+.trow.tg{min-height:38px;font-size:var(--fs-base);padding:0 6px 0 6px;gap:6px}
+.trow.tg .tgi .ic{--ic-size:18px}
+.trow.tg .tgi{width:22px}
+.trow.tg:hover{background:var(--hover)}
+.trow.tg.sel{background:var(--accent);color:var(--on-accent)}
+.trow.tg.sel .tgi,.trow.tg.sel .tw,.trow.tg.sel .desc,.trow.tg.sel .more{color:var(--on-accent)}
+.trow.tg.sel .c,.trow.tg.sel:hover .c{background:color-mix(in srgb,var(--on-accent) 18%,transparent);color:var(--on-accent)}
+.trow.tg.sel .ind::before{border-color:color-mix(in srgb,var(--on-accent) 30%,transparent)}
+.trow.tg.sel .more:hover{background:color-mix(in srgb,var(--on-accent) 16%,transparent)}
+.trow.tg .c{height:22px;min-width:28px;font-size:var(--fs-xs)}
+.tgsec{font-size:var(--fs-xs);padding:16px 12px 6px}
+@media (max-width:700px){
+  .tgtools .btn.ghost{width:auto;height:42px;padding:0 10px;--ic-size:16px}
+  .tgtools .btn.ghost span{display:inline}
+  .trow.tg{min-height:46px}
+}
+/* Tag header: title left, one action group right on the title line, sub-tags below, all within the list width */
+.crumbs.tghdr{display:grid;grid-template-columns:1fr auto;align-items:end;column-gap:var(--sp-4);row-gap:var(--sp-3);position:static;margin:var(--sp-2) 0 var(--sp-4)}
+.tghdr .tghl{min-width:0}
+.tghdr .tgtitle{padding-right:0;gap:10px}
+.tghdr .tgti{display:inline-flex;color:var(--accent)}
+.tghdr .tgti .ic{--ic-size:24px}
+.tghdr .tgact{position:static;display:flex;gap:6px;align-items:center;align-self:center;margin-top:18px}
+.tghdr .tgact .ic{--ic-size:14px}
+.tghdr .tgact #tShareM .ic:last-child{margin-left:2px;opacity:.7}
+.tghdr .tgact .chip.ghost{height:var(--ctl-h-sm);padding:0 10px;margin:0;font-size:var(--fs-sm);border-radius:7px}
+.tghdr .subtags{grid-column:1/-1;margin:0}
+.tghdr .subtags .chip .ic{--ic-size:13px;opacity:.7}
+@media (max-width:700px){
+  .crumbs.tghdr{display:grid;grid-template-columns:1fr;flex-direction:initial}
+  .tghdr .tgact{order:initial;margin:0;justify-content:flex-start}
+  .tghdr .tgact .btn,.tghdr .tgact .chip.ghost{flex:none;height:36px}
+  .tghdr .tgact .tmore{margin-left:auto}
+}
+/* Tag picker: 40px rows, 15px text, icons, chips first, neutral prompt, sticky search */
+.modal.tpanel .mb{padding-top:0}
+.tpanel .pqwrap{position:sticky;top:0;z-index:2;background:var(--surface-overlay);padding:4px 0 8px;margin:0}
+.tpanel .pqwrap>.ic{top:calc(50% - 2px)}
+.tpanel .pon{margin:4px 0 6px;min-height:0}
+.tpanel .pon.empty{display:none}
+.tpanel .ponl,.tpanel .sect{display:block;width:100%;font-size:var(--fs-xs);font-weight:var(--fw-semibold);letter-spacing:.05em;text-transform:uppercase;color:var(--text-3);margin:12px 0 6px}
+.tpanel .ponl{margin:6px 0 2px}
+.tpanel .pon .chip{height:32px;padding:0 8px 0 12px;font-size:var(--fs-md);gap:6px}
+.tpanel .recent{gap:8px;margin-bottom:6px}
+.tpanel .recent .chip{height:34px;padding:0 12px 0 10px;font-size:var(--fs-md);gap:6px;border-radius:var(--r-full)}
+.tpanel .recent .chip .ic{--ic-size:14px}
+.tpanel .pbody .trow{min-height:40px;font-size:var(--fs-base);padding:0 6px 0 4px;gap:8px;border-radius:var(--r-md)}
+.tpanel .pbody .trow:hover{background:var(--hover)}
+.tpanel .pbody .trow.top .nm{font-weight:var(--fw-medium)}
+.tpanel .pbody .trow.on{background:var(--accent-soft)}
+.tpanel .pbody .trow.on .nm{color:var(--accent-ink);font-weight:var(--fw-medium)}
+.tpanel .pbody .trow.hi{background:var(--accent-soft-2)}
+.tpanel .pbody .trow .tgi{flex:none;display:inline-flex;color:var(--text-3)}
+.tpanel .pbody .trow.top .tgi,.tpanel .pbody .trow.on .tgi{color:var(--accent)}
+.tpanel .pbody .trow .tgi .ic{--ic-size:17px}
+.tpanel .pbody .trow input[type=checkbox]{width:20px;height:20px;border-radius:6px}
+.tpanel .pbody .trow .c{font-size:var(--fs-sm);color:var(--text-3)}
+.tpanel .pbody .trow .tadd{width:32px;height:32px;opacity:0;border-radius:var(--r-sm);color:var(--accent);--ic-size:16px}
+.tpanel .pbody .trow:hover .tadd,.tpanel .pbody .trow .tadd:focus{opacity:1;background:var(--accent-soft)}
+.tpanel .ptop{height:36px;margin:10px 0 4px;font-size:var(--fs-md)}
+.tpanel .phint{font-size:var(--fs-sm);color:var(--text-3);margin:4px 2px 8px}
+.tpanel .pfoot{font-size:var(--fs-md)}
+.tpanel #pinfo.prompt{display:inline-flex;align-items:center;gap:6px;color:var(--text-2)}
+.tpanel #pinfo.prompt .ic{color:var(--text-3)}
+.tpanel .pkeys{font-size:var(--fs-2xs);opacity:.85}
+@media (hover:none),(pointer:coarse),(max-width:700px){
+  .tpanel .pkeys{display:none!important}
+  .tpanel .pbody .trow .tadd{display:none}
+  .tpanel .pbody .trow{min-height:46px}
+}
+@media (max-width:700px){
+  .modal.tpanel{height:92vh;max-height:92vh}
+  .modal.tpanel .mf{position:sticky;bottom:0;background:var(--surface-overlay);padding-bottom:calc(14px + env(safe-area-inset-bottom))}
+  .modal.tpanel .mf .btn{height:44px;padding:0 20px}
+  .tpanel .pqwrap .field{height:46px}
+}
 /* ===== /P7 ===== */
 /* ===== P8 Search ===== */
 #qdrop{position:fixed;left:8px;right:8px;top:60px;z-index:var(--z-popover);padding:6px 0 0;border-radius:var(--r-lg);overscroll-behavior:contain;max-height:70vh}
@@ -2663,12 +2751,10 @@ function bindHome(){
 function viewAll(){ var arr=byRecent(S.notes); $('#main').innerHTML=section('All notes ('+arr.length+')',arr); bindRows(); }
 function viewList(o){ if(o&&o.search!=null){S.lastList=null;$('#q').value=o.search;runSearch();return} S.lastList=o;
   if(o.tag){ if(!S.parent.hasOwnProperty(o.tag)){go('tags');return} o.notes=tagNotes(o.tag);
-    $('#main').innerHTML=tagCrumbs(o.tag).replace('</div>','<button class="btn small tshare" id="tFShare" title="Share every note with this tag with friends who use ArNotes" data-ic="users">Share with friends</button><button class="btn small tshare" id="tShare" title="A read-only web link anyone can open" data-ic="link">Share a link</button></div>')+(o.notes.length?listHtml(o.notes):'<p class="muted">No notes with this tag yet.</p>');
+    $('#main').innerHTML=tagCrumbs(o.tag)+(o.notes.length?listHtml(o.notes):'<p class="muted">No notes with this tag yet.</p>');
     $$('#main [data-crumb]').forEach(function(b){b.onclick=function(){var c=b.dataset.crumb;if(c)showTag(c);else go('tags')}});
     bindNewTag(function(){viewList(o)});
-    $('#tShare').onclick=function(){shareDialog(o.tag)};
-    $('#tFShare').onclick=function(){friendShare({tag:o.tag})};
-    if($('#tMore')) $('#tMore').onclick=function(e){e.stopPropagation();tagMenu(o.tag,this)};
+    bindTagHead(o.tag);
   } else $('#main').innerHTML=section(esc(o.title),o.notes,o.empty);
   bindRows(); }
 function isSplit(){return window.innerWidth>=900}
@@ -3228,18 +3314,17 @@ function tagIcon(t){return icon((!S.parent[t]&&TAG_IC_[t])||'tag','sm')}
 function hlMatch(txt,f){var i=f?txt.toLowerCase().indexOf(f):-1;return '<span class="tn">'+(i<0?esc(txt):esc(txt.slice(0,i))+'<mark>'+esc(txt.slice(i,i+f.length))+'</mark>'+esc(txt.slice(i+f.length)))+'</span>'}
 function viewTags(){
   var f=(S.tagFilter||'');
-  $('#main').innerHTML='<div class="tgpage"><div class="tghead"><div class="grow"><h2 class="page-title">Tags</h2><div class="tgsub">'+S.tags.length+' tags · counts include sub-tags</div></div>'+
+  var split=tagSplit();
+  $('#main').innerHTML='<div class="tgpage'+(split?' split':'')+'"><div class="tgleft"><div class="tghead"><div class="grow"><h2 class="page-title">Tags</h2><div class="tgsub" id="tgCount"></div></div>'+
     '<button class="btn primary" id="tNew" data-ic="plus">New tag</button></div>'+
     '<div class="tgtools"><label class="tgsearch">'+icon('search','sm')+'<input class="field" id="tf" type="search" placeholder="Filter tags" value="'+esc(f)+'" autocomplete="off" aria-label="Filter tags"></label>'+
-    '<button class="btn small ghost" id="tExp" title="Open every tag that has sub-tags" aria-label="Expand all" data-ic="chevron-down"><span>Expand all</span></button><button class="btn small ghost" id="tCol" title="Close every tag" aria-label="Collapse all" data-ic="chevron-up"><span>Collapse all</span></button></div>'+
+    '<span id="tTogW"></span></div>'+
     '<div class="tree tgtree" id="ttree" role="tree" aria-label="Tags"></div>'+
-    '<p class="tghint">Click a tag to see its notes. Use '+icon('more','sm')+' to rename or merge, nest under another tag, share or delete.<span class="kbonly"> Keyboard: arrow keys move and open sub-tags, Enter shows notes.</span></p></div>';
+    '<p class="tghint">Click a tag to see its notes. Use '+icon('more','sm')+' to rename or merge, nest under another tag, share or delete.<span class="kbonly"> Keyboard: arrow keys move and open sub-tags, Enter shows notes.</span></p></div>'+(split?'<div class="tgdetail" id="tgd"></div>':'')+'</div>';
   $('#tf').oninput=function(){S.tagFilter=this.value;drawTagTree()};
   $('#tf').onkeydown=function(e){if(e.key==='ArrowDown'){e.preventDefault();var r=$('#ttree .trow[data-tag]');if(r)r.focus()}
     else if(e.key==='Enter'){e.preventDefault();var r1=$('#ttree .trow[data-tag]');if(r1)showTag(r1.dataset.tag);else if($('#tfNew'))$('#tfNew').click()}
     else if(e.key==='Escape'&&this.value){e.stopPropagation();this.value='';S.tagFilter='';drawTagTree()}};
-  $('#tExp').onclick=function(){S.tags.forEach(function(t){S.open[t.name]=1});drawTagTree()};
-  $('#tCol').onclick=function(){S.open={};drawTagTree()};
   $('#tNew').onclick=function(){tagDialog('new','')};
   drawTagTree();
 }
@@ -3256,11 +3341,21 @@ function drawTagTree(focusTag){
       (function walk(list,d){list.forEach(function(t){var kids=(S.children[t]||[]).length;html+=tagRow(t,d,kids?(S.open[t]?'open':'closed'):false,'');if(kids&&S.open[t])walk(S.children[t],d+1)})})(g[1],0)});
   }
   tree.innerHTML=html;
+  if($('#tgCount')) $('#tgCount').textContent=S.tags.length+' tags · counts include sub-tags';
+  /* one Expand all / Collapse all toggle, labelled with what it will do */
+  var anyOpen=Object.keys(S.open).some(function(k){return S.open[k]&&(S.children[k]||[]).length}), tw=$('#tTogW');
+  if(tw){tw.innerHTML=anyOpen?'<button class="btn small ghost" id="tCol" title="Close every tag" data-ic="chevron-up">Collapse all</button>':'<button class="btn small ghost" id="tExp" title="Open every tag that has sub-tags" data-ic="chevron-down">Expand all</button>';
+    if($('#tExp'))$('#tExp').onclick=function(){S.tags.forEach(function(t){S.open[t.name]=1});drawTagTree()};
+    if($('#tCol'))$('#tCol').onclick=function(){S.open={};drawTagTree()};}
+  var split=!!$('#tgd');
+  if(split&&!f){var top=S.children['']||[];if(!S.tagSel||!S.parent.hasOwnProperty(S.tagSel))S.tagSel=top.filter(function(t){return tagCount(t)})[0]||top[0]}
+  if(split) $$('#ttree .trow[data-tag]').forEach(function(r){var on=r.dataset.tag===S.tagSel;r.classList.toggle('sel',on);r.setAttribute('aria-selected',on)});
   var rows=$$('#ttree .trow[data-tag]');
   rows.forEach(function(r){var t=r.dataset.tag;
-    r.onclick=function(e){if(e.target.closest('.more,.tw'))return;showTag(t)};
+    r.onclick=function(e){if(e.target.closest('.more,.tw'))return;if(split)selTag(t);else showTag(t)};
+    r.ondblclick=function(e){if(split&&!e.target.closest('.more,.tw'))showTag(t)};
     r.onkeydown=function(e){var i=rows.indexOf(r),k=e.key;
-      if(k==='ArrowDown'||k==='ArrowUp'){e.preventDefault();var n=rows[i+(k==='ArrowDown'?1:-1)];if(n)n.focus();else if(k==='ArrowUp')$('#tf').focus()}
+      if(k==='ArrowDown'||k==='ArrowUp'){e.preventDefault();var n=rows[i+(k==='ArrowDown'?1:-1)];if(n){n.focus();if(split)selTag(n.dataset.tag,true)}else if(k==='ArrowUp')$('#tf').focus()}
       else if(k==='ArrowRight'){e.preventDefault();if((S.children[t]||[]).length&&!S.open[t]){S.open[t]=1;drawTagTree(t)}else if(rows[i+1])rows[i+1].focus()}
       else if(k==='ArrowLeft'){e.preventDefault();if(S.open[t]&&!f){delete S.open[t];drawTagTree(t)}else if(S.parent[t]&&!f){var pr=tree.querySelector('.trow[data-tag="'+cssq(S.parent[t])+'"]');if(pr)pr.focus()}}
       else if(k==='Enter'){e.preventDefault();showTag(t)}
@@ -3271,7 +3366,21 @@ function drawTagTree(focusTag){
   $$('#ttree .tw').forEach(function(b){b.onclick=function(e){e.stopPropagation();var t=b.closest('.trow').dataset.tag;if(S.open[t])delete S.open[t];else S.open[t]=1;drawTagTree(t)}});
   $$('#ttree .more').forEach(function(b){b.onclick=function(e){e.stopPropagation();tagMenu(b.closest('.trow').dataset.tag,b)}});
   if($('#tfNew')) $('#tfNew').onclick=function(){tagDialog('new','',S.tagFilter.trim())};
+  if(split) drawTagDetail();
   if(focusTag){var fr=tree.querySelector('.trow[data-tag="'+cssq(focusTag)+'"]');if(fr){rows.forEach(function(r){r.tabIndex=-1});fr.tabIndex=0;fr.focus({preventScroll:true})}}
+}
+/** Wide screens: the Tags page is a tree on the left and the chosen tag's notes on the right (like Bear). */
+function tagSplit(){return window.innerWidth>=1180}
+var selT_=null;
+function selTag(t,soon){S.tagSel=t;$$('#ttree .trow[data-tag]').forEach(function(r){var on=r.dataset.tag===t;r.classList.toggle('sel',on);r.setAttribute('aria-selected',on)});
+  clearTimeout(selT_); if(soon) selT_=setTimeout(drawTagDetail,120); else drawTagDetail()}
+function drawTagDetail(){
+  var d=$('#tgd'), t=S.tagSel; if(!d) return;
+  if(!t||!S.parent.hasOwnProperty(t)){d.innerHTML='<div class="empty">Pick a tag to see its notes.</div>';return}
+  var notes=tagNotes(t);
+  d.innerHTML=tagCrumbs(t)+(notes.length?listHtml(notes):'<div class="tgnone">'+icon('note')+'<b>No notes tagged “'+esc(t)+'” yet</b><span>Tag a note with it and it shows up here.</span></div>');
+  $$('#tgd [data-crumb]').forEach(function(b){b.onclick=function(){var c=b.dataset.crumb;if(!c){S.tagSel='';S.open={};drawTagTree();return}var y=S.parent[c];while(y){S.open[y]=1;y=S.parent[y]}if(S.parent[c]!==undefined&&(S.children[S.parent[c]]||[]).length)S.open[S.parent[c]]=1;S.tagSel=c;drawTagTree();var r=$('#ttree .trow.sel');if(r)r.scrollIntoView({block:'nearest'})}});
+  bindTagHead(t); bindNewTag(function(){drawTagTree()}); bindRows();
 }
 function cssq(v){return String(v).replace(/["\\]/g,'\\$&')}
 var TCM_=null;
@@ -3293,10 +3402,21 @@ function showTag(t){go('list',{tag:t,title:'#'+tagPath(t),notes:tagNotes(t)})}
 function tagCrumbs(t){
   var chain=[],x=S.parent[t],g=0; while(x&&g++<12){chain.unshift(x);x=S.parent[x]}
   var kids=(S.children[t]||[]), n=tagNotes(t).length;
-  return '<div class="crumbs tghdr"><div class="tgact"><button class="btn small ghost icon tmore" id="tMore" aria-label="Tag actions" title="Rename, nest under, delete…" data-ic="more"></button></div>'+
+  return '<div class="crumbs tghdr"><div class="tghl">'+
     '<div class="tgpath"><button class="cr" data-crumb="">'+icon('tag','sm')+'Tags</button>'+chain.map(function(c){return '<span class="sep">'+icon('chevron-right','sm')+'</span><button class="cr" data-crumb="'+esc(c)+'">'+esc(c)+'</button>'}).join('')+'</div>'+
-    '<h2 class="page-title tgtitle"><b>'+esc(t)+'</b></h2><div class="tgsub">'+n+' note'+(n===1?'':'s')+(kids.length?' · includes '+kids.length+' sub-tag'+(kids.length===1?'':'s'):'')+'</div>'+
-    '<div class="subtags">'+kids.map(function(k){var c=tagCount(k);return '<button class="chip neutral" data-crumb="'+esc(k)+'">'+esc(k)+'<span class="cn">'+c+'</span></button>'}).join('')+newTagChip(t)+'</div></div>';   // C1: close .tghdr (the list used to land inside it, above the header on phones)
+    '<h2 class="page-title tgtitle"><span class="tgti">'+tagIcon(t)+'</span><b>'+esc(t)+'</b></h2><div class="tgsub">'+n+' note'+(n===1?'':'s')+(kids.length?' · '+kids.length+' sub-tag'+(kids.length===1?'':'s'):'')+'</div></div>'+
+    '<div class="tgact">'+(kids.length?'':newTagChip(t))+'<button class="btn small" id="tShareM" aria-haspopup="menu" title="Share every note with this tag" data-ic="users">Share'+icon('chevron-down','sm')+'</button>'+
+      '<button class="btn small icon tmore" id="tMore" aria-label="Tag actions" title="Rename, nest under, delete…" data-ic="more"></button></div>'+
+    (kids.length?'<div class="subtags">'+kids.map(function(k){var c=tagCount(k);return '<button class="chip neutral" data-crumb="'+esc(k)+'">'+tagIcon(k)+esc(k)+'<span class="cn">'+c+'</span></button>'}).join('')+newTagChip(t)+'</div>':'')+'</div>';
+}
+/** Wire the header from tagCrumbs(): Share ▾ (friends / link) and ⋯ (tag menu). */
+function bindTagHead(t){
+  if($('#tShareM')) $('#tShareM').onclick=function(e){e.stopPropagation();closeMenu();var b=this,m=document.createElement('div');m.className='menu';m.id='menu';
+    m.innerHTML='<button data-a="f" data-ic="users">Share with friends…</button><button data-a="l" data-ic="link">Share a link…</button>';
+    document.body.appendChild(m);var r=b.getBoundingClientRect();m.style.top=(r.bottom+4)+'px';m.style.left=Math.max(8,r.right-m.offsetWidth)+'px';fitMenu(m);
+    m.onclick=function(ev){var x=ev.target.closest('button');if(!x)return;closeMenu();if(x.dataset.a==='f')friendShare({tag:t});else shareDialog(t)};
+    setTimeout(function(){document.addEventListener('click',closeMenu,{once:true})},0)};
+  if($('#tMore')) $('#tMore').onclick=function(e){e.stopPropagation();tagMenu(t,this)};
 }
 /* "＋ New Tag": create a tag under the one you're looking at, right where you are. */
 S.newTags={};
@@ -3491,10 +3611,9 @@ function openTagPanel(ids,onDone,why,prefill,ext){
   Object.keys(have).forEach(function(t){orig[t]=state[t]=have[t]===N?1:0.5});
   var po={}; Object.keys(have).forEach(function(t){var x=S.parent[t];while(x){po[x]=1;x=S.parent[x]}});
   var title=N===1?'Tags':'Tags for '+N+' '+noun, sub=N===1?esc(src[ids[0]].title):'Click a tag to add it to all; click again to remove it from all.';
-  if(why) sub='<b class="pwhy">'+icon('warning','sm')+esc(why)+'</b><br>'+sub;
   var sh=modal(title,sub,
     '<label class="tgsearch pqwrap">'+icon('search','sm')+'<input class="field" id="pq" placeholder="Search or create a tag…" autocomplete="off" role="combobox" aria-controls="pbody"></label><div id="pon" class="pon"></div><div id="pbody" class="pbody"></div>',
-    '<span class="grow pfoot"><span id="pinfo"></span><span class="pkeys"><kbd>↑</kbd><kbd>↓</kbd> pick · <kbd>Enter</kbd> tick · <kbd>'+(/Mac|iP/.test(navigator.platform)?'⌘':'Ctrl')+'</kbd><kbd>Enter</kbd> apply</span></span><button class="btn" id="pc">Cancel</button><button class="btn primary" id="pa">Apply</button>');
+    '<span class="grow pfoot"><span id="pinfo" role="status"></span><span class="pkeys"><kbd>↑</kbd><kbd>↓</kbd> pick · <kbd>Enter</kbd> tick · <kbd>'+(/Mac|iP/.test(navigator.platform)?'⌘':'Ctrl')+'</kbd><kbd>Enter</kbd> apply</span></span><button class="btn" id="pc">Cancel</button><button class="btn primary" id="pa">Apply</button>');
   sh.querySelector('.modal').classList.add('tpanel');
   var q=$('#pq'), hi=0; if(prefill) q.value=prefill; setTimeout(function(){q.focus()},30);
   var cnt=tagCountMap();
@@ -3503,8 +3622,9 @@ function openTagPanel(ids,onDone,why,prefill,ext){
   /* tags on the note(s) now, as removable chips above the list */
   function drawOn(){
     var on=Object.keys(state).filter(function(t){return state[t]}).sort(function(a,b){return a.localeCompare(b)});
-    $('#pon').innerHTML=on.length?on.map(function(t){return '<button class="chip'+(state[t]===0.5?' mixed':'')+'" data-on="'+esc(t)+'" title="'+esc(tagPath(t))+(state[t]===0.5?' — on some of these':'')+' — click to remove">'+esc(t)+icon('x','sm')+'</button>'}).join(''):
-      '<span class="pnone">'+(N===1?'No tags on this note yet':'None of the tags are on all of them')+'</span>';
+    $('#pon').classList.toggle('empty',!on.length);
+    $('#pon').innerHTML=on.length?'<span class="ponl">'+(N===1?'On this note':'On these notes')+'</span>'+on.map(function(t){return '<button class="chip'+(state[t]===0.5?' mixed':'')+'" data-on="'+esc(t)+'" title="'+esc(tagPath(t))+(state[t]===0.5?' — on some of these':'')+' — click to remove">'+esc(t)+icon('x','sm')+'</button>'}).join(''):
+      '';
     $$('#pon [data-on]').forEach(function(b){b.onclick=function(){state[b.dataset.on]=0;draw()}});
   }
   function draw(){
@@ -3520,14 +3640,15 @@ function openTagPanel(ids,onDone,why,prefill,ext){
       if(hits.length) html+=mk;
     } else {
       var rec=(store('recentTags')||[]).filter(function(t){return S.parent[t]!==undefined}), lbl='Recent';
-      if(!rec.length){lbl='Most used';var dc=countMap();rec=Object.keys(dc).filter(function(t){return S.parent.hasOwnProperty(t)&&!(S.children[t]||[]).length}).sort(function(a,b){return dc[b]-dc[a]||a.localeCompare(b)}).slice(0,8)}
+      if(!rec.length){lbl='Suggested';var dc=countMap();rec=Object.keys(dc).filter(function(t){return S.parent.hasOwnProperty(t)&&!(S.children[t]||[]).length}).sort(function(a,b){return dc[b]-dc[a]||a.localeCompare(b)}).slice(0,8)}
       if(rec.length) html+='<div class="sect">'+lbl+'</div><div class="recent">'+rec.map(function(t){var o=state[t]===1;return '<button class="chip'+(o?' on':' neutral')+'" data-rt="'+esc(t)+'" title="'+esc(tagPath(t))+'">'+(o?icon('check','sm'):icon('plus','sm'))+esc(t)+'</button>'}).join('')+'</div>';
-      html+='<div class="sect">All tags</div>';
-      (function walk(p,d){(S.children[p]||[]).forEach(function(t){var kids=(S.children[t]||[]).length,open=po[t]||S.popen&&S.popen[t],ind='';for(var i=0;i<d;i++)ind+='<i class="ind"></i>';
-        html+='<div class="trow" data-tag="'+esc(t)+'">'+ind+'<button class="tw'+(kids?'':' leaf')+'" tabindex="-1">'+icon(open?'chevron-down':'chevron-right','sm')+'</button>'+cb(t)+'<span class="nm">'+esc(t)+'</span>'+cn(t)+'<button class="tadd" tabindex="-1" title="New tag nested under '+esc(t)+'" aria-label="New tag nested under '+esc(t)+'" data-ic="plus"></button></div>';
+      var top=S.children['']||[], grp=[['Main groups',top.filter(function(t){return TAG_W4_.indexOf(t)>=0})],['ArNotes tags',top.filter(function(t){return TAG_OWN_.indexOf(t)>=0})],['Your tags',top.filter(function(t){return TAG_SYS_.indexOf(t)<0})]];
+      grp.forEach(function(g){if(!g[1].length)return;html+='<div class="sect">'+g[0]+'</div>';
+      (function walk(list,d){list.forEach(function(t){var kids=(S.children[t]||[]).length,open=po[t]||S.popen&&S.popen[t],ind='',st=state[t]||0;for(var i=0;i<d;i++)ind+='<i class="ind"></i>';
+        html+='<div class="trow'+(d?'':' top')+(st===1?' on':st?' mixed':'')+'" data-tag="'+esc(t)+'">'+ind+'<button class="tw'+(kids?'':' leaf')+'" tabindex="-1" aria-label="'+(open?'Close':'Open')+' '+esc(t)+'">'+icon(open?'chevron-down':'chevron-right','sm')+'</button>'+cb(t)+'<span class="tgi">'+tagIcon(t)+'</span><span class="nm">'+esc(t)+'</span>'+cn(t)+'<button class="tadd" tabindex="-1" title="New tag nested under '+esc(t)+'" aria-label="New tag nested under '+esc(t)+'" data-ic="plus"></button></div>';
         if(addUnder===t) html+=newRow(t,d+1);
-        if(kids&&open)walk(t,d+1)})})('',0);
-      html+=addUnder===''?newRow('',0):'<button class="ptop" id="ptop" data-ic="plus">New top-level tag</button>';
+        if(kids&&open)walk(S.children[t],d+1)})})(g[1],0)});
+      html+=addUnder===''?newRow('',0):'<button class="ptop" id="ptop" data-ic="plus">New top-level tag</button><div class="phint">To nest a new tag, type <b>Parent/Child</b> in the search box'+(matchMedia('(hover:hover)').matches?', or use + on a row':'')+'.</div>';
     }
     $('#pbody').innerHTML=html;
     $$('#pbody input[type=checkbox]').forEach(function(c){var t=c.dataset.t;c.indeterminate=state[t]===0.5;c.onclick=function(e){e.stopPropagation();toggle(t)}});
@@ -3578,6 +3699,9 @@ function openTagPanel(ids,onDone,why,prefill,ext){
       toast('Created “'+name+'”'+(par?' under '+par:' at the top level')+' and ticked it — press Apply')}).catch(function(e){b.disabled=false;b.textContent='Create and tick';toast(e.message)})}
   function diff(){var add=[],rem=[];Object.keys(state).forEach(function(t){var s=state[t],o=orig[t]||0;if(s===o)return;if(s===1)add.push(t);else if(s===0)rem.push(t)});return{add:add,rem:rem}}
   function info(){var d=diff(),w=[];if(d.add.length)w.push(d.add.length+' to add');if(d.rem.length)w.push(d.rem.length+' to remove');
+    var any=Object.keys(state).some(function(t){return state[t]});
+    if(!w.length&&why&&!any){$('#pinfo').innerHTML=icon('info','sm')+esc(why.replace(/^Add at least one tag before filing to Cabinet\.?$/,'Pick a tag to file this note'));$('#pinfo').className='prompt';$('#pa').disabled=true;return}
+    $('#pinfo').className='';
     $('#pinfo').textContent=w.join(' · ')||'No changes';$('#pinfo').classList.toggle('dirty',!!w.length);$('#pa').disabled=!d.add.length&&!d.rem.length}
   q.oninput=function(){if(cm){var c=$('#cmName');if(c)c.textContent=q.value.trim();return}hi=0;draw()};
   q.onkeydown=function(e){if(cm){if(e.key==='Enter'){e.preventDefault();cmCreate()}return}
