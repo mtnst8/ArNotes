@@ -1532,6 +1532,58 @@ body[data-view=trash] .list .row.nr{padding-top:0;padding-bottom:0;flex-wrap:now
   .modal.tpanel .mf .btn{height:44px;padding:0 20px}
   .tpanel .pqwrap .field{height:46px}
 }
+/* --- P7 round 3 --- */
+/* split Tags page fills the content width: tree fixed, notes pane flexible */
+body[data-view=tags]:has(.tgpage.tgsplit){--content-max:1640px}
+.tgpage.tgsplit{max-width:none;display:grid;grid-template-columns:360px minmax(0,1fr);gap:var(--sp-6);align-items:start}
+.tgpage.tgsplit .tgleft{position:sticky;top:var(--sp-2);max-height:calc(100vh - 24px);display:flex;flex-direction:column;min-height:0}
+.tgpage.tgsplit .tgtree{overflow:auto;min-height:0;flex:1 1 auto}
+.tgpage.tgsplit .trow .desc{display:none}
+.tgdetail{container-type:inline-size;container-name:tgd}
+.tgdetail .row.nr .tl{flex:0 0 auto;min-width:160px;max-width:58%}
+.tgdetail .row.nr .sn{flex:1 1 0;min-width:0}
+@container tgd (max-width:640px){.tgdetail .row.nr .sn{display:none}}
+@container tgd (max-width:480px){
+  .tgdetail .row.nr .rb{display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"tl tl tl" "rd sn ri";column-gap:var(--sp-2);row-gap:2px;padding:8px 0}
+  .tgdetail .row.nr .tl{grid-area:tl;min-width:0}
+  .tgdetail .row.nr .rd{grid-area:rd;width:auto;text-align:left}
+  .tgdetail .row.nr .rtg{grid-area:sn;width:auto;margin:0;text-align:left}
+  .tgdetail .row.nr .ri{grid-area:ri}
+}
+#tgCount{cursor:help;text-decoration:underline dotted color-mix(in srgb,var(--text-3) 60%,transparent);text-underline-offset:3px;width:max-content}
+/* quieter tree rows: plain muted counts, ⋯ only on hover/focus, light tint when selected */
+.trow.tg .c,.trow.tg:hover .c{background:none;color:var(--text-3);font-size:var(--fs-xs);font-weight:var(--fw-regular);min-width:24px;padding:0 4px;justify-content:flex-end}
+.trow.tg.sel{background:var(--accent-soft);color:var(--accent-ink)}
+.trow.tg.sel .nm{font-weight:var(--fw-semibold)}
+.trow.tg.sel .tgi{color:var(--accent)}
+.trow.tg.sel .tw,.trow.tg.sel .more{color:var(--text-2)}
+.trow.tg.sel .c,.trow.tg.sel:hover .c{background:none;color:var(--accent-ink)}
+.trow.tg.sel .ind::before{border-color:var(--border)}
+.trow.tg .more{opacity:0}
+.trow.tg:hover .more,.trow.tg:focus-visible .more,.trow.tg.sel .more,.trow.tg .more:focus{opacity:1}
+@media (hover:none){.trow.tg .more{display:none}}
+/* tag chips on a note: no "#", × appears on hover / focus only */
+.ntags .ntag .ntn::before{content:none}
+.ntags .ntag .ntn{padding:0 10px}
+.ntags .ntag .ntx{display:none}
+.ntags .ntag:hover .ntn,.ntags .ntag:focus-within .ntn{padding-right:2px}
+.ntags .ntag:hover .ntx,.ntags .ntag:focus-within .ntx{display:inline-flex}
+@media (hover:none){.ntags .ntag .ntx{display:none!important}.ntags .ntag .ntn{padding:0 12px!important}}
+/* tag picker: groups collapsed by default, clearer checkboxes, separated sheet, highlight that survives the active row */
+.modal.tpanel{border:1px solid var(--border-strong)}
+.tpanel .pgrp{display:flex;align-items:center;gap:8px;width:100%;min-height:44px;padding:0 10px;margin:0 0 4px;border:1px solid var(--border);border-radius:var(--r-md);background:var(--surface);color:var(--text);font:inherit;font-size:var(--fs-base);cursor:pointer;text-align:left}
+.tpanel .pgrp:hover{background:var(--hover)}
+.tpanel .pgrp .ic{color:var(--text-3);flex:none}
+.tpanel .pgrp .pgn{font-weight:var(--fw-semibold);flex:none}
+.tpanel .pgrp .pgs{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--text-3);font-size:var(--fs-sm)}
+.tpanel .pgrp .pgc{flex:none;font-size:var(--fs-xs);font-weight:var(--fw-semibold);color:var(--accent-ink);background:var(--accent-soft);border-radius:var(--r-full);padding:2px 8px}
+.tpanel .pgrp.open{border-color:transparent;background:none;margin-top:6px}
+.tpanel .pbody input[type=checkbox]{appearance:none;-webkit-appearance:none;width:20px;height:20px;margin:0 2px;flex:none;border:1.5px solid color-mix(in srgb,var(--text) 45%,transparent);border-radius:6px;background:transparent;display:inline-grid;place-content:center;cursor:pointer}
+.tpanel .pbody input[type=checkbox]:checked,.tpanel .pbody input[type=checkbox]:indeterminate{background:var(--accent);border-color:var(--accent)}
+.tpanel .pbody input[type=checkbox]:checked::after{content:"";width:10px;height:5px;border:2px solid var(--on-accent);border-top:0;border-right:0;transform:translateY(-1px) rotate(-45deg)}
+.tpanel .pbody input[type=checkbox]:indeterminate::after{content:"";width:10px;height:2px;background:var(--on-accent);border-radius:1px}
+.tpanel .pbody .trow mark{background:none;color:var(--accent-ink);font-weight:var(--fw-bold);padding:0}
+.tpanel .pbody .trow.pcreate #pnew{color:var(--accent-ink)}
 /* ===== /P7 ===== */
 /* ===== P8 Search ===== */
 #qdrop{position:fixed;left:8px;right:8px;top:60px;z-index:var(--z-popover);padding:6px 0 0;border-radius:var(--r-lg);overscroll-behavior:contain;max-height:70vh}
@@ -2192,6 +2244,7 @@ function setTags(tags){
       var ia=fixed.indexOf(a),ib=fixed.indexOf(b); ia=ia<0?1e9:ia; ib=ib<0?1e9:ib;
       return ia-ib||az(a,b)})});
   S.tagOrd=ord;
+  if(S.notes&&typeof refreshInboxCount==='function') try{refreshInboxCount()}catch(e){}   // sidebar "Tags  N" follows new / deleted tags
 }
 function tagPath(t){var p=[],x=t,g=0;while(x&&g++<12){p.unshift(x);x=S.parent[x]}return p.join(' › ')}
 function descendants(t){var out=[t];(S.children[t]||[]).forEach(function(c){out=out.concat(descendants(c))});return out}
@@ -3555,12 +3608,12 @@ function hlMatch(txt,f){var i=f?txt.toLowerCase().indexOf(f):-1;return '<span cl
 function viewTags(){
   var f=(S.tagFilter||'');
   var split=tagSplit();
-  $('#main').innerHTML='<div class="tgpage'+(split?' split':'')+'"><div class="tgleft"><div class="tghead"><div class="grow"><h2 class="page-title">Tags</h2><div class="tgsub" id="tgCount"></div></div>'+
+  $('#main').innerHTML='<div class="tgpage'+(split?' tgsplit':'')+'"><div class="tgleft"><div class="tghead"><div class="grow"><h2 class="page-title">Tags</h2><div class="tgsub" id="tgCount"></div></div>'+
     '<button class="btn primary" id="tNew" data-ic="plus">New tag</button></div>'+
     '<div class="tgtools"><label class="tgsearch">'+icon('search','sm')+'<input class="field" id="tf" type="search" placeholder="Filter tags" value="'+esc(f)+'" autocomplete="off" aria-label="Filter tags"></label>'+
     '<span id="tTogW"></span></div>'+
     '<div class="tree tgtree" id="ttree" role="tree" aria-label="Tags"></div>'+
-    '<p class="tghint">Click a tag to see its notes. Use '+icon('more','sm')+' to rename or merge, nest under another tag, share or delete.<span class="kbonly"> Keyboard: arrow keys move and open sub-tags, Enter shows notes.</span></p></div>'+(split?'<div class="tgdetail" id="tgd"></div>':'')+'</div>';
+    '</div>'+(split?'<div class="tgdetail" id="tgd"></div>':'')+'</div>';
   $('#tf').oninput=function(){S.tagFilter=this.value;drawTagTree()};
   $('#tf').onkeydown=function(e){if(e.key==='ArrowDown'){e.preventDefault();var r=$('#ttree .trow[data-tag]');if(r)r.focus()}
     else if(e.key==='Enter'){e.preventDefault();var r1=$('#ttree .trow[data-tag]');if(r1)showTag(r1.dataset.tag);else if($('#tfNew'))$('#tfNew').click()}
@@ -3581,7 +3634,7 @@ function drawTagTree(focusTag){
       (function walk(list,d){list.forEach(function(t){var kids=(S.children[t]||[]).length;html+=tagRow(t,d,kids?(S.open[t]?'open':'closed'):false,'');if(kids&&S.open[t])walk(S.children[t],d+1)})})(g[1],0)});
   }
   tree.innerHTML=html;
-  if($('#tgCount')) $('#tgCount').textContent=S.tags.length+' tags · counts include sub-tags';
+  if($('#tgCount')){$('#tgCount').textContent=S.tags.length+' tags';$('#tgCount').title='Counts include notes in sub-tags. Right-click a tag (long-press on a phone) or use ⋯ to rename, merge, nest under another tag, share or delete. Keyboard: arrow keys move and open sub-tags, Enter opens a tag.'}
   /* one Expand all / Collapse all toggle, labelled with what it will do */
   var anyOpen=Object.keys(S.open).some(function(k){return S.open[k]&&(S.children[k]||[]).length}), tw=$('#tTogW');
   if(tw){tw.innerHTML=anyOpen?'<button class="btn small ghost" id="tCol" title="Close every tag" data-ic="chevron-up">Collapse all</button>':'<button class="btn small ghost" id="tExp" title="Open every tag that has sub-tags" data-ic="chevron-down">Expand all</button>';
@@ -3874,7 +3927,7 @@ function openTagPanel(ids,onDone,why,prefill,ext){
       var hits=S.tags.filter(function(t){return t.name.toLowerCase().indexOf(f)>=0}).sort(function(a,b){
         var ai=a.name.toLowerCase().indexOf(f),bi=b.name.toLowerCase().indexOf(f);return (ai?1:0)-(bi?1:0)||ai-bi||a.name.localeCompare(b.name)}).slice(0,60);
       var raw=q.value.trim(), sp=tagSplitPath(raw), exact=S.tags.some(function(t){return t.name.toLowerCase()===(sp?sp.name.toLowerCase():f)});
-      var mk=!exact?'<div class="trow pcreate" data-new="1"><span class="tgi">'+icon('plus','sm')+'</span><span class="nm">'+(sp?'Create <b>“'+esc(sp.name)+'”</b> nested under '+esc(tagPath(sp.parent)):'Create tag <b>“'+esc(raw)+'”</b>')+'</span><button class="btn small primary" id="pnew" tabindex="-1">'+(sp?'Create':'Choose parent tag…')+'</button></div>':'';
+      var mk=!exact?'<div class="trow pcreate" data-new="1"><span class="tgi">'+icon('plus','sm')+'</span><span class="nm">'+(sp?'Create <b>“'+esc(sp.name)+'”</b> nested under '+esc(tagPath(sp.parent)):'Create tag <b>“'+esc(raw)+'”</b>')+'</span><button class="btn small ghost" id="pnew" tabindex="-1">'+(sp?'Create':'Choose parent tag…')+'</button></div>':'';
       if(!hits.length) html+=mk+(sp?'':'<div class="pnone pnomatch">No tag matches “'+esc(raw)+'”. Tip: type <b>Parent/Child</b> to nest it right away.</div>');
       hits.forEach(function(t){html+='<div class="trow" data-tag="'+esc(t.name)+'">'+cb(t.name)+'<span class="nm">'+hlMatch(t.name,f)+(t.parent?'<span class="path">'+esc(tagPath(t.parent))+'</span>':'')+'</span>'+cn(t.name)+'</div>'});
       if(hits.length) html+=mk;
@@ -3883,9 +3936,14 @@ function openTagPanel(ids,onDone,why,prefill,ext){
       if(!rec.length){lbl='Suggested';var dc=countMap();rec=Object.keys(dc).filter(function(t){return S.parent.hasOwnProperty(t)&&!(S.children[t]||[]).length}).sort(function(a,b){return dc[b]-dc[a]||a.localeCompare(b)}).slice(0,8)}
       if(rec.length) html+='<div class="sect">'+lbl+'</div><div class="recent">'+rec.map(function(t){var o=state[t]===1;return '<button class="chip'+(o?' on':' neutral')+'" data-rt="'+esc(t)+'" title="'+esc(tagPath(t))+'">'+(o?icon('check','sm'):icon('plus','sm'))+esc(t)+'</button>'}).join('')+'</div>';
       var top=S.children['']||[], grp=[['Main groups',top.filter(function(t){return TAG_W4_.indexOf(t)>=0})],['ArNotes tags',top.filter(function(t){return TAG_OWN_.indexOf(t)>=0})],['Your tags',top.filter(function(t){return TAG_SYS_.indexOf(t)<0})]];
-      grp.forEach(function(g){if(!g[1].length)return;html+='<div class="sect">'+g[0]+'</div>';
+      S.pgrp=S.pgrp||{};
+      html+='<div class="sect">Browse all tags</div>';
+      grp.forEach(function(g){if(!g[1].length)return;var gopen=S.pgrp[g[0]]||g[1].some(function(t){return po[t]});
+        var nOn=g[1].reduce(function(a,t){return a+descendants(t).filter(function(x){return state[x]}).length},0);
+        html+='<button class="pgrp'+(gopen?' open':'')+'" data-g="'+esc(g[0])+'" aria-expanded="'+!!gopen+'">'+icon(gopen?'chevron-down':'chevron-right','sm')+'<span class="pgn">'+g[0]+'</span><span class="pgs">'+(gopen?'':esc(g[1].join(', ')))+'</span>'+(nOn?'<span class="pgc">'+nOn+' on</span>':'')+'</button>';
+        if(!gopen) return;
       (function walk(list,d){list.forEach(function(t){var kids=(S.children[t]||[]).length,open=po[t]||S.popen&&S.popen[t],ind='',st=state[t]||0;for(var i=0;i<d;i++)ind+='<i class="ind"></i>';
-        html+='<div class="trow'+(d?'':' top')+(st===1?' on':st?' mixed':'')+'" data-tag="'+esc(t)+'">'+ind+'<button class="tw'+(kids?'':' leaf')+'" tabindex="-1" aria-label="'+(open?'Close':'Open')+' '+esc(t)+'">'+icon(open?'chevron-down':'chevron-right','sm')+'</button>'+cb(t)+'<span class="tgi">'+tagIcon(t)+'</span><span class="nm">'+esc(t)+'</span>'+cn(t)+'<button class="tadd" tabindex="-1" title="New tag nested under '+esc(t)+'" aria-label="New tag nested under '+esc(t)+'" data-ic="plus"></button></div>';
+        html+='<div class="trow'+(d?'':' top')+(st===1?' on':st?' mixed':'')+'" data-tag="'+esc(t)+'">'+ind+'<button class="tw'+(kids?'':' leaf')+'" tabindex="-1" aria-label="'+(open?'Close':'Open')+' '+esc(t)+'">'+icon(open?'chevron-down':'chevron-right','sm')+'</button>'+cb(t)+(d?'':'<span class="tgi">'+tagIcon(t)+'</span>')+'<span class="nm">'+esc(t)+'</span>'+cn(t)+'<button class="tadd" tabindex="-1" title="New tag nested under '+esc(t)+'" aria-label="New tag nested under '+esc(t)+'" data-ic="plus"></button></div>';
         if(addUnder===t) html+=newRow(t,d+1);
         if(kids&&open)walk(S.children[t],d+1)})})(g[1],0)});
       html+=addUnder===''?newRow('',0):'<button class="ptop" id="ptop" data-ic="plus">New top-level tag</button><div class="phint">To nest a new tag, type <b>Parent/Child</b> in the search box'+(matchMedia('(hover:hover)').matches?', or use + on a row':'')+'.</div>';
@@ -3895,6 +3953,7 @@ function openTagPanel(ids,onDone,why,prefill,ext){
     $$('#pbody .trow[data-tag]').forEach(function(r){r.onclick=function(e){if(e.target.closest('.tw,.tadd,input'))return;toggle(r.dataset.tag)}});
     $$('#pbody .tw').forEach(function(b){b.onclick=function(e){e.stopPropagation();var t=b.closest('.trow').dataset.tag;S.popen=S.popen||{};if(po[t]||S.popen[t]){delete po[t];delete S.popen[t]}else S.popen[t]=1;draw()}});
     $$('#pbody [data-rt]').forEach(function(b){b.onclick=function(){toggle(b.dataset.rt)}});
+    $$('#pbody .pgrp').forEach(function(b){b.onclick=function(){var g=b.dataset.g;S.pgrp=S.pgrp||{};if(b.classList.contains('open')){delete S.pgrp[g];(S.children['']||[]).forEach(function(t){delete po[t];if(S.popen)delete S.popen[t]})}else S.pgrp[g]=1;draw()}});
     if($('#pnew')) $('#pnew').onclick=function(e){e.stopPropagation();createNew()};
     if($('#pbody .pcreate')) $('#pbody .pcreate').onclick=createNew;
     $$('#pbody .tadd').forEach(function(b){b.onclick=function(e){e.stopPropagation();var t=b.closest('.trow').dataset.tag;addUnder=t;po[t]=1;draw()}});
