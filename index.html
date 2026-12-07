@@ -2222,6 +2222,179 @@ body.hdragging,body.hdragging *{cursor:grabbing!important;user-select:none!impor
 @media (max-width:700px){#htasks .tklist{max-height:none;overflow:visible}.tkpage{padding-bottom:88px}.tkgo{width:32px;padding:0;justify-content:center}.tkgo span{display:none}.tkgo::before{display:inline-block}.tkpage .tkg+.tkg{margin-top:var(--sp-4)}}
 @media (prefers-reduced-motion:reduce){.tk.ticking .tkck{animation:none}.tk.leaving{transition:none}}
 /* ===== /P10 ===== */
+/* ===== P12 Sharing ===== */
+/* people: initials avatars (colour fixed per person) */
+.p12av{flex:none;width:32px;height:32px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:var(--fs-xs);font-weight:var(--fw-semibold);letter-spacing:.02em;line-height:1;user-select:none}
+.p12av.sm{width:24px;height:24px;font-size:10px}.p12av.xs{width:18px;height:18px;font-size:9px}.p12av.lg{width:48px;height:48px;font-size:var(--fs-lg)}
+.p12c0{background:var(--accent-soft);color:var(--accent-ink)}.p12c1{background:var(--info-soft);color:var(--info)}.p12c2{background:var(--warning-soft);color:var(--warning)}
+.p12c3{background:var(--danger-soft);color:var(--danger)}.p12c4{background:var(--surface-2);color:var(--text-2)}
+.modal.p12m{max-width:560px}
+.p12sec{font-size:var(--fs-xs);font-weight:var(--fw-semibold);letter-spacing:.04em;text-transform:uppercase;color:var(--text-2);margin:18px 0 8px}
+.modal .mb>.p12sec:first-child,#fsBody>.p12sec:first-child{margin-top:6px}
+.p12people{border:1px solid var(--border);border-radius:var(--r-md);background:var(--surface);overflow:hidden}
+.p12person{display:flex;align-items:center;gap:var(--sp-3);padding:9px 12px;min-height:52px;box-sizing:border-box;cursor:pointer;transition:background-color var(--dur-fast) var(--ease)}
+.p12person+.p12person{border-top:1px solid var(--border)}
+label.p12person:hover{background:var(--hover)}label.p12person.on{background:var(--accent-soft)}
+.p12acc .p12person{cursor:default}
+.p12pn{display:flex;flex-direction:column;min-width:0;flex:1;line-height:var(--lh-snug)}
+.p12pn b{font-weight:var(--fw-medium);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.p12pn>span{font-size:var(--fs-sm);color:var(--text-2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.p12has,.p12lvl{flex:none;font-size:var(--fs-sm);color:var(--text-2)}
+.p12has{font-size:var(--fs-xs);padding:2px 8px;border-radius:var(--r-full);background:var(--surface-2)}
+.p12stop{flex:none;margin-right:-6px;color:var(--text-2)}.p12stop:hover{color:var(--danger)}
+.p12none{padding:12px;font-size:var(--fs-sm);color:var(--text-3);display:flex;align-items:center;gap:8px}
+.p12acc .p12none{border-top:1px solid var(--border)}
+.p12add{margin-top:var(--sp-2);padding:12px;border-radius:var(--r-md);background:var(--surface-2)}
+.p12addh{display:flex;align-items:center;gap:6px;font-size:var(--fs-sm);font-weight:var(--fw-medium);color:var(--text-2);margin-bottom:8px}
+.p12addf{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr) auto;gap:var(--sp-2)}
+.p12addf .field{margin:0;min-width:0;background:var(--surface)}
+.p12addb{margin:6px 0 0 -6px}
+.p12roles{display:grid;grid-template-columns:1fr 1fr;gap:var(--sp-2)}
+.p12role{display:flex;align-items:flex-start;gap:10px;padding:11px 12px;border:1px solid var(--border-strong);border-radius:var(--r-md);background:var(--surface);cursor:pointer;transition:border-color var(--dur-fast) var(--ease),background-color var(--dur-fast) var(--ease)}
+.p12role:hover{border-color:var(--accent)}
+.p12role.on{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);background:var(--accent-soft)}
+.p12role input{margin-top:1px}
+.p12role>span{display:flex;flex-direction:column;gap:2px;line-height:var(--lh-snug)}
+.p12role>span>span{font-size:var(--fs-sm);color:var(--text-2)}
+.p12fnote{display:flex!important;align-items:center;gap:6px;font-size:var(--fs-xs)!important;color:var(--text-3)!important;min-width:0}
+/* share a link */
+.p12what{display:flex;gap:var(--sp-3);align-items:flex-start;padding:12px 14px;border-radius:var(--r-md);background:var(--surface-2);font-size:var(--fs-sm);line-height:var(--lh-normal);color:var(--text-2);margin-top:4px}
+.p12what b{color:var(--text);font-weight:var(--fw-semibold)}
+.p12wic{flex:none;width:32px;height:32px;border-radius:50%;background:var(--accent-soft);color:var(--accent-ink);display:inline-flex;align-items:center;justify-content:center}
+.p12new{display:flex;gap:var(--sp-2)}.p12new .field{flex:1;min-width:0;margin:0}.p12new .btn{flex:none;height:auto;min-height:var(--ctl-h)}
+.modal .fhint.p12hint{margin:6px 0 0}
+.shrow.p12link{display:block;padding:12px;margin:0 0 var(--sp-2);border-radius:var(--r-md);opacity:1}
+.p12lh{display:flex;align-items:center;gap:var(--sp-3)}
+.p12lh .shl{flex:1;min-width:0}.p12lh .shl b{font-weight:var(--fw-semibold);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.p12lh .shl span{font-size:var(--fs-sm)}
+.p12lic{flex:none;width:32px;height:32px;border-radius:var(--r-sm);background:var(--accent-soft);color:var(--accent-ink);display:inline-flex;align-items:center;justify-content:center}
+.shrow.p12link.off .p12lic{background:var(--surface-2);color:var(--text-3)}.shrow.p12link.off .shl b{color:var(--text-2)}
+.p12sw{flex:none;display:inline-flex;align-items:center;gap:8px;border:0;background:none;padding:4px;margin:-4px;cursor:pointer;color:var(--text-2);font:inherit;font-size:var(--fs-xs);border-radius:var(--r-sm)}
+.p12sw:focus-visible{box-shadow:var(--focus-ring);outline:0}
+.p12swt,input[type=checkbox].p12tg{position:relative;flex:none;width:34px;height:20px;border-radius:var(--r-full);background:var(--border-strong);transition:background-color var(--dur) var(--ease)}
+.p12swt::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:var(--gray-0);box-shadow:var(--sh-xs);transition:transform var(--dur) var(--ease)}
+.p12sw.on .p12swt,input[type=checkbox].p12tg:checked{background:var(--accent)}.p12sw.on .p12swt::after{transform:translateX(14px)}
+.p12url{display:flex;align-items:center;gap:6px;margin-top:10px;padding:3px 3px 3px 10px;border:1px solid var(--border-strong);border-radius:var(--r-md);background:var(--surface-2)}
+.p12urlf{flex:1;min-width:0;border:0;outline:0;background:transparent;color:var(--text-2);font:inherit;font-size:var(--fs-sm);text-overflow:ellipsis;padding:0}
+.p12url .btn{flex:none}
+.p12offn{display:flex;align-items:center;gap:6px;margin-top:10px;font-size:var(--fs-sm);color:var(--text-3)}
+.shrow.p12link .shb{display:flex;align-items:center;gap:4px;margin:6px -6px -6px}
+.shrow.p12link .shb .grow{flex:1}
+.p12del{color:var(--text-2)}.p12del:not(.danger):hover{color:var(--danger)}
+.p12nol{border:1px dashed var(--border-strong);border-radius:var(--r-md)}
+/* send by email */
+.sdto{border:1px solid var(--border-strong);border-radius:var(--r-md);padding:4px 6px;min-height:var(--ctl-h-lg);box-sizing:border-box;gap:6px;transition:border-color var(--dur-fast) var(--ease)}
+.sdto:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.sdto input{font-size:var(--fs-base);min-width:140px}
+.p12tol{font-size:var(--fs-sm);color:var(--text-3);padding:0 2px 0 4px}
+.sdto .chip{display:inline-flex;align-items:center;gap:6px;height:28px;margin:0;padding:0 6px 0 3px;background:var(--surface-2);color:var(--text);border:1px solid var(--border);border-radius:var(--r-full);font-size:var(--fs-sm)}
+.sdto .chip b{display:inline-flex;color:var(--text-3);margin:0}.sdto .chip b:hover{color:var(--text)}
+.sdsug{margin-top:4px;border-radius:var(--r-md);background:var(--surface-raised);box-shadow:var(--sh-md)}.sdsug:empty{display:none}
+.sdi{display:flex;align-items:center;gap:10px;padding:7px 10px}.sdi.on,.sdi:hover{background:var(--hover)}
+.sdi .p12pn b{font-weight:var(--fw-medium)}
+textarea.p12msg{display:block;width:100%;box-sizing:border-box;margin-top:10px;min-height:96px;resize:vertical}
+.p12opt{display:flex;align-items:center;gap:var(--sp-3);margin-top:10px;padding:10px 12px;border:1px solid var(--border);border-radius:var(--r-md);cursor:pointer}
+.p12opt:hover{background:var(--hover)}
+.p12oic{flex:none;width:32px;height:32px;border-radius:var(--r-sm);background:var(--surface-2);color:var(--text-2);display:inline-flex;align-items:center;justify-content:center}
+.p12ot{flex:1;min-width:0;display:flex;flex-direction:column;line-height:var(--lh-snug)}.p12ot b{font-weight:var(--fw-medium)}.p12ot span{font-size:var(--fs-sm);color:var(--text-2)}
+input[type=checkbox].p12tg{display:inline-block;width:34px;height:20px;border:0;border-radius:var(--r-full);padding:0;color:transparent;cursor:pointer;vertical-align:middle}
+input[type=checkbox].p12tg::before{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;margin:0;border-radius:50%;background:var(--gray-0);box-shadow:var(--sh-xs);-webkit-mask:none;mask:none;transform:none;transition:transform var(--dur) var(--ease)}
+input[type=checkbox].p12tg:checked::before{transform:translateX(14px)}
+.sdto input:focus,.sdto input:focus-visible{box-shadow:none;outline:0}
+input.p12tg:focus-visible{box-shadow:var(--focus-ring);outline:0}
+.p12from{display:flex;align-items:center;gap:8px;margin-top:14px;font-size:var(--fs-xs);color:var(--text-2);line-height:var(--lh-snug)}
+.p12from b{font-weight:var(--fw-medium);color:var(--text)}
+.p12txt{font-size:var(--fs-sm);color:var(--text-2);margin:10px 0 0}.p12txt a{color:var(--accent)}
+@media (max-width:600px){
+  .p12addf{grid-template-columns:1fr}.p12addf .btn{width:100%;justify-content:center}
+  .p12roles{grid-template-columns:1fr}
+  .p12new{flex-direction:column}.p12new .btn{justify-content:center;min-height:40px}
+  .p12fnote{display:none!important}.p12m .mf #fsGo{flex:1;justify-content:center}
+}
+/* guest page (a share link opened by someone else) and invite page: clean published pages */
+body.guest,body:has(.ivpage){overflow-x:clip}
+body.guest main{max-width:none!important;padding:0!important}
+.gpage{max-width:860px;margin:0 auto;padding:0 24px 40px;box-sizing:border-box}
+.ivpage{max-width:620px;margin:0 auto;padding:0 20px 40px;box-sizing:border-box}
+.gtop{position:sticky;top:0;z-index:var(--z-sticky);display:flex;align-items:center;gap:var(--sp-3);height:56px;margin:0 calc(50% - 50vw);padding:0 calc(50vw - 50% + 24px);
+  background:color-mix(in srgb,var(--bg) 88%,transparent);-webkit-backdrop-filter:saturate(1.4) blur(10px);backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--border)}
+.ivpage .gtop{position:static;padding:0 calc(50vw - 50% + 20px)}
+.gtop .grow{flex:1}
+.gbrand{display:inline-flex;align-items:center;gap:10px;font-size:var(--fs-lg);font-weight:var(--fw-bold);letter-spacing:var(--tracking-tight);color:var(--text)}
+.gbrand img{width:26px;height:26px;border-radius:7px;display:block}
+.gro{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;border-radius:var(--r-full);background:var(--surface-2);border:1px solid var(--border);font-size:var(--fs-xs);font-weight:var(--fw-medium);color:var(--text-2)}
+.gban{margin:16px 0 0;padding:8px 8px 8px 12px;border-radius:var(--r-md);background:var(--info-soft);color:var(--text);font-size:var(--fs-sm);gap:8px}
+.gban>svg{color:var(--info);flex:none}.gban .grow{flex:1}
+.gpage .ghead{margin:44px 0 22px}
+.geb{font-size:var(--fs-xs);font-weight:var(--fw-semibold);letter-spacing:var(--tracking-caps);text-transform:uppercase;color:var(--accent)}
+.gpage .ghead h1{margin:8px 0 10px;font-size:36px;line-height:1.15;letter-spacing:-.02em;font-weight:var(--fw-bold);color:var(--text)}
+.gmeta{display:flex;flex-wrap:wrap;align-items:center;gap:4px 0;font-size:var(--fs-sm);color:var(--text-2)}
+.gmeta>span+span::before{content:"·";margin:0 8px;color:var(--text-3)}
+.gtag{color:var(--accent-ink)}
+.gtools{display:flex;align-items:center;gap:var(--sp-3);margin:0 0 12px}
+.gsearch{flex:1;min-width:0}.gsearch .field{margin:0;height:38px;background-color:var(--surface)}
+.gacts{display:flex;align-items:center;gap:var(--sp-2);flex:none}.gacts .muted{font-size:var(--fs-sm)}
+.gpage .list{border-radius:var(--r-lg);box-shadow:var(--sh-xs)}
+.gfoot{margin-top:56px;padding-top:18px;border-top:1px solid var(--border);font-size:var(--fs-xs);color:var(--text-3);text-align:center;line-height:var(--lh-normal)}
+.gfoot b{color:var(--text-2);font-weight:var(--fw-semibold)}
+.gcrumb{display:flex;align-items:center;gap:var(--sp-2);margin:20px 0 6px}.gcrumb .grow{flex:1}.gcrumb .ghost{margin-left:-8px;max-width:70%}
+.gpage .gtitle{margin:10px 0 10px;font-size:34px;line-height:1.15;letter-spacing:-.02em;font-weight:var(--fw-bold)}
+.gnote .gmeta{margin-bottom:24px}
+.gnote .atts:empty{display:none}
+.gpaper{border-top:1px solid var(--border);padding-top:16px}
+.gpaper .reader{border:0;border-radius:0;background:transparent;height:70vh}
+.gpaper .reader.autoh{display:block;height:240px}
+.gerr{margin:72px auto 0;max-width:420px;text-align:center}.gerr h2{font-size:var(--fs-xl);margin:12px 0 6px}
+/* invite */
+.ivpage .pair.invite{max-width:none!important;margin:28px 0 0;padding:36px 36px 32px;border-radius:var(--r-xl);box-shadow:var(--sh-sm)}
+.ivhero h1,.ivpage .pair h1{margin:6px 0 8px;font-size:var(--fs-3xl);line-height:1.15;letter-spacing:-.02em;color:var(--text)}
+.ivfrom{margin-top:14px;font-size:var(--fs-sm);color:var(--text-2)}.ivfrom b{color:var(--text);font-weight:var(--fw-semibold)}
+.ivlead{margin:0;font-size:var(--fs-base);line-height:var(--lh-normal);color:var(--text-2)}
+.ivbig{display:inline-flex;width:48px;height:48px;border-radius:50%;align-items:center;justify-content:center}.ivwarn{background:var(--warning-soft);color:var(--warning)}
+.ivstep{display:flex;gap:14px;margin-top:28px}
+.ivn{flex:none;width:26px;height:26px;border-radius:50%;background:var(--accent-soft);color:var(--accent-ink);display:inline-flex;align-items:center;justify-content:center;font-size:var(--fs-sm);font-weight:var(--fw-semibold)}
+.ivsb{flex:1;min-width:0}
+.ivpage .pair .ivsb>label{margin:2px 0 10px;font-size:var(--fs-base);font-weight:var(--fw-semibold);color:var(--text)}
+.ivsb .field{margin:0;height:var(--ctl-h-lg)}
+.ivhint{margin:8px 0 0;font-size:var(--fs-sm);line-height:var(--lh-normal);color:var(--text-2)}
+.ivph{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--sp-2)}
+.ivpho{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:12px;border:1px solid var(--border-strong);border-radius:var(--r-md);background:var(--surface);color:var(--text);font:inherit;text-align:left;cursor:pointer;transition:border-color var(--dur-fast) var(--ease),background-color var(--dur-fast) var(--ease)}
+.ivpho svg{color:var(--text-3);margin-bottom:6px}
+.ivpho b{font-size:var(--fs-md);font-weight:var(--fw-semibold)}.ivpho span{font-size:var(--fs-xs);color:var(--text-3)}
+.ivpho:hover{border-color:var(--accent)}.ivpho:focus-visible{outline:0;box-shadow:var(--focus-ring)}
+.ivpho.on{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);background:var(--accent-soft)}.ivpho.on svg{color:var(--accent)}
+.ivpage .pair .err{margin-top:14px;min-height:0}
+.btn.ivgo{width:100%;justify-content:center;margin-top:24px;flex-direction:row-reverse}
+.ivacct{display:flex;align-items:center;gap:8px;margin:20px 0 0;padding:10px 12px;border-radius:var(--r-md);background:var(--accent-soft);color:var(--accent-ink);font-size:var(--fs-sm)}
+.ivacct b{overflow-wrap:anywhere}
+.ivintro{color:var(--text-2)}
+.ivperm{margin:16px 0 0;border:1px solid var(--border);border-radius:var(--r-md);background:var(--surface)}
+.ivperm summary{display:flex;align-items:center;gap:10px;padding:12px 14px;cursor:pointer;list-style:none;font-size:var(--fs-md)}
+.ivperm summary::-webkit-details-marker{display:none}
+.ivperm summary>svg{flex:none;color:var(--text-3)}.ivperm summary>span{flex:1}
+.ivperm summary::after{content:"";flex:none;width:7px;height:7px;margin:0 4px 3px;border-right:1.5px solid var(--text-3);border-bottom:1.5px solid var(--text-3);transform:rotate(45deg);transition:transform var(--dur) var(--ease)}
+.ivperm[open] summary::after{transform:rotate(-135deg);margin-bottom:-3px}
+.ivperm>.guide{padding:0 14px 12px;font-size:var(--fs-md);color:var(--text-2)}
+.ivsec{margin-top:28px;padding-top:24px;border-top:1px solid var(--border)}
+.ivsh{display:flex;align-items:center;gap:12px;margin-bottom:12px}.ivpage .ivsh h2{margin:0;font-size:var(--fs-lg);font-weight:var(--fw-semibold);text-transform:none;letter-spacing:var(--tracking-tight);color:var(--text)}
+.ivtime{margin-left:auto;font-size:var(--fs-xs);color:var(--text-3)}
+.ivcomp,#ivPh{font-size:var(--fs-md);line-height:1.6}.ivcomp ol{margin:0;padding-left:22px}.ivcomp li{margin:6px 0}
+#ivPh{margin-top:12px;padding:12px 14px;border-radius:var(--r-md);background:var(--surface-2)}#ivPh p{margin:0}#ivPh p+p{margin-top:8px}
+.ivkeep{margin-top:24px}
+.ivfoot{display:block;margin:20px auto 0;max-width:440px;font-size:var(--fs-xs);color:var(--text-3);text-align:center;line-height:var(--lh-normal)}
+.ivfoot svg{vertical-align:-3px;margin-right:6px}
+@media (max-width:600px){
+  .gpage{padding:0 16px 32px}.gtop{padding:0 calc(50vw - 50% + 16px);height:52px}
+  .gpage .ghead{margin:28px 0 16px}.gpage .ghead h1{font-size:28px}.gpage .gtitle{font-size:26px}
+  .gtools{flex-wrap:wrap;gap:var(--sp-2)}.gsearch{flex:1 1 100%}.gacts{flex:1}.gacts #gPrint{margin-left:auto}
+  .ivpage{padding:0 12px 32px}.ivpage .gtop{padding:0 calc(50vw - 50% + 16px)}
+  .ivpage .pair.invite{margin-top:12px;padding:24px 18px 22px;border-radius:var(--r-lg)}
+  .ivhero h1,.ivpage .pair h1{font-size:var(--fs-2xl)}
+  .ivstep{gap:12px;margin-top:24px}
+  .ivph{grid-template-columns:1fr}
+  .ivpho{flex-direction:row;align-items:center;gap:10px;padding:12px 14px;min-height:48px}.ivpho svg{margin:0}.ivpho span{display:none}
+  .ivsb>:not(label){margin-left:-38px}
+}
+/* ===== /P12 ===== */
 </style>
 </head>
 <body>
@@ -4046,20 +4219,22 @@ function sendNotes(ids){
   ids=ids.filter(function(id){return S.byId[id]}); if(!ids.length) return;
   if(ids.length>25){toast('Up to 25 notes at a time');return}
   var names=ids.slice(0,3).map(function(id){return esc(S.byId[id].title)}).join(', ')+(ids.length>3?' and '+(ids.length-3)+' more':'');
-  modal('Send '+(ids.length>1?ids.length+' notes':'this note'),names,
-    '<div id="sdTo" class="sdto"><input id="sdIn" placeholder="Name or email address" autocomplete="off" spellcheck="false"></div><div id="sdSug" class="sdsug"></div>'+
-    '<textarea id="sdMsg" rows="3" style="width:100%;box-sizing:border-box;margin-top:8px" placeholder="Message (optional)"></textarea>'+
-    '<label style="display:flex;gap:6px;align-items:center;margin-top:6px;font-size:13px"><input type="checkbox" id="sdPdf" checked> Attach a PDF of '+(ids.length>1?'each note':'the note')+'</label>'+
-    '<p class="muted" style="font-size:12px;margin:6px 0 0">Goes from your Gmail'+(S.user?' ('+esc(S.user)+')':'')+'. The notes are in the email itself, pictures included.'+(isPhone()?' To <b>text</b> it instead, use <a href="#" id="sdTxt">Share as PDF</a> and pick Messages.':'')+'</p>',
-    '<button class="btn" id="sdX">Cancel</button><span class="grow"></span><button class="btn primary" id="sdGo">Send</button>');
+  modal('Send '+(ids.length>1?ids.length+' notes':'this note')+' by email',names,
+    '<div id="sdTo" class="sdto"><span class="p12tol">To</span><input id="sdIn" placeholder="Name or email address" autocomplete="off" spellcheck="false" aria-label="To"></div><div id="sdSug" class="sdsug"></div>'+
+    '<textarea id="sdMsg" rows="4" class="p12msg" placeholder="Add a message (optional)" aria-label="Message"></textarea>'+
+    '<label class="p12opt"><span class="p12oic">'+icon('paperclip','sm')+'</span><span class="p12ot"><b>Attach a PDF</b><span>of '+(ids.length>1?'each note':'the note')+', as well as the note in the email itself</span></span><input type="checkbox" id="sdPdf" checked class="p12tg"></label>'+
+    '<div class="p12from">'+p12Av(S.user||'You',S.user,'sm')+'<span>Sends from your Gmail'+(S.user?' <b>'+esc(S.user)+'</b>':'')+'. Pictures are included.</span></div>'+
+    (isPhone()?'<p class="p12txt">To <b>text</b> it instead, <a href="#" id="sdTxt">share it as a PDF</a> and pick Messages.</p>':''),
+    '<button class="btn ghost" id="sdX">Cancel</button><span class="grow"></span><button class="btn primary" id="sdGo" data-ic="send">Send</button>');
+  var sh=$('#shade'); if(sh) sh.querySelector('.modal').classList.add('p12m');
   var to=[],inp=$('#sdIn'),sug=$('#sdSug'),hi=0;
   function draw(){$('#sdTo').querySelectorAll('.chip').forEach(function(c){c.remove()});
-    to.forEach(function(e,i){var c=document.createElement('span');c.className='chip';c.innerHTML=esc(e)+' <b title="Remove">'+icon('x','sm')+'</b>';c.querySelector('b').onclick=function(){to.splice(i,1);draw()};$('#sdTo').insertBefore(c,inp)})}
+    to.forEach(function(e,i){var c=document.createElement('span');c.className='chip';c.innerHTML=p12Av('',e,'xs')+esc(e)+' <b title="Remove">'+icon('x','sm')+'</b>';c.querySelector('b').onclick=function(){to.splice(i,1);draw()};$('#sdTo').insertBefore(c,inp)})}
   function add(e){e=String(e||'').trim().replace(/[,;]+$/,'');if(!e)return;if(to.indexOf(e)<0)to.push(e);inp.value='';sug.innerHTML='';draw()}
   function matches(){var q=inp.value.trim().toLowerCase();if(!q||!CONTACTS)return[];
     return CONTACTS.filter(function(c){return c.email.indexOf(q)>=0||(c.name||'').toLowerCase().indexOf(q)>=0}).filter(function(c){return to.indexOf(c.email)<0}).slice(0,6)}
   function showSug(){var m=matches();hi=Math.min(hi,Math.max(0,m.length-1));
-    sug.innerHTML=m.map(function(c,i){return '<div class="sdi'+(i===hi?' on':'')+'" data-e="'+esc(c.email)+'">'+(c.name?'<b>'+esc(c.name)+'</b> ':'')+'<span class="muted">'+esc(c.email)+'</span></div>'}).join('');
+    sug.innerHTML=m.map(function(c,i){return '<div class="sdi'+(i===hi?' on':'')+'" data-e="'+esc(c.email)+'">'+p12Av(c.name,c.email,'sm')+'<span class="p12pn">'+(c.name?'<b>'+esc(c.name)+'</b>':'')+'<span>'+esc(c.email)+'</span></span></div>'}).join('');
     sug.querySelectorAll('.sdi').forEach(function(d){d.onmousedown=function(e){e.preventDefault();add(d.dataset.e);inp.focus()}})}
   inp.oninput=function(){if(/[,;\s]$/.test(inp.value)&&/@/.test(inp.value)){add(inp.value);return}hi=0;showSug()};
   inp.onkeydown=function(e){var m=matches();
@@ -5122,26 +5297,43 @@ function sharedNote(n){
     noteBarFit($('#main .nvbar'));
   }).catch(function(e){b.innerHTML='<div class="empty">Could not open it: '+esc(e.message)+'</div>'});
 }
+/** P12: a person's initials in a soft colour circle (colour fixed per person, from the design tokens). */
+function p12Av(name,email,cls){var s=String(name||email||'?').trim(),w=s.replace(/@.*$/,'').split(/[\s._-]+/).filter(Boolean),
+  ini=((w[0]||'?')[0]+(w.length>1?w[1][0]:'')).toUpperCase(),h=0,k=String(email||name||'');for(var i=0;i<k.length;i++)h=(h*31+k.charCodeAt(i))>>>0;
+  return '<span class="p12av'+(cls?' '+cls:'')+' p12c'+(h%5)+'" aria-hidden="true">'+esc(ini)+'</span>'}
 /** Share notes ({notes:[ids]}) or a whole tag ({tag}) with friends. */
 function friendShare(o){
-  var many=o.notes&&o.notes.length>1, what=o.tag?'every note tagged <b>'+esc(o.tag)+'</b> (and new ones as you tag them)':many?'<b>'+o.notes.length+' notes</b>':'<b>'+esc((S.byId[o.notes[0]]||{}).title||'this note')+'</b>';
+  var many=o.notes&&o.notes.length>1, what=o.tag?'every note tagged <b>#'+esc(o.tag)+'</b>, and new ones as you tag them':many?'<b>'+o.notes.length+' notes</b>':'<b>'+esc((S.byId[o.notes[0]]||{}).title||'this note')+'</b>';
   if(o.notes&&o.notes.some(function(id){return (S.byId[id]||{}).shared})){toast('Notes friends shared with you can\'t be shared on');return}
-  modal('Share with friends','Share '+what+' with friends who use ArNotes. It shares from your Google Drive; nothing is copied.',
-    '<div id="fsBody"><p class="muted">Loading…</p></div>',
-    '<button class="btn" id="fsNo">Close</button><span class="grow"></span><button class="btn primary" id="fsGo" disabled data-ic="users">Share</button>');
-  $('#fsNo').onclick=closeModal;
-  var friends=[],pick={},current=[];
+  modal('Share with friends','Share '+what+' with friends who use ArNotes.',
+    '<div id="fsBody"><div class="skel line" style="width:60%"></div><div class="skel line" style="width:80%;margin-top:10px"></div></div>',
+    '<span class="grow p12fnote">'+icon('lock','sm')+'<span>Shared from your Google Drive. Nothing is copied.</span></span><button class="btn primary" id="fsGo" disabled data-ic="users">Share</button>');
+  var sh=$('#shade'); if(sh) sh.querySelector('.modal').classList.add('p12m');
+  var friends=[],pick={},current=[],role='reader',adding=false;
+  var ROLES={reader:['View only','They can read it, but can\'t download, print or copy it.'],writer:['Can edit','You both see each other\'s changes. They can\'t share it on.']};
+  function goLabel(){var k=Object.keys(pick).length,b=$('#fsGo');if(!b)return;b.disabled=!k;b.textContent=k?'Share with '+k+(k===1?' friend':' friends'):'Share'}
   function draw(){
-    var h='<div style="margin-bottom:8px"><b>Who</b></div>'+(friends.length?'<div class="fslist">'+friends.map(function(f){return '<label class="fsrow"><input type="checkbox" data-f="'+esc(f.email)+'"'+(pick[f.email]?' checked':'')+'> <b>'+esc(f.name)+'</b> <span class="muted">'+esc(f.email)+'</span></label>'}).join('')+'</div>':'<p class="muted" style="margin:0 0 6px">No friends yet. Add one below.</p>')+
-      '<div class="fsadd"><input class="field" id="fsName" placeholder="Name" aria-label="Friend\'s name"><input class="field" id="fsMail" placeholder="Their Google account email" aria-label="Friend\'s Google account email" autocomplete="off"><button class="btn" id="fsAdd" data-ic="plus">Add friend</button></div>'+
-      '<div style="margin:10px 0 4px"><b>They can</b></div><label class="fsrow fsrole"><input type="radio" name="fsRole" value="reader" checked><span><b>View only</b><span class="muted">Can\'t download, print or copy</span></span></label><label class="fsrow fsrole"><input type="radio" name="fsRole" value="writer"><span><b>Edit</b><span class="muted">You both see changes; they can\'t share it on</span></span></label>'+
-      (current.length?'<div style="margin:12px 0 4px"><b>Shared with now</b></div>'+current.map(function(c){return '<div class="fsrow" style="justify-content:space-between"><span><b>'+esc(c.name)+'</b> <span class="muted">'+(c.role==='writer'?'can edit':'view only')+(c.via?' · '+esc(c.via):'')+'</span></span><button class="btn small" data-stop="'+esc(c.email)+'">Stop sharing</button></div>'}).join(''):'');
+    var cur={};current.forEach(function(c){cur[String(c.email).toLowerCase()]=c});
+    var h='<div class="p12sec">Choose friends</div>'+
+      (friends.length?'<div class="p12people">'+friends.map(function(f){var c=cur[String(f.email).toLowerCase()];
+        return '<label class="p12person'+(pick[f.email]?' on':'')+'">'+p12Av(f.name,f.email)+'<span class="p12pn"><b>'+esc(f.name||f.email)+'</b><span>'+esc(f.email)+'</span></span>'+
+          (c?'<span class="p12has">'+(c.role==='writer'?'Can edit':'Can view')+'</span>':'')+'<input type="checkbox" data-f="'+esc(f.email)+'"'+(pick[f.email]?' checked':'')+' aria-label="Share with '+esc(f.name||f.email)+'"></label>'}).join('')+'</div>':'')+
+      ((adding||!friends.length)?'<div class="p12add"><div class="p12addh">'+icon('user','sm')+(friends.length?'Add a friend':'No friends yet. Add one who uses ArNotes.')+'</div>'+
+        '<div class="p12addf"><input class="field" id="fsName" placeholder="Name" autocomplete="off"><input class="field" id="fsMail" type="email" placeholder="Their Google account email" autocomplete="off"><button class="btn" id="fsAdd" data-ic="plus">Add</button></div></div>'
+        :'<button class="btn ghost p12addb" id="fsMore" data-ic="plus">Add a friend</button>')+
+      '<div class="p12sec">They can</div><div class="p12roles" role="radiogroup">'+['reader','writer'].map(function(r){return '<label class="p12role'+(role===r?' on':'')+'"><input type="radio" name="fsRole" value="'+r+'"'+(role===r?' checked':'')+'><span><b>'+ROLES[r][0]+'</b><span>'+ROLES[r][1]+'</span></span></label>'}).join('')+'</div>'+
+      '<div class="p12sec">People with access</div><div class="p12people p12acc">'+
+        '<div class="p12person">'+p12Av(S.user||'You',S.user)+'<span class="p12pn"><b>You</b><span>'+esc(S.user||'')+'</span></span><span class="p12lvl">Owner</span></div>'+
+        current.map(function(c){return '<div class="p12person">'+p12Av(c.name,c.email)+'<span class="p12pn"><b>'+esc(c.name||c.email)+'</b><span>'+(c.via?esc(c.via):esc(c.email))+'</span></span><span class="p12lvl">'+(c.role==='writer'?'Can edit':'Can view')+'</span><button class="btn small ghost p12stop" data-stop="'+esc(c.email)+'" title="Stop sharing with '+esc(c.name||c.email)+'">Remove</button></div>'}).join('')+
+        (current.length?'':'<div class="p12none">Not shared with any friends yet.</div>')+'</div>';
     $('#fsBody').innerHTML=h;
-    $$('#fsBody [data-f]').forEach(function(cb){cb.onchange=function(){if(cb.checked)pick[cb.dataset.f]=1;else delete pick[cb.dataset.f];$('#fsGo').disabled=!Object.keys(pick).length}});
-    $('#fsGo').disabled=!Object.keys(pick).length;
-    $('#fsAdd').onclick=function(){var m=$('#fsMail').value.trim(),nm=$('#fsName').value.trim();if(!m){toast('Enter their email');return}var b=this;b.disabled=true;
-      call('api_friendAdd',m,nm).then(function(l){friends=l;pick[m.toLowerCase()]=1;draw()}).catch(function(e){b.disabled=false;toast(e.message)})};
-    $('#fsMail').onkeydown=function(e){if(e.key==='Enter')$('#fsAdd').click()};
+    $$('#fsBody [data-f]').forEach(function(cb){cb.onchange=function(){if(cb.checked)pick[cb.dataset.f]=1;else delete pick[cb.dataset.f];cb.closest('.p12person').classList.toggle('on',cb.checked);goLabel()}});
+    $$('#fsBody input[name=fsRole]').forEach(function(r){r.onchange=function(){role=r.value;$$('#fsBody .p12role').forEach(function(l){l.classList.toggle('on',l.contains(r))})}});
+    goLabel();
+    if($('#fsMore'))$('#fsMore').onclick=function(){adding=true;draw();$('#fsName').focus()};
+    if($('#fsAdd')){$('#fsAdd').onclick=function(){var m=$('#fsMail').value.trim(),nm=$('#fsName').value.trim();if(!m){toast('Enter their email');$('#fsMail').focus();return}var b=this;b.disabled=true;
+      call('api_friendAdd',m,nm).then(function(l){friends=l;pick[m.toLowerCase()]=1;adding=false;draw()}).catch(function(e){b.disabled=false;toast(e.message)})};
+    $('#fsMail').onkeydown=function(e){if(e.key==='Enter')$('#fsAdd').click()};}
     $$('#fsBody [data-stop]').forEach(function(b){b.onclick=function(){b.disabled=true;var em=b.dataset.stop;
       (o.tag?call('api_unshareTag',o.tag,em):call('api_unshareNotes',o.notes,em)).then(function(l){friends=l;toast('Stopped sharing');refresh()}).catch(function(e){b.disabled=false;toast(e.message)})}});
   }
@@ -5154,7 +5346,7 @@ function friendShare(o){
       draw()}).catch(function(e){$('#fsBody').innerHTML='<p>Could not load: '+esc(e.message)+'</p>'});
   }
   refresh();
-  $('#fsGo').onclick=function(){var em=Object.keys(pick);if(!em.length)return;var role=($('input[name=fsRole]:checked')||{}).value||'reader',b=this;b.disabled=true;b.textContent='Sharing…';
+  $('#fsGo').onclick=function(){var em=Object.keys(pick);if(!em.length)return;var b=this;b.disabled=true;b.textContent='Sharing…';
     (o.tag?call('api_shareTag',o.tag,em,role):call('api_shareNotes',o.notes,em,role)).then(function(r){b.textContent='Share';
       var msg=r.shared?'Shared'+(o.tag?' '+r.shared+' item'+(r.shared===1?'':'s'):'')+(r.more?' (the rest within 15 minutes)':''):(o.tag?'Sharing set up':'Already shared');
       if(r.failed&&r.failed.length)msg+=' · '+r.failed.length+' couldn\'t be shared';toast(msg);pick={};refresh();
@@ -6201,32 +6393,37 @@ function b64u(s){return btoa(unescape(encodeURIComponent(s))).replace(/\+/g,'-')
 function shareUrl(token){return location.origin+location.pathname+'#share='+b64u(CFG.api+'|'+token)}
 function copyText(t,msg){(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){toast(msg||'Copied')}).catch(function(){prompt('Copy this link:',t)})}
 function shareRows(list,showTag){
-  if(!list.length) return '<p class="muted" style="font-size:13px;margin:6px 0">No links yet.</p>';
-  return list.map(function(s){
-    return '<div class="shrow'+(s.active?'':' off')+'" data-sid="'+esc(s.id)+'"><div class="shl"><b>'+esc(s.label)+'</b>'+
-      '<span class="muted">'+(showTag?'#'+esc(s.tag)+' · ':'')+(s.count!=null?s.count+' notes · ':'')+(s.active?'on':'switched off')+' · made '+fmt(s.created)+'</span></div>'+
-      '<div class="shb">'+(s.active?'<button class="btn small primary" data-sa="copy">Copy link</button>'+(navigator.share?'<button class="btn small" data-sa="send">Send…</button>':''):'')+
-      '<button class="btn small" data-sa="toggle">'+(s.active?'Switch off':'Switch on')+'</button><button class="btn small danger" data-sa="del">Delete</button></div></div>';
+  if(!list.length) return '<div class="p12none p12nol">'+icon('link','sm')+'No links yet. Make one below for each person or group.</div>';
+  return list.map(function(s){var u=shareUrl(s.token);
+    return '<div class="shrow p12link'+(s.active?'':' off')+'" data-sid="'+esc(s.id)+'">'+
+      '<div class="p12lh"><span class="p12lic">'+icon('link','sm')+'</span><div class="shl"><b>'+esc(s.label)+'</b>'+
+      '<span class="muted">'+(showTag?'#'+esc(s.tag)+' · ':'')+(s.count!=null?s.count+' note'+(s.count===1?'':'s')+' · ':'')+'made '+fmt(s.created)+'</span></div>'+
+      '<button type="button" class="p12sw'+(s.active?' on':'')+'" data-sa="toggle" role="switch" aria-checked="'+(!!s.active)+'" title="'+(s.active?'Switch off: the link stops working':'Switch on: the link works again')+'"><span class="p12swl">'+(s.active?'On':'Off')+'</span><span class="p12swt"></span></button></div>'+
+      (s.active?'<div class="p12url"><input class="p12urlf" readonly value="'+esc(u)+'" aria-label="Link for '+esc(s.label)+'" onclick="this.select()"><button class="btn primary small" data-sa="copy" data-ic="copy">Copy</button></div>'
+        :'<div class="p12offn">'+icon('lock','sm')+'Switched off. Anyone opening this link sees nothing.</div>')+
+      '<div class="shb">'+(s.active&&navigator.share?'<button class="btn small ghost" data-sa="send" data-ic="send">Send…</button>':'')+'<span class="grow"></span><button class="btn small ghost p12del" data-sa="del" data-ic="trash">Delete</button></div></div>';
   }).join('');
 }
 function bindShareRows(root,list,after){
   $$(root+' [data-sa]').forEach(function(b){b.onclick=function(){
     var id=b.closest('[data-sid]').dataset.sid, s=list.filter(function(x){return x.id===id})[0], a=b.dataset.sa; if(!s) return;
-    if(a==='copy') copyText(shareUrl(s.token),'Link copied: send it to '+s.label);
+    if(a==='copy'){copyText(shareUrl(s.token),'Link copied: send it to '+s.label);b.textContent='Copied';setTimeout(function(){if(b.isConnected)b.textContent='Copy'},1600)}
     else if(a==='send') navigator.share({title:'ArNotes: '+s.label,text:'Here are the notes I\'m sharing with you:',url:shareUrl(s.token)}).catch(function(){});
     else if(a==='toggle'){b.disabled=true;call('api_updateShare',s.id,{active:!s.active}).then(function(){toast(s.active?'Link switched off':'Link switched on');after()}).catch(function(){b.disabled=false})}
-    else if(a==='del'){if(!b.dataset.arm){b.dataset.arm=1;b.textContent='Tap again';return}
+    else if(a==='del'){if(!b.dataset.arm){b.dataset.arm=1;b.classList.add('danger');b.textContent='Tap again to delete';return}
       b.disabled=true;call('api_deleteShare',s.id).then(function(){toast('Link deleted');after()}).catch(function(){b.disabled=false})}
   }});
 }
 function shareDialog(tag){
   var n=tagNotes(tag).length;
-  modal('Share “'+esc(tag)+'”',n+' note'+(n===1?'':'s')+' (including sub-tags) · read-only',
-    '<p class="muted" style="font-size:13px;margin:0 0 10px">Each person or group gets their own link. They can look, search, print and download attachments, but can\'t change anything, and they don\'t need a Google account. Notes you add to this tag later show up for them too. Switch a link off any time.</p>'+
-    '<div id="shl"><p class="muted">Loading…</p></div>'+
-    '<label class="muted" style="font-size:13px;display:block;margin-top:12px">New link: who is it for?</label>'+
-    '<div class="setrow" style="margin-top:4px"><input class="field" id="shWho" placeholder="e.g. Thomas brewers, or Sam" autocomplete="off" style="flex:1;min-width:160px"><button class="btn primary" id="shNew">Create link</button></div>',
+  modal('Share “'+esc(tag)+'” with a link','Read-only · '+n+' note'+(n===1?'':'s')+', sub-tags included',
+    '<div class="p12what"><span class="p12wic">'+icon('eye')+'</span><div><b>Anyone with the link can view these notes.</b> They can search, print and download attachments, but can\'t change anything, and they don\'t need a Google account. Notes you tag <b>#'+esc(tag)+'</b> later show up for them too.</div></div>'+
+    '<div class="p12sec">New link</div>'+
+    '<div class="p12new"><input class="field" id="shWho" placeholder="Who is it for? e.g. Thomas brewers, or Sam" autocomplete="off" aria-label="Who is the link for"><button class="btn primary" id="shNew" data-ic="link">Create link</button></div>'+
+    '<div class="fhint p12hint">Give each person or group their own link, so you can switch one off without affecting the others.</div>'+
+    '<div class="p12sec">Links</div><div id="shl"><div class="skel block" style="height:84px"></div></div>',
     '<span class="grow"></span><button class="btn" id="shC">Done</button>');
+  var sh=$('#shade'); if(sh) sh.querySelector('.modal').classList.add('p12m');
   $('#shC').onclick=closeModal;
   function draw(){call('api_shares').then(function(all){var el=$('#shl');if(!el)return;var list=all.filter(function(s){return s.tag===tag});
     el.innerHTML=shareRows(list,false);bindShareRows('#shl',list,draw)}).catch(function(){})}
@@ -6247,46 +6444,51 @@ function gCall(fn){var a=[].slice.call(arguments,1);
 function guestStart(sh,asOwner){
   G={api:sh.api,token:sh.token,owner:asOwner||'',notes:[],q:''};
   document.body.classList.add('unpaired','guest');
-  $('#main').innerHTML='<div class="loading">Loading shared notes…</div>';
+  $('#main').innerHTML='<div class="gpage">'+guestTop()+'<div class="ghead"><div class="skel title"></div><div class="skel line" style="width:30%"></div></div><div class="skel block"></div></div>';
   Promise.all([gCall('share_info'),gCall('share_list')]).then(function(r){
     G.info=r[0]; G.notes=r[1].sort(function(a,b){return String(b.updated).localeCompare(String(a.updated))});
     S.byId={}; G.notes.forEach(function(n){n.notebook='';n.starred=false;S.byId[n.id]=n});
     document.title=G.info.label+' · ArNotes'; guestList();
   }).catch(function(e){
-    $('#main').innerHTML='<div class="pair"><h1>ArNotes</h1><p>'+esc(e.message)+'</p>'+(asOwner?'<button class="btn" id="gBack">Back to my notes</button>':'')+'</div>';
+    $('#main').innerHTML='<div class="gpage">'+guestTop()+'<div class="empty gerr"><div class="em-ic">'+icon('lock','xl')+'</div><h2>This shared link isn\'t available</h2><p>'+esc(e.message)+'</p>'+(asOwner?'<button class="btn" id="gBack" data-ic="arrow-left">Back to my notes</button>':'')+'</div></div>';
     if($('#gBack')) $('#gBack').onclick=guestExit;
   });
 }
 function guestExit(){G=null;document.body.classList.remove('guest','unpaired');document.title='ArNotes';start()}
-function guestBanner(){return G.owner?'<div class="gban">'+(G.owner==='self'?'You\'re seeing what people with this share link see.':'Someone shared these notes with you.')+' <button class="btn small" id="gBack">Back to my notes</button></div>':''}
+/** P12: the guest page's top bar: ArNotes brand + read-only badge. */
+function guestTop(){return '<header class="gtop"><span class="gbrand"><img src="icons/icon-192.png" alt="" width="26" height="26">ArNotes</span><span class="grow"></span><span class="gro" title="You can read and print these notes, not change them">'+icon('eye','sm')+'Read-only</span></header>'}
+function guestBanner(){return G.owner?'<div class="gban">'+icon('info','sm')+'<span>'+(G.owner==='self'?'Preview: this is what people with this share link see.':'Someone shared these notes with you.')+'</span><span class="grow"></span><button class="btn small" id="gBack" data-ic="arrow-left">Back to my notes</button></div>':''}
+function guestFoot(){return '<footer class="gfoot"><span>Shared with <b>ArNotes</b>. You can read, search and print these notes; nothing you do here changes them.</span></footer>'}
 function guestList(){
   S.view='guest'; S.sel=S.sel||{};
   var q=G.q.trim().toLowerCase(), arr=G.notes.filter(function(n){return !q||n.title.toLowerCase().indexOf(q)>=0||n.tags.join(' ').toLowerCase().indexOf(q)>=0});
-  $('#main').innerHTML=guestBanner()+'<div class="ghead"><div class="muted" style="font-size:12px">Shared with you · read-only</div><h1>'+esc(G.info.label)+'</h1>'+
-    '<div class="muted">'+G.notes.length+' note'+(G.notes.length===1?'':'s')+' · #'+esc(G.info.tag)+'</div></div>'+
-    '<input class="field" id="gq" type="search" placeholder="Search these notes" value="'+esc(G.q)+'" autocomplete="off">'+
-    '<div class="setrow"><button class="btn small" id="gAll">Select all</button><button class="btn small primary" id="gPrint" disabled data-ic="print">Print selected</button><span class="muted" id="gN" style="font-size:13px"></span></div>'+
-    (arr.length?'<div class="list">'+arr.map(rowHtml).join('')+'</div>':'<p class="muted">No notes match.</p>');
+  var last=G.notes.reduce(function(m,n){var d=n.updated||n.created||'';return d>m?d:m},'');
+  $('#main').innerHTML='<div class="gpage">'+guestTop()+guestBanner()+'<div class="ghead"><div class="geb">Shared notes</div><h1>'+esc(G.info.label)+'</h1>'+
+    '<div class="gmeta"><span>'+G.notes.length+' note'+(G.notes.length===1?'':'s')+'</span><span class="gtag">#'+esc(G.info.tag)+'</span>'+(last?'<span>Updated '+fmt(last)+'</span>':'')+'</div></div>'+
+    '<div class="gtools"><div class="gsearch"><input class="field" id="gq" type="search" placeholder="Search these notes" value="'+esc(G.q)+'" autocomplete="off" aria-label="Search these notes"></div>'+
+    '<div class="gacts"><button class="btn small ghost" id="gAll">Select all</button><span class="muted" id="gN"></span><button class="btn small" id="gPrint" disabled data-ic="print">Print selected</button></div></div>'+
+    (arr.length?'<div class="list">'+arr.map(rowHtml).join('')+'</div>':'<div class="empty"><div class="em-ic">'+icon('search','lg')+'</div><p>No notes match “'+esc(G.q)+'”.</p></div>')+guestFoot()+'</div>';
   if($('#gBack')) $('#gBack').onclick=guestExit;
   $('#gq').oninput=function(){G.q=this.value;var p=this.selectionStart;guestList();var f=$('#gq');f.focus();try{f.setSelectionRange(p,p)}catch(e){}};
   $('#gAll').onclick=function(){var all=arr.every(function(n){return S.sel[n.id]});arr.forEach(function(n){if(all)delete S.sel[n.id];else S.sel[n.id]=1});guestList()};
   $('#gPrint').onclick=function(){printNotes(Object.keys(S.sel))};
-  bindRows(null,guestNote);
+  bindRows(null,guestNote); guestPaint();
 }
-function guestPaint(){var k=Object.keys(S.sel).length;if($('#gPrint')){$('#gPrint').disabled=!k;$('#gN').textContent=k?k+' selected':''}}
+function guestPaint(){var k=Object.keys(S.sel).length;if($('#gPrint')){$('#gPrint').disabled=!k;$('#gN').textContent=k?k+' selected':'';if($('#gAll'))$('#gAll').textContent=G&&G.notes.length&&G.notes.every(function(n){return S.sel[n.id]})?'Clear selection':'Select all'}}
 function guestNote(id){
   var n=S.byId[id]; if(!n) return; S.view='guestnote'; window.scrollTo(0,0);
-  $('#main').innerHTML=guestBanner()+'<div class="setrow"><button class="btn small" id="gB" data-ic="chevron-left">'+esc(G.info.label)+'</button><span class="grow"></span><button class="btn small" id="gP" data-ic="print">Print</button></div>'+
-    '<h1 class="gtitle">'+(n.link?icon('link')+' ':'')+esc(n.title)+'</h1><div class="muted" style="font-size:12px">Updated '+fmt(n.updated||n.created)+'</div>'+
-    '<div class="atts" id="atts"></div>'+readerHtml();
+  $('#main').innerHTML='<div class="gpage gnote">'+guestTop()+guestBanner()+'<div class="gcrumb"><button class="btn small ghost" id="gB" data-ic="chevron-left">'+esc(G.info.label)+'</button><span class="grow"></span><button class="btn small" id="gP" data-ic="print">Print</button></div>'+
+    '<h1 class="gtitle">'+(n.link?icon('link')+' ':'')+esc(n.title)+'</h1><div class="gmeta"><span>Updated '+fmt(n.updated||n.created)+'</span>'+((n.tags||[]).length?'<span class="gtag">#'+n.tags.map(esc).join('</span><span class="gtag">#')+'</span>':'')+'</div>'+
+    '<div class="atts" id="atts"></div><div class="gpaper">'+readerHtml()+'</div>'+guestFoot()+'</div>';
   if($('#gBack')) $('#gBack').onclick=guestExit;
   $('#gB').onclick=guestList; $('#gP').onclick=function(){printNotes([id])};
   var frame=$('#main .reader');
   gCall('share_view',id).then(function(v){
     var h=String(v.html||''),extra='<base target="_blank"><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{max-width:none!important;padding:14px 16px!important;margin:0!important;word-wrap:break-word}img{max-width:100%!important;height:auto!important}</style>';
-    h=/<head[^>]*>/i.test(h)?h.replace(/<head[^>]*>/i,function(m){return m+extra}):extra+h;h=noteDoc(h);
-    var nf=frame.cloneNode(false);nf.removeAttribute('srcdoc');nf.srcdoc=h;if(frame.isConnected)frame.replaceWith(nf);
-    if((v.atts||[]).length&&$('#atts')){$('#atts').innerHTML=v.atts.map(function(a,i){return '<a href="#" data-ga="'+i+'">'+icon('paperclip','sm')+' '+esc(a.filename)+'</a>'}).join('');
+    h=/<head[^>]*>/i.test(h)?h.replace(/<head[^>]*>/i,function(m){return m+extra}):extra+h;h=readerAuto(noteDoc(h));   // P12: the note flows in the page, like a published page
+    var nf=frame.cloneNode(false);nf.removeAttribute('srcdoc');nf.classList.add('autoh');nf.setAttribute('sandbox','allow-popups allow-popups-to-escape-sandbox allow-top-navigation-by-user-activation allow-scripts');nf.dataset.k=RDK;nf.srcdoc=h;if(frame.isConnected)frame.replaceWith(nf);
+    if((v.atts||[]).length&&$('#atts')){$('#atts').innerHTML=v.atts.map(function(a,i){var ext=(String(a.filename).match(/\.([a-z0-9]{1,5})$/i)||['',''])[1].toUpperCase();
+        return '<a href="#" class="att" data-ga="'+i+'"><span class="atic">'+icon('paperclip')+'</span><span class="atn">'+esc(a.filename)+'</span>'+(ext?'<span class="atx">'+esc(ext)+'</span>':'')+'</a>'}).join('');
       $$('#atts [data-ga]').forEach(function(el){el.onclick=function(e){e.preventDefault();var a=v.atts[+el.dataset.ga];toast('Opening '+a.filename+'…');
         gCall('share_att',id,a.fileId).then(function(f){openB64(f.b64,f.mime,f.name)}).catch(function(e){toast(e.message)})}})}
   }).catch(function(e){toast(e.message)});
@@ -6833,17 +7035,23 @@ function invCall(body){return fetch(OWNER_API,{method:'POST',body:JSON.stringify
 function showInvite(tok){
   document.body.classList.add('unpaired');
   var d=devLabel(),phone=/^iPhone|^iPad/.test(d)?'ios':/^Android/.test(d)?'android':'';
-  var box=function(h){$('#main').innerHTML='<div class="pair invite" style="max-width:640px"><h1>ArNotes</h1><span class="tagline">Tag — you\'re it.</span>'+h+'</div>'};
-  box('<p class="muted">Opening your invite…</p>');
+  var box=function(h){$('#main').innerHTML='<div class="ivpage"><header class="gtop"><span class="gbrand"><img src="icons/icon-192.png" alt="" width="26" height="26">ArNotes</span><span class="grow"></span><span class="gro">'+icon('lock','sm')+'Private invite</span></header>'+
+    '<div class="pair invite">'+h+'</div><p class="ivfoot">'+icon('lock','sm')+'<span>ArNotes keeps your notes, photos and receipts in <b>your own</b> Google Drive. Nobody else can see them.</span></p></div>'};
+  box('<div class="ivhero"><div class="skel circle" style="width:48px;height:48px"></div><div class="skel title" style="margin-top:16px"></div><div class="skel line" style="width:80%"></div></div>');
+  var PH=[['ios','iPhone','phone'],['android','Android','phone','Pixel, Samsung…'],['none','No smartphone','settings','Computer or tablet']];
+  var phSel=function(){return '<div class="ivph" role="radiogroup" aria-label="What phone do you have?">'+PH.map(function(o){return '<button type="button" class="ivpho'+(phone===o[0]?' on':'')+'" data-ph="'+o[0]+'" role="radio" aria-checked="'+(phone===o[0])+'">'+icon(o[0]==='none'?'note':'phone')+'<b>'+o[1]+'</b>'+(o[3]?'<span>'+o[3]+'</span>':'')+'</button>'}).join('')+'</div>'};
   var draw=function(v){
-    if(!v){box('<p style="font-size:16px"><b>This invite link isn\'t valid anymore.</b></p><p class="muted">Ask the person who invited you to send a new one.</p>');return}
-    var ph='<div class="setrow" style="gap:6px;flex-wrap:wrap;margin:4px 0 0">'+[['ios','iPhone'],['android','Android (Pixel, Samsung…)'],['none','No smartphone']].map(function(o){return '<button class="btn small'+(phone===o[0]?' primary':'')+'" data-ph="'+o[0]+'">'+o[1]+'</button>'}).join('')+'</div>';
-    var hello='<p style="font-size:16px;margin:10px 0 4px"><b>Welcome'+(v.name?', '+esc(v.name.split(/\s+/)[0]):'')+'!</b> '+esc(v.from)+' invited you to ArNotes: notes, photos and receipts, organized by tags and kept in your own Google Drive.</p>';
+    if(!v){box('<div class="ivhero"><span class="ivbig ivwarn">'+icon('warning','lg')+'</span><h1>This invite link isn\'t valid anymore</h1><p class="ivlead">Ask the person who invited you to send a new one.</p></div>');return}
+    var ph=phSel();
+    var first=v.name?esc(v.name.split(/\s+/)[0]):'';
+    var hello='<div class="ivhero">'+p12Av(v.from,v.from,'lg')+'<div class="ivfrom"><b>'+esc(v.from)+'</b> invited you</div><h1>'+(v.accepted?'You\'re in'+(first?', '+first:'')+'!':'Welcome'+(first?', '+first:'')+'!')+'</h1>'+
+      '<p class="ivlead">ArNotes: notes, photos and receipts, organized by tags and kept in your own Google Drive.</p></div>';
     if(!v.accepted){
-      box(hello+'<label>1. Which Google account will you use for ArNotes?</label><input class="field" id="ivAcct" value="'+esc(v.contact)+'" autocomplete="email">'+
-        '<p class="muted" style="font-size:13px;margin:4px 0 10px">Everything is kept in this account\'s Google Drive. A free Gmail account is fine. It must be the account you\'ll be signed in to when you set up. Rather keep ArNotes away from your main email and Drive? Make a free Gmail just for ArNotes and enter that one; the next page explains how to share things into it.</p>'+
-        '<label>2. What phone do you have?</label>'+ph+'<div class="err" id="ivErr"></div><button class="btn primary" id="ivGo" style="margin-top:12px">Continue</button>');
-      $$('#main [data-ph]').forEach(function(b){b.onclick=function(){phone=b.dataset.ph;$$('#main [data-ph]').forEach(function(x){x.classList.toggle('primary',x===b)})}});
+      box(hello+'<div class="ivstep"><span class="ivn">1</span><div class="ivsb"><label for="ivAcct">Which Google account will you use for ArNotes?</label><input class="field" id="ivAcct" type="email" value="'+esc(v.contact)+'" autocomplete="email">'+
+        '<p class="ivhint">Everything is kept in this account\'s Google Drive. A free Gmail account is fine. It must be the account you\'ll be signed in to when you set up.</p>'+
+        '<p class="ivhint">Rather keep ArNotes away from your main email and Drive? Make a free Gmail just for ArNotes and enter that one; the next page explains how to share things into it.</p></div></div>'+
+        '<div class="ivstep"><span class="ivn">2</span><div class="ivsb"><label>What phone do you have?</label>'+ph+'</div></div><div class="err" id="ivErr" role="alert"></div><button class="btn primary lg ivgo" id="ivGo" data-ic="arrow-right">Continue</button>');
+      $$('#main [data-ph]').forEach(function(b){b.onclick=function(){phone=b.dataset.ph;$$('#main [data-ph]').forEach(function(x){x.classList.toggle('on',x===b);x.setAttribute('aria-checked',x===b)})}});
       $('#ivGo').onclick=function(){var a=$('#ivAcct').value.trim();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(a)){$('#ivErr').textContent='Enter your Google account email';return}
         if(!phone){$('#ivErr').textContent='Pick your phone (or No smartphone)';return}
         this.disabled=true;$('#ivErr').textContent='';invCall({inv:'accept',t:tok,account:a}).then(draw).catch(function(e){$('#ivErr').textContent=e.message;$('#ivGo').disabled=false})};
@@ -6868,9 +7076,12 @@ function showInvite(tok){
       intro=doc.filter(function(x){return !x.title}).map(function(x){return x.html}).join('');
       if(c) comp=fill(c.html); if(pi) phoneH=fill(pi.html.replace(/^<h[1-4]>[\s\S]*?<\/h[1-4]>/,''));
     }
-    box(hello+'<p style="margin:6px 0 0">Your ArNotes account: '+A+'</p><div class="guide">'+fill(intro)+'<details style="margin:10px 0;padding:8px 10px;border:1px solid var(--border);border-radius:8px"><summary style="cursor:pointer"><b>Before you start: the permissions Google will ask for</b> (and why)</summary>'+PERMS_HTML+'</details>'+comp+'</div><h3 style="margin:16px 0 4px">On your phone (highly recommended)</h3>'+ph+'<div id="ivPh" class="guide" style="margin-top:8px">'+phoneH+'</div>'+
-      '<details style="margin-top:16px"><summary style="cursor:pointer"><b>What you can do with ArNotes</b> (getting started)</summary><div class="guide" id="ivGd">'+(SD.guide&&SD.guide.html||'<p class="muted">Loading…</p>')+'</div></details>'+
-      '<p class="muted" style="font-size:13px;margin-top:16px">Keep this email: the same link brings you back to these steps. Questions? Reply to the invite email.</p>'+(CFG?'<a class="btn" href="./">Go to my ArNotes</a>':''));
+    box(hello+'<div class="ivacct">'+icon('check-circle','sm')+'<span>Your ArNotes account: '+A+'</span></div>'+(intro?'<div class="guide ivintro">'+fill(intro)+'</div>':'')+
+      '<details class="ivperm"><summary>'+icon('lock','sm')+'<span><b>Before you start: the permissions Google will ask for</b> (and why)</span></summary><div class="guide">'+PERMS_HTML+'</div></details>'+
+      '<section class="ivsec"><div class="ivsh"><span class="ivn">1</span><h2>On a computer</h2><span class="ivtime">about 10 minutes</span></div><div class="guide ivcomp">'+String(comp).replace(/^\s*<h[1-4][^>]*>[\s\S]*?<\/h[1-4]>/,'')+'</div></section>'+
+      '<section class="ivsec"><div class="ivsh"><span class="ivn">2</span><h2>On your phone</h2><span class="ivtime">highly recommended</span></div>'+ph+'<div id="ivPh" class="guide">'+phoneH+'</div></section>'+
+      '<details class="ivperm"><summary>'+icon('sparkle','sm')+'<span><b>What you can do with ArNotes</b> (getting started)</span></summary><div class="guide" id="ivGd">'+(SD.guide&&SD.guide.html||'<p class="muted">Loading…</p>')+'</div></details>'+
+      '<p class="ivhint ivkeep">Keep this email: the same link brings you back to these steps. Questions? Reply to the invite email.</p>'+(CFG?'<a class="btn primary lg ivgo" href="./" data-ic="arrow-right">Go to my ArNotes</a>':''));
     $$('#main [data-ph]').forEach(function(b){b.onclick=function(){phone=b.dataset.ph;draw(v)}});
   };
   var SD={};
