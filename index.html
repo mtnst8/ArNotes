@@ -1397,6 +1397,39 @@ textarea.atc-txt{flex:1;min-width:0;border:0!important;outline:0;box-shadow:none
 .qe-d .qesep{margin:0 var(--sp-1h)}
 .qe-d .qetools .btn.qesty{min-width:120px}
 .qe-d .btn.qeok{min-width:76px}
+/* -- round 4: desktop edits in place inside the note view (#nbody); the page frame stays -- */
+.qe.qein.qe-pg{display:block;height:auto;min-height:0;overflow:visible;border:0;border-radius:0;box-shadow:none;background:transparent;margin:var(--sp-3) 0 0;animation:none}
+.qe-pg .qetools{position:sticky;top:0;z-index:var(--z-sticky);background:var(--bg);box-shadow:0 1px 0 var(--border);margin:0 calc(-1 * var(--sp-2))}
+.qe-pg .qetin{max-width:none;margin:0;padding:var(--sp-1h) var(--sp-2)}
+.qe-pg .qebody{overflow:visible;padding:var(--sp-5) 0 var(--sp-12);background:transparent}
+.qe-pg .qeseg,.qe-pg .qepic,.qe-pg .qetbl,.qe-pg .qefix,.qe-pg .qehr,.qe-pg .qemsg-in,.qe-pg .qelink-in{margin-left:0;margin-right:0}
+.qe-pg .qemsg{background:transparent;padding:var(--sp-3) 0 0}
+.qe-pg .qelink{background:var(--bg)}.qe-pg .qelink-in{padding:var(--sp-2) 0}
+.qe-pg .qeseg{color:var(--text)}
+/* while editing (or adding text), the note title is a calm field: caret / hairline, no grey slab (overrides P3's hover fill only in these states) */
+.nv.qe-editing .nv-title:hover,.nv.at-open .nv-title:hover{background:transparent}
+.nv.qe-editing .nv-title:focus,.nv.at-open .nv-title:focus{background:transparent;box-shadow:inset 0 -1px 0 var(--border-strong)}
+/* Insert menu: Google Docs ways out sit at the bottom, quieter */
+.qe-mq button{min-height:30px;font-size:var(--fs-sm);color:var(--text-2)}
+.qe-mq button .ic{width:14px;height:14px;color:var(--text-3)}
+.menu.qe-sheet .qe-mq button{min-height:40px;font-size:var(--fs-md)}
+/* phone header: Cancel · status · Done */
+.qehead .btn.qedone{background:transparent;border-color:transparent;box-shadow:none;color:var(--accent);font-weight:var(--fw-semibold);font-size:var(--fs-lg);min-width:0;padding:0 var(--sp-2)}
+.qehead .btn.qedone:hover{background:var(--hover)}
+.qehead .btn.qedone .spinner{border-color:color-mix(in srgb,var(--accent) 30%,transparent);border-top-color:var(--accent)}
+.qe-m #qeNo{color:var(--text-2);font-weight:var(--fw-regular);font-size:var(--fs-lg)}
+.qe-m .qettl{justify-content:center}
+/* Add text: a quiet continuation line under the note */
+.atc{margin:var(--sp-3) 0 var(--sp-2);border-top:1px solid var(--border);padding-top:var(--sp-2)}
+.atc-in,.atc-in:focus-within{border:0;border-radius:0;background:transparent;box-shadow:none;padding:0;align-items:flex-start}
+.atc-ic{margin-top:8px}
+.atc-ic .ic{width:16px;height:16px}
+.atc-a{align-self:flex-start;margin-top:3px}
+.atc-a .btn{height:26px;padding:0 var(--sp-2);font-size:var(--fs-sm)}
+.atc-a .btn.primary{padding:0 var(--sp-3)}
+.atc-k{text-align:left;margin-left:26px;margin-top:var(--sp-1)}
+@media (max-width:600px){.atc-in{flex-wrap:nowrap}.atc-a{width:auto}.atc-k{display:none}}
+.nv.qe-editing #ehere{visibility:hidden}   /* already editing: the toolbar below is the way out */
 /* ===== /P4 ===== */
 /* ===== P5 New note / quick capture ===== */
 .nn{max-width:1040px;margin:0 auto}
@@ -6169,10 +6202,12 @@ function quickEdit(n,after,host){
   function I(a,b){return ICONS[a]?a:b}   // share the new-note editor's icons where it has them, so both editors look alike
   function tb(c,ic,lbl,key){return '<button type="button" class="qeb" data-c="'+c+'" title="'+lbl+(key?' ('+key+')':'')+'" aria-label="'+lbl+'"'+(/^(bold|italic|underline|insertUnorderedList|insertOrderedList|link)$/.test(c)?' aria-pressed="false"':'')+'>'+icon(ic)+'</button>'}
   var sep='<span class="qesep" aria-hidden="true"></span>';
-  var okB='<button class="btn small qeok is-clean" id="qeOk" disabled title="Save ('+kbd+'S)">'+icon('check','sm')+'<span>Saved</span></button>';
+  var okB=mob?'<button class="btn small qeok qedone" id="qeOk" title="Save and close">Done</button>'
+    :'<button class="btn small qeok is-clean" id="qeOk" disabled title="Save ('+kbd+'S)">'+icon('check','sm')+'<span>Saved</span></button>';
   var STY={p:'Normal text',h1:'Heading',h2:'Subheading',h3:'Small heading'};
   var gd=!isPhone()&&store('qeAlways')!==false;   // "use Google Docs editor instead" lives in the Insert menu
-  var dsk=!inl&&!mob;   // full-screen desktop: one toolbar row on the text column, Cancel/Save at its right end
+  var pg=inl&&host.id==='nbody';   // the note view's own body: edit in place, keeping the page around it
+  var dsk=!mob&&(!inl||pg);   // full-screen desktop: one toolbar row on the text column, Cancel/Save at its right end
   var styB=mob?'<button type="button" class="qeb qesty-i" id="qeSty" aria-haspopup="menu" title="Text style" aria-label="Text style">'+icon(I('nn-h1','fmt-h1'))+'</button>'
     :'<button type="button" class="btn small ghost qesty" id="qeSty" aria-haspopup="menu" title="Text style"><span class="qesty-l">Normal text</span>'+icon('chevron-down','sm')+'</button>';
   var insB=mob?'<button type="button" class="qeb qeins-i" id="qeIns" aria-haspopup="menu" title="Insert" aria-label="Insert">'+icon('plus')+'</button>'
@@ -6186,7 +6221,7 @@ function quickEdit(n,after,host){
       tb('insertUnorderedList',I('nn-ul','fmt-ul'),'Bulleted list')+tb('insertOrderedList',I('nn-ol','fmt-ol'),'Numbered list')+sep+
       tb('link','link','Link',kbd+'K')+(dsk?'':tb('removeFormat','fmt-clear','Clear formatting'))+
       (dsk?'<span class="grow"></span><span class="qest" id="qeSt" aria-live="polite"></span><button class="btn small ghost qecan" id="qeNo" title="Close without saving (Esc)">Cancel</button>'+okB:'');
-  var ov=document.createElement('div');ov.className='qe'+(inl?' qein':'')+(mob?' qe-m':'')+(dsk?' qe-d':'');ov.id='qe';
+  var ov=document.createElement('div');ov.className='qe'+(inl?' qein':'')+(mob?' qe-m':'')+(dsk?' qe-d':'')+(pg?' qe-pg':'');ov.id='qe';
   ov.innerHTML=(dsk?'':'<div class="qehead"><button class="btn small'+(mob?' ghost':'')+'" id="qeNo" title="Close without saving (Esc)">Cancel</button>'+
       '<div class="qettl grow">'+(inl?'<b>Editing</b>':'')+'<span class="qest" id="qeSt" aria-live="polite">Opening…</span></div>'+
       okB+'</div>')+
@@ -6194,12 +6229,13 @@ function quickEdit(n,after,host){
     '<div class="qemsg" id="qeMsg" hidden></div>'+
     '<div class="qebody" id="qeBody">'+(inl?'':'<div class="qecol"><textarea id="qeTitle" class="qetitle" rows="1" placeholder="Title" aria-label="Title" spellcheck="true">'+esc(n.title)+'</textarea></div>')+
       '<div id="qeSegs"><div class="qeload" aria-label="Opening"><span class="skel line" style="width:92%"></span><span class="skel line" style="width:84%"></span><span class="skel line" style="width:60%"></span></div></div></div>';
+  var nvEl=pg?host.closest('.nv'):null;if(nvEl)nvEl.classList.add('qe-editing');
   if(inl){host.replaceWith(ov);S.qeIn={id:n.id,dirty:dirty};   // keep showing the note (dimmed) while it opens for editing
     var hs=host.getAttribute('style')||'';$('#qeSegs').innerHTML='';host.style.cssText=hs+';height:calc(100% - 40px);min-height:0;opacity:.55;pointer-events:none;border:0';$('#qeSegs').appendChild(host)}else{document.body.appendChild(ov);document.body.classList.add('qeon')}
   var data=null,orig=[],saving=false;
   var st=$('#qeSt'),tEl=$('#qeTitle');
   function setSt(kind,txt){if(!st)return;st.className='qest'+(kind?' is-'+kind:'');st.innerHTML=(kind==='saving'?'<span class="spinner"></span>':kind==='saved'?icon('check','sm'):'')+esc(txt)}
-  function okState(k){var b=$('#qeOk');if(!b)return;b.classList.toggle('primary',k!=='clean');b.classList.toggle('is-clean',k==='clean');
+  function okState(k){var b=$('#qeOk');if(!b)return;if(mob){b.disabled=false;b.textContent='Done';return}b.classList.toggle('primary',k!=='clean');b.classList.toggle('is-clean',k==='clean');
     if(k==='clean'){b.disabled=true;b.innerHTML=icon('check','sm')+'<span>Saved</span>'}else if(k==='dirty'){b.disabled=false;b.textContent='Save'}}
   function idle(){setSt('',dsk||isPhone()?'':kbd+'S saves · Esc cancels')}
   function changed(){okState('dirty');if(!saving)setSt('dirty',dsk?'':'Unsaved changes');ph()}
@@ -6211,7 +6247,7 @@ function quickEdit(n,after,host){
   // the phone keyboard covers the bottom of the screen: keep the editor (and its bar) inside what is visible
   var vv=mob&&window.visualViewport;function fit(){if(!vv)return;ov.style.height=vv.height+'px';ov.style.top=vv.offsetTop+'px'}
   if(vv){vv.addEventListener('resize',fit);vv.addEventListener('scroll',fit);fit()}
-  function close(){closeMenu();if(inl){if(S.qeIn&&S.qeIn.id===n.id)S.qeIn=null;host.setAttribute('style',hs);if(ov.isConnected)ov.replaceWith(host)}else ov.remove();document.body.classList.remove('qeon');
+  function close(){closeMenu();if(nvEl)nvEl.classList.remove('qe-editing');if(inl){if(S.qeIn&&S.qeIn.id===n.id)S.qeIn=null;host.setAttribute('style',hs);if(ov.isConnected)ov.replaceWith(host)}else ov.remove();document.body.classList.remove('qeon');
     document.removeEventListener('selectionchange',paint);if(vv){vv.removeEventListener('resize',fit);vv.removeEventListener('scroll',fit)}}
   ov.addEventListener('keydown',function(e){
     if((e.ctrlKey||e.metaKey)&&(e.key==='s'||e.key==='S')){e.preventDefault();var ok=$('#qeOk');if(ok&&!ok.disabled)ok.click();else if(!saving)close()}
@@ -6266,9 +6302,8 @@ function quickEdit(n,after,host){
   function insMenu(btn){if($('#menu')){closeMenu();return}
     var m=menuAt(btn,'<button type="button" data-i="link">'+icon('link')+'Link'+(isPhone()?'':'<span class="qe-mk">'+kbd+'K</span>')+'</button>'+
       '<button type="button" data-i="date">'+icon('calendar')+'Today\'s date</button><button type="button" data-i="time">'+icon('clock')+'Date and time</button>'+
-      '<hr><button type="button" data-i="ul">'+icon(I('nn-ul','fmt-ul'))+'Bulleted list</button><button type="button" data-i="ol">'+icon(I('nn-ol','fmt-ol'))+'Numbered list</button>'+
-      '<hr><button type="button" data-i="gdoc">'+icon('external')+'Open in Google Docs<span class="qe-mk">tables, pictures</span></button>'+
-      (gd?'<button type="button" data-i="gdmode" title="Go back to editing in Google Docs on this computer">'+icon('file')+'Use Google Docs editor instead</button>':''),true);
+      '<hr><div class="qe-mq"><button type="button" data-i="gdoc" title="Tables and pictures are changed in Google Docs">'+icon('external','sm')+'Open in Google Docs<span class="qe-mk">tables, pictures</span></button>'+
+      (gd?'<button type="button" data-i="gdmode" title="Go back to editing in Google Docs on this computer">'+icon('file','sm')+'Always use Google Docs editor</button>':'')+'</div>',true);
     $$('#menu [data-i]').forEach(function(b){b.onclick=function(){closeMenu();var x=b.dataset.i;if(x==='link'){linkUi();return}
       if(x==='gdoc'){window.open(editUrl(n),'_blank');return}
       if(x==='gdmode'){if(dirty()&&!confirmLeave())return;store('qeAlways',false);close();toast('Google Docs editor from now on: press Edit again',3500);return}if(!ensureIn())return;
@@ -6324,7 +6359,10 @@ function quickEdit(n,after,host){
     if($('#qeRe'))$('#qeRe').onclick=function(){if(!window.confirm('Open the note again? Changes you haven\'t copied will be lost.'))return;close();quickEdit(n,after,host)}}
 }
 function editHere(n){
-  if((isPhone()||(!n.sheet&&store('qeAlways')!==false))&&!n.link){if(n.sheet){window.open(editUrl(n),'_blank');return}quickEdit(n,function(){viewNote(n.id)});return}   // phones: Google's editor won't run inside a page
+  if((isPhone()||(!n.sheet&&store('qeAlways')!==false))&&!n.link){if(n.sheet){window.open(editUrl(n),'_blank');return}
+    if($('#qe')){var q=$('#qe .qeseg');if(q)q.focus();return}   // already editing
+    var nb=!isPhone()&&$('.nv #nbody');   // desktop: the body turns editable right where it is (title, tags and sidebar stay)
+    quickEdit(n,function(){viewNote(n.id)},nb||undefined);return}   // phones: full screen (Google's editor won't run inside a page)
   var b=$('#nbody'),h=$('#ehint');if(!b)return;
   var app=n.sheet?'Google Sheets':'Google Docs';
   if(h)h.innerHTML='<div class="etbar"><input class="field" id="etitle" value="'+esc(n.title)+'" placeholder="Title" spellcheck="false" title="The note\'s title"><button class="btn small primary" id="edone">Done</button></div>'+
@@ -6353,9 +6391,10 @@ function addText(id,after){
       '<div class="atc-a"><button type="button" class="btn small ghost" id="atCancel">Cancel</button><button type="button" class="btn small primary" id="atSave" disabled title="Add ('+kbd+'Enter)">Add</button></div></div>'+
       (isPhone()?'':'<div class="atc-k">'+kbd+'Enter adds · Esc cancels</div>');
     anchor.insertAdjacentElement('afterend',box);
+    var nvA=box.closest('.nv');if(nvA)nvA.classList.add('at-open');
     var t=$('#atxt');
     function grow(){t.style.height='auto';t.style.height=Math.min(t.scrollHeight,320)+'px'}
-    function shut(){if(box.isConnected)box.remove()}
+    function shut(){if(box.isConnected)box.remove();if(nvA)nvA.classList.remove('at-open')}
     setTimeout(function(){t.focus();try{box.scrollIntoView({block:'nearest',behavior:'smooth'})}catch(e){}},30);
     t.oninput=function(){grow();$('#atSave').disabled=!t.value.trim();box.classList.toggle('has-text',!!t.value.trim())};
     t.onkeydown=function(e){if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();$('#atSave').click()}else if(e.key==='Escape'){e.preventDefault();e.stopPropagation();if(t.value.trim()&&!window.confirm('Throw away this text?'))return;shut()}};
