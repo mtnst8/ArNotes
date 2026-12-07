@@ -686,7 +686,7 @@ body.guest #actbar,body.guest .row .nb{display:none!important}
 
 /* ===== P1 App shell & navigation ===== */
 :root{--side-w:248px;--side-mini:64px;--tabbar-h:60px}
-#side .sidetog,#side .sideq,#nav .navsec,#nav .navsep,#nav .navmore{display:none}
+#side .sidetog,#side .sideq,#nav .navsec,#nav .navsep,#nav .navmore,#side .ptitle,.p1top{display:none}
 #nav .nc{font-size:var(--fs-xs);font-variant-numeric:tabular-nums;color:var(--text-3);font-weight:var(--fw-medium)}
 #nav .nc.z{display:none}
 main.vin{animation:p1-in var(--dur) var(--ease) both}
@@ -715,8 +715,8 @@ main.vin{animation:p1-in var(--dur) var(--ease) both}
   body[data-view=tags]{--content-max:760px}
   body[data-view=note]{--content-max:1040px}
   body[data-view=inbox],body[data-view=all],body[data-view=list],body[data-view=cabinet],body[data-view=shortcuts],body[data-view=photos],body[data-view=receipts]{--content-max:1640px}
-  main,main.wide{max-width:none;box-sizing:border-box;margin-right:0;
-    padding-left:max(28px,calc((100% - var(--side-w) - var(--content-max)) / 2));padding-right:max(28px,calc((100% - var(--side-w) - var(--content-max)) / 2))}
+  /* the column starts at the sidebar's edge (so narrow pages connect to it) and stops at its page type's width */
+  main,main.wide{box-sizing:border-box;margin-right:0;padding-left:32px;padding-right:32px;max-width:calc(var(--content-max) + 64px)}
   #side .sidetog{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border:0;border-radius:var(--r-sm);background:none;color:var(--text-3);cursor:pointer;padding:0;align-self:start}
   #side .sidetog:hover{background:var(--hover);color:var(--text)}
   #side header #q{grid-column:1/-1;height:34px;font-size:var(--fs-md);background-color:var(--bg);border-color:var(--border)}
@@ -728,7 +728,7 @@ main.vin{animation:p1-in var(--dur) var(--ease) both}
   #side nav button.on svg{color:var(--accent);opacity:1}
   #side nav button svg{width:18px;height:18px}
   #side nav .newbtn{height:38px;margin:4px 0 12px;color:var(--on-accent);gap:8px;box-shadow:var(--sh-sm)}
-  #side nav .newbtn svg{color:var(--on-accent);stroke-width:2.2}
+  #side nav .newbtn svg,#side nav .newbtn:hover svg,#side nav .newbtn.on svg{color:var(--on-accent)!important;stroke:var(--on-accent);opacity:1!important;stroke-width:2.4}
   #side nav .newbtn>span{flex:none!important}
   #nav .nc.hot{color:var(--accent-ink,var(--accent));background:var(--accent-soft);border-radius:var(--r-full);padding:1px 7px;font-weight:var(--fw-semibold)}
   #side nav button.on .nc.hot{background:var(--surface)}
@@ -761,17 +761,45 @@ main.vin{animation:p1-in var(--dur) var(--ease) both}
 
 /* phone & tablet: top search bar, bottom tab bar, one compose button */
 @media (max-width:899px){
-  #side header{padding:6px 8px 6px 14px;gap:6px;min-height:52px;box-sizing:border-box;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px)}
-  #side header .brand{font-size:17px;flex:none}
-  #side header #q{height:38px;border-radius:var(--r-full);padding:0 14px 0 36px;background-color:var(--surface);background-position:13px 50%;border-color:var(--border)}
-  #side .cambtn,#side .sideq{width:40px;height:40px;flex:none;border:0;background:none;color:var(--text-2);border-radius:50%;padding:0;cursor:pointer;align-items:center;justify-content:center}
+  /* one header on every phone screen: large title + actions, then search on list pages; a compact bar takes over on scroll */
+  #side header{position:relative;top:auto;display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;column-gap:2px;row-gap:8px;
+    padding:calc(10px + env(safe-area-inset-top)) 8px 10px 16px;border:0;background:var(--bg);backdrop-filter:none;-webkit-backdrop-filter:none}
+  #side header .brand{display:none}
+  #side .ptitle{display:flex;align-items:baseline;gap:8px;min-width:0;margin:0;font-size:30px;line-height:1.15;font-weight:var(--fw-bold);letter-spacing:-.02em;color:var(--text);
+    overflow:hidden;text-overflow:ellipsis;white-space:nowrap;grid-column:1}
+  #side .ptitle .ptn{font-size:var(--fs-base);font-weight:var(--fw-semibold);color:var(--text-3);letter-spacing:0;font-variant-numeric:tabular-nums}
+  #side header #q{grid-column:1/-1;grid-row:2;height:40px;margin-right:8px;border-radius:var(--r-lg);padding:0 14px 0 36px;background-color:var(--surface-2,var(--surface));background-position:13px 50%;border-color:transparent}
+  #side header #q:focus{border-color:var(--accent);background-color:var(--surface)}
+  #side .cambtn,#side .sideq{grid-row:1;display:inline-flex;width:40px;height:40px;flex:none;border:0;background:none;color:var(--text-2);border-radius:50%;padding:0;cursor:pointer;align-items:center;justify-content:center}
+  #side .sideq{grid-column:2}#side .cambtn{grid-column:3}
   #side .cambtn:active,#side .sideq:active{background:var(--hover)}
-  #side .sideq{--ic-size:20px}
+  #side .sideq{--ic-size:21px;visibility:hidden}
   #side .sideq::before{margin:0}
-  /* screens that aren't lists: search folds into an icon so the page gets the room (Apple Notes) */
-  body:is([data-view=note],[data-view=settings],[data-view=tags],[data-view=trash]):not(.qopen) #side header #q{display:none}
-  body:is([data-view=note],[data-view=settings],[data-view=tags],[data-view=trash]):not(.qopen) #side header .sideq{display:inline-flex;margin-left:auto}
-  body.qopen #side header .brand{display:none}
+  /* pages that aren't lists keep search behind the magnifier (they have their own filter fields) */
+  body:is([data-view=settings],[data-view=tags],[data-view=trash]):not(.qopen) #side header #q{display:none}
+  body:is([data-view=settings],[data-view=tags],[data-view=trash]):not(.qopen) #side header .sideq{visibility:visible}
+  /* the page's own title moves up into the header */
+  body:not([data-view=note]) #main .page-title:not(.qhead .page-title),body[data-view=home] #main .home>h1,body:not([data-view=note]) #main .ibhead .ibn{display:none}
+  body:not([data-view=note]) #main .lhead:has(>.page-title:only-child){display:none}
+  body[data-view=home] #main .home>.sub{margin-top:2px}
+  main{padding-top:4px}
+  /* note screens: the note's own bar (back · title actions) is the header */
+  body[data-view=note] #side header{display:none}
+  /* note screens: the note's own bar (back · actions) is the header; it is not sticky, because sticky would trap its ⋯ sheet under the scrim */
+  body[data-view=note] #main .nvbar{padding-top:env(safe-area-inset-top)}
+  /* compact bar */
+  .p1top{position:fixed;left:0;right:0;top:0;z-index:var(--z-sticky);display:flex;align-items:center;gap:2px;height:calc(48px + env(safe-area-inset-top));box-sizing:border-box;
+    padding:env(safe-area-inset-top) 8px 0 16px;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px);
+    border-bottom:1px solid var(--border);transform:translateY(-100%);opacity:0;pointer-events:none;transition:transform var(--dur) var(--ease),opacity var(--dur) var(--ease)}
+  body.ptcompact .p1top{transform:none;opacity:1;pointer-events:auto}
+  .p1top .ptt{flex:1;min-width:0;font-size:var(--fs-md);font-weight:var(--fw-semibold);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .p1top .ptb{flex:none;width:40px;height:40px;border:0;background:none;color:var(--text-2);border-radius:50%;padding:0;--ic-size:20px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+  .p1top .ptb::before{margin:0}
+  body.selmode .p1top,body.phsel .p1top{display:none}
+  /* sticky things in pages start below the compact bar */
+  .phh{top:calc(48px + env(safe-area-inset-top))!important}
+  .scrub{top:calc(64px + env(safe-area-inset-top))!important}
+  body:not(.ptcompact) .scrub{top:calc(130px + env(safe-area-inset-top))!important}
   nav#nav{position:fixed;left:0;right:0;bottom:0;z-index:var(--z-actbar);display:grid;grid-template-columns:repeat(6,1fr);gap:0;overflow:visible;
     padding:0 4px env(safe-area-inset-bottom);height:calc(var(--tabbar-h) + env(safe-area-inset-bottom));box-sizing:border-box;
     background:color-mix(in srgb,var(--surface) 94%,transparent);backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px);
@@ -2761,12 +2789,14 @@ body.unpaired main{padding-bottom:var(--sp-10)}
 <aside id="side">
 <header>
   <span class="brand" onclick="go('home')">ArNotes<small class="tagline">Tag — you're it.</small></span>
+  <h1 class="ptitle" id="pTitle" aria-live="polite"></h1>
   <button class="sidetog" id="sideTog" type="button" aria-label="Collapse sidebar" title="Collapse sidebar" data-ic="chevron-left"></button>
   <button class="sideq" id="sideQ" type="button" aria-label="Search" title="Search" data-ic="search"></button>
   <input id="q" type="search" placeholder="Search notes" title="Tips: #tag to filter by tag, in:inbox or in:cabinet" autocomplete="off">
   <button class="cambtn" id="camBtn" aria-label="Add photos" title="Take or choose photos"><svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.5" r="3.6"/></svg></button>
   <input type="file" id="camIn" accept="image/*" multiple hidden>
 </header>
+<div class="p1top" id="pTop" aria-hidden="true"><span class="ptt" id="pTopT"></span><button type="button" class="ptb" id="pTopQ" tabindex="-1" aria-label="Search" data-ic="search"></button><button type="button" class="ptb" id="pTopC" tabindex="-1" aria-label="Add photos" data-ic="camera"></button></div>
 <nav id="nav" aria-label="Main">
   <button data-v="new" class="newbtn" aria-label="New note" title="New note"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><span>New note</span></button>
   <button data-v="home" class="on" title="Home"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg><span>Home</span></button>
@@ -3255,6 +3285,7 @@ $$('#nav button[data-v]').forEach(function(b){b.onclick=function(){go(b.dataset.
 /* ---------- app shell: nav state, phone More sheet, collapsible sidebar, account block ---------- */
 var NAV_MORE_=['receipts','shortcuts','all','tags','trash','settings'];   // on a phone these live under More
 function navPaint(v,arg){
+  if(v==='note'){var nb=S.noteBack,nn=S.byId&&S.byId[arg];if(nb){v=nb.v;arg=nb.arg}else v=nn&&nn.notebook==='Inbox'?'inbox':'cabinet'}   // a note keeps the tab you came from lit
   if(v==='list'&&arg&&arg.tag) v='tags';   // a tag's notes: Tags stays lit (More on a phone)
   $$('#nav button[data-v]').forEach(function(b){var on=b.dataset.v===v;b.classList.toggle('on',on);if(on)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
   var m=$('#navMore'); if(m) m.classList.toggle('on',NAV_MORE_.indexOf(v)>=0);
@@ -3262,6 +3293,26 @@ function navPaint(v,arg){
   document.body.classList.remove('qopen');
   try{refreshInboxCount()}catch(e){}
 }
+/* Phone header (Apple Notes pattern): the page's title is shown large in the header, with search under it on list pages;
+   once it scrolls away a compact bar with the title slides in. The title is read from the page itself, so every view fits. */
+var PT_NAMES_={home:'Home',inbox:'Inbox',all:'All notes',cabinet:'Cabinet',shortcuts:'Shortcuts',tags:'Tags',photos:'Photos',receipts:'Receipts',trash:'Trash',settings:'Settings',list:'Notes'};
+function ptPaint(){
+  var t=$('#pTitle');if(!t)return;
+  var h=$('#main .qhead')?null:$('#main .page-title, #main .home>h1'), txt='', n='';
+  if($('#main .qhead')) txt='Search';
+  else if(h){txt=(h.textContent||'').trim();var m=txt.match(/^(.*?)\s*\((\d[\d,]*)\)$/);if(m){txt=m[1];n=m[2]}
+    var b=h.parentNode&&h.parentNode.querySelector('.ibn');if(!n&&b)n=(b.textContent||'').trim()}
+  else txt=PT_NAMES_[S.view]||'';
+  var html=esc(txt)+(n?'<span class="ptn">'+esc(n)+'</span>':'');
+  if(t._h!==html){t._h=html;t.innerHTML=html;$('#pTopT').textContent=txt}
+  ptScroll();
+}
+function ptScroll(){var t=$('#pTitle');if(!t||isSplit())return;var r=t.getBoundingClientRect();
+  document.body.classList.toggle('ptcompact',S.view!=='note'&&t.offsetParent!==null&&r.bottom<4)}
+(function(){var raf=0;new MutationObserver(function(){if(raf)return;raf=requestAnimationFrame(function(){raf=0;ptPaint()})}).observe($('#main'),{childList:true,subtree:true});
+  window.addEventListener('scroll',function(){if(!raf)raf=requestAnimationFrame(function(){raf=0;ptScroll()})},{passive:true})})();
+$('#pTopC').onclick=function(){$('#camIn').click()};
+$('#pTopQ').onclick=function(){window.scrollTo({top:0,behavior:'smooth'});document.body.classList.add('qopen');setTimeout(function(){$('#q').focus()},250)};
 /** A short fade as a new view comes in (zero when the device asks for reduced motion). */
 function viewIn(){var m=$('#main');if(!m)return;m.classList.remove('vin');void m.offsetWidth;m.classList.add('vin')}
 function closeMore(){var s=$('#shade');if(s&&s.classList.contains('moresh'))closeModal()}
