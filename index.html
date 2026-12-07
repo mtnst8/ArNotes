@@ -1395,15 +1395,15 @@ mark.hl{background:var(--hl);color:var(--hl-text);border-radius:3px;padding:0 1p
 .lhead.ibhide{display:none}
 .ibsub:empty{min-height:0;margin:0 0 var(--sp-2)}
 #main:has(.trdock) #tagbar .tagadd{flex:1 1 220px}
-#main:has(.trdock) #tagIn{width:100%;height:var(--ctl-h-lg);border-radius:var(--r-md);font-size:var(--fs-base);padding:0 12px;background:var(--surface)}
+#main:has(.trdock) #tagIn{width:100%;height:var(--ctl-h-lg);border-radius:var(--r-md);font-size:var(--fs-base);padding:0 12px 0 30px;background:var(--surface)}
 /* Inbox zero */
 .empty.ibzero{padding:var(--sp-16) var(--sp-4);gap:var(--sp-2);background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg)}
 .empty.ibzero .em-ic{width:64px;height:64px;background:var(--accent-soft);color:var(--accent);--ic-size:32px;margin-bottom:var(--sp-2)}
 .empty.ibzero h4{font-size:var(--fs-xl);font-weight:var(--fw-bold);letter-spacing:-.01em}
-.split.ibz{display:block;max-width:640px}
+.split.ibz{display:block;max-width:640px;margin:var(--sp-8) auto 0}
 .split.ibz .pcol{display:none}
 /* the preview pane */
-.split{grid-template-columns:minmax(340px,36%) 1fr;gap:var(--sp-5)}
+.split{grid-template-columns:minmax(380px,42%) 1fr;gap:var(--sp-5)}
 .split .pcol{padding:0;display:flex;flex-direction:column;border-radius:var(--r-lg);box-shadow:var(--sh-xs);height:calc(100vh - 24px);overflow:auto}
 body.selmode .split .pcol{height:calc(100vh - 76px)}
 .pvhead{padding:var(--sp-5) var(--sp-6) var(--sp-3)}
@@ -1416,7 +1416,7 @@ body.selmode .split .pcol{height:calc(100vh - 76px)}
 .pvtags{display:flex;align-items:flex-start;gap:var(--sp-3);padding:var(--sp-3) var(--sp-6);border-top:1px solid var(--border);border-bottom:1px solid var(--border);background:var(--surface-2)}
 .pvlab{display:inline-flex;align-items:center;gap:5px;flex:none;min-width:58px;height:30px;font-size:var(--fs-2xs);font-weight:var(--fw-semibold);text-transform:uppercase;letter-spacing:var(--tracking-caps);color:var(--text-3)}
 .pvtags #tagbar{margin:0;flex:1;gap:6px;align-items:center;min-height:30px}
-#pv #tagIn{height:30px;width:230px;padding:0 12px;border-radius:var(--r-md);background:var(--surface);font-size:var(--fs-md)}
+#pv #tagIn{height:30px;width:230px;padding:0 12px 0 28px;border-radius:var(--r-md);background:var(--surface);font-size:var(--fs-md)}
 #pv #tagIn:focus{width:280px;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
 .bar.pvacts{display:flex;align-items:center;gap:var(--sp-2);margin:0;padding:var(--sp-3) var(--sp-6);flex-wrap:wrap}
 .pvacts .grow{flex:1}
@@ -1454,6 +1454,11 @@ body.selmode .split .pcol{height:calc(100vh - 76px)}
 #main:has(.trdock){padding-bottom:88px}
 body:has(.trdock) .toast{bottom:calc(72px + env(safe-area-inset-bottom))}
 @media (min-width:900px){.trdock{left:236px}}
+body:has(#pv .pvkeys) .toast{bottom:64px}
+.nvtri .nv-meta{font-size:var(--fs-md);flex-wrap:nowrap;overflow:hidden;white-space:nowrap}
+.nvtri .nv-meta .nvm:last-child,.nvtri .nv-meta .nvdot:nth-last-child(2){display:none}
+.trend .empty.ibzero{margin-top:var(--sp-4)}
+.trendb{justify-content:center;gap:var(--sp-2);margin-top:var(--sp-2)}
 /* ===== /P6 ===== */
 /* ===== C1 Coherence (cross-piece integration) ===== */
 /* One stacking order, low → high:
@@ -2831,7 +2836,7 @@ function refreshSplit(){
 }
 function fileNote(id,after){
   var n=S.byId[id]; if(!n) return;
-  if(!n.tags.length){openTagPanel([id],function(){if(n.tags.length){batch({notebook:'Cabinet'},'Filed',[id]);if(after)after()}},'Add at least one tag before filing to Cabinet.');return}
+  if(!n.tags.length){openTagPanel([id],function(){if(n.tags.length){batch({notebook:'Cabinet'},'Filed',[id]);if(after)after()}},'Pick a tag for it, then it goes to the Cabinet.');return}
   batch({notebook:'Cabinet'},'Filed',[id]); if(after) after();
 }
 document.addEventListener('keydown',function(e){
@@ -3205,13 +3210,31 @@ function viewInbox(){
   var lh=$('#main .lhead'); if(lh) lh.classList.add('ibhide');
   bindRows(); bindIbHead(); ibZeroBind();
   setTimeout(function(){prefetchNotes(inbox.map(function(n){return n.id}),40)},1200);
-  if($('#triage')) $('#triage').onclick=function(){S.triage=inbox.map(function(n){return n.id});S.triageN=S.triage.length;S.view='note';viewNote(S.triage[0])};
+  if($('#triage')) $('#triage').onclick=function(){triageStart(inbox.map(function(n){return n.id}))};
 }
 /** Phone "Process one by one": progress across the top, and File / Skip in a bar at the thumb. */
-function triageHead(){
-  var left=S.triage.length, tot=Math.max(S.triageN||left,left), done=tot-left;
-  return '<div class="trhead"><button class="btn ghost small" id="trX" data-ic="x" aria-label="Stop processing">Done</button><div class="trmid"><b>Inbox</b><span>'+(done+1)+' of '+tot+'</span></div><span class="trleft">'+left+' left</span>'+
-    '<span class="ibbar trbar"><i style="width:'+Math.round(done/tot*100)+'%"></i></span></div>';
+function triageStart(ids){S.triage=ids.slice();S.triageN=ids.length;S.trDone=0;S.trSkip={};S.trPass=1;S.view='note';viewNote(S.triage[0])}
+/** Where you are in this pass: filed/deleted + skipped so far, out of the notes in the pass. */
+function trState(){var sk=Object.keys(S.trSkip||{}).filter(function(id){return S.triage.indexOf(id)>=0}).length,
+  left=S.triage.length, tot=Math.max((S.trDone||0)+left,1), seen=(S.trDone||0)+sk;return {sk:sk,left:left,tot:tot,seen:seen}}
+function triageHead(end){
+  var t=trState(), pos=Math.min(t.seen+1,t.tot);
+  return '<div class="trhead"><button class="btn ghost small" id="trX" data-ic="x" aria-label="Stop processing">Done</button><div class="trmid"><b>'+(S.trPass>1?'Skipped notes':'Inbox')+'</b><span>'+(end?'end of the pass':pos+' of '+t.tot)+'</span></div><span class="trleft">'+t.left+' left'+(t.sk?' · '+t.sk+' skipped':'')+'</span>'+
+    '<span class="ibbar trbar"><i style="width:'+Math.round(t.seen/t.tot*100)+'%"></i></span></div>';
+}
+/** Skip: the note goes to the back of the line; when everything left has been skipped, the pass is over. */
+function triageSkip(id){if(S.triage[0]!==id)return;S.trSkip=S.trSkip||{};S.trSkip[id]=1;S.triage.push(S.triage.shift());triageGo()}
+/** Show the next note, or the end-of-pass card if every note left was skipped this pass. */
+function triageGo(){
+  if(!S.triage.length){S.triage=[];go('inbox');return}
+  var allSkipped=S.triage.every(function(x){return (S.trSkip||{})[x]});
+  if(!allSkipped){S.view='note';viewNote(S.triage[0]);return}
+  var n=S.triage.length, d=S.trDone||0;
+  S.view='note'; document.body.classList.remove('trdocked');
+  $('#main').innerHTML='<div class="nv nvtri trend">'+triageHead(true)+'<div class="empty ibzero"><div class="em-ic">'+icon('arrow-right')+'</div><h4>You skipped '+n+' note'+(n>1?'s':'')+'</h4><p>'+(d?'You filed '+d+' this time. ':'')+'Go through the skipped '+(n>1?'ones':'one')+' again?</p>'+
+    '<div class="bar trendb"><button class="btn" id="trBack" data-ic="inbox">Back to Inbox</button><button class="btn primary" id="trAgain" data-ic="refresh">Go through again</button></div></div></div>';
+  $('#trX').onclick=$('#trBack').onclick=function(){S.triage=[];go('inbox')};
+  $('#trAgain').onclick=function(){S.trSkip={};S.trDone=0;S.trPass=(S.trPass||1)+1;triageGo()};
 }
 function triageDock(){
   var f=$('#file'), k=$('#skip'), m=$('#main'); if(!f||!m) return;
@@ -3868,6 +3891,7 @@ function viewNote(id,keep){
   var meta=[icon(inbox?'inbox':'cabinet','sm')+'<span>'+esc(n.notebook)+'</span>','Updated '+fmt(n.updated),'Created '+fmt(n.created)];
   if(n.link)meta.splice(1,0,icon('link','sm')+'<span>Linked file</span>');
   if(n.sheet)meta.splice(1,0,icon('sheet','sm')+'<span>Spreadsheet</span>');
+  if(isTriage) acts.forEach(function(a){if(a&&a.main&&a.id!=='file'&&a.id!=='skip')a.main=0});   // P6: triage card is content-first; the rest lives in ⋯
   $('#main').innerHTML='<div class="nv'+(isTriage?' nvtri':'')+'">'+
     (isTriage?triageHead():'')+
     noteBarHtml(lead,acts,star)+
@@ -3907,16 +3931,16 @@ function viewNote(id,keep){
   ti.onchange=function(){var v=ti.value.trim();if(!v){ti.value=n.title;fit();return}if(v===n.title)return;var old=n.title;n.title=v;var p=call('api_updateNote',n.id,{title:n.title});
     undoToast('Renamed',function(){return p.then(function(){n.title=old;return call('api_updateNote',n.id,{title:old})}).then(function(){afterUndo([n.id])})})};
   if($('#file')) $('#file').onclick=function(){
-    if(!n.tags.length){openTagPanel([id],function(){if(n.tags.length){batch({notebook:'Cabinet'},'Filed',[id]);next()}else viewNote(id)},'Add at least one tag before filing to Cabinet.');return}
+    if(!n.tags.length){openTagPanel([id],function(){if(n.tags.length){batch({notebook:'Cabinet'},'Filed',[id]);next()}else viewNote(id)},'Pick a tag for it, then it goes to the Cabinet.');return}
     batch({notebook:'Cabinet'},'Filed',[id]);next()};
   if($('#unfile')) $('#unfile').onclick=function(){batch({notebook:'Inbox'},'Moved to Inbox',[id]);viewNote(id)};
-  if($('#skip')) $('#skip').onclick=function(){S.triage.push(S.triage.shift());next(true)};
+  if($('#skip')) $('#skip').onclick=function(){triageSkip(id)};
   $('#del').onclick=function(){var b=this,lbl=n.link?'Remove link':'Delete';if(!b.dataset.arm){b.dataset.arm=1;b.textContent=n.link?'Tap again to remove':'Tap again to delete';b.classList.add('armed');setTimeout(function(){if(b.isConnected){b.textContent=lbl;b.classList.remove('armed');delete b.dataset.arm}},3000);return}
     trashLater([id],n.link?'Link moved to Trash (the file is untouched)':'Note moved to Trash');refreshInboxCount(); next()};
 
   document.body.classList.remove('trdocked'); if(isTriage) triageDock();   // P6: progress + thumb bar while processing the Inbox
-  function next(skipped){ if(isTriage){ if(!skipped&&S.triage[0]===id) S.triage.shift(); } refreshInboxCount();
-    if(isTriage&&S.triage.length){S.view='note';viewNote(S.triage[0])} else go(isTriage?'inbox':'home'); }
+  function next(skipped){ if(isTriage){ if(!skipped&&S.triage[0]===id){S.triage.shift();S.trDone=(S.trDone||0)+1} } refreshInboxCount();
+    if(isTriage) triageGo(); else go('home'); }
 }
 /** A note's attachments as small file cards (name + kind), each opening the file in Drive. */
 function attCards(atts){return atts.map(function(a){var nm=String(a.filename||'file'),ext=(nm.match(/\.([a-z0-9]{1,5})$/i)||[])[1]||'',
@@ -4198,11 +4222,11 @@ function addText(id,after){
 }
 function renderTags(n){
   var bar=$('#tagbar'); if(!bar) return;
-  var recent=(store('recentTags')||[]).filter(function(t){return n.tags.indexOf(t)<0&&S.parent.hasOwnProperty(t)}).slice(0,4);
+  var recent=noteTagSugg(n);   // P6: suggestions come from this note (its title), not from the last note tagged
   bar.classList.add('ntags');
   bar.innerHTML=n.tags.map(function(t,i){return '<span class="chip ntag" data-i="'+i+'"><button class="ntn" title="'+esc(tagPath(t))+' — show notes with this tag">'+esc(t)+'</button><button class="ntx" title="Remove “'+esc(t)+'” from this note" aria-label="Remove '+esc(t)+'">'+icon('x','sm')+'</button></span>'}).join('')+
-    '<span class="tagadd">'+icon('plus','sm')+'<input id="tagIn" placeholder="Add tag" autocomplete="off" aria-label="Add a tag"><div id="tagSug" class="tagsug"></div></span>'+
-    recent.map(function(t){return '<button class="chip ghost" data-r="'+esc(t)+'" title="Add “'+esc(tagPath(t))+'” (recent)">'+esc(t)+'</button>'}).join('')+
+    '<span class="tagadd">'+icon('plus','sm')+'<input id="tagIn" placeholder="'+(n.tags.length&&triageCtx()?'Add tag · Enter files it':'Add tag')+'" autocomplete="off" aria-label="Add a tag"><div id="tagSug" class="tagsug"></div></span>'+
+    recent.map(function(t){return '<button class="chip ghost" data-r="'+esc(t)+'" title="Add “'+esc(tagPath(t))+'” (suggested from the title)" data-ic="plus">'+esc(t)+'</button>'}).join('')+
     '<button class="btn small ghost" id="etags" title="Pick tags from the whole tag tree" data-ic="tag">All tags…</button>';
   bar.querySelectorAll('.ntag').forEach(function(c){var t=n.tags[+c.dataset.i];
     c.querySelector('.ntn').onclick=function(){showTag(t)};
@@ -4236,12 +4260,13 @@ function renderTags(n){
   inp.onkeydown=function(e){
     if(e.key==='ArrowDown'){e.preventDefault();if(items.length){k=(k+1)%items.length;hi()}}
     else if(e.key==='ArrowUp'){e.preventDefault();if(items.length){k=(k-1+items.length)%items.length;hi()}}
+    else if(e.key==='Enter'&&!inp.value.trim()&&n.tags.length&&triageCtx()){e.preventDefault();inp.blur();triageCtx().click()}   // P6: empty Enter after tagging = File → Cabinet
     else if(e.key==='Enter'||(e.key==='Tab'&&inp.value.trim())){e.preventDefault();pick(k)}
     else if(e.key==='Escape'){inp.value='';draw();inp.blur()}
     else if(e.key==='Backspace'&&!inp.value&&n.tags.length){var t=n.tags[n.tags.length-1];batch({removeTags:[t]},'Removed “'+t+'”',[n.id]);renderTags(n);$('#tagIn').focus()}
   };
   inp.onblur=function(){setTimeout(function(){if(sug.isConnected){sug.classList.remove('on')}},150)};
-  inp.onfocus=draw; inp.onclick=function(){if(!sug.classList.contains('on'))draw()};
+  inp.onfocus=function(){if(S.tagQuiet){S.tagQuiet=0;return}draw()}; inp.onclick=function(){if(!sug.classList.contains('on'))draw()};
 }
 S.tagOpen={};
 /** A new tag typed into a tag box: ask where it goes (never silently at the top level).
@@ -4268,8 +4293,13 @@ function addTagTo(n,t,refocus){
   if(!S.parent.hasOwnProperty(t)) setTags(S.tags.concat([{name:t,parent:''}]));
   rememberTags([t]);
   batch({addTags:[t]},'Tagged “'+t+'”',[n.id]);
-  renderTags(n); if(refocus&&$('#tagIn')) $('#tagIn').focus();
+  renderTags(n); if(refocus&&$('#tagIn')){S.tagQuiet=1;$('#tagIn').focus();S.tagQuiet=0}   // stay in the box, but don't reopen the whole tree over the note
 }
+/** P6: the File → Cabinet button when tagging happens while triaging the Inbox (preview or phone one-by-one), else null. */
+function triageCtx(){return (S.view==='inbox'&&$('#pvFile'))||(S.triage&&S.triage.length&&$('.trdock #file'))||null}
+/** P6: up to 3 tags whose name shows up in this note's title (whole words), so suggestions fit the note in front of you. */
+function noteTagSugg(n){var ti=' '+String(n.title||'').toLowerCase().replace(/[^a-z0-9']+/g,' ')+' ',out=[];
+  S.tags.forEach(function(t){var nm=t.name,k=' '+nm.toLowerCase().replace(/[^a-z0-9']+/g,' ').trim()+' ';if(out.length<3&&k.length>4&&n.tags.indexOf(nm)<0&&ti.indexOf(k)>=0)out.push(nm)});return out}
 
 /* ---------- quick capture ---------- */
 /** A new spreadsheet note: a blank Google Sheet, opened ready to type in (in ArNotes on a computer, in the Sheets app on a phone). */
