@@ -1455,6 +1455,37 @@ body.selmode .split .pcol{height:calc(100vh - 76px)}
 body:has(.trdock) .toast{bottom:calc(72px + env(safe-area-inset-bottom))}
 @media (min-width:900px){.trdock{left:236px}}
 /* ===== /P6 ===== */
+/* ===== C1 Coherence (cross-piece integration) ===== */
+/* One stacking order, low → high:
+   sticky headers 5 · sidebar 6 · phone tab bar + compose FAB 18 (--z-tabbar)
+   · screen-owned bottom/top bars 20 (--z-actbar: selection bar P2, triage dock P6, new-note save/format bar P5 (+1), photo bar 55)
+   · menus + their scrim 40 · overlays 60 · modals/sheets 65 · popovers 70 · full-screen editor 300 · toasts + tooltips 320 (always readable) */
+:root{--z-tabbar:18;--z-toast:320}
+/* the view fade must not create a stacking context / containing block (it trapped fixed sheets and bars under the tab bar) */
+main.vin{animation:c1-in var(--dur) var(--ease) backwards}
+@keyframes c1-in{from{opacity:0}}
+@media (max-width:899px){
+  nav#nav,nav#nav .newbtn{z-index:var(--z-tabbar)}
+  /* screens that own the bottom edge hide the tab bar and the compose button */
+  body.qeon nav#nav,body:has(.trdock) nav#nav,body:has(.nvscrim) nav#nav,body[data-view=new] nav#nav{display:none}
+  body[data-view=new] main{padding-bottom:0}
+  body:has(.trdock) main{padding-bottom:calc(88px + env(safe-area-inset-bottom))}
+  body[data-view=new] .toast{bottom:calc(72px + env(safe-area-inset-bottom))}
+}
+/* desktop: bars that span the content area start where the sidebar ends (sidebar width is a token, and the rail is narrower) */
+@media (min-width:900px){.trdock{left:var(--side-w)}}
+/* triage: the triage header (P6) already says "Inbox · n of N · left", so the note bar (P3) drops its own crumb; tag field keeps room for its + icon */
+#main:has(.trhead) .nvbar .nvcrumb{visibility:hidden}
+#main:has(.trdock) #tagIn{padding-left:30px}
+/* one "N selected" banner: the selection bar; the preview pane just dims */
+body.selmode #pv .pvsel{display:none}
+/* phone Trash rows: title on line 1, deleted/from/days-left on line 2 */
+@media (max-width:600px){
+  body[data-view=trash] .list .row{flex-wrap:wrap;row-gap:2px;padding-top:8px;padding-bottom:8px}
+  body[data-view=trash] .list .row .t{flex:1 1 calc(100% - 40px)}
+  body[data-view=trash] .list .row .m{flex:1 1 100%;padding-left:32px;white-space:normal;font-size:var(--fs-xs)}
+}
+/* ===== /C1 ===== */
 </style>
 </head>
 <body>
@@ -3265,7 +3296,7 @@ function tagCrumbs(t){
   return '<div class="crumbs tghdr"><div class="tgact"><button class="btn small ghost icon tmore" id="tMore" aria-label="Tag actions" title="Rename, nest under, delete…" data-ic="more"></button></div>'+
     '<div class="tgpath"><button class="cr" data-crumb="">'+icon('tag','sm')+'Tags</button>'+chain.map(function(c){return '<span class="sep">'+icon('chevron-right','sm')+'</span><button class="cr" data-crumb="'+esc(c)+'">'+esc(c)+'</button>'}).join('')+'</div>'+
     '<h2 class="page-title tgtitle"><b>'+esc(t)+'</b></h2><div class="tgsub">'+n+' note'+(n===1?'':'s')+(kids.length?' · includes '+kids.length+' sub-tag'+(kids.length===1?'':'s'):'')+'</div>'+
-    '<div class="subtags">'+kids.map(function(k){var c=tagCount(k);return '<button class="chip neutral" data-crumb="'+esc(k)+'">'+esc(k)+'<span class="cn">'+c+'</span></button>'}).join('')+newTagChip(t)+'</div>';
+    '<div class="subtags">'+kids.map(function(k){var c=tagCount(k);return '<button class="chip neutral" data-crumb="'+esc(k)+'">'+esc(k)+'<span class="cn">'+c+'</span></button>'}).join('')+newTagChip(t)+'</div></div>';   // C1: close .tghdr (the list used to land inside it, above the header on phones)
 }
 /* "＋ New Tag": create a tag under the one you're looking at, right where you are. */
 S.newTags={};
@@ -3734,7 +3765,7 @@ function runSearch(live){
     if(p.toks.length) h+='<button type="button" class="btn small ghost qfclr" id="qfClr">Clear filters</button>';
     return h?'<div class="qfbar">'+h+'</div>':'';
   }
-  function render(arr,busy){ S.view='list'; S.viewArg=null; $$('#nav button').forEach(function(b){b.classList.remove('on')});
+  function render(arr,busy){ S.view='list'; S.viewArg=null; $$('#nav button').forEach(function(b){b.classList.remove('on')}); $('#main').classList.remove('wide','photosv'); document.body.dataset.view='list';   // C1: results use the normal list width
     S.lastList={search:raw,title:'search results'};
     var ttl=words.length?'“'+esc(raw.split(/\s+/).filter(function(w){return words.indexOf(w.toLowerCase())>=0}).join(' '))+'”':esc(p.toks.map(function(t){return t.label}).join(' · '))||'Filtered notes';
     var nIn=Object.keys(inside).length;
