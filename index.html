@@ -54,6 +54,8 @@
   --star:#e0a100;
   --hl:#fdeaa0;--hl-text:#1b1a18;   /* search match highlight */
   --info:#2f6fd0;--info-soft:#e8f0fc;
+  /* file-type colours (Drive-style file icons; follow the theme through the tokens they use) */
+  --ft-pdf:var(--danger);--ft-doc:var(--info);--ft-sheet:var(--green-600);--ft-img:var(--warning);--ft-vid:var(--danger);
   /* inverse (toasts, tooltips) */
   --inverse-bg:#252523;--inverse-text:#f4f3f0;--inverse-accent:#86dbac;
   /* paper: what a note body sits on (reader, quick editor, pinned note). Follows the theme. */
@@ -1742,6 +1744,136 @@ body.selmode #pv .pvsel{display:none}
   body[data-view=trash] .list .row .m{flex:1 1 100%;padding-left:32px;white-space:normal;font-size:var(--fs-xs)}
 }
 /* ===== /C1 ===== */
+/* ===== P11 Cabinet & browse ===== */
+/* page header: title + count on the left, view switch on the right (below the title on a phone) */
+.cbhead{display:flex;align-items:flex-end;gap:var(--sp-4);margin:var(--sp-2) 0 var(--sp-4)}
+.cbht{flex:1;min-width:0}
+.cbsub{font-size:var(--fs-sm);color:var(--text-2);margin-top:2px}
+.cbsub .ic{vertical-align:-2px;color:var(--text-3)}
+.cbseg{flex:none}
+.cbseg button{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 12px;--ic-size:15px}
+.cbseg button::before{opacity:.75}
+.cbseg button.on::before{opacity:1;color:var(--accent)}
+.empty.cbempty{padding:var(--sp-12) var(--sp-4);background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg)}
+.empty.cbempty .em-ic{width:56px;height:56px;background:var(--accent-soft);color:var(--accent);--ic-size:26px}
+.empty.cbempty p .ic{vertical-align:-2px}
+.empty.cbempty .btn{margin-top:var(--sp-2)}
+/* By tag: the tag tree (Tags page look) beside the chosen tag's notes */
+.cbtt.ttwrap{grid-template-columns:300px minmax(0,1fr);gap:var(--sp-6);margin-top:0}
+.ttree{border:0;border-radius:0;padding:0;background:none;display:flex;flex-direction:column;min-height:0;overflow:visible}
+.ttwrap .ttree{max-height:calc(100vh - var(--sp-4))}
+.tthead{display:flex;align-items:center;gap:var(--sp-2);padding:0 0 var(--sp-2)}
+.tthead .tgsearch{flex:1}
+.tthead .ttq{height:34px;font-size:var(--fs-md);padding-right:8px}
+.ttE{display:inline-flex;gap:6px;align-items:center;font-size:var(--fs-sm);color:var(--text-2);white-space:nowrap;cursor:pointer}
+.ttbody{flex:1 1 auto;min-height:0;overflow:auto;background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);padding:var(--sp-1);box-shadow:var(--sh-xs)}
+.ttbody .tgsec{padding:12px 10px 4px}
+.ttbody .ttall+.tgsec{padding-top:10px}
+.ttbody .trow.tg{padding:0 6px 0 2px;gap:4px;min-height:34px;font-size:var(--fs-md)}
+.ttbody .trow.tg .tgi .ic{--ic-size:16px}
+.ttbody .trow .nm{flex:1;min-width:0;padding:0 2px}
+.ttbody .ttr .tn{flex:initial;padding:0;font-size:inherit;cursor:inherit}
+.ttbody .trow.tg.dim .tn{color:var(--text-2)}
+.ttbody .trow.tg:focus-visible{outline:none;box-shadow:inset 0 0 0 2px var(--accent)}
+.ttbody .tph{flex:none;display:inline-flex;align-items:center;gap:3px;margin-right:2px;font-size:var(--fs-xs);color:var(--text-3);font-variant-numeric:tabular-nums;--ic-size:13px}
+.ttbody .trow.tg .c{height:20px;min-width:24px;font-variant-numeric:tabular-nums}
+.ttbody .trow.tg.sel .tph{color:var(--on-accent)}
+.ttbody .ttall{margin-bottom:2px}
+.ttbody .ttall .tw{width:6px}
+.ttnone{margin:0;padding:12px 10px;color:var(--text-2);font-size:var(--fs-md)}
+.cbtt .ttres{min-width:0}
+.cbtt .crumbs.tghdr{margin:0 0 var(--sp-3)}
+.cbtghdr .tgtitle b{font-weight:inherit}
+.cbtghdr .subtags .cn .ic{--ic-size:11px;vertical-align:-1px;opacity:.8}
+.cbtghdr .tgpath .cr{gap:5px}
+.cbtghdr .sep{display:inline-flex;color:var(--text-3);--ic-size:13px}
+.ttopts{gap:var(--sp-4);margin:0 0 var(--sp-3);font-size:var(--fs-sm);color:var(--text-2)}
+.ttopts .cbex{display:inline-flex;gap:6px;align-items:center;cursor:pointer}
+.cbwhat{margin:0}
+.cbphh{margin-top:var(--sp-5)}
+.crumbs .sep .ic{--ic-size:13px}
+.crumbs .sep{display:inline-flex}
+@media (max-width:700px){
+  .ttwrap .ttree,.cbtt .ttree{max-height:none;position:static}
+  .ttbody{overflow:visible;flex:none}
+  .ttwrap.cbpick .ttres{display:none}
+  .ttbody{border-radius:var(--r-lg)}
+  .ttbody .trow.tg{min-height:46px;font-size:var(--fs-base)}
+  .tthead .ttq{height:42px}
+  .cbback{margin:0 0 var(--sp-2) -8px}
+}
+/* By Drive: a small Drive file browser — account → folder → files, list or grid */
+.dvbar{display:flex;align-items:center;gap:var(--sp-2);margin:0 0 var(--sp-1);min-height:36px}
+.dvcrumbs{flex:1;min-width:0;display:flex;align-items:center;flex-wrap:wrap;gap:0 2px;font-size:var(--fs-lg);margin-left:-8px}
+.dvcrumbs .cr{border:0;background:none;color:var(--text-2);font:inherit;font-weight:var(--fw-medium);padding:4px 8px;border-radius:var(--r-md);cursor:pointer;display:inline-flex;align-items:center;gap:8px;max-width:260px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dvcrumbs .cr .ic{--ic-size:18px;color:var(--accent)}
+.dvcrumbs .cr:hover{background:var(--hover);color:var(--text)}
+.dvcrumbs b{padding:4px 8px;font-weight:var(--fw-semibold);color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.dvcrumbs .sep{display:inline-flex;color:var(--text-3);--ic-size:15px}
+.dvtools{display:flex;align-items:center;gap:var(--sp-1);flex:none}
+.dvview button{display:inline-flex;align-items:center;justify-content:center;width:34px;padding:0}
+.dvview button .ic{--ic-size:16px}
+.btn.spin::before{animation:spin .9s linear infinite}
+.dvsec{display:flex;align-items:baseline;gap:8px;margin:var(--sp-4) var(--sp-1) var(--sp-2);font-size:var(--fs-sm);font-weight:var(--fw-semibold);color:var(--text)}
+.dvsec .lgn{font-weight:var(--fw-regular);color:var(--text-3);font-size:var(--fs-xs);font-variant-numeric:tabular-nums}
+.dvlist .dvrow{display:flex;align-items:center;gap:12px;width:100%;min-height:54px;padding:0 var(--sp-4) 0 var(--sp-3);border:0;border-top:1px solid var(--border);background:none;font:inherit;color:var(--text);text-align:left;cursor:pointer}
+.dvlist .dvrow:first-child{border-top:0}
+.dvlist .dvrow:hover{background:color-mix(in srgb,var(--text) 6%,var(--surface))}
+.dvlist .dvrow:focus-visible,.dvftile:focus-visible,.dvtile:focus-visible{outline:none;box-shadow:inset 0 0 0 2px var(--focus)}
+.dvfi{flex:none;width:34px;height:34px;border-radius:var(--r-md);display:inline-flex;align-items:center;justify-content:center;background:var(--accent-soft);color:var(--accent);--ic-size:18px}
+.acct .dvfi{border-radius:var(--r-full);background:var(--surface-2);color:var(--text-2)}
+.acct .dvfi.dvav{background:var(--accent);color:var(--on-accent);font-weight:var(--fw-semibold);font-size:var(--fs-md)}
+.dvfn{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.dvfn b{font-weight:var(--fw-semibold);font-size:var(--fs-base);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;letter-spacing:-.008em}
+.dvfn small{font-size:var(--fs-sm);color:var(--text-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dvd{flex:none;font-size:var(--fs-sm);color:var(--text-2);font-variant-numeric:tabular-nums}
+.dvrow .dvch{flex:none;color:var(--text-3)}
+.dvfgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:var(--sp-2)}
+.dvftile{display:flex;align-items:center;gap:12px;min-width:0;padding:10px 12px;background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);font:inherit;color:var(--text);text-align:left;cursor:pointer;transition:background-color var(--dur-fast) var(--ease),box-shadow var(--dur-fast) var(--ease)}
+.dvftile:hover{background:color-mix(in srgb,var(--text) 4%,var(--surface));box-shadow:var(--sh-xs)}
+.dvgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:var(--sp-3)}
+.dvtile{display:flex;flex-direction:column;min-width:0;padding:0;background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);overflow:hidden;font:inherit;color:var(--text);text-align:left;cursor:pointer;transition:box-shadow var(--dur-fast) var(--ease),border-color var(--dur-fast) var(--ease)}
+.dvtile:hover{box-shadow:var(--sh-sm);border-color:var(--border-strong)}
+.dvth{height:128px;display:flex;align-items:center;justify-content:center;background:color-mix(in srgb,var(--ft,var(--text-3)) 9%,var(--surface-2));color:var(--ft,var(--text-3));border-bottom:1px solid var(--border);overflow:hidden}
+.dvth .ic{--ic-size:40px;stroke-width:1.4}
+.dvth.img{background:var(--paper)}
+.dvth img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block}
+.dvtn{display:flex;align-items:center;gap:8px;min-width:0;padding:10px 12px 2px;font-weight:var(--fw-semibold);font-size:var(--fs-md);letter-spacing:-.006em}
+.dvtn .truncate{min-width:0}
+.dvfti{flex:none;display:inline-flex;color:var(--ft,var(--text-3));--ic-size:16px}
+.dvtm{padding:0 12px 10px 36px;font-size:var(--fs-xs);color:var(--text-2);font-variant-numeric:tabular-nums}
+.ft-pdf{--ft:var(--ft-pdf)}.ft-img{--ft:var(--ft-img)}.ft-sheet{--ft:var(--ft-sheet)}.ft-doc{--ft:var(--ft-doc)}.ft-vid{--ft:var(--ft-vid)}
+.dv .tgnone{margin-top:var(--sp-3)}
+@media (max-width:700px){
+  .dvcrumbs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;font-size:var(--fs-base);-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 14px);mask-image:linear-gradient(90deg,transparent 0,#000 14px);padding-left:8px}
+  .dvcrumbs::-webkit-scrollbar{display:none}
+  .dvcrumbs .cr,.dvcrumbs b{flex:none;max-width:180px}
+  .dvtools .dvview button{width:36px;height:32px}
+  .dvlist .dvrow{min-height:60px}
+  .dvfgrid{grid-template-columns:1fr}
+  .dvgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--sp-2)}
+  .dvth{height:112px}
+}
+/* Shortcuts: rows keep the list look; a grip on each puts them in your order */
+.scl .row.nr{padding-left:0}
+.scl .row.nr .cbw{width:34px}
+.scgrip{flex:none;width:24px;margin-left:4px;align-self:stretch;display:inline-flex;align-items:center;justify-content:center;border:0;background:none;padding:0;color:var(--text-3);cursor:grab;touch-action:none;opacity:.45;--ic-size:15px;transition:opacity var(--dur-fast) var(--ease)}
+.scl .row:hover .scgrip,.scgrip:focus-visible{opacity:1}
+.scgrip:focus-visible{outline:2px solid var(--focus);outline-offset:-4px;border-radius:var(--r-sm)}
+.scl .row.nr.scdrag{background:var(--accent-soft);box-shadow:inset 3px 0 0 var(--accent)}
+.scl.scdragging,.scl.scdragging *{cursor:grabbing!important;user-select:none;-webkit-user-select:none}
+@media (max-width:600px){
+  .scl .row.nr .cbw{width:46px}
+  .scl .row.nr{padding-left:0;padding-right:0}
+  .scgrip{order:3;width:44px;margin:0;opacity:.6;--ic-size:18px}
+}
+@media (max-width:700px){
+  .cbhead{flex-direction:column;align-items:stretch;gap:var(--sp-3);margin-top:var(--sp-1)}
+  .cbseg{width:100%;display:grid;grid-template-columns:repeat(3,1fr)}
+  .cbseg button{height:36px;justify-content:center;font-size:var(--fs-md)}
+  .cbhint{display:none}
+}
+/* ===== /P11 ===== */
 </style>
 </head>
 <body>
@@ -1911,6 +2043,8 @@ var ICONS={
   eye:'<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/>',
   lock:'<rect x="4.5" y="10.5" width="15" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/>',
   settings:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>',
+  grid:'<rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/>',
+  list:'<path d="M9 6.5h11M9 12h11M9 17.5h11"/><circle cx="4.8" cy="6.5" r="1" fill="currentColor"/><circle cx="4.8" cy="12" r="1" fill="currentColor"/><circle cx="4.8" cy="17.5" r="1" fill="currentColor"/>',
   grip:'<circle cx="9" cy="6" r="1.2" fill="currentColor"/><circle cx="15" cy="6" r="1.2" fill="currentColor"/><circle cx="9" cy="12" r="1.2" fill="currentColor"/><circle cx="15" cy="12" r="1.2" fill="currentColor"/><circle cx="9" cy="18" r="1.2" fill="currentColor"/><circle cx="15" cy="18" r="1.2" fill="currentColor"/>'
 };
 function icon(name,cls){var p=ICONS[name];if(!p)return '';return '<svg class="ic'+(cls?' '+cls:'')+'" viewBox="0 0 24 24" aria-hidden="true" focusable="false">'+p+'</svg>'}
@@ -2632,13 +2766,44 @@ function bookmarks(){
   return st.sort(function(a,b){return (pos[a.id]!=null?pos[a.id]:1e9)-(pos[b.id]!=null?pos[b.id]:1e9)||a.title.localeCompare(b.title)});
 }
 function byRecent(arr){return arr.slice().sort(function(a,b){return String(b.updated).localeCompare(String(a.updated))})}
-function viewShortcuts(){ var arr=bookmarks(); $('#main').innerHTML=section('Shortcuts ('+arr.length+')',arr,'Star a note ('+icon('star','sm')+') to add it to Shortcuts.'); bindRows(); }
+/* ---------- P11 Shortcuts: bookmarked notes as a pinned set, in your order (drag the grip, or ↑/↓ on it) ---------- */
+function cbHead(title,sub,right){return '<div class="cbhead"><div class="cbht"><h2 class="page-title">'+title+'</h2>'+(sub?'<div class="cbsub">'+sub+'</div>':'')+'</div>'+(right||'')+'</div>'}
+function plural(n,w){return n+' '+w+(n===1?'':'s')}
+function viewShortcuts(){
+  var arr=bookmarks();
+  $('#main').innerHTML=cbHead('Shortcuts',arr.length?plural(arr.length,'bookmarked note')+(arr.length>1?'<span class="cbhint"> · drag '+icon('grip','sm')+' to put them in your order</span>':''):'')+
+    (arr.length?'<div class="list scl" id="scList">'+arr.map(function(n){return rowHtml(n)}).join('')+'</div>'
+      :'<div class="empty cbempty"><div class="em-ic">'+icon('star')+'</div><h4>No shortcuts yet</h4><p>Bookmark the notes you open most (the '+icon('star','sm')+' on a note, or tick notes in a list → Bookmark) and they line up here, in the order you choose.</p></div>');
+  if(arr.length>1) $$('#scList .row[data-id]').forEach(function(r){var n=S.byId[r.dataset.id],g=document.createElement('button');
+    g.type='button';g.className='scgrip';g.title='Drag to reorder (or focus and press ↑ / ↓)';g.setAttribute('aria-label','Move '+((n&&n.title)||'note')+' up or down');g.innerHTML=icon('grip','sm');r.insertBefore(g,r.firstChild)});
+  bindRows(); scDrag();
+}
+function scDrag(){
+  var list=$('#scList'); if(!list) return;
+  function rows(){return [].slice.call(list.querySelectorAll('.row[data-id]'))}
+  function save(){var ids=rows().map(function(r){return r.dataset.id}); S.order=ids; S.listIds=ids;
+    call('api_setBookmarkOrder',ids).catch(function(e){toast('Could not save the order: '+e.message)})}
+  [].slice.call(list.querySelectorAll('.scgrip')).forEach(function(g){var row=g.parentNode;
+    g.onclick=function(e){e.stopPropagation()};
+    g.onkeydown=function(e){if(e.key!=='ArrowUp'&&e.key!=='ArrowDown')return; e.preventDefault(); e.stopPropagation();
+      var to=e.key==='ArrowUp'?row.previousElementSibling:row.nextElementSibling; if(!to) return;
+      if(e.key==='ArrowUp') list.insertBefore(row,to); else list.insertBefore(row,to.nextElementSibling);
+      g.focus(); save()};
+    g.onpointerdown=function(e){ if(e.button) return; e.preventDefault(); e.stopPropagation();
+      g.focus({preventScroll:true}); try{g.setPointerCapture(e.pointerId)}catch(x){} var moved=false; row.classList.add('scdrag'); list.classList.add('scdragging');
+      g.onpointermove=function(ev){var y=ev.clientY, before=null, sib=rows().filter(function(x){return x!==row});
+        for(var i=0;i<sib.length;i++){var b=sib[i].getBoundingClientRect(); if(y<b.top+b.height/2){before=sib[i];break}}
+        if(before!==row.nextElementSibling){ if(before) list.insertBefore(row,before); else list.appendChild(row); moved=true }};
+      g.onpointerup=g.onpointercancel=function(){g.onpointermove=g.onpointerup=g.onpointercancel=null; row.classList.remove('scdrag'); list.classList.remove('scdragging'); if(moved) save()};
+    };
+  });
+}
 /* ---------- Cabinet: browse everything, or drill down by tag or by where linked files live in Drive ---------- */
 /* ---------- tag tree panel (used by Cabinet → By tag and Photos → By tag) ---------- */
 S.tt=(function(){try{var v=JSON.parse(localStorage.getItem('arnote.tt')||'null');if(v&&v.open)return v}catch(e){}return null})()||{open:{},empty:false,exact:false,what:'both'};
 function ttSave(){try{localStorage.setItem('arnote.tt',JSON.stringify(S.tt))}catch(e){}}
 function isNarrow(){return window.innerWidth<=700}
-/** Draw the tree into el. o: {sel, q, count(t) → [notes, photos] incl. sub-tags, pick(t), allLabel}. Returns a redraw function. */
+/** Draw the tree into el (same look as the Tags page). o: {sel, q, count(t) → [notes, photos] incl. sub-tags, pick(t), allLabel, allCount}. Returns a redraw function. */
 function mountTagTree(el,o){
   function draw(){
     var T=S.tt, q=(o.q||'').trim().toLowerCase(), show={}, hit={}, h='';
@@ -2646,24 +2811,41 @@ function mountTagTree(el,o){
     if(q) S.tags.forEach(function(t){if(t.name.toLowerCase().indexOf(q)>=0){hit[t.name]=1;var x=t.name,g=0;while(x&&g++<12){show[x]=1;x=S.parent[x]}}});
     var x=S.parent[o.sel],g=0; while(x&&g++<12){T.open[x]=1;x=S.parent[x]}          // the chosen tag's branch stays open
     var vis=function(t){return q?!!show[t]:(T.empty||tot(t)>0||!!S.newTags[t]||t===o.sel)};
-    (function walk(p,d){(S.children[p]||[]).forEach(function(t){
-      if(!vis(t)) return;
-      var c=o.count(t), kids=(S.children[t]||[]).filter(vis).length, open=!!(q||T.open[t]);
-      h+='<div class="ttr'+(t===o.sel?' on':'')+'" style="padding-left:'+(d*16)+'px">'+
-        (kids?'<button class="tw" data-tw="'+esc(t)+'" aria-label="'+(open?'Close':'Open')+'">'+icon(open?'chevron-down':'chevron-right','sm')+'</button>':'<span class="tw"></span>')+
-        '<button class="tn" data-tn="'+esc(t)+'" title="'+esc(tagPath(t))+'">'+(hit[t]?'<b>'+esc(t)+'</b>':esc(t))+'</button>'+
-        '<span class="tc">'+[c[0]||'',c[1]?icon('image','sm')+' '+c[1]:''].filter(String).join(' · ')+'</span></div>';
-      if(kids&&open) walk(t,d+1);
-    })})('',0);
+    function row(t,d){
+      var c=o.count(t), kids=(S.children[t]||[]).filter(vis).length, open=!!(q||T.open[t]), ind='';
+      for(var i=0;i<d;i++) ind+='<i class="ind"></i>';
+      h+='<div class="trow tg ttr'+(d?'':' top')+(t===o.sel?' sel':'')+(q&&!hit[t]?' dim':'')+'" role="treeitem" tabindex="-1" data-tn="'+esc(t)+'" title="'+esc(tagPath(t))+'"'+(kids?' aria-expanded="'+open+'"':'')+'>'+ind+
+        '<button class="tw'+(kids?'':' leaf')+'"'+(kids?' data-tw="'+esc(t)+'"':'')+' tabindex="-1" aria-label="'+(open?'Close':'Open')+' '+esc(t)+'">'+icon(open?'chevron-down':'chevron-right','sm')+'</button>'+
+        '<span class="tgi">'+tagIcon(t)+'</span><span class="nm">'+hlMatch(t,q)+'</span>'+
+        (c[1]?'<span class="tph" title="'+plural(c[1],'photo')+'">'+icon('image','sm')+c[1]+'</span>':'')+
+        (c[0]||!c[1]?'<span class="c'+(c[0]?'':' z')+'" title="'+plural(c[0]||0,'note')+'">'+(c[0]||0)+'</span>':'')+'</div>';
+      if(kids&&open) walk(S.children[t],d+1);
+    }
+    function walk(list,d){list.forEach(function(t){if(vis(t))row(t,d)})}
+    var top=(S.children['']||[]);
+    if(q) walk(top,0);
+    else [['Main groups',top.filter(function(t){return TAG_W4_.indexOf(t)>=0})],['ArNotes tags',top.filter(function(t){return TAG_OWN_.indexOf(t)>=0})],['Your tags',top.filter(function(t){return TAG_SYS_.indexOf(t)<0})]]
+      .forEach(function(gr){var l=gr[1].filter(vis); if(!l.length) return; h+='<div class="tgsec">'+gr[0]+'</div>'; walk(l,0)});
     var focus=document.activeElement&&document.activeElement.classList.contains('ttq');
-    el.innerHTML='<div class="tthead"><input class="ttq" placeholder="Filter tags" value="'+esc(o.q||'')+'" autocomplete="off"><label class="ttE muted" title="Show tags with nothing in them"><input type="checkbox" class="tte"'+(T.empty?' checked':'')+'>empty</label></div>'+
-      (o.allLabel?'<div class="ttr'+(!o.sel?' on':'')+'"><span class="tw"></span><button class="tn" data-tn="">'+esc(o.allLabel)+'</button></div>':'')+
-      (h||'<p class="muted" style="padding:6px;margin:0">'+(q?'No matching tags.':'No tags with anything in them yet.')+'</p>');
-    [].slice.call(el.querySelectorAll('[data-tw]')).forEach(function(b){b.onclick=function(){var t=b.dataset.tw;if(S.tt.open[t])delete S.tt.open[t];else S.tt.open[t]=1;ttSave();draw()}});
-    [].slice.call(el.querySelectorAll('[data-tn]')).forEach(function(b){b.onclick=function(){o.pick(b.dataset.tn)}});
+    el.innerHTML='<div class="tthead"><label class="tgsearch">'+icon('search','sm')+'<input class="field ttq" type="search" placeholder="Filter tags" value="'+esc(o.q||'')+'" autocomplete="off" aria-label="Filter tags"></label>'+
+      '<label class="ttE" title="Also list tags with nothing in them"><input type="checkbox" class="tte"'+(T.empty?' checked':'')+'>Show empty</label></div>'+
+      '<div class="ttbody" role="tree">'+
+      (o.allLabel?'<div class="trow tg ttr top ttall'+(!o.sel&&!isNarrow()?' sel':'')+'" role="treeitem" tabindex="-1" data-tn=""><span class="tw leaf"></span><span class="tgi">'+icon('cabinet','sm')+'</span><span class="nm"><span class="tn">'+esc(o.allLabel)+'</span></span>'+(o.allCount!=null?'<span class="c">'+o.allCount+'</span>':'')+'</div>':'')+
+      (h||'<p class="ttnone">'+(q?'No tag matches “'+esc(o.q.trim())+'”.':'No tags with anything in them yet.')+'</p>')+'</div>';
+    var rws=[].slice.call(el.querySelectorAll('.trow[data-tn]'));
+    [].slice.call(el.querySelectorAll('[data-tw]')).forEach(function(b){b.onclick=function(e){e.stopPropagation();var t=b.dataset.tw;if(S.tt.open[t])delete S.tt.open[t];else S.tt.open[t]=1;ttSave();draw();
+      var r=el.querySelector('.trow[data-tn="'+cssq(t)+'"]');if(r)r.focus({preventScroll:true})}});
+    rws.forEach(function(r,i){r.onclick=function(){o.pick(r.dataset.tn)};
+      r.onkeydown=function(e){var k=e.key,t=r.dataset.tn; if(['ArrowDown','ArrowUp','ArrowLeft','ArrowRight','Enter'].indexOf(k)<0) return; e.preventDefault(); e.stopPropagation();
+        if(k==='Enter') o.pick(t);
+        else if(k==='ArrowDown'||k==='ArrowUp'){var n=rws[i+(k==='ArrowDown'?1:-1)]; if(n) n.focus(); else if(k==='ArrowUp') qi.focus()}
+        else if(k==='ArrowRight'&&r.querySelector('[data-tw]')&&!S.tt.open[t]){S.tt.open[t]=1;ttSave();draw();var a=el.querySelector('.trow[data-tn="'+cssq(t)+'"]');if(a)a.focus()}
+        else if(k==='ArrowLeft'&&S.tt.open[t]){delete S.tt.open[t];ttSave();draw();var b=el.querySelector('.trow[data-tn="'+cssq(t)+'"]');if(b)b.focus()}}});
+    var cur=el.querySelector('.trow.sel')||rws[0]; if(cur) cur.tabIndex=0;
     var qi=el.querySelector('.ttq'); qi.oninput=function(){o.q=qi.value;if(o.onQ)o.onQ(qi.value);draw()};
     qi.onkeydown=function(e){e.stopPropagation();if(e.key==='Escape'){o.q='';if(o.onQ)o.onQ('');draw()}
-      else if(e.key==='Enter'){var f=el.querySelector('.tn b');if(f)o.pick(f.parentNode.dataset.tn)}};
+      else if(e.key==='ArrowDown'){e.preventDefault();var f0=el.querySelector('.ttbody .trow[data-tn]');if(f0)f0.focus()}
+      else if(e.key==='Enter'){var f=el.querySelector('.trow mark');if(f)o.pick(f.closest('.trow').dataset.tn)}};
     if(focus){qi.focus();qi.setSelectionRange(qi.value.length,qi.value.length)}
     el.querySelector('.tte').onchange=function(){S.tt.empty=this.checked;ttSave();draw()};
   }
@@ -2672,23 +2854,27 @@ function mountTagTree(el,o){
 /** On a phone, picking a tag opens its results; Back returns to the tree. */
 function ttPicked(t,back){ if(isNarrow()&&t){ if(!(history.state&&history.state.tt)) history.pushState({tt:1},''); S.ttBack=back } else S.ttBack=null }
 window.addEventListener('popstate',function(){ if(S.ttBack&&!(history.state&&history.state.tt)){var f=S.ttBack;S.ttBack=null;f()} });
-function ttCrumbs(sel,rootLabel,attr){
+/** Clickable path to a tag: Root › Parent › … › Tag. noLast: leave the tag itself out (it is the page title). */
+function ttCrumbs(sel,rootLabel,attr,noLast){
   var chain=[],x=sel,g=0; while(x&&g++<12){chain.unshift(x);x=S.parent[x]}
-  return '<button class="cr" '+attr+'="">'+esc(rootLabel)+'</button>'+chain.map(function(c,i){return '<span class="sep">›</span>'+(i<chain.length-1?'<button class="cr" '+attr+'="'+esc(c)+'">'+esc(c)+'</button>':'<b>'+esc(c)+'</b>')}).join('');
+  if(noLast) chain.pop();
+  var sep='<span class="sep">'+icon('chevron-right','sm')+'</span>';
+  return '<button class="cr" '+attr+'="">'+esc(rootLabel)+'</button>'+chain.map(function(c,i){return sep+(i<chain.length-1||noLast?'<button class="cr" '+attr+'="'+esc(c)+'">'+esc(c)+'</button>':'<b>'+esc(c)+'</b>')}).join('');
 }
+var CAB_MODES_=[['all','All','note'],['tag','By tag','tag'],['drive','By Drive','folder']];
 function viewCabinet(){
   var C=S.cab=S.cab||{mode:'all',tag:'',path:[]};
   var cab=S.notes.filter(function(n){return n.notebook==='Cabinet'});
-  var tabs='<div class="tabs" id="cabTabs" style="margin:14px 0 4px">'+[['all','All'],['tag','By tag'],['drive','By Drive']].map(function(t){
-    return '<button data-m="'+t[0]+'"'+(C.mode===t[0]?' class="on"':'')+'>'+t[1]+'</button>'}).join('')+'</div>';
+  var tabs='<div class="tabs cbseg" id="cabTabs" role="tablist" aria-label="Browse the Cabinet">'+CAB_MODES_.map(function(t){
+    return '<button role="tab" aria-selected="'+(C.mode===t[0])+'" data-m="'+t[0]+'" data-ic="'+t[2]+'"'+(C.mode===t[0]?' class="on"':'')+'>'+t[1]+'</button>'}).join('')+'</div>';
   var body='';
-  if(C.mode==='all'){ body=section('Cabinet ('+cab.length+')',byRecent(cab)); }
+  if(C.mode==='all') body=cab.length?listHtml(byRecent(cab)):'<div class="empty cbempty"><div class="em-ic">'+icon('cabinet')+'</div><h4>The Cabinet is empty</h4><p>File notes from the Inbox (File → Cabinet) and they are kept here, ready to browse by tag or by Drive folder.</p></div>';
   else if(C.mode==='tag'){
     if(C.tag&&!S.parent.hasOwnProperty(C.tag)) C.tag='';
-    body='<div class="ttwrap '+(C.tag?'res':'tree')+'"><div class="ttree" id="cabTree"></div><div class="ttres" id="cabRes"></div></div>';
-  } else body='<div id="cabDrive"><p class="muted">Loading Drive folders…</p></div>';
-  $('#main').innerHTML=tabs+body;
-  $$('#cabTabs [data-m]').forEach(function(b){b.onclick=function(){C.mode=b.dataset.m;S.ttBack=null;viewCabinet()}});
+    body='<div class="ttwrap cbtt '+(C.tag?'res':'cbpick')+'"><div class="ttree" id="cabTree"></div><div class="ttres" id="cabRes"></div></div>';
+  } else body='<div id="cabDrive" class="dv"><div class="dvbar"><div class="skel line" style="width:180px"></div></div><div class="list dvlist">'+[1,2,3].map(function(){return '<div class="dvrow"><span class="skel block" style="width:32px;height:32px"></span><span class="skel line" style="width:40%"></span></div>'}).join('')+'</div></div>';
+  $('#main').innerHTML='<div class="cbpage cb-'+C.mode+'">'+cbHead('Cabinet',plural(cab.length,'note')+' filed',tabs)+body+'</div>';
+  $$('#cabTabs [data-m]').forEach(function(b){b.onclick=function(){if(C.mode===b.dataset.m)return;C.mode=b.dataset.m;S.ttBack=null;viewCabinet()}});
   if(C.mode==='drive') drawCabDrive(cab); else if(C.mode==='tag') drawCabTag(cab); else bindRows();
 }
 function drawCabTag(cab){
@@ -2699,20 +2885,28 @@ function drawCabTag(cab){
   function count(t){ if(memo[t]) return memo[t]; var seen={},nn=0,np=0;
     descendants(t).forEach(function(x){(direct[x]||[]).forEach(function(n){if(!seen[n.id]){seen[n.id]=1;nn++}});np+=ft[x]||0});
     return memo[t]=[nn,np] }
-  function pick(t){C.tag=t;ttPicked(t,function(){C.tag='';viewCabinet()});viewCabinet();window.scrollTo(0,0)}
-  mountTagTree($('#cabTree'),{sel:C.tag,q:C.q||'',count:count,pick:pick,onQ:function(v){C.q=v},allLabel:'All Cabinet notes'});
+  function pick(t){if(!t&&isNarrow()){C.mode='all';C.tag='';viewCabinet();return} C.tag=t;ttPicked(t,function(){C.tag='';viewCabinet()});viewCabinet();window.scrollTo(0,0)}
+  mountTagTree($('#cabTree'),{sel:C.tag,q:C.q||'',count:count,pick:pick,onQ:function(v){C.q=v},allLabel:'All Cabinet notes',allCount:cab.length});
   var set={}; (C.tag?(T.exact?[C.tag]:descendants(C.tag)):[]).forEach(function(x){set[x]=1});
   var notes=C.tag?byRecent(cab.filter(function(n){return n.tags.some(function(g){return set[g]})})):byRecent(cab);
-  var nPh=C.tag?(T.exact?(ft[C.tag]||0):count(C.tag)[1]):0, hasKids=C.tag&&(S.children[C.tag]||[]).length;
+  var nPh=C.tag?(T.exact?(ft[C.tag]||0):count(C.tag)[1]):0;
+  var kids=C.tag?(S.children[C.tag]||[]).filter(function(k){var c=count(k);return T.empty||c[0]||c[1]||S.newTags[k]}):[], hasKids=C.tag&&(S.children[C.tag]||[]).length;
   var showN=T.what!=='photos'||!nPh, showP=nPh&&T.what!=='notes';
-  $('#cabRes').innerHTML=(isNarrow()?'<button class="btn small" id="ttBk" style="margin-top:8px" data-ic="chevron-left">Tags</button>':'')+
-    '<div class="crumbs">'+ttCrumbs(C.tag,'Cabinet','data-ct')+' <span class="muted">('+notes.length+' note'+(notes.length===1?'':'s')+(nPh?' · '+nPh+' photo'+(nPh===1?'':'s'):'')+')</span></div>'+
-    '<div class="ttopts">'+(hasKids?'<label><input type="checkbox" id="ttEx"'+(T.exact?' checked':'')+'>Only “'+esc(C.tag)+'”, not its sub-tags</label>':'')+
-      (notes.length&&nPh?'<span class="tabs" style="margin:0">'+[['both','Both'],['notes','Notes'],['photos','Photos']].map(function(w){return '<button data-w="'+w[0]+'"'+(T.what===w[0]?' class="on"':'')+'>'+w[1]+'</button>'}).join('')+'</span>':'')+
-      newTagChip(C.tag)+'</div>'+
-    (showN?(notes.length?'<div class="list">'+notes.map(rowHtml).join('')+'</div>':(nPh?'':'<p class="muted">Nothing in the Cabinet with this tag.</p>')):'')+
-    (showP?'<div class="lhead" style="margin-top:16px"><h2>Photos ('+nPh+')</h2></div><div class="phgrid" id="cabPh"><p class="muted">Loading…</p></div>':'');
+  var sub=[plural(notes.length,'note')].concat(nPh?[plural(nPh,'photo')]:[]).concat(kids.length?[plural(kids.length,'sub-tag')]:[]).join(' · ');
+  var head=C.tag?
+    '<div class="crumbs tghdr cbtghdr"><div class="tghl"><div class="tgpath">'+ttCrumbs(C.tag,'Cabinet','data-ct',true)+'</div>'+
+      '<h2 class="page-title tgtitle"><span class="tgti">'+tagIcon(C.tag)+'</span><b>'+esc(C.tag)+'</b></h2><div class="tgsub">'+sub+'</div></div>'+
+      '<div class="tgact">'+(kids.length?'':newTagChip(C.tag))+'<button class="btn small" id="cabTagPg" title="Open this tag on the Tags page (share, rename, nest…)" data-ic="tag">Tag page</button></div>'+
+      (kids.length?'<div class="subtags">'+kids.map(function(k){var c=count(k);return '<button class="chip neutral" data-ct="'+esc(k)+'">'+tagIcon(k)+esc(k)+'<span class="cn">'+(c[0]||0)+(c[1]?' · '+c[1]+' '+icon('image','sm'):'')+'</span></button>'}).join('')+newTagChip(C.tag)+'</div>':'')+'</div>'
+    :'<div class="crumbs tghdr cbtghdr"><div class="tghl"><h2 class="page-title tgtitle"><span class="tgti">'+icon('cabinet','sm')+'</span><b>All Cabinet notes</b></h2><div class="tgsub">'+plural(notes.length,'note')+' · pick a tag to narrow down</div></div><div class="tgact">'+newTagChip('')+'</div></div>';
+  var opts=(hasKids?'<label class="cbex"><input type="checkbox" id="ttEx"'+(T.exact?' checked':'')+'>Only “'+esc(C.tag)+'” itself, not its sub-tags</label>':'')+
+      (notes.length&&nPh?'<span class="tabs cbwhat">'+[['both','Both'],['notes','Notes'],['photos','Photos']].map(function(w){return '<button data-w="'+w[0]+'"'+(T.what===w[0]?' class="on"':'')+'>'+w[1]+'</button>'}).join('')+'</span>':'');
+  $('#cabRes').innerHTML=(isNarrow()&&C.tag?'<button class="btn ghost small cbback" id="ttBk" data-ic="chevron-left">All tags</button>':'')+head+
+    (opts?'<div class="ttopts">'+opts+'</div>':'')+
+    (showN?(notes.length?listHtml(notes):(nPh?'':'<div class="tgnone">'+icon('tag')+'<b>Nothing in the Cabinet tagged “'+esc(C.tag)+'”</b><span>Tag a filed note with it and it shows up here.</span></div>')):'')+
+    (showP?'<div class="lgrp cbphh"><span>Photos</span><span class="lgn">'+nPh+'</span></div><div class="phgrid" id="cabPh"><p class="muted">Loading…</p></div>':'');
   if($('#ttBk')) $('#ttBk').onclick=function(){if(history.state&&history.state.tt)history.back();else{C.tag='';viewCabinet()}};
+  if($('#cabTagPg')) $('#cabTagPg').onclick=function(){showTag(C.tag)};
   $$('#cabRes [data-ct]').forEach(function(b){b.onclick=function(){pick(b.dataset.ct)}});
   if($('#ttEx')) $('#ttEx').onchange=function(){T.exact=this.checked;ttSave();drawCabTag(cab)};
   $$('#cabRes [data-w]').forEach(function(b){b.onclick=function(){T.what=b.dataset.w;ttSave();drawCabTag(cab)}});
@@ -2725,31 +2919,68 @@ function linkTree(force){
   if(S.ltree&&!force&&Date.now()-S.ltree.t<300000) return Promise.resolve(S.ltree.v);
   return call('api_linkTree').then(function(v){S.ltree={t:Date.now(),v:v};return v});
 }
+/** What kind of file a linked note is, for its Drive-style icon: [class, label, icon]. */
+function cbFileType(n){
+  var t=String(n.title||'').toLowerCase(), k=rowKind(n);
+  if(/\.pdf\b/.test(t)) return ['pdf','PDF','file'];
+  if(n.sheet||/\.(xlsx?|csv|ods)\b/.test(t)) return ['sheet','Spreadsheet','sheet'];
+  if(/\.(mp4|mov|m4v|webm)\b/.test(t)) return ['vid','Video','video'];
+  if((k&&/receipt|card|image/.test(k[0]))||/\.(jpe?g|png|heic|gif|webp)\b/.test(t)) return ['img',k&&k[0]==='receipt'?'Receipt photo':k&&k[0]==='card'?'Business card photo':'Image','image'];
+  return ['doc','Document','note'];
+}
+/** Page thumbnails for the grid view (same cache as Home's cards). */
+function cbThumbs(arr){
+  var need=arr.filter(function(n){return !thumbUrl(n)}).slice(0,12); if(!need.length) return;
+  call('api_thumbs',need.map(function(n){return n.id})).then(function(big){
+    return Promise.all(need.map(function(n){return big&&big[n.id]?shrink(big[n.id]).then(function(u){THUMBS[thumbKey(n)]=u;
+      var c=document.querySelector('.dvtile[data-open="'+n.id+'"] .dvth');if(c){c.innerHTML='<img alt="" src="'+u+'">';c.classList.add('img')}}):null}))
+  }).then(function(){try{localStorage.setItem('arnote.thumbs',JSON.stringify(THUMBS))}catch(e){}}).catch(function(){});
+}
 function drawCabDrive(cab){
-  var C=S.cab;
+  var C=S.cab; C.dv=C.dv||store('cabDriveView')||'list';
   linkTree().then(function(T){ if(S.view!=='cabinet'||C.mode!=='drive'||!$('#cabDrive')) return;
     // each linked Cabinet note → [account, folder, sub-folder, …]
     function pathOf(n){var info=T.notes[n.id]; if(!info) return null;
       var acct=info.drive?'Shared drives':(info.owner||'Unknown account'), segs=[], id=info.parent, g=0;
       while(id&&g++<20){var f=T.folders[id]; if(!f||!f.name) break; if(id===T.root) {break} segs.unshift({id:id,name:f.name}); id=f.parent}
-      return [{id:'acct:'+acct,name:acct===T.me?acct+' (this account)':acct}].concat(segs)}
+      return [{id:'acct:'+acct,name:acct,acct:acct}].concat(segs)}
     var rows=cab.filter(function(n){return n.link}).map(function(n){return {n:n,p:pathOf(n)}}).filter(function(r){return r.p});
     var here=rows.filter(function(r){return C.path.every(function(id,i){return r.p[i]&&r.p[i].id===id})});
     if(C.path.length&&!here.length){C.path=[];here=rows}
-    var kids={},order=[]; here.forEach(function(r){var c=r.p[C.path.length]; if(!c) return; if(!kids[c.id]){kids[c.id]={name:c.name,n:0};order.push(c.id)} kids[c.id].n++});
-    order.sort(function(a,b){return kids[a].name.localeCompare(kids[b].name,undefined,{numeric:true})});
+    var depth=C.path.length, kids={},order=[];
+    here.forEach(function(r){var c=r.p[depth]; if(!c) return; if(!kids[c.id]){kids[c.id]={name:c.name,acct:c.acct,n:0,last:''};order.push(c.id)} var k=kids[c.id]; k.n++; var u=String(r.n.updated||'');if(u>k.last)k.last=u});
+    order.sort(function(a,b){if(!depth){var am=kids[a].acct===T.me,bm=kids[b].acct===T.me;if(am!==bm)return am?-1:1}return kids[a].name.localeCompare(kids[b].name,undefined,{numeric:true})});
     var names=C.path.map(function(id,i){var r=here[0];return r&&r.p[i]?r.p[i].name:id});
-    var list=byRecent(here.map(function(r){return r.n}));
-    $('#cabDrive').innerHTML=(rows.length?'':'<p class="muted">No linked Drive files in the Cabinet yet. Link a folder from Inbox → <b>Link Drive files</b> and its files are filed here.</p>')+
-      (rows.length?'<div class="crumbs"><button class="cr" data-cp="-1">Drive</button>'+names.map(function(nm,i){return '<span class="sep">›</span>'+(i<names.length-1?'<button class="cr" data-cp="'+i+'">'+esc(nm)+'</button>':'<b>'+esc(nm)+'</b>')}).join('')+' <span class="muted">('+list.length+')</span>'+
-        '<button class="btn small" id="cabRef" style="margin-left:auto" title="Re-read folders from Drive" aria-label="Refresh" data-ic="refresh"></button></div>'+
-        (order.length?'<div class="subtags">'+order.map(function(id){return '<button class="chip" data-cd="'+esc(id)+'">'+(C.path.length?icon('folder','sm'):'')+esc(kids[id].name)+' <span class="muted">'+kids[id].n+'</span></button>'}).join('')+'</div>':'')+
-        '<div class="list">'+list.map(rowHtml).join('')+'</div>':'');
+    var files=byRecent((depth?here.filter(function(r){return r.p.length===depth}):here).map(function(r){return r.n}));
+    var grid=C.dv==='grid';
+    function fIcon(id){var k=kids[id]; if(!depth) return k.acct==='Shared drives'?'users':'user'; return 'folder'}
+    function fBadge(id){var k=kids[id]; return !depth&&k.acct!=='Shared drives'?'<span class="dvfi dvav">'+esc((k.name[0]||'?').toUpperCase())+'</span>':'<span class="dvfi">'+icon(fIcon(id))+'</span>'}
+    function fSub(id){var k=kids[id]; return (!depth?(k.acct===T.me?'This account · ':k.acct==='Shared drives'?'':'Google account · '):'')+plural(k.n,'file')}
+    var folders=order.length?'<div class="dvsec"><span>'+(depth?'Folders':'Google accounts')+'</span><span class="lgn">'+order.length+'</span></div>'+
+      (grid?'<div class="dvfgrid">'+order.map(function(id){return '<button class="dvftile'+(depth?'':' acct')+'" data-cd="'+esc(id)+'">'+fBadge(id)+'<span class="dvfn"><b>'+esc(kids[id].name)+'</b><small>'+fSub(id)+'</small></span></button>'}).join('')+'</div>'
+        :'<div class="list dvlist">'+order.map(function(id){return '<button class="dvrow'+(depth?'':' acct')+'" data-cd="'+esc(id)+'">'+fBadge(id)+'<span class="dvfn"><b>'+esc(kids[id].name)+'</b><small>'+fSub(id)+'</small></span><span class="dvd">'+(kids[id].last?rowDate(kids[id].last):'')+'</span>'+icon('chevron-right','sm dvch')+'</button>'}).join('')+'</div>'):'';
+    var fl=files.length?'<div class="dvsec"><span>'+(depth?'Files':'All linked files')+'</span><span class="lgn">'+files.length+'</span></div>'+
+      (grid?'<div class="dvgrid">'+files.map(function(n){var ft=cbFileType(n),th=thumbUrl(n);
+          return '<button class="dvtile" data-open="'+n.id+'" title="'+esc(n.title)+'"><span class="dvth ft-'+ft[0]+(th?' img':'')+'">'+(th?'<img alt="" src="'+th+'">':icon(ft[2],'xl'))+'</span>'+
+            '<span class="dvtn"><span class="dvfti ft-'+ft[0]+'" title="'+ft[1]+'">'+icon(ft[2],'sm')+'</span><span class="truncate">'+esc(n.title||'Untitled')+'</span></span><span class="dvtm">'+rowDate(n.updated||n.created)+'</span></button>'}).join('')+'</div>'
+        :'<div class="list">'+files.map(function(n){return rowHtml(n)}).join('')+'</div>'):'';
+    var crumbs='<div class="dvcrumbs" role="navigation" aria-label="Folder path"><button class="cr" data-cp="-1">'+icon('folder','sm')+'Drive</button>'+names.map(function(nm,i){return '<span class="sep">'+icon('chevron-right','sm')+'</span>'+(i<names.length-1?'<button class="cr" data-cp="'+i+'">'+esc(nm)+'</button>':'<b>'+esc(nm)+'</b>')}).join('')+'</div>';
+    var tools='<div class="dvtools">'+(depth?'<button class="btn ghost small icon" id="cabUp" title="Up one folder" aria-label="Up one folder" data-ic="arrow-up"></button>':'')+
+      '<span class="tabs dvview" role="group" aria-label="View"><button data-dv="list" class="'+(grid?'':'on')+'" title="List" aria-label="List view" aria-pressed="'+!grid+'">'+icon('list','sm')+'</button><button data-dv="grid" class="'+(grid?'on':'')+'" title="Grid" aria-label="Grid view" aria-pressed="'+grid+'">'+icon('grid','sm')+'</button></span>'+
+      '<button class="btn ghost small icon" id="cabRef" title="Re-read folders from Drive" aria-label="Refresh" data-ic="refresh"></button></div>';
+    $('#cabDrive').innerHTML=rows.length?'<div class="dvbar">'+crumbs+tools+'</div>'+folders+fl+(!order.length&&!files.length?'<div class="tgnone">'+icon('folder')+'<b>This folder is empty</b></div>':'')
+      :'<div class="empty cbempty"><div class="em-ic">'+icon('folder')+'</div><h4>No linked Drive files yet</h4><p>Link a Google Drive folder and its files are filed here, sorted by account and folder just like in Drive.</p><button class="btn primary" id="cabLink" data-ic="link">Link Drive files</button></div>';
     $$('#cabDrive [data-cp]').forEach(function(b){b.onclick=function(){C.path=C.path.slice(0,+b.dataset.cp+1);drawCabDrive(cab)}});
-    $$('#cabDrive [data-cd]').forEach(function(b){b.onclick=function(){C.path=C.path.concat([b.dataset.cd]);drawCabDrive(cab)}});
-    if($('#cabRef')) $('#cabRef').onclick=function(){$('#cabDrive').innerHTML='<p class="muted">Reading folders from Drive…</p>';linkTree(true).then(function(){drawCabDrive(cab)})};
-    bindRows();
-  }).catch(function(){if($('#cabDrive'))$('#cabDrive').innerHTML='<p class="muted">Could not load Drive folders.</p>'});
+    $$('#cabDrive [data-cd]').forEach(function(b){b.onclick=function(){C.path=C.path.concat([b.dataset.cd]);drawCabDrive(cab);window.scrollTo(0,0)}});
+    $$('#cabDrive .dvtile[data-open]').forEach(function(b){b.onclick=function(){go('note',b.dataset.open)}});
+    $$('#cabDrive [data-dv]').forEach(function(b){b.onclick=function(){C.dv=b.dataset.dv;store('cabDriveView',C.dv);drawCabDrive(cab)}});
+    if($('#cabUp')) $('#cabUp').onclick=function(){C.path=C.path.slice(0,-1);drawCabDrive(cab)};
+    if($('#cabRef')) $('#cabRef').onclick=function(){var b=this;b.disabled=true;b.classList.add('spin');linkTree(true).then(function(){drawCabDrive(cab)}).catch(function(e){b.disabled=false;b.classList.remove('spin');toast('Could not read Drive: '+e.message)})};
+    if($('#cabLink')) $('#cabLink').onclick=function(){linkDialog()};
+    var dc=$('#cabDrive .dvcrumbs'); if(dc) dc.scrollLeft=dc.scrollWidth;
+    bindRows(); if(grid) cbThumbs(files);
+  }).catch(function(){if($('#cabDrive'))$('#cabDrive').innerHTML='<div class="empty cbempty"><div class="em-ic">'+icon('warning')+'</div><h4>Could not load Drive folders</h4><p>Check your connection and try again.</p><button class="btn" id="cabRetry" data-ic="refresh">Try again</button></div>';
+    if($('#cabRetry')) $('#cabRetry').onclick=function(){drawCabDrive(cab)}});
 }
 
 /* ---------- Home: Evernote-style widgets ---------- */
@@ -2970,7 +3201,10 @@ function bindHome(){
     var lines=v.split('\n'),title=lines.shift().slice(0,90),b=this;b.disabled=true;
     call('api_createNote',title,lines.join('\n'),[]).then(function(){sc.value='';return call('api_setScratch','')}).then(function(){return load()}).then(function(){toast('Saved to Inbox');viewHome()}).catch(function(){b.disabled=false})};
 }
-function viewAll(){ var arr=byRecent(S.notes); $('#main').innerHTML=section('All notes ('+arr.length+')',arr); bindRows(); }
+function viewAll(){ var arr=byRecent(S.notes), nI=arr.filter(function(n){return n.notebook==='Inbox'}).length;
+  $('#main').innerHTML=cbHead('All notes',plural(arr.length,'note')+(arr.length?' · '+(arr.length-nI)+' in the Cabinet · '+nI+' in the Inbox':''))+
+    (arr.length?listHtml(arr):'<div class="empty cbempty"><div class="em-ic">'+icon('note')+'</div><h4>No notes yet</h4><p>Start one with New note, or send things to your Inbox.</p></div>');
+  bindRows(); }
 function viewList(o){ if(o&&o.search!=null){S.lastList=null;$('#q').value=o.search;runSearch();return} S.lastList=o;
   if(o.tag){ if(!S.parent.hasOwnProperty(o.tag)){go('tags');return} o.notes=tagNotes(o.tag);
     $('#main').innerHTML=tagCrumbs(o.tag)+(o.notes.length?listHtml(o.notes):'<p class="muted">No notes with this tag yet.</p>');
