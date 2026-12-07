@@ -1144,6 +1144,63 @@ body[data-view=trash] .list .row.nr{padding-top:0;padding-bottom:0;flex-wrap:now
 #atSave.is-busy{display:inline-flex;align-items:center}
 @media (max-width:600px){.at-txt{min-height:120px;font-size:var(--fs-lg)}}
 @media (prefers-reduced-motion:reduce){.qe,.qemsg-in,.qelink{animation:none}}
+/* -- round 2: stronger toolbar (style picker + Insert, 18px full-contrast icons), title in the page, quiet Docs link -- */
+.qehead{gap:var(--sp-2)}
+.qettl{flex-direction:row;align-items:center;justify-content:flex-start;gap:var(--sp-2);padding-left:var(--sp-1)}
+.qehead #qeOk{min-width:80px}
+.qehead #qeOk:disabled{background:var(--accent);border-color:var(--accent);color:var(--on-accent);opacity:.42}
+.qetin{max-width:900px;gap:2px;padding:var(--sp-2) var(--sp-4)}
+.qetools .qeb{width:32px;height:32px;color:var(--text)}
+.qetools .qeb .ic{width:18px;height:18px}
+.qetools .qeb:hover{background:var(--hover);color:var(--text)}
+.qetools .qeb.on{background:var(--accent-soft);color:var(--accent-ink)}
+.qesep{height:20px;margin:0 var(--sp-2)}
+.qetools .btn.qesty{flex:0 0 auto;justify-content:space-between;min-width:138px;gap:var(--sp-2);padding:0 var(--sp-2) 0 var(--sp-3);color:var(--text);font-weight:var(--fw-medium);border:1px solid var(--border)}
+.qetools .btn.qesty .ic{width:14px;height:14px;color:var(--text-2)}
+.qetools .btn.qeins{flex:0 0 auto;gap:var(--sp-1);padding:0 var(--sp-2) 0 var(--sp-1h);font-weight:var(--fw-medium)}
+.qetools .btn.qeins .ic{width:16px;height:16px}.qetools .btn.qeins .ic.sm{width:13px;height:13px;opacity:.75}
+.qetools button.qe-gdl{height:auto;min-width:0}
+.qe-gdl{flex:0 0 auto;border:0!important;background:none;padding:var(--sp-1) var(--sp-1h);color:var(--text-3);font-size:var(--fs-xs);cursor:pointer;text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--text-3) 45%,transparent);text-underline-offset:3px;border-radius:var(--r-xs)}
+.qe-gdl:hover{color:var(--text-2)}
+.qe-menu{z-index:calc(var(--z-editor) + 2);min-width:200px}
+.qe-menu-w{min-width:250px}
+.qe-menu button span{flex:1}
+.qe-menu .qe-sty-p span{font-size:var(--fs-md)}
+.qe-menu .qe-sty-h1 span{font-size:19px;font-weight:var(--fw-bold);letter-spacing:-.01em}
+.qe-menu .qe-sty-h2 span{font-size:16.5px;font-weight:var(--fw-semibold)}
+.qe-menu .qe-sty-h3 span{font-size:var(--fs-md);font-weight:var(--fw-semibold)}
+.qe-menu [data-s]{min-height:36px}
+.qe-menu button .ic{color:var(--text-2)}
+.qe-menu .qe-mk{flex:0 0 auto!important;margin-left:auto;padding-left:var(--sp-4);font-size:var(--fs-xs);color:var(--text-3)}
+.qe-mnote{padding:var(--sp-2) 10px var(--sp-1);font-size:var(--fs-xs);color:var(--text-3);line-height:var(--lh-snug);max-width:240px}
+/* title at the top of the writing column (like the new-note page) */
+.qecol{max-width:720px;margin:0 auto var(--sp-6)}
+.qetitle{display:block;width:100%;box-sizing:border-box;border:0;outline:0;background:transparent;box-shadow:none!important;resize:none;overflow:hidden;padding:0;margin:0;font-size:var(--fs-3xl);font-weight:var(--fw-bold);line-height:var(--lh-tight);letter-spacing:-.02em;color:var(--paper-text);min-height:0}
+.qetitle:hover,.qetitle:focus{border:0;box-shadow:none!important}
+.qetitle::placeholder{color:var(--text-disabled)}
+.qebody{padding-top:var(--sp-8)}
+/* pictures and tables: shown as they are, capped and dimmed slightly, with a lock badge */
+.qepic{width:fit-content;max-width:720px}
+.qepic img{max-height:320px;width:auto;max-width:100%;object-fit:contain}
+.qepic-b{opacity:.92;top:var(--sp-2);left:auto;right:var(--sp-2)}
+.qepic:hover .qepic-b{opacity:1}
+.qetbl{position:relative;max-width:720px;margin:var(--sp-4) auto;user-select:none;cursor:default}
+.qetbl-s{overflow-x:auto;opacity:.72;border-radius:var(--r-md)}
+.qetbl table{border-collapse:collapse;width:100%;font-size:var(--fs-base);color:var(--paper-text)}
+.qetbl th,.qetbl td{border:1px solid var(--paper-border);padding:6px 10px;text-align:left;vertical-align:top}
+.qetbl th{background:var(--paper-2);font-weight:var(--fw-semibold)}
+.qetbl .qepic-b{top:-10px;right:var(--sp-2);background:var(--surface-raised);color:var(--text-2);box-shadow:var(--sh-sm);border:1px solid var(--border)}
+/* phone: everything fits on one row, no clipping */
+.qe-m .qetin{-webkit-mask-image:none;mask-image:none;justify-content:space-between;padding:var(--sp-1) var(--sp-2);gap:0}
+.qe-m .qetools .qeb{width:40px;height:44px}
+.qe-m .qettl{padding-left:0}
+.qe-m .qebody{padding-top:var(--sp-5)}
+.qe-m .qetitle{font-size:var(--fs-2xl)}
+.qe-m .qepic img{max-height:260px}
+.qe-m .qetbl table{font-size:var(--fs-sm)}
+.qein .qetin{padding:var(--sp-1h) var(--sp-3)}
+.qein .qettl{justify-content:flex-start}
+.qetbl .qepic-b{position:static;display:inline-flex;opacity:1;margin:0 0 var(--sp-1h);padding:0;background:none;box-shadow:none;border:0;color:var(--text-3);font-size:var(--fs-xs)}
 /* ===== /P4 ===== */
 /* ===== P5 New note / quick capture ===== */
 .nn{max-width:1040px;margin:0 auto}
@@ -4204,49 +4261,68 @@ function quickEdit(n,after,host){
   var inl=!!host;   // host given: edit right in its place (the Inbox preview), not full screen
   var mob=!inl&&isPhone();   // phone: formatting bar sits above the keyboard
   var kbd=/Mac|iPhone|iPad/.test(navigator.platform||'')?'⌘':'Ctrl+';
-  function tb(c,ic,lbl,key){return '<button type="button" class="qeb" data-c="'+c+'" title="'+lbl+(key?' ('+key+')':'')+'" aria-label="'+lbl+'"'+(/^(bold|italic|underline|h1|h2|insertUnorderedList|insertOrderedList|link)$/.test(c)?' aria-pressed="false"':'')+'>'+icon(ic)+'</button>'}
+  function I(a,b){return ICONS[a]?a:b}   // share the new-note editor's icons where it has them, so both editors look alike
+  function tb(c,ic,lbl,key){return '<button type="button" class="qeb" data-c="'+c+'" title="'+lbl+(key?' ('+key+')':'')+'" aria-label="'+lbl+'"'+(/^(bold|italic|underline|insertUnorderedList|insertOrderedList|link)$/.test(c)?' aria-pressed="false"':'')+'>'+icon(ic)+'</button>'}
   var sep='<span class="qesep" aria-hidden="true"></span>';
-  var gd=!isPhone()&&store('qeAlways')!==false?'<button class="btn small ghost qegd" id="qeGd" title="Go back to editing in Google Docs on this computer">Use Google Docs editor instead</button>':'';
+  var STY={p:'Normal text',h1:'Heading',h2:'Subheading',h3:'Small heading'};
+  var gd=!isPhone()&&store('qeAlways')!==false?'<button type="button" class="qe-gdl" id="qeGd" title="Go back to editing in Google Docs on this computer">Use Google Docs editor instead</button>':'';
+  var styB=mob?'<button type="button" class="qeb qesty-i" id="qeSty" aria-haspopup="menu" title="Text style" aria-label="Text style">'+icon(I('nn-h1','fmt-h1'))+'</button>'
+    :'<button type="button" class="btn small ghost qesty" id="qeSty" aria-haspopup="menu" title="Text style"><span class="qesty-l">Normal text</span>'+icon('chevron-down','sm')+'</button>';
+  var insB=mob?'<button type="button" class="qeb qeins-i" id="qeIns" aria-haspopup="menu" title="Insert" aria-label="Insert">'+icon('plus')+'</button>'
+    :'<button type="button" class="btn small soft qeins" id="qeIns" aria-haspopup="menu" title="Insert a link, the date or a list">'+icon('plus')+'<span>Insert</span>'+icon('chevron-down','sm')+'</button>';
+  var tools=mob?
+      styB+tb('bold',I('nn-bold','fmt-bold'),'Bold')+tb('italic',I('nn-italic','fmt-italic'),'Italic')+tb('underline','fmt-underline','Underline')+
+      tb('insertUnorderedList',I('nn-ul','fmt-ul'),'Bulleted list')+tb('insertOrderedList',I('nn-ol','fmt-ol'),'Numbered list')+tb('link','link','Link')+insB+tb('kbhide','kb-hide','Hide keyboard')
+    : insB+sep+styB+sep+
+      tb('undo','undo','Undo',kbd+'Z')+tb('redo','redo','Redo',kbd+(kbd==='⌘'?'⇧Z':'Y'))+sep+
+      tb('bold',I('nn-bold','fmt-bold'),'Bold',kbd+'B')+tb('italic',I('nn-italic','fmt-italic'),'Italic',kbd+'I')+tb('underline','fmt-underline','Underline',kbd+'U')+sep+
+      tb('insertUnorderedList',I('nn-ul','fmt-ul'),'Bulleted list')+tb('insertOrderedList',I('nn-ol','fmt-ol'),'Numbered list')+sep+
+      tb('link','link','Link',kbd+'K')+tb('removeFormat','fmt-clear','Clear formatting')+(gd&&!inl?'<span class="grow"></span>'+gd:'');
   var ov=document.createElement('div');ov.className='qe'+(inl?' qein':'')+(mob?' qe-m':'');ov.id='qe';
   ov.innerHTML='<div class="qehead"><button class="btn small'+(mob?' ghost':'')+'" id="qeNo" title="Close without saving (Esc)">Cancel</button>'+
-      '<div class="qettl grow">'+(inl?'<b>Editing</b>':'<b title="'+esc(n.title)+'">'+esc(n.title)+'</b>')+'<span class="qest" id="qeSt" aria-live="polite">Opening…</span></div>'+
-      (inl?'':gd)+'<button class="btn small primary" id="qeOk" disabled title="Save ('+kbd+'S)">Save</button></div>'+
-    '<div class="qetools" role="toolbar" aria-label="Formatting"><div class="qetin">'+
-      tb('undo','undo','Undo',kbd+'Z')+tb('redo','redo','Redo',kbd+(kbd==='⌘'?'⇧Z':'Y'))+sep+
-      tb('h1','fmt-h1','Heading')+tb('h2','fmt-h2','Subheading')+sep+
-      tb('bold','fmt-bold','Bold',kbd+'B')+tb('italic','fmt-italic','Italic',kbd+'I')+tb('underline','fmt-underline','Underline',kbd+'U')+sep+
-      tb('insertUnorderedList','fmt-ul','Bulleted list')+tb('insertOrderedList','fmt-ol','Numbered list')+sep+
-      tb('link','link','Link',kbd+'K')+tb('removeFormat','fmt-clear','Clear formatting')+
-      (mob?'<span class="grow"></span>'+tb('kbhide','kb-hide','Hide keyboard'):'')+(inl&&gd?'<span class="grow"></span>'+gd:'')+
-    '</div></div>'+
+      '<div class="qettl grow">'+(inl?'<b>Editing</b>':'')+'<span class="qest" id="qeSt" aria-live="polite">Opening…</span></div>'+
+      (inl?gd:'')+'<button class="btn small primary" id="qeOk" disabled title="Save ('+kbd+'S)">Save</button></div>'+
+    '<div class="qetools" role="toolbar" aria-label="Formatting"><div class="qetin">'+tools+'</div></div>'+
     '<div class="qemsg" id="qeMsg" hidden></div>'+
-    '<div class="qebody" id="qeBody"><div class="qeload" aria-label="Opening"><span class="skel title"></span><span class="skel line" style="width:92%"></span><span class="skel line" style="width:84%"></span><span class="skel line" style="width:60%"></span></div></div>';
+    '<div class="qebody" id="qeBody">'+(inl?'':'<div class="qecol"><textarea id="qeTitle" class="qetitle" rows="1" placeholder="Title" aria-label="Title" spellcheck="true">'+esc(n.title)+'</textarea></div>')+
+      '<div id="qeSegs"><div class="qeload" aria-label="Opening"><span class="skel line" style="width:92%"></span><span class="skel line" style="width:84%"></span><span class="skel line" style="width:60%"></span></div></div></div>';
   if(inl){host.replaceWith(ov);S.qeIn={id:n.id,dirty:dirty};   // keep showing the note (dimmed) while it opens for editing
-    var hs=host.getAttribute('style')||'';$('#qeBody').innerHTML='';host.style.cssText=hs+';height:calc(100% - 40px);min-height:0;opacity:.55;pointer-events:none;border:0';$('#qeBody').appendChild(host)}else{document.body.appendChild(ov);document.body.classList.add('qeon')}
+    var hs=host.getAttribute('style')||'';$('#qeSegs').innerHTML='';host.style.cssText=hs+';height:calc(100% - 40px);min-height:0;opacity:.55;pointer-events:none;border:0';$('#qeSegs').appendChild(host)}else{document.body.appendChild(ov);document.body.classList.add('qeon')}
   var data=null,orig=[],saving=false;
-  var st=$('#qeSt');
+  var st=$('#qeSt'),tEl=$('#qeTitle');
   function setSt(kind,txt){if(!st)return;st.className='qest'+(kind?' is-'+kind:'');st.innerHTML=(kind==='saving'?'<span class="spinner"></span>':kind==='saved'?icon('check','sm'):'')+esc(txt)}
   function idle(){setSt('',isPhone()?'No changes yet':kbd+'S saves · Esc cancels')}
   function changed(){$('#qeOk').disabled=false;if(!saving)setSt('dirty','Unsaved changes');ph()}
   function ph(){$$('#qeBody .qeseg').forEach(function(e){e.classList.toggle('is-empty',!e.textContent.trim()&&!e.querySelector('li,img'))})}
+  function tTxt(){return tEl?tEl.value.replace(/\s+/g,' ').trim():''}
+  function tFit(){if(!tEl)return;tEl.style.height='auto';tEl.style.height=tEl.scrollHeight+'px'}
+  if(tEl){tFit();setTimeout(tFit,0);tEl.addEventListener('input',function(){tFit();changed()});
+    tEl.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();var f=$('#qeBody .qeseg');if(f){f.focus();try{var rg=document.createRange();rg.setStart(f,0);rg.collapse(true);var sl=getSelection();sl.removeAllRanges();sl.addRange(rg)}catch(x){}}}})}
   // the phone keyboard covers the bottom of the screen: keep the editor (and its bar) inside what is visible
   var vv=mob&&window.visualViewport;function fit(){if(!vv)return;ov.style.height=vv.height+'px';ov.style.top=vv.offsetTop+'px'}
   if(vv){vv.addEventListener('resize',fit);vv.addEventListener('scroll',fit);fit()}
-  function close(){if(inl){if(S.qeIn&&S.qeIn.id===n.id)S.qeIn=null;host.setAttribute('style',hs);if(ov.isConnected)ov.replaceWith(host)}else ov.remove();document.body.classList.remove('qeon');
+  function close(){closeMenu();if(inl){if(S.qeIn&&S.qeIn.id===n.id)S.qeIn=null;host.setAttribute('style',hs);if(ov.isConnected)ov.replaceWith(host)}else ov.remove();document.body.classList.remove('qeon');
     document.removeEventListener('selectionchange',paint);if(vv){vv.removeEventListener('resize',fit);vv.removeEventListener('scroll',fit)}}
   ov.addEventListener('keydown',function(e){
     if((e.ctrlKey||e.metaKey)&&(e.key==='s'||e.key==='S')){e.preventDefault();var ok=$('#qeOk');if(ok&&!ok.disabled)ok.click();else if(!saving)close()}
     else if((e.ctrlKey||e.metaKey)&&(e.key==='k'||e.key==='K')&&e.target.closest&&e.target.closest('.qeseg')){e.preventDefault();linkUi()}
-    else if(e.key==='Escape'){e.preventDefault();if($('#qeLink')){closeLink(true);return}if(saving)return;if(dirty()&&!confirmLeave())return;close()}});
-  function dirty(){if(!data)return false;return [].some.call($$('#qeBody .qeseg'),function(e){return JSON.stringify(qeItems(e))!==orig[+e.dataset.k]})}
+    else if(e.key==='Escape'){e.preventDefault();if($('#menu')){closeMenu();return}if($('#qeLink')){closeLink(true);return}if(saving)return;if(dirty()&&!confirmLeave())return;close()}});
+  function dirty(){if(!data)return false;if(tEl&&tTxt()&&tTxt()!==n.title)return true;return [].some.call($$('#qeBody .qeseg'),function(e){return JSON.stringify(qeItems(e))!==orig[+e.dataset.k]})}
   $('#qeNo').onclick=function(){if(dirty()&&!confirmLeave())return;close()};
   if($('#qeGd')) $('#qeGd').onclick=function(){if(dirty()&&!confirmLeave())return;store('qeAlways',false);close();toast('Google Docs editor from now on: press Edit again',3500)};
   function confirmLeave(){return window.confirm('Throw away your changes?')}
+  /* the note's pictures and tables, from the preview copy, in order: shown as they are (they can't be changed here) */
+  function tblHtml(t){var h='<table>';[].forEach.call(t.rows||[],function(r,ri){h+='<tr>';[].forEach.call(r.cells,function(c){var tg=ri===0?'th':'td',ps=c.querySelectorAll('p'),tx=ps.length?[].map.call(ps,function(p){return esc(p.textContent.trim())}).filter(Boolean).join('<br>'):esc(c.textContent.trim());
+      h+='<'+tg+(c.colSpan>1?' colspan="'+c.colSpan+'"':'')+'>'+tx+'</'+tg+'>'});h+='</tr>'});return h+'</table>'}
   qeLoad(n,true).then(function(d){if(!ov.isConnected)return;data=d;
-    var imgs=[],pi=0;try{var cv=nvGet(n.id);if(cv&&cv.html)String(cv.html).replace(/<img\b[^>]*?\bsrc="([^"]+)"/gi,function(m,u){imgs.push(u.replace(/&amp;/g,'&'))})}catch(e){}   // the note's pictures, from the preview copy, in order
+    var imgs=[],tbls=[],pi=0,ti=0;try{var cv=nvGet(n.id);if(cv&&cv.html){var dd=new DOMParser().parseFromString(String(cv.html),'text/html');
+      [].forEach.call(dd.querySelectorAll('img'),function(im){if(!im.closest('table'))imgs.push(im.getAttribute('src')||'')});
+      [].forEach.call(dd.querySelectorAll('table'),function(t){if(!(t.parentNode&&t.parentNode.closest&&t.parentNode.closest('table')))tbls.push(tblHtml(t))})}}catch(e){}
     var gdl='<a class="qefix-a" target="_blank" rel="noopener" href="'+esc(editUrl(n))+'">Open in Google Docs'+icon('external','sm')+'</a>';
-    $('#qeBody').innerHTML=d.segs.map(function(sg,k){
-      if(sg.type==='fixed'&&sg.label==='Picture'){var u=imgs[pi++];if(u)return '<div class="qepic" contenteditable="false" title="Pictures stay as they are (change them in Google Docs)"><img src="'+esc(u)+'" alt="" onerror="var d=this.parentNode;d.className=\'qefix\';d.innerHTML=\'<span class=qefix-t><b>Picture</b><small>Stays as it is</small></span>\'"><span class="qepic-b">'+icon('lock','sm')+'Stays as it is</span></div>'}
+    var badge='<span class="qepic-b">'+icon('lock','sm')+'Stays as it is</span>';
+    $('#qeSegs').innerHTML=d.segs.map(function(sg,k){
+      if(sg.type==='fixed'&&sg.label==='Picture'){var u=imgs[pi++];if(u)return '<div class="qepic" contenteditable="false" title="Pictures stay as they are (change them in Google Docs)"><img src="'+esc(u)+'" alt="" onerror="var d=this.parentNode;d.className=\'qefix\';d.innerHTML=\'<span class=qefix-t><b>Picture</b><small>Stays as it is</small></span>\'">'+badge+'</div>'}
+      if(sg.type==='fixed'&&sg.label==='Table'){var t=tbls[ti++];if(t)return '<div class="qetbl" contenteditable="false" title="Tables stay as they are here (change them in Google Docs)"><div class="qetbl-s">'+t+'</div>'+badge+'</div>'}
       if(sg.type==='fixed'&&(sg.label==='Line'||sg.label==='Other content'))return '<hr class="qehr" title="Stays as it is">';
       if(sg.type==='fixed')return '<div class="qefix" contenteditable="false"><span class="qefix-i">'+icon(sg.label==='Picture'?'image':sg.label==='Table'?'sheet':'file')+'</span><span class="qefix-t"><b>'+esc(sg.label)+'</b><small>Stays as it is here. To change it, open the note in Google Docs.</small></span>'+gdl+'</div>';
       return '<div class="qeseg" contenteditable="true" data-k="'+k+'" data-ph="Start writing…" spellcheck="true">'+qeHtml(sg.items)+'</div>'}).join('');
@@ -4255,21 +4331,41 @@ function quickEdit(n,after,host){
     var first=$('#qeBody .qeseg');if(first&&(inl||!d.segs.some(function(s){return s.type==='text'&&s.items.length}))){first.focus();
       if(inl){try{var rg=document.createRange();rg.selectNodeContents(first);rg.collapse(false);var sl=getSelection();sl.removeAllRanges();sl.addRange(rg)}catch(e){}}}
     paint();
-  }).catch(function(e){setSt('error','Couldn\'t open');$('#qeBody').innerHTML='<div class="empty"><span class="em-ic">'+icon('warning','lg')+'</span><h4>Could not open this note for editing</h4><p>'+esc(e.message)+'</p><a class="btn" target="_blank" href="'+editUrl(n)+'">Open in Google Docs</a></div>'});
+  }).catch(function(e){setSt('error','Couldn\'t open');$('#qeSegs').innerHTML='<div class="empty"><span class="em-ic">'+icon('warning','lg')+'</span><h4>Could not open this note for editing</h4><p>'+esc(e.message)+'</p><a class="btn" target="_blank" href="'+editUrl(n)+'">Open in Google Docs</a></div>'});
   /* toolbar: active states follow the cursor */
   function inEd(){var s=getSelection();if(!s.rangeCount)return null;var x=s.anchorNode;x=x&&(x.nodeType===1?x:x.parentNode);return x&&x.closest?x.closest('#qe .qeseg'):null}
-  function block(){var v=(document.queryCommandValue('formatBlock')||'').toLowerCase().replace(/[<>]/g,'');return v}
-  function paint(){if(!ov.isConnected)return;var on=!!inEd(),b=on?block():'';
+  function block(){var v=(document.queryCommandValue('formatBlock')||'').toLowerCase().replace(/[<>]/g,'');return STY[v]?v:'p'}
+  function paint(){if(!ov.isConnected)return;var on=!!inEd(),b=on?block():'p';
     $$('#qe .qeb[aria-pressed]').forEach(function(x){var c=x.dataset.c,a=false;
-      if(on){try{if(c==='h1')a=b==='h1';else if(c==='h2')a=b==='h2'||b==='h3';else if(c==='link')a=!!curLink();else a=document.queryCommandState(c)}catch(e){}}
-      x.setAttribute('aria-pressed',a?'true':'false');x.classList.toggle('on',a)})}
+      if(on){try{if(c==='link')a=!!curLink();else a=document.queryCommandState(c)}catch(e){}}
+      x.setAttribute('aria-pressed',a?'true':'false');x.classList.toggle('on',a)});
+    var sl=$('#qe .qesty-l');if(sl)sl.textContent=STY[b];var si=$('#qe .qesty-i');if(si)si.classList.toggle('on',b!=='p')}
   document.addEventListener('selectionchange',paint);
   function curLink(){var s=getSelection();if(!s.rangeCount)return null;var x=s.anchorNode;x=x&&(x.nodeType===1?x:x.parentNode);var a=x&&x.closest?x.closest('a'):null;return a&&a.closest('#qe .qeseg')?a:null}
+  function ensureIn(){if(!inEd()){var f=$('#qeBody .qeseg');if(!f)return false;f.focus()}return true}
+  /* menus (text style, insert): the app's .menu, lifted above the editor */
+  function menuAt(btn,html,wide){closeMenu();var m=document.createElement('div');m.className='menu qe-menu'+(wide?' qe-menu-w':'');m.id='menu';m.setAttribute('role','menu');m.innerHTML=html;
+    document.body.appendChild(m);var r=btn.getBoundingClientRect();m.style.left=r.left+'px';m.style.top=(mob?r.top-m.offsetHeight-6:r.bottom+6)+'px';fitMenu(m);
+    m.onmousedown=function(ev){ev.preventDefault()};return m}
+  function styleMenu(btn){if($('#menu')){closeMenu();return}var cur=inEd()?block():'p';
+    var m=menuAt(btn,['p','h1','h2','h3'].map(function(k){return '<button type="button" role="menuitemradio" aria-checked="'+(cur===k)+'" class="qe-sty-'+k+(cur===k?' on':'')+'" data-s="'+k+'"><span>'+STY[k]+'</span>'+(cur===k?icon('check','sm'):'')+'</button>'}).join('')+
+      '<hr><button type="button" data-s="clear">'+icon('fmt-clear')+'Clear formatting</button>');
+    $$('#menu [data-s]').forEach(function(b){b.onclick=function(){closeMenu();if(!ensureIn())return;var s=b.dataset.s;
+      if(s==='clear')document.execCommand('removeFormat');else document.execCommand('formatBlock',false,s);changed();paint()}})}
+  function insMenu(btn){if($('#menu')){closeMenu();return}
+    var m=menuAt(btn,'<button type="button" data-i="link">'+icon('link')+'Link'+(isPhone()?'':'<span class="qe-mk">'+kbd+'K</span>')+'</button>'+
+      '<button type="button" data-i="date">'+icon('calendar')+'Today\'s date</button><button type="button" data-i="time">'+icon('clock')+'Date and time</button>'+
+      '<hr><button type="button" data-i="ul">'+icon(I('nn-ul','fmt-ul'))+'Bulleted list</button><button type="button" data-i="ol">'+icon(I('nn-ol','fmt-ol'))+'Numbered list</button>'+
+      '<div class="qe-mnote">Tables, pictures and checklists: open the note in Google Docs.</div>',true);
+    $$('#menu [data-i]').forEach(function(b){b.onclick=function(){closeMenu();var x=b.dataset.i;if(x==='link'){linkUi();return}if(!ensureIn())return;
+      var now=new Date(),dt=now.toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});
+      if(x==='date')document.execCommand('insertText',false,dt);else if(x==='time')document.execCommand('insertText',false,dt+', '+now.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'}));
+      else document.execCommand(x==='ul'?'insertUnorderedList':'insertOrderedList');changed();paint()}})}
   /* link: a small strip under the toolbar (above it on a phone) instead of a browser prompt */
   var lkRange=null;
   function closeLink(refocus){var l=$('#qeLink');if(l)l.remove();if(refocus&&lkRange){var seg=lkRange.startContainer;seg=(seg.nodeType===1?seg:seg.parentNode).closest('.qeseg');if(seg)seg.focus();var s=getSelection();s.removeAllRanges();s.addRange(lkRange)}lkRange=null;paint()}
   function linkUi(){if($('#qeLink')){closeLink(true);return}
-    if(!inEd()){var f=$('#qeBody .qeseg');if(!f)return;f.focus()}
+    if(!ensureIn())return;
     var s=getSelection();if(!s.rangeCount)return;lkRange=s.getRangeAt(0).cloneRange();var a=curLink();
     var bar=document.createElement('div');bar.className='qelink';bar.id='qeLink';
     bar.innerHTML='<div class="qelink-in">'+icon('link','sm')+'<input class="field" id="qeLu" type="url" inputmode="url" autocomplete="off" placeholder="Paste or type a link" value="'+esc(a?a.getAttribute('href')||'':'')+'">'+
@@ -4281,20 +4377,26 @@ function quickEdit(n,after,host){
     u.onkeydown=function(e){if(e.key==='Enter'){e.preventDefault();apply()}};
     $('#qeLa').onclick=apply;$('#qeLx').onclick=function(){closeLink(true)};
     if($('#qeLr'))$('#qeLr').onclick=function(){closeLink(true);var rg=document.createRange();rg.selectNodeContents(a);var s2=getSelection();s2.removeAllRanges();s2.addRange(rg);document.execCommand('unlink');changed()}}
-  $$('#qe .qeb').forEach(function(b){b.onmousedown=function(e){e.preventDefault()};b.onclick=function(){var c=b.dataset.c;
+  $('#qeSty').onmousedown=$('#qeIns').onmousedown=function(e){e.preventDefault()};
+  $('#qeSty').onclick=function(e){e.stopPropagation();styleMenu(this)};
+  $('#qeIns').onclick=function(e){e.stopPropagation();insMenu(this)};
+  $$('#qe .qeb[data-c]').forEach(function(b){b.onmousedown=function(e){e.preventDefault()};b.onclick=function(){var c=b.dataset.c;
     if(c==='kbhide'){if(document.activeElement)document.activeElement.blur();return}
     if(c==='link'){linkUi();return}
-    if(!inEd()){var f=$('#qeBody .qeseg');if(!f)return;f.focus()}
-    if(c==='h1'||c==='h2'){var cur=block(),on=c==='h1'?cur==='h1':(cur==='h2'||cur==='h3');document.execCommand('formatBlock',false,on?'p':c)}
-    else document.execCommand(c);
+    if(!ensureIn())return;
+    document.execCommand(c);
     changed();paint()}});
   $('#qeOk').onclick=function(){var ok=this,ch={},nCh=0;
     $$('#qeBody .qeseg').forEach(function(e){var k=+e.dataset.k,j=JSON.stringify(qeItems(e));if(j!==orig[k]){ch[k]=JSON.parse(j);nCh++}});
-    if(!nCh){close();return}
+    var tv=tTxt(),tCh=!!(tEl&&tv&&tv!==n.title);
+    if(!nCh&&!tCh){close();return}
     ok.disabled=true;ok.textContent='Saving…';saving=true;setSt('saving','Saving…');msg(null);
-    call('api_quickEditSave',n.id,data.ver,ch).then(function(){saving=false;setSt('saved','Saved');close();toast('Saved');n.updated=new Date().toISOString();
+    (nCh?call('api_quickEditSave',n.id,data.ver,ch):Promise.resolve())
+    .then(function(){if(!tCh)return;   // a new title goes the way every rename does
+      return call('api_updateNote',n.id,{title:tv}).then(function(){n.title=tv;var t=$('#title');if(t)t.value=tv},function(e){toast('Text saved, but the title couldn\'t be changed: '+e.message,4000)})})
+    .then(function(){saving=false;setSt('saved','Saved');close();toast('Saved');n.updated=new Date().toISOString();
       nvFetch(n.id).catch(function(){}).then(function(){if(after)after()})})
-    .catch(function(e){saving=false;ok.disabled=false;ok.textContent='Save';toast('Could not save: '+e.message);setSt('error','Not saved');msg(e)})};
+    .catch(function(e){saving=false;ok.disabled=false;ok.textContent='Save';setSt('error','Not saved');msg(e)})};
   /* a save that didn't go through: say so in the editor, and for "changed somewhere else" keep the user's words safe */
   function msg(e){var m=$('#qeMsg');if(!m)return;if(!e){m.hidden=true;m.innerHTML='';return}
     var conflict=/somewhere else|layout changed/i.test(e.message||'');
