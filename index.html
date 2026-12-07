@@ -2127,6 +2127,101 @@ body.hdragging,body.hdragging *{cursor:grabbing!important;user-select:none!impor
   .hcbar{flex-wrap:wrap}.hcbar .grow{display:none}.hcbt{flex:1 0 100%}
 }
 /* ===== /P9 ===== */
+/* ===== P10 Tasks ===== */
+/* quick add: a + in the check column, so it reads as the next row */
+.tkadd{display:flex;align-items:center;gap:var(--sp-2);margin:0 0 var(--sp-2);padding:0 var(--sp-1) 0 6px;min-height:40px;border:1px solid var(--border);border-radius:var(--r-md);background:var(--surface);transition:border-color var(--dur-fast) var(--ease),box-shadow var(--dur-fast) var(--ease)}
+.tkadd:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.tkplus{flex:none;width:20px;height:20px;border-radius:50%;border:1.5px dashed var(--border-strong);color:var(--accent);display:grid;place-items:center}
+.tkplus .ic{width:12px;height:12px}
+.tkadd:focus-within .tkplus{border-style:solid;border-color:var(--accent)}
+.tkin{flex:1;min-width:0;border:0;background:none;outline:0;height:36px;padding:0;font:inherit;font-size:var(--fs-md);color:var(--text)}
+.tkin::placeholder{color:var(--text-3)}
+.tkin:focus,.tkin:focus-visible{outline:0;box-shadow:none}
+.tkto{flex:none;display:inline-flex;align-items:center;gap:2px;height:24px;padding:0 6px 0 9px;border:0;border-radius:var(--r-full);background:var(--surface-2);color:var(--text-2);font-size:var(--fs-xs);font-weight:var(--fw-medium);cursor:pointer}
+.tkto:hover{background:var(--active);color:var(--text)}
+.tkto .ic{width:14px;height:14px}
+.tkgo{display:none}.tkadd.has .tkgo{display:inline-flex}
+.tkgo::before{display:none}
+/* rows */
+#htasks .tklist{display:block;max-height:min(440px,62vh);overflow-y:auto;overscroll-behavior:contain;margin:0 -6px;padding:0 6px}
+.tk{display:flex;align-items:flex-start;gap:10px;padding:6px 2px 6px 6px;border-radius:var(--r-sm);position:relative;transition:background var(--dur-fast) var(--ease)}
+.tk:hover{background:var(--hover)}
+.tkck{flex:none;position:relative;width:20px;height:20px;margin:0;padding:0;border-radius:50%;border:1.5px solid var(--border-strong);background:none;cursor:pointer;display:grid;place-items:center;
+  transition:background var(--dur) var(--ease),border-color var(--dur) var(--ease),transform var(--dur) var(--ease-out)}
+.tkck::after{content:"";position:absolute;inset:-10px}
+.tkck svg{width:14px;height:14px;fill:none;stroke:var(--accent);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:15;stroke-dashoffset:15;opacity:0;transition:stroke-dashoffset var(--dur-slow) var(--ease-out) 60ms,opacity var(--dur-fast)}
+.tkck:hover{border-color:var(--accent)}
+.tkck:hover svg{opacity:.5;stroke-dashoffset:0}
+.tkck:focus-visible{outline:0;box-shadow:var(--focus-ring)}
+.tk.ticking .tkck,.tk.done .tkck{background:var(--accent);border-color:var(--accent)}
+.tk.ticking .tkck svg,.tk.done .tkck svg{stroke:var(--on-accent);opacity:1;stroke-dashoffset:0}
+.tk.ticking .tkck{animation:tk-pop var(--dur-slow) var(--ease-out)}
+@keyframes tk-pop{0%{transform:scale(.8)}60%{transform:scale(1.15)}100%{transform:scale(1)}}
+.tk.done .tkck{background:color-mix(in srgb,var(--accent) 55%,var(--surface));border-color:transparent}
+.tkb{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.tkt{font-size:var(--fs-md);line-height:20px;color:var(--text);overflow-wrap:anywhere;cursor:pointer;width:fit-content;max-width:100%;
+  text-decoration:line-through 1.5px transparent;transition:color var(--dur-slow) var(--ease),text-decoration-color var(--dur-slow) var(--ease)}
+.tkt{white-space:normal;overflow:visible;text-overflow:clip}
+.tkt:hover{color:var(--accent-ink);text-decoration:line-through 1.5px transparent}
+.tk.ticking .tkt,.tk.done .tkt{color:var(--text-3);text-decoration-color:var(--text-3)}
+.tks{font-size:var(--fs-xs);color:var(--text-3);line-height:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tkm{flex:none;width:28px;height:24px;margin:-2px 0;border:0;border-radius:var(--r-sm);background:none;color:var(--text-3);cursor:pointer;display:grid;place-items:center;opacity:0;transition:opacity var(--dur-fast)}
+.tkm::before{margin:0}
+.tk:hover .tkm,.tk:focus-within .tkm,.tkm:focus-visible{opacity:1}
+.tkm:hover{background:var(--active);color:var(--text)}
+@media (hover:none){.tkm{opacity:.8}}
+.tksp{flex:none;width:14px;height:14px;margin:3px 6px}
+.tk.pend{opacity:.6}.tk.pend .tkt{cursor:default}
+.tk.drag{opacity:.35}
+.tk[draggable=true]{cursor:grab}.tk[draggable=true] .tkt{cursor:pointer}
+.tk.leaving{height:0!important;padding-top:0;padding-bottom:0;opacity:0;overflow:hidden;transition:height 220ms var(--ease-in),padding 220ms var(--ease-in),opacity 160ms}
+/* When buckets as sections */
+.tkg+.tkg{margin-top:6px}
+.tkg.empty{display:none}
+.tkdrag .tkg.empty{display:block}
+.tkgh{display:flex;align-items:baseline;gap:6px;padding:6px 6px 2px;font-size:var(--fs-xs);font-weight:var(--fw-semibold);color:var(--text-2)}
+.tkgh .n,.tkdh .n{font-weight:var(--fw-regular);color:var(--text-3);font-variant-numeric:tabular-nums}
+.tkgl{border-radius:var(--r-md);transition:background var(--dur-fast),box-shadow var(--dur-fast)}
+.tkdz{display:none;margin:2px 0;padding:8px 10px;border:1.5px dashed var(--border-strong);border-radius:var(--r-md);color:var(--text-3);font-size:var(--fs-xs)}
+.tkdrag .tkdz{display:block}
+.tkg.over .tkgl,.tkdone.over .tkgl,.tkdone.over .tkdz{background:var(--accent-soft);box-shadow:0 0 0 1.5px var(--accent)}
+.tkg.over .tkdz{border-color:transparent;color:var(--accent-ink)}
+.tkempty{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;padding:20px 12px;color:var(--text-2);font-size:var(--fs-sm)}
+.tkempty .ic{color:var(--accent);width:28px;height:28px;margin-bottom:4px}.tkempty b{color:var(--text);font-size:var(--fs-md)}
+.tkfoot{margin-top:6px;padding-top:6px;border-top:1px solid var(--border)}
+.tkfoot .lnk{color:var(--text-2);font-size:var(--fs-xs);display:inline-flex;align-items:center;gap:6px;--ic-size:14px}
+.tkfoot .lnk:hover{color:var(--text)}
+.tkmore{display:block;width:100%;margin-top:4px;text-align:left;padding:6px 6px 2px 36px}
+/* the Tasks tag page */
+.tkbar{display:flex;align-items:center;gap:var(--sp-3);flex-wrap:wrap;margin:var(--sp-1) 0 var(--sp-4)}
+.tkhint{font-size:var(--fs-xs);color:var(--text-3)}
+.tkpage{max-width:760px}
+.tkpage .tkadd{min-height:44px;margin-bottom:var(--sp-4)}
+.tkpage .tkin{font-size:var(--fs-base)}
+.tkpage .tkg+.tkg{margin-top:var(--sp-5)}
+.tkpage .tkgh{font-size:var(--fs-md);font-weight:var(--fw-bold);color:var(--text);padding:0 6px 6px;margin-bottom:4px;border-bottom:1px solid var(--border)}
+.tkpage .tk{padding:7px 4px 7px 6px}
+.tkpage .tkt{font-size:var(--fs-base);line-height:22px}
+.tkpage .tkck{margin-top:1px}
+.tkdone{margin-top:var(--sp-6)}
+.tkdh{display:flex;align-items:center;gap:6px;border:0;background:none;padding:6px;margin-left:-2px;border-radius:var(--r-sm);cursor:pointer;color:var(--text-2);font-size:var(--fs-md);font-weight:var(--fw-semibold)}
+.tkdh:hover{background:var(--hover);color:var(--text)}
+.tkdh .ic{transition:transform var(--dur) var(--ease)}
+.tkdone.open .tkdh .ic{transform:rotate(90deg)}
+.tkdone.tkdz0{display:none}.tkdrag .tkdone.tkdz0{display:block}
+.tkmenu button.on{background:var(--accent-soft);color:var(--accent-ink);font-weight:var(--fw-semibold)}
+/* phone: bigger targets, no inner scroll on Home */
+@media (pointer:coarse){
+  .tkck{width:22px;height:22px}.tkck svg{width:15px;height:15px}
+  .tk{padding:9px 2px 9px 6px;gap:12px}
+  .tkt{font-size:var(--fs-base);line-height:22px}
+  .tkm{width:36px;height:30px;margin:-4px -2px}
+  .tkin{font-size:16px}
+  .tkplus{width:22px;height:22px}
+}
+@media (max-width:700px){#htasks .tklist{max-height:none;overflow:visible}.tkpage{padding-bottom:88px}.tkgo{width:32px;padding:0;justify-content:center}.tkgo span{display:none}.tkgo::before{display:inline-block}.tkpage .tkg+.tkg{margin-top:var(--sp-4)}}
+@media (prefers-reduced-motion:reduce){.tk.ticking .tkck{animation:none}.tk.leaving{transition:none}}
+/* ===== /P10 ===== */
 </style>
 </head>
 <body>
@@ -3325,44 +3420,136 @@ function homeDrag(){
   document.addEventListener('touchmove',function(e){if(HDRAG&&HDRAG.on)e.preventDefault()},{passive:false});
   document.addEventListener('pointerup',end);document.addEventListener('pointercancel',end);
 }
-/* ---------- Tasks (When › Now › Tasks) on Home: tick, then Completed moves them to When › Completed ---------- */
+/* ---------- Tasks (When › Now › Tasks) — P10 ----------
+   A task is a note tagged Tasks (under When › Now). Its bucket is its other When tag (Next, Soon, Later, Someday, Waiting);
+   no other When tag = Now. ✓ moves it to When › Completed (and off Tasks). Home's box and the Tasks tag page share the rows below. */
 var TASK_TAG='Tasks', DONE_TAG='Completed';
 function whenTags(){return S.parent.hasOwnProperty('When')?descendants('When').filter(function(t){return t!=='When'}):[]}
+/** The open buckets, in the fixed When order (Now first), then any other tag nested directly under When. */
+function tkBuckets(){
+  var fixed=SHIP_ORDER_.When.filter(function(t){return t!==DONE_TAG&&(t==='Now'||S.parent[t]==='When')});
+  var more=(S.children.When||[]).filter(function(t){return fixed.indexOf(t)<0&&t!==DONE_TAG&&t!==TASK_TAG}).sort(function(a,b){return a.localeCompare(b)});
+  if(fixed.indexOf('Now')<0) fixed.unshift('Now');
+  return fixed.concat(more);
+}
+function tkBucket(n){var b=tkBuckets();for(var i=1;i<b.length;i++)if(n.tags.indexOf(b[i])>=0)return b[i];return 'Now'}
+function tkOpen(){return byRecent(S.notes.filter(function(n){return n.tags.indexOf(TASK_TAG)>=0}))}
+function tkDoneList(){return S.parent.hasOwnProperty(DONE_TAG)?byRecent(S.notes.filter(function(n){return n.tags.indexOf(DONE_TAG)>=0&&n.tags.indexOf(TASK_TAG)<0})):[]}
+/** Muted context under a task (like a Things project): its first tag that isn't a When tag. */
+function tkSub(n){var w=whenTags();var t=n.tags.filter(function(x){return w.indexOf(x)<0&&x!==TASK_TAG&&x!=='When'});return t.length?t.slice(0,2).join(' · '):''}
+var TK_CHECK='<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5.6 10.4l2.9 2.9 5.9-6.4"/></svg>';
+/** One task row: round check, full title (wraps), optional context line, a ⋯ for When / open / delete. */
+function tkRow(n,o){o=o||{};var done=!!o.done,sub=o.sub?tkSub(n):'',pend=!!n.pending;
+  return '<div class="tk'+(done?' done':'')+(pend?' pend':'')+'" data-id="'+esc(n.id)+'"'+(o.drag&&!pend?' draggable="true"':'')+'>'+
+    '<button class="tkck" type="button" role="checkbox" aria-checked="'+done+'" aria-label="'+(done?'Not done: ':'Done: ')+esc(n.title||'Untitled')+'" title="'+(done?'Mark as not done':'Mark as done')+'"'+(pend?' disabled':'')+'>'+TK_CHECK+'</button>'+
+    '<div class="tkb"><span class="tkt"'+(pend?'':' data-open="'+esc(n.id)+'"')+'>'+esc(n.title||'Untitled')+'</span>'+(sub?'<span class="tks">'+esc(sub)+'</span>':'')+'</div>'+
+    (o.badge&&!done?'<span class="tkbg">'+esc(tkBucket(n))+'</span>':'')+
+    (pend?'<span class="spinner tksp"></span>':'<button class="tkm" type="button" data-ic="more" aria-label="When, open or delete: '+esc(n.title||'Untitled')+'" title="Move to Next, Soon… · open · delete"></button>')+
+  '</div>'}
+/** Open tasks grouped by bucket. o.all: show empty buckets too (as drop targets while dragging). */
+function tkGroups(list,o){o=o||{};
+  var by={};list.forEach(function(n){var b=n.pending?(n.when||'Now'):tkBucket(n);(by[b]=by[b]||[]).push(n)});
+  var bs=tkBuckets(), used=bs.filter(function(b){return by[b]}), heads=o.heads||used.length>1||(used.length===1&&used[0]!=='Now');
+  return bs.map(function(b){var a=by[b]||[];
+    return '<section class="tkg'+(a.length?'':' empty')+'" data-when="'+esc(b)+'">'+
+      (heads||!a.length?'<div class="tkgh"><span>'+esc(b)+'</span>'+(a.length?'<span class="n">'+a.length+'</span>':'')+'</div>':'')+
+      '<div class="tkgl">'+a.map(function(n){return tkRow(n,o)}).join('')+(a.length?'':'<div class="tkdz">Drop here for '+esc(b)+'</div>')+'</div></section>'}).join('');
+}
+/** Quick add (Todoist-like): type, Enter, type the next one. The chip picks which bucket new tasks go into. */
+function tkAddHtml(){var to=S.tkTo&&tkBuckets().indexOf(S.tkTo)>=0?S.tkTo:'Now';
+  return '<div class="tkadd"><span class="tkplus" aria-hidden="true">'+icon('plus','sm')+'</span>'+
+    '<input id="tkNew" class="tkin" placeholder="Add a task" maxlength="200" autocomplete="off" enterkeyhint="done" aria-label="New task — press Enter to add">'+
+    '<button class="tkto" id="tkTo" type="button" aria-haspopup="menu" title="New tasks go to '+esc(to)+'">'+esc(to)+icon('chevron-down','sm')+'</button>'+
+    '<button class="btn small primary tkgo" id="tkAdd" type="button" data-ic="arrow-up" aria-label="Add the task you typed"><span>Add</span></button></div>'}
+function bindTkAdd(root){
+  var ni=root.querySelector('#tkNew'), go_=root.querySelector('#tkAdd'), wrap=ni.parentNode;
+  function sync(){wrap.classList.toggle('has',!!ni.value.trim())}
+  ni.oninput=sync; sync();
+  ni.onkeydown=function(e){if(e.key==='Enter'&&ni.value.trim()){e.preventDefault();var t=ni.value.trim();ni.value='';sync();addTask(t,false)}
+    else if(e.key==='Escape'){ni.value='';sync();ni.blur()}};
+  go_.onclick=function(){if(ni.value.trim()){var t=ni.value.trim();ni.value='';sync();addTask(t,false)}ni.focus()};
+  root.querySelector('#tkTo').onclick=function(e){e.stopPropagation();var b=this;
+    moreMenu(b,[{heading:'New tasks go to'}].concat(tkBuckets().map(function(t){return {label:t,checked:(S.tkTo||'Now')===t,onClick:function(){S.tkTo=t;tkRedraw(true)}}})),{align:'right'})};
+  if(S.tkFocus){S.tkFocus=false;ni.focus({preventScroll:true})}
+}
+/** Wire rows inside root: check, open, ⋯, and drag between buckets (mouse only; a phone uses ⋯). */
+function bindTkRows(root){
+  [].slice.call(root.querySelectorAll('.tk')).forEach(function(r){var id=r.dataset.id;
+    var c=r.querySelector('.tkck'); if(c) c.onclick=function(e){e.stopPropagation();if(r.classList.contains('done'))tkUndone(id,r);else tkComplete(id,r)};
+    var t=r.querySelector('[data-open]'); if(t) t.onclick=function(){S.editNow=id;go('note',id)};   // a task opens ready to edit
+    var m=r.querySelector('.tkm'); if(m) m.onclick=function(e){e.stopPropagation();whenMenu(m,id)};
+    if(r.draggable){
+      r.ondragstart=function(e){e.dataTransfer.effectAllowed='move';e.dataTransfer.setData('text/plain',id);r.classList.add('drag');setTimeout(function(){root.classList.add('tkdrag')},0)};
+      r.ondragend=function(){r.classList.remove('drag');root.classList.remove('tkdrag');$$('.tkg.over,.tkdone.over').forEach(function(g){g.classList.remove('over')})};
+    }
+  });
+  [].slice.call(root.querySelectorAll('.tkg,.tkdone')).forEach(function(g){
+    g.ondragover=function(e){if(!root.classList.contains('tkdrag'))return;e.preventDefault();e.dataTransfer.dropEffect='move';g.classList.add('over')};
+    g.ondragleave=function(e){if(!g.contains(e.relatedTarget))g.classList.remove('over')};
+    g.ondrop=function(e){e.preventDefault();g.classList.remove('over');root.classList.remove('tkdrag');var id=e.dataTransfer.getData('text/plain'),n=S.byId[id];if(!n)return;
+      if(g.classList.contains('tkdone')){tkComplete(id,root.querySelector('.tk[data-id="'+id+'"]'));return}
+      var to=g.dataset.when; if(n.tags.indexOf(TASK_TAG)>=0&&tkBucket(n)===to)return; setWhen([id],to)};
+  });
+}
+function tkRedraw(focus){if(focus)S.tkFocus=true;if(S.view==='home')drawTasks();else if(S.view==='list'&&S.lastList&&S.lastList.tag===TASK_TAG)viewList(S.lastList)}
+/* ✓: the circle fills and the title strikes through; after a beat the row folds away. Ticks close together go as one change (one Undo). */
+S.tkQ=[];
+function tkComplete(id,r){
+  if(r){r.classList.add('ticking');var c=r.querySelector('.tkck');if(c)c.setAttribute('aria-checked','true')}
+  if(S.tkQ.indexOf(id)<0)S.tkQ.push(id); clearTimeout(S.tkQt);
+  S.tkQt=setTimeout(function(){var ids=S.tkQ.filter(function(x){return S.byId[x]});S.tkQ=[];if(!ids.length)return;
+    var rows=ids.map(function(x){return $('.tk[data-id="'+x+'"]')}).filter(Boolean);
+    rows.forEach(function(x){x.style.height=x.offsetHeight+'px';x.offsetHeight;x.classList.add('leaving')});
+    setTimeout(function(){setWhen(ids,DONE_TAG,true)},rows.length?230:0)},rows_delay());
+  function rows_delay(){return matchMedia('(prefers-reduced-motion: reduce)').matches?250:750}
+}
+function tkUndone(id,r){if(r)r.classList.remove('done');setWhen([id],'Now')}
 function drawTasks(){
   var el=$('#htasks'); if(!el) return;
   if(!S.parent.hasOwnProperty(TASK_TAG)){el.style.display='none';return}
   el.style.display='';
-  var list=byRecent(S.notes.filter(function(n){return n.tags.indexOf(TASK_TAG)>=0})), sel={};
-  el.innerHTML='<div class="wh"><h3>Tasks</h3><span class="muted" style="margin-left:6px">'+list.length+'</span><span class="grow"></span><button class="lnk" id="tkAll">See all</button></div>'+
-    '<div class="tkadd"><input class="field" id="tkNew" placeholder="Type a task, then press Enter" maxlength="200"><button class="btn small" id="tkAdd" title="Add the task you typed" data-ic="plus">Add task</button></div>'+
-    (list.length?'<div class="tkwrap"><div class="tklist" id="tkList">'+list.slice(0,200).map(function(n){var w=n.tags.filter(function(t){return whenTags().indexOf(t)>=0});
-      return '<div class="tkr" data-id="'+n.id+'"><input type="checkbox" class="tkc" title="Tick, then press Completed"><span class="tkt" data-open="'+n.id+'">'+esc(n.title||'Untitled')+'</span>'+
-        '<button class="chip tkw" title="Change its When tag">'+esc(w.join(', ')||TASK_TAG)+icon('chevron-down','sm')+'</button></div>'}).join('')+'</div></div>'+
-      '<div class="foot"><span class="grow" id="tkInfo"></span><button class="btn small danger" id="tkDel" disabled title="Delete the ticked tasks (you can undo)" data-ic="trash">Delete task</button><button class="btn small primary" id="tkDone" disabled data-ic="check">Completed</button></div>'
-    :'<div class="empty">No tasks. Tag a note <b>'+esc(TASK_TAG)+'</b> (When › Now › Tasks) and it shows up here.</div>');
-  $('#tkAll').onclick=function(){showTag(TASK_TAG)};
-  var tl=$('#tkList');   // 7 tasks show; the rest scroll (a normal scrollbar)
-  if(tl){var rs=tl.querySelectorAll('.tkr');if(rs.length>7)tl.style.maxHeight=Math.round(rs[7].getBoundingClientRect().top-rs[0].getBoundingClientRect().top)+'px'}
-  var ni=$('#tkNew'); if(S.tkFocus){S.tkFocus=false;ni.focus()}
-  ni.onkeydown=function(e){if(e.key==='Enter'&&ni.value.trim()){e.preventDefault();addTask(ni.value.trim(),false)}};
-  $('#tkAdd').onclick=function(){if(ni.value.trim())addTask(ni.value.trim());else ni.focus()};
-  $$('#htasks [data-open]').forEach(function(c){c.onclick=function(){S.editNow=c.dataset.open;go('note',c.dataset.open)}});   // a task opens ready to edit
-  function upd(){var k=Object.keys(sel).length;var b=$('#tkDone');if(b)b.disabled=!k;var d=$('#tkDel');if(d){d.disabled=!k;d.textContent=k>1?'Delete '+k+' tasks':'Delete task'}var i=$('#tkInfo');if(i)i.textContent=k?k+' ticked':''}
-  $$('#htasks .tkc').forEach(function(c){c.onchange=function(){var id=c.closest('.tkr').dataset.id;if(c.checked)sel[id]=1;else delete sel[id];upd()}});
-  if($('#tkDone')) $('#tkDone').onclick=function(){var ids=Object.keys(sel);if(!ids.length)return;setWhen(ids,DONE_TAG,true)};
-  if($('#tkDel')) $('#tkDel').onclick=function(){var ids=Object.keys(sel);if(!ids.length)return;
-    trashLater(ids,ids.length===1?'Task moved to Trash':ids.length+' tasks moved to Trash'); refreshInboxCount(); drawTasks()};
-  $$('#htasks .tkw').forEach(function(b){b.onclick=function(e){e.stopPropagation();whenMenu(b,b.closest('.tkr').dataset.id)}});
+  var list=(S.tkPend||[]).concat(tkOpen()), nd=tkDoneList().length, cap=innerWidth<=700?10:200, more=Math.max(0,list.length-cap);   // a phone shows 10, then N more
+  el.innerHTML='<div class="wh"><h3>Tasks</h3><span class="muted tkcount" style="margin-left:6px">'+tkOpen().length+'</span><span class="grow"></span><button class="lnk" id="tkAll">See all</button></div>'+
+    tkAddHtml()+
+    (list.length?'<div class="tklist" id="tkList">'+tkGroups(list.slice(0,cap),{drag:matchMedia('(hover:hover)').matches})+'</div>'+(more?'<button class="lnk tkmore" id="tkMoreL">'+more+' more in Tasks</button>':'')
+      :'<div class="tkempty">'+icon('check-circle','lg')+'<b>All clear</b><span>Type above to add a task. Any note tagged <b>'+esc(TASK_TAG)+'</b> shows up here too.</span></div>')+
+    (nd?'<div class="tkfoot"><button class="lnk" id="tkDoneL" data-ic="check-circle">'+nd+' completed</button></div>':'');
+  $('#tkAll').onclick=function(){S.tkMode='';showTag(TASK_TAG)};
+  if($('#tkMoreL')) $('#tkMoreL').onclick=function(){S.tkMode='';showTag(TASK_TAG)};
+  if($('#tkDoneL')) $('#tkDoneL').onclick=function(){S.tkShowDone=true;S.tkMode='';showTag(TASK_TAG)};
+  bindTkAdd(el); bindTkRows(el);
 }
-/** Give notes one When tag (taking off their other When tags). */
-/** A new task: a note tagged Tasks, filed in the Cabinet. It goes into the list and the line is ready for the next one; click a task to edit it. */
+/** The Tasks tag page: quick add, open tasks grouped Now / Next / Soon…, Completed folded at the bottom.
+    "Notes list" shows the usual note list (checkboxes, batch actions) for the same tag. */
+function viewTasks(o){
+  var list=(S.tkPend||[]).concat(tkOpen()), done=tkDoneList(), drag=matchMedia('(hover:hover)').matches;
+  $('#main').innerHTML=tagCrumbs(TASK_TAG)+
+    '<div class="tkbar"><div class="tabs" role="tablist"><button class="on" role="tab" aria-selected="true">Tasks</button><button role="tab" id="tkAsNotes" aria-selected="false">Notes list</button></div>'+
+      (drag?'<span class="tkhint">Drag a task onto Next, Soon… to move it</span>':'')+'</div>'+
+    '<div class="tkpage" id="tkPage">'+tkAddHtml()+
+      (list.length?tkGroups(list,{drag:drag,sub:true,heads:true,all:true}):'<div class="tkempty">'+icon('check-circle','lg')+'<b>All clear</b><span>Type above to add a task.</span></div>')+
+      (done.length?'<section class="tkdone'+(S.tkShowDone?' open':'')+'" data-when="'+DONE_TAG+'"><button class="tkdh" id="tkDoneH" aria-expanded="'+!!S.tkShowDone+'">'+icon('chevron-right','sm')+'<span>Completed</span><span class="n">'+done.length+'</span></button>'+
+        '<div class="tkgl">'+(S.tkShowDone?done.slice(0,200).map(function(n){return tkRow(n,{done:true,sub:true})}).join(''):'')+'</div></section>'
+        :(S.parent.hasOwnProperty(DONE_TAG)?'<section class="tkdone tkdz0" data-when="'+DONE_TAG+'"><div class="tkdz">Drop here to complete</div></section>':''))+
+    '</div>';
+  $$('#main [data-crumb]').forEach(function(b){b.onclick=function(){var c=b.dataset.crumb;if(c)showTag(c);else go('tags')}});
+  bindNewTag(function(){viewList(o)}); bindTagHead(TASK_TAG);
+  $('#tkAsNotes').onclick=function(){S.tkMode='notes';viewList(o)};
+  if($('#tkDoneH')) $('#tkDoneH').onclick=function(){S.tkShowDone=!S.tkShowDone;viewTasks(o)};
+  var pg=$('#tkPage'); bindTkAdd(pg); bindTkRows(pg);
+}
+/** A new task: a note tagged Tasks (+ the chosen bucket), filed in the Cabinet. It shows at once; the line stays ready for the next one. */
 function addTask(title,open){
-  var ni=$('#tkNew'),b=$('#tkAdd'); if(ni){ni.disabled=true;ni.value='Adding “'+title+'”…'} if(b)b.disabled=true;
-  call('api_createNote',title,'',[TASK_TAG],'Cabinet').then(function(r){
-    var now=new Date().toISOString(), n={id:r.id,title:r.title||title,notebook:'Cabinet',tags:[TASK_TAG],created:now,updated:now,docId:r.docId,starred:false,att:0,sourceUrl:'',link:false};
+  var to=S.tkTo&&tkBuckets().indexOf(S.tkTo)>=0?S.tkTo:'Now', tags=to==='Now'?[TASK_TAG]:[TASK_TAG,to];
+  var tmp={id:'tkp'+Date.now()+Math.random().toString(36).slice(2,6),title:title,tags:tags,pending:true,when:to};
+  S.tkPend=(S.tkPend||[]).concat([tmp]); if(!open) tkRedraw(true);
+  call('api_createNote',title,'',tags,'Cabinet').then(function(r){
+    S.tkPend=(S.tkPend||[]).filter(function(x){return x!==tmp});
+    var now=new Date().toISOString(), n={id:r.id,title:r.title||title,notebook:'Cabinet',tags:tags.slice(),created:now,updated:now,docId:r.docId,starred:false,att:0,sourceUrl:'',link:false};
     if(!S.byId[n.id]){S.notes.unshift(n);S.byId[n.id]=n}
-    if(open){S.editNow=n.id;go('note',n.id)} else {toast('Task added');S.tkFocus=true;if(S.view==='home')drawTasks()}
-  }).catch(function(e){toast('Could not add the task: '+e.message);if(S.view==='home')drawTasks()});
+    if(open){S.editNow=n.id;go('note',n.id)} else {var f=document.activeElement&&document.activeElement.id==='tkNew',v=f?$('#tkNew').value:'';tkRedraw(f);if(f&&v){var ni=$('#tkNew');ni.value=v;ni.oninput()}
+      toast(to==='Now'?'Task added':'Task added to '+to)}
+  }).catch(function(e){S.tkPend=(S.tkPend||[]).filter(function(x){return x!==tmp});toast('Could not add the task: '+e.message);tkRedraw(false)});
 }
 /** Put notes on the to-do list (the Tasks tag), or take them off. */
 function addToTasks(ids,off){ids=(ids||[]).filter(function(id){return S.byId[id]});if(!ids.length)return Promise.resolve();
@@ -3375,18 +3562,28 @@ function photosToTasks(ids,btn){if(!ids.length)return;if(ids.length>20){toast('U
       if(n)n.notebook='Cabinet';refreshInboxCount();return call('api_batchUpdate',[r.id],{notebook:'Cabinet'})}).then(function(){if(btn){btn.disabled=false;btn.textContent=label}
       undoToast('Added to Tasks'+(ids.length>1?' ('+ids.length+' photos in one task)':''),function(){return call('api_batchTrash',[r.id]).then(function(){dropLocalNote(r.id)})})})})
     .catch(function(e){if(btn){btn.disabled=false;btn.textContent=label}toast('Could not add to Tasks: '+e.message)})}
+/** Move tasks to one When bucket (taking off their other When tags; they stay on Tasks), or to Completed (done: off Tasks).
+    'Now' = Tasks with no other When tag. A Completed note moved to a bucket goes back on Tasks. */
 function setWhen(ids,to,done){
-  var w=whenTags(), rem={}; ids.forEach(function(id){var n=S.byId[id];if(n)n.tags.forEach(function(t){if(w.indexOf(t)>=0&&t!==to)rem[t]=1})});
-  var n=ids.length, msg=done?(n===1?'Task moved to Completed':n+' tasks moved to Completed'):'Moved to '+to;
-  var p=batch({addTags:[to],removeTags:Object.keys(rem)},msg,ids); if(S.view==='home')drawTasks(); return p.then(function(){if(S.view==='home')drawTasks()});
+  done=done||to===DONE_TAG;
+  var w=whenTags(), rem={}; ids.forEach(function(id){var n=S.byId[id];if(n)n.tags.forEach(function(t){if(w.indexOf(t)>=0&&t!==to&&(done||t!==TASK_TAG))rem[t]=1})});
+  var add=done?[DONE_TAG]:to==='Now'?[TASK_TAG]:[TASK_TAG,to];
+  var n=ids.length, msg=done?(n===1?'Task completed':'Tasks completed'):'Moved to '+to;
+  var p=batch({addTags:add,removeTags:Object.keys(rem)},msg,ids); tkRedraw(); return p.then(function(){tkRedraw()});
 }
+/** The compact When picker for one task (⋯ on a row): buckets, Completed, open, delete. */
 function whenMenu(btn,id){
-  closeMenu(); var m=document.createElement('div'); m.className='menu'; m.id='menu';
-  var n=S.byId[id]; m.innerHTML=whenTags().map(function(t){return '<button data-w="'+esc(t)+'"'+(n&&n.tags.indexOf(t)>=0?' style="font-weight:700"':'')+'>'+(S.parent[t]&&S.parent[t]!=='When'?'&nbsp;&nbsp;&nbsp;':'')+esc(t)+'</button>'}).join('');
-  document.body.appendChild(m); var r=btn.getBoundingClientRect(); m.style.position='fixed'; m.style.top=Math.min(r.bottom+4,innerHeight-m.offsetHeight-8)+'px'; m.style.left=Math.max(8,Math.min(r.left,innerWidth-m.offsetWidth-8))+'px';fitMenu(m);
-  $$('#menu [data-w]').forEach(function(b){b.onclick=function(e){e.stopPropagation();closeMenu();setWhen([id],b.dataset.w,b.dataset.w===DONE_TAG)}});
-  setTimeout(function(){document.addEventListener('click',closeMenu,{once:true})},0);
+  var n=S.byId[id]; if(!n) return; var isDone=n.tags.indexOf(TASK_TAG)<0&&n.tags.indexOf(DONE_TAG)>=0, cur=isDone?DONE_TAG:tkBucket(n);
+  var items=[{heading:'Move to'}].concat(tkBuckets().map(function(t){return {label:t,checked:t===cur,onClick:function(){if(t!==cur||isDone)setWhen([id],t)}}}));
+  if(S.parent.hasOwnProperty(DONE_TAG)) items.push({label:isDone?'Completed':'Complete',icon:'check-circle',checked:isDone,onClick:function(){if(!isDone){var r=$('.tk[data-id="'+id+'"]');tkComplete(id,r)}}});
+  items.push('-',{label:'Open note',icon:'note',onClick:function(){S.editNow=id;go('note',id)}},
+    {label:'Delete task',icon:'trash',danger:true,onClick:function(){trashLater([id],'Task moved to Trash');refreshInboxCount();tkRedraw()}});
+  var m=moreMenu(btn,items,{align:'right'}); if(m) m.classList.add('tkmenu'); return m;
 }
+/** Tasks | Notes list switch on the Tasks tag page (Notes list = the usual rows with checkboxes and batch actions). */
+function tkModeBar(o){var h=$('#main .tghdr');if(!h)return;
+  h.insertAdjacentHTML('afterend','<div class="tkbar"><div class="tabs" role="tablist"><button role="tab" id="tkAsTasks" aria-selected="false">Tasks</button><button class="on" role="tab" aria-selected="true">Notes list</button></div></div>');
+  $('#tkAsTasks').onclick=function(){S.tkMode='';viewList(o)}}
 function drawCards(){
   var k=S.homeTab, arr=(k==='inbox'?inboxList():k==='shortcuts'?bookmarks():byRecent(S.notes)).slice(0,8), el=$('#hcards'); if(!el) return;
   var TL={recent:'Recently captured',inbox:'Waiting in Inbox',shortcuts:'Shortcuts'}; if($('#hsect'))$('#hsect').textContent=TL[k];
@@ -3461,10 +3658,12 @@ function bindHome(){
 function viewAll(){ var arr=byRecent(S.notes); $('#main').innerHTML=section('All notes ('+arr.length+')',arr); bindRows(); }
 function viewList(o){ if(o&&o.search!=null){S.lastList=null;$('#q').value=o.search;runSearch();return} S.lastList=o;
   if(o.tag){ if(!S.parent.hasOwnProperty(o.tag)){go('tags');return} o.notes=tagNotes(o.tag);
+    if(o.tag===TASK_TAG&&S.tkMode!=='notes'){viewTasks(o);bindRows();return}   // P10: the Tasks tag is a to-do list
     $('#main').innerHTML=tagCrumbs(o.tag)+(o.notes.length?listHtml(o.notes):'<p class="muted">No notes with this tag yet.</p>');
     $$('#main [data-crumb]').forEach(function(b){b.onclick=function(){var c=b.dataset.crumb;if(c)showTag(c);else go('tags')}});
     bindNewTag(function(){viewList(o)});
     bindTagHead(o.tag);
+    if(o.tag===TASK_TAG) tkModeBar(o);
   } else $('#main').innerHTML=section(esc(o.title),o.notes,o.empty);
   bindRows(); }
 function isSplit(){return window.innerWidth>=900}
