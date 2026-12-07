@@ -644,6 +644,77 @@ body.guest #actbar,body.guest .row .nb{display:none!important}
 .acrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:6px 0}.acrow .mono{flex:1;min-width:160px}
 .tshare{margin-left:auto}
 #lkWho .chip .muted{color:inherit;opacity:.7}
+/* ===== P3 Note view ===== */
+.nv{--nv-gap:var(--sp-3)}
+.nvbar{display:flex;align-items:center;gap:var(--sp-2);min-height:var(--ctl-h-lg);margin:var(--sp-1) 0 var(--sp-4)}
+.nvlead{flex:1;min-width:0;display:flex;align-items:center}
+.nvback{max-width:100%;color:var(--text-2);margin-left:calc(-1 * var(--sp-2))}
+.nvback{min-width:0}.nvback span{display:block;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nvback:hover{color:var(--text)}
+.nvcrumb{font-size:var(--fs-md);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nvmain{display:flex;align-items:center;gap:var(--sp-1h);flex:none}
+.nvmain .starbtn{width:var(--ctl-h);height:var(--ctl-h);--ic-size:20px}
+.nvmore{position:relative;display:inline-flex}
+.nvmore #nvMore{--ic-size:20px;color:var(--text-2)}
+.nvmore #nvMore[aria-expanded=true]{background:var(--active);color:var(--text)}
+.nvmenu{min-width:232px;max-height:calc(100vh - 80px);overflow:auto}
+.nvmenu[hidden]{display:none}
+.nvmenu .nv-mi{display:flex;align-items:center;gap:10px;width:100%;box-sizing:border-box;text-align:left;border:0;background:none;padding:0 10px;min-height:34px;border-radius:var(--r-sm);cursor:pointer;font:inherit;font-size:var(--fs-md);color:var(--text);text-decoration:none;--ic-size:16px;white-space:nowrap}
+.nvmenu .nv-mi::before{opacity:.7;margin:0!important}
+.nvmenu .nv-mi:hover,.nvmenu .nv-mi:focus-visible{background:var(--hover);outline:none}
+.nvmenu .nv-mi:disabled{opacity:.45;cursor:default}
+.nvmenu .nv-mi.danger{color:var(--danger)}
+.nvmenu .nv-mi.danger::before{opacity:1}
+.nvmenu .nv-mi.armed{background:var(--danger-soft);font-weight:var(--fw-semibold)}
+.nvmenu a.nv-mi[target=_blank]::after{content:'↗';margin-left:auto;padding-left:12px;color:var(--text-3);font-size:var(--fs-sm)}
+.nv .note-head{display:block;margin:0}
+.nv .nv-title{display:block;width:100%;box-sizing:border-box;resize:none;overflow:hidden;border:0;background:transparent;color:var(--text);
+  font:inherit;font-size:var(--fs-3xl);font-weight:var(--fw-bold);line-height:var(--lh-tight);letter-spacing:-.02em;padding:2px 6px;margin:0 0 0 -6px;border-radius:var(--r-md);min-height:0}
+.nv .nv-title:hover{background:var(--hover)}
+.nv .nv-title:focus{outline:none;background:var(--surface);box-shadow:inset 0 0 0 1px var(--border-strong)}
+.nv-meta{display:flex;flex-wrap:wrap;align-items:center;gap:2px 6px;margin:var(--sp-2) 0 0;font-size:var(--fs-sm);color:var(--text-3);--ic-size:14px}
+.nv-meta .nvm{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+.nv-meta .nvm:first-child{color:var(--text-2);font-weight:var(--fw-medium)}
+.nv-meta .nvdot{opacity:.6}
+.nv #tagbar{margin:var(--sp-3) 0 var(--sp-4);gap:var(--sp-1h)}
+.nv #tagbar .chip{margin:0;height:26px;padding:0 10px;font-size:var(--fs-sm)}
+.nv #tagbar #tagIn{border:1px dashed var(--border-strong);width:120px;height:26px}
+.nv #tagbar #tagIn:focus{width:200px;border-style:solid;border-color:var(--accent)}
+.nv #tagbar #etags{--b-bg:transparent;--b-bd:transparent;--b-hover:var(--hover);box-shadow:none;color:var(--text-2);height:26px}
+.nv #ehint{font-size:var(--fs-xs);margin:0 0 var(--sp-3);color:var(--text-3);--ic-size:13px}
+.nv #ehint:empty{display:none}
+.nv #nloc:empty,.nv #atts:empty{display:none}
+.nv #nloc{margin:0 0 var(--sp-3)}
+.atts:has(.att){display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:var(--sp-2);margin:0 0 var(--sp-4)}
+.atts a.att{display:flex;align-items:center;gap:10px;margin:0;padding:8px 12px 8px 8px;border:1px solid var(--border);border-radius:var(--r-md);background:var(--surface);color:var(--text);text-decoration:none;font-size:var(--fs-md);min-width:0;box-shadow:var(--sh-xs);transition:border-color var(--dur-fast) var(--ease),background-color var(--dur-fast) var(--ease)}
+.atts a.att:hover{border-color:var(--border-strong);background:var(--surface-2)}
+.atts .atic{flex:none;width:32px;height:32px;border-radius:var(--r-sm);background:var(--accent-soft);color:var(--accent-ink);display:inline-flex;align-items:center;justify-content:center;--ic-size:17px}
+.atts .atn{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:var(--fw-medium)}
+.atts .atx{flex:none;font-size:var(--fs-2xs);font-weight:var(--fw-semibold);letter-spacing:var(--tracking-caps);color:var(--text-3)}
+.nv #nbody .reader,.nv #nbody .pdfview,.nv #nbody iframe.editor{height:max(460px,calc(100vh - 250px));border-color:var(--border);border-radius:var(--r-lg);box-shadow:var(--sh-xs)}
+.nvscrim{position:fixed;inset:0;z-index:var(--z-menu);background:var(--scrim);animation:nvfade var(--dur) var(--ease)}
+@keyframes nvfade{from{opacity:0}}
+@keyframes nvup{from{transform:translateY(24px);opacity:.4}}
+@media (max-width:700px){
+  .nvbar{margin:0 0 var(--sp-2);gap:var(--sp-1)}
+  .nvmain{gap:var(--sp-1)}
+  .nvmain .btn.nv-icph{width:var(--ctl-h-lg);padding:0}
+  .nvmain .btn.nv-icph .nvl{display:none}
+  .nvmain .btn{height:var(--ctl-h-lg)}
+  .nvmain .starbtn,.nvmore #nvMore{width:var(--ctl-h-lg);height:var(--ctl-h-lg)}
+  .nvback{height:var(--ctl-h-lg);font-size:var(--fs-base)}
+  .nvbar.tight .nvback span{display:none}
+  .nvbar.tight .nvback{width:var(--ctl-h-lg);padding:0;justify-content:center}
+  .nv #ehint.nvlk{display:none}
+  .nv #tagbar #tagIn{width:104px}
+  .nv .nv-title{font-size:var(--fs-2xl)}
+  .nvmenu:not([hidden]){position:fixed;top:auto!important;left:0!important;right:0;bottom:0;max-width:none;width:auto;max-height:80vh;border-radius:var(--r-xl) var(--r-xl) 0 0;padding:8px 8px calc(12px + env(safe-area-inset-bottom));z-index:calc(var(--z-menu) + 1);box-shadow:var(--sh-lg);animation:nvup var(--dur) var(--ease-out)}
+  .nvmenu::before{content:'';display:block;width:36px;height:4px;border-radius:2px;background:var(--border-strong);margin:2px auto 8px}
+  .nvmenu .nv-mi{min-height:46px;font-size:var(--fs-base);--ic-size:18px;gap:14px;padding:0 14px}
+  .atts:has(.att){grid-template-columns:1fr}
+  .nv #nbody .reader,.nv #nbody .pdfview{height:calc(100dvh - 140px);min-height:420px}
+}
+/* ===== /P3 ===== */
 </style>
 </head>
 <body>
@@ -2422,48 +2493,105 @@ function noteGoBack(){var b=S.noteBack;if(!b)return;S.noteBack=null;if(b.cab)S.c
   go(b.v,b.v==='list'&&S.lastList?S.lastList:b.arg);setTimeout(function(){window.scrollTo(0,b.y)},50);setTimeout(function(){window.scrollTo(0,b.y)},400)}
 window.addEventListener('popstate',function(){if(S.view==='note'&&S.noteBack&&!(history.state&&history.state.note)&&!$('#phv'))noteGoBack()});
 function backLabel(v){return {home:'Home',inbox:'Inbox',cabinet:'Cabinet',list:'list',all:'All notes',shortcuts:'Shortcuts',tags:'Tags',photos:'Photos',receipts:'Receipts',settings:'Settings'}[v]||'back'}
+/* ===== P3 note toolbar: a slim bar with a few main actions and one ⋯ menu for the rest. Reusable (Inbox preview).
+   acts: [{id,label,ic,title,cls,href,main:true,ph:'icon'(icon only on a phone),keep:true(menu stays open),sep:true}] ===== */
+function noteBarHtml(lead,acts,end){
+  var main='',more='';
+  function attrs(a){return (a.id?' id="'+a.id+'"':'')+(a.ic?' data-ic="'+a.ic+'"':'')+(a.title?' title="'+esc(a.title)+'"':'')+(a.keep?' data-keep="1"':'')+(a.href?' target="_blank" rel="noopener" href="'+esc(a.href)+'"':'')}
+  acts.forEach(function(a){if(!a)return;
+    if(a.sep){if(more&&!/<hr>$/.test(more))more+='<hr>';return}
+    var t=a.href?'a':'button';
+    if(a.main){var ic=a.ph==='icon';main+='<'+t+' class="btn'+(a.cls?' '+a.cls:'')+(ic?' nv-icph':'')+'"'+attrs(a)+(ic?' aria-label="'+esc(a.label)+'"':'')+'>'+(ic?'<span class="nvl">'+esc(a.label)+'</span>':esc(a.label))+'</'+t+'>'}
+    else more+='<'+t+' role="menuitem" class="nv-mi'+(a.cls?' '+a.cls:'')+'"'+attrs(a)+'>'+esc(a.label)+'</'+t+'>'});
+  more=more.replace(/<hr>$/,'');
+  return '<div class="nvbar"><div class="nvlead">'+(lead||'')+'</div><div class="nvmain" id="nvMain">'+main+(end||'')+
+    (more?'<span class="nvmore"><button class="btn ghost icon" id="nvMore" data-ic="more" aria-label="More actions" title="More actions" aria-haspopup="menu" aria-expanded="false"></button>'+
+      '<div class="menu nvmenu" role="menu" aria-label="More actions" hidden>'+more+'</div></span>':'')+'</div></div>'}
+/** Wire the ⋯ menu of a bar made by noteBarHtml (the actions keep their own ids and handlers). */
+function noteBarFit(root){if(!root)return;root.classList.remove('tight');var bs=root.querySelector('.nvback span');if(bs&&bs.scrollWidth>bs.clientWidth+1)root.classList.add('tight')}   // crowded (phone): the back button shows just its arrow
+function noteBarBind(root){
+  noteBarFit(root);
+  var b=root&&root.querySelector('#nvMore'),m=root&&root.querySelector('.nvmenu');if(!b||!m)return;
+  var scrim=null;
+  function close(){if(m.hidden)return;m.hidden=true;b.setAttribute('aria-expanded','false');if(scrim){scrim.remove();scrim=null}
+    document.removeEventListener('pointerdown',out,true);document.removeEventListener('keydown',key,true);removeEventListener('resize',close)}
+  function out(e){if(!m.contains(e.target)&&!b.contains(e.target))close()}
+  function key(e){if(e.key==='Escape'){e.preventDefault();close();b.focus()}
+    else if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();var it=[].slice.call(m.querySelectorAll('.nv-mi')),i=it.indexOf(document.activeElement);i=e.key==='ArrowDown'?(i+1)%it.length:(i<=0?it.length-1:i-1);it[i].focus()}}
+  function open(){m.hidden=false;b.setAttribute('aria-expanded','true');
+    if(matchMedia('(max-width:700px)').matches){scrim=document.createElement('div');scrim.className='nvscrim';scrim.onclick=close;document.body.appendChild(scrim);m.style.top=m.style.left=''}
+    else{var r=b.getBoundingClientRect();m.style.top=(r.bottom+6)+'px';m.style.left=Math.max(8,r.right-m.offsetWidth)+'px';fitMenu(m)}
+    document.addEventListener('pointerdown',out,true);document.addEventListener('keydown',key,true);addEventListener('resize',close);
+    var f=m.querySelector('.nv-mi');if(f&&!isPhone())f.focus({preventScroll:true})}
+  b.onclick=function(e){e.stopPropagation();if(m.hidden)open();else close()};
+  m.addEventListener('click',function(e){var it=e.target.closest('.nv-mi');if(it&&!it.dataset.keep)setTimeout(close,0)});
+  window.addEventListener('scroll',function sc(){if(!m.isConnected){window.removeEventListener('scroll',sc);return}if(!scrim)close()},{passive:true});
+}
 function viewNote(id,keep){
   var n=S.byId[id]; if(!n){go('home');return}
   if(!keep) hist.opened(id);
   var isTriage=S.triage.length&&S.triage[0]===id;
   if(keep&&$('#tagbar')&&$('#title')&&$('#title').dataset.id===id){renderTags(n);return}
-  $('#main').innerHTML=
-    (S.noteBack&&!isTriage?'<button class="btn small ghost" id="nBack" style="margin-top:10px" data-ic="chevron-left">Back to '+esc(S.noteBack.v==='cabinet'&&S.noteBack.cab&&S.noteBack.cab.mode==='tag'&&S.noteBack.cab.tag?S.noteBack.cab.tag:S.noteBack.v==='list'&&S.lastList&&S.lastList.title?S.lastList.title:backLabel(S.noteBack.v))+'</button>':'')+
-    (isTriage?'<div class="bar"><b>Inbox triage</b> <span class="muted">'+S.triage.length+' left</span></div>':'')+
-    '<div class="note-head"><button class="starbtn'+(n.starred?' on':'')+'" id="star" title="Bookmark" aria-label="Bookmark">'+(n.starred?icon('star-fill'):icon('star'))+'</button>'+
-    '<input class="title" id="title" data-id="'+n.id+'" value="'+esc(n.title)+'"></div>'+
-    '<div class="muted" style="font-size:12px">Created '+fmt(n.created)+' · Updated '+fmt(n.updated)+' · Notebook <b>'+esc(n.notebook)+'</b></div>'+
+  var inbox=n.notebook==='Inbox', inTasks=n.tags.indexOf(TASK_TAG)>=0, isRc=n.tags.indexOf('Receipt')>=0, gmail=/mail\.google\.com/.test(n.sourceUrl||''), scan=n.link&&isScanNote(n);
+  var backTo=S.noteBack&&!isTriage?(S.noteBack.v==='cabinet'&&S.noteBack.cab&&S.noteBack.cab.mode==='tag'&&S.noteBack.cab.tag?S.noteBack.cab.tag:S.noteBack.v==='list'&&S.lastList&&S.lastList.title?S.lastList.title:backLabel(S.noteBack.v)):'';
+  var lead=isTriage?'<span class="nvcrumb"><b>Inbox triage</b> <span class="muted">· '+S.triage.length+' left</span></span>':
+    backTo?'<button class="btn small ghost nvback" id="nBack" data-ic="chevron-left" aria-label="Back to '+esc(backTo)+'" title="Back to '+esc(backTo)+'"><span>'+esc(backTo)+'</span></button>':
+    '<button class="btn small ghost nvback" id="nCrumb" data-ic="'+(inbox?'inbox':'cabinet')+'" title="Go to '+esc(n.notebook)+'"><span>'+esc(n.notebook)+'</span></button>';
+  var acts=[
+    inbox?{id:'file',label:'File → Cabinet',main:1,cls:'primary',title:'Done with it: tag it and put it in the Cabinet'}:null,
+    isTriage?{id:'skip',label:'Skip',main:1}:null,
+    n.link?{id:'odocs',label:'Open in Drive',ic:'external',href:linkUrl(n),main:1,cls:inbox?'':'primary',ph:inbox||isRc?'icon':'',title:'Open the file where it lives in Google Drive'}:
+      n.shared?{id:'odocs',label:'Open in Google Docs',ic:'external',href:docUrl(n.docId,true),main:1,ph:'icon'}:
+      {id:'ehere',label:'Edit',ic:'edit',main:1,cls:inbox?'soft':'primary',title:n.sheet?'Change this spreadsheet':'Change this note\'s text, right here'},
+    isRc?{id:'nrc',label:'Receipt details',ic:'receipt',main:1,ph:'icon'}:null,
+    n.shared?null:{id:'nfshare',label:'Share',ic:'users',main:1,ph:'icon',title:'Share this note with friends who use ArNotes'},
+    // the ⋯ menu
+    n.link||n.sheet?null:{id:'eadd',label:'Add text at the end',ic:'plus',title:'Type some text and it goes at the end of this note'},
+    n.link||n.shared?null:n.sheet?{id:'odocs',label:'Open in Google Sheets',ic:'external',href:editUrl(n)}:{id:'odocs',label:'Edit in Google Docs',ic:'external',href:docUrl(n.docId,true)},
+    n.sourceUrl&&!n.sheet&&!n.link?{label:gmail?'Open in Gmail':'Open source page',ic:gmail?'mail':'link',href:n.sourceUrl}:null,
+    scan?{id:'nnp',label:'Note with this photo',ic:'note-plus',title:'A new note with this picture in it, ready for you to write'}:null,
+    scan?{id:'njp',label:'Just a photo',ic:'image',title:'Not a document, receipt or card: remove this note and put the photo back in Photos'}:null,
+    !n.link&&!isRc&&gmail?{id:'nmk',label:'It\'s a receipt',ic:'receipt',title:'Read this email as a receipt or invoice',keep:1}:null,
+    canCard(n)?{id:'nbc',label:'It\'s a business card',ic:'card',title:'Read this note\'s picture (or its words) as a business card: named for the person and business, tagged Business Card',keep:1}:null,
+    {sep:1},
+    {id:'ntask',label:inTasks?'In Tasks (take off)':'Add to Tasks',ic:'task',title:inTasks?'It\'s on your to-do list (Tasks on Home). Click to take it off.':'Put this on your to-do list (Tasks on Home)'},
+    {id:'nsend',label:'Send by email',ic:'mail',title:'Email this note to someone'},
+    {id:'nprint',label:'Print',ic:'print'},
+    {id:'ndl',label:'Download PDF',ic:'download',title:'Download as PDF'},
+    {id:'nai',label:'Export for AI',ic:'sparkle',title:'This note as a Markdown file that Claude, ChatGPT or Gemini can read'},
+    {sep:1},
+    inbox?null:{id:'unfile',label:'Move to Inbox',ic:'inbox'},
+    {id:'del',label:n.link?'Remove link':'Delete',ic:'trash',cls:'danger',keep:1}];
+  var star='<button class="starbtn'+(n.starred?' on':'')+'" id="star" title="'+(n.starred?'Bookmarked (in Shortcuts): click to remove':'Bookmark (adds it to Shortcuts)')+'" aria-label="Bookmark" aria-pressed="'+(n.starred?'true':'false')+'">'+(n.starred?icon('star-fill'):icon('star'))+'</button>';
+  var meta=[icon(inbox?'inbox':'cabinet','sm')+'<span>'+esc(n.notebook)+'</span>','Updated '+fmt(n.updated),'Created '+fmt(n.created)];
+  if(n.link)meta.splice(1,0,icon('link','sm')+'<span>Linked file</span>');
+  if(n.sheet)meta.splice(1,0,icon('sheet','sm')+'<span>Spreadsheet</span>');
+  $('#main').innerHTML='<div class="nv'+(isTriage?' nvtri':'')+'">'+
+    noteBarHtml(lead,acts,star)+
+    '<div class="note-head"><textarea class="title nv-title" id="title" data-id="'+n.id+'" rows="1" spellcheck="false" aria-label="Title" title="Click to rename">'+esc(n.title)+'</textarea></div>'+
+    '<div class="nv-meta">'+meta.map(function(x){return '<span class="nvm">'+x+'</span>'}).join('<span class="nvdot" aria-hidden="true">·</span>')+'</div>'+
     '<div class="bar" id="tagbar"></div>'+
-    '<div class="bar">'+
-      (n.notebook==='Inbox'?'<button class="btn primary" id="file">File → Cabinet</button>':'<button class="btn" id="unfile">Move to Inbox</button>')+
-      (isTriage?'<button class="btn" id="skip">Skip</button>':'')+
-      (n.link?'<a class="btn" target="_blank" id="odocs" href="'+linkUrl(n)+'">Open in Drive ↗</a>'+(isScanNote(n)?'<button class="btn" id="nnp" data-ic="note-plus">Note with this photo</button><button class="btn" id="njp" data-ic="image">Just a photo</button>':''):
-        (n.sheet?'<a class="btn" target="_blank" id="odocs" href="'+editUrl(n)+'">Open in Google Sheets ↗</a><button class="btn" id="ehere" data-ic="edit">Edit here</button>':
-        '<a class="btn" target="_blank" id="odocs" href="'+docUrl(n.docId,true)+'">Edit in Google Docs ↗</a><button class="btn" id="ehere" data-ic="edit">Edit here</button><button class="btn" id="eadd" title="Type some text and it goes at the end of this note" data-ic="plus">Add text</button>')+
-        (n.sourceUrl&&!n.sheet?'<a class="btn" target="_blank" href="'+esc(n.sourceUrl)+'">'+(/mail\.google\.com/.test(n.sourceUrl)?'Open in Gmail':'Source')+'</a>':'')+(n.tags.indexOf('Receipt')>=0?'<button class="btn" onclick="S.rcData=null;rcDetails(\''+n.id+'\')" data-ic="receipt">Receipt details</button>':/mail\.google\.com/.test(n.sourceUrl||'')?'<button class="btn" onclick="markReceipt(\''+n.id+'\',this)" data-ic="receipt">It\'s a receipt</button>':''))+
-      (canCard(n)?'<button class="btn" id="nbc" title="Read this note\'s picture (or its words) as a business card: named for the person and business, tagged Business Card" data-ic="card">It\'s a business card</button>':'')+
-      (n.shared?'':'<button class="btn" id="nfshare" title="Share this note with friends who use ArNotes" data-ic="users">Share</button>')+
-      '<button class="btn" id="ntask" title="'+(n.tags.indexOf(TASK_TAG)>=0?'It\'s on your to-do list (Tasks on Home). Click to take it off.':'Put this on your to-do list (Tasks on Home)')+'" data-ic="task">'+(n.tags.indexOf(TASK_TAG)>=0?'In Tasks':'Add to Tasks')+'</button>'+
-      '<button class="btn" id="nsend" title="Email this note to someone" data-ic="mail">Send</button>'+
-      '<button class="btn" id="nprint" data-ic="print">Print</button>'+
-      '<button class="btn" id="ndl" title="Download as PDF" data-ic="download">Download</button>'+
-      '<button class="btn" id="nai" title="This note as a Markdown file that Claude, ChatGPT or Gemini can read" data-ic="sparkle">Export for AI</button>'+
-      '<button class="btn danger" id="del">'+(n.link?'Remove link':'Delete')+'</button></div>'+
     '<div id="nloc"></div><div class="atts" id="atts"></div>'+
-    '<div class="muted" id="ehint" style="font-size:12px;margin:2px 0 6px">'+(n.link?icon('link','sm')+' Linked file: it stays where it is in your Drive. Edits happen in the original; removing this note never deletes the file.':n.sheet?'Spreadsheet: <b>Edit here</b> to change it (or Open in Google Sheets; on a phone it opens the Sheets app).':'Reading view. To change the text, use Edit in Google Docs (on a phone it opens the Docs app).')+'</div>'+
-    '<div id="nbody">'+readerHtml()+'</div>';
+    '<div class="muted'+(n.link?' nvlk':'')+'" id="ehint">'+(n.link?icon('link','sm')+' Linked file: it stays where it is in your Drive. Edits happen in the original; removing this note never deletes the file.':'')+'</div>'+
+    '<div id="nbody">'+readerHtml()+'</div></div>';
+  noteBarBind($('#main .nvbar'));
   renderTags(n);
+  var ti=$('#title');function fit(){ti.style.height='auto';ti.style.height=ti.scrollHeight+'px'}fit();setTimeout(fit,60);
+  ti.oninput=function(){if(/\n/.test(ti.value))ti.value=ti.value.replace(/\s*\n+\s*/g,' ');fit()};
+  ti.onkeydown=function(e){if(e.key==='Enter'){e.preventDefault();ti.blur()}else if(e.key==='Escape'){ti.value=n.title;fit();ti.blur()}};
   var fr=n.shared?null:fillReader($('#nbody .reader'),id,true);
   if(n.shared)setTimeout(function(){sharedNote(n)},0);   // a friend's note: Google's own viewer
   if(fr) fr.then(function(d){if(n.link&&d&&d.loc&&$('#nloc'))$('#nloc').innerHTML=locHtml(d.loc,n)}).catch(function(){});
-  if(fr) fr.then(function(d){if(d&&d.atts&&d.atts.length&&$('#atts'))$('#atts').innerHTML=d.atts.map(function(a){return '<a target="_blank" href="'+fileUrl(a.fileId)+'">'+icon('paperclip','sm')+' '+esc(a.filename)+'</a>'}).join('')}).catch(function(){});
-  $('#odocs').onclick=function(){S.editing=id};
+  if(fr) fr.then(function(d){if(d&&d.atts&&d.atts.length&&$('#atts'))$('#atts').innerHTML=attCards(d.atts)}).catch(function(){});
+  if($('#odocs'))$('#odocs').onclick=function(){S.editing=id};
   $('#nprint').onclick=function(){printNotes([id])};
   if($('#nfshare'))$('#nfshare').onclick=function(){friendShare({notes:[n.id]})};
-  $('#ntask').onclick=function(){var on=n.tags.indexOf(TASK_TAG)>=0;addToTasks([n.id],on);var b=this;on=!on;b.textContent=on?'In Tasks':'Add to Tasks'};
+  $('#ntask').onclick=function(){var on=n.tags.indexOf(TASK_TAG)>=0;addToTasks([n.id],on);var b=this;on=!on;b.textContent=on?'In Tasks (take off)':'Add to Tasks'};
   $('#nsend').onclick=function(){sendNotes([id])};
   $('#nai').onclick=function(){exportForAI([id])};
   $('#ndl').onclick=function(){downloadNotes([id])};
+  if($('#nrc'))$('#nrc').onclick=function(){S.rcData=null;rcDetails(id)};
+  if($('#nmk'))$('#nmk').onclick=function(){markReceipt(id,this)};
   if($('#njp'))$('#njp').onclick=function(){justPhoto([id])};
   if($('#nbc'))$('#nbc').onclick=function(){markCard([id],this)};
   if($('#nnp'))$('#nnp').onclick=function(){noteFromScan(id,this)};
@@ -2472,19 +2600,24 @@ function viewNote(id,keep){
   if(S.editNow===id){S.editNow=null;editHere(n)}
   $('#star').onclick=function(){batch({starred:!n.starred},n.starred?'Bookmark removed':'Bookmarked',[id]);viewNote(id)};
   if($('#nBack')) $('#nBack').onclick=function(){if(history.state&&history.state.note)history.back();else noteGoBack()};
-  $('#title').onchange=function(){var old=n.title;n.title=this.value;var p=call('api_updateNote',n.id,{title:n.title});
+  if($('#nCrumb')) $('#nCrumb').onclick=function(){go(inbox?'inbox':'cabinet')};
+  ti.onchange=function(){var v=ti.value.trim();if(!v){ti.value=n.title;fit();return}if(v===n.title)return;var old=n.title;n.title=v;var p=call('api_updateNote',n.id,{title:n.title});
     undoToast('Renamed',function(){return p.then(function(){n.title=old;return call('api_updateNote',n.id,{title:old})}).then(function(){afterUndo([n.id])})})};
   if($('#file')) $('#file').onclick=function(){
     if(!n.tags.length){openTagPanel([id],function(){if(n.tags.length){batch({notebook:'Cabinet'},'Filed',[id]);next()}else viewNote(id)},'Add at least one tag before filing to Cabinet.');return}
     batch({notebook:'Cabinet'},'Filed',[id]);next()};
   if($('#unfile')) $('#unfile').onclick=function(){batch({notebook:'Inbox'},'Moved to Inbox',[id]);viewNote(id)};
   if($('#skip')) $('#skip').onclick=function(){S.triage.push(S.triage.shift());next(true)};
-  $('#del').onclick=function(){var b=this;if(!b.dataset.arm){b.dataset.arm=1;b.textContent='Tap again to delete';setTimeout(function(){b.textContent='Delete';delete b.dataset.arm},3000);return}
+  $('#del').onclick=function(){var b=this,lbl=n.link?'Remove link':'Delete';if(!b.dataset.arm){b.dataset.arm=1;b.textContent=n.link?'Tap again to remove':'Tap again to delete';b.classList.add('armed');setTimeout(function(){if(b.isConnected){b.textContent=lbl;b.classList.remove('armed');delete b.dataset.arm}},3000);return}
     trashLater([id],n.link?'Link moved to Trash (the file is untouched)':'Note moved to Trash');refreshInboxCount(); next()};
 
   function next(skipped){ if(isTriage){ if(!skipped&&S.triage[0]===id) S.triage.shift(); } refreshInboxCount();
     if(isTriage&&S.triage.length){S.view='note';viewNote(S.triage[0])} else go(isTriage?'inbox':'home'); }
 }
+/** A note's attachments as small file cards (name + kind), each opening the file in Drive. */
+function attCards(atts){return atts.map(function(a){var nm=String(a.filename||'file'),ext=(nm.match(/\.([a-z0-9]{1,5})$/i)||[])[1]||'',
+    ic=/^(jpe?g|png|gif|heic|webp|tiff?|bmp)$/i.test(ext)?'image':/^(xlsx?|csv|ods)$/i.test(ext)?'sheet':/^pdf$/i.test(ext)?'file':'paperclip';
+    return '<a class="att" target="_blank" rel="noopener" href="'+fileUrl(a.fileId)+'" title="Open '+esc(nm)+' in Drive"><span class="atic">'+icon(ic)+'</span><span class="atn">'+esc(nm.replace(/\.[a-z0-9]{1,5}$/i,''))+'</span><span class="atx">'+esc(ext?ext.toUpperCase():'File')+'</span></a>'}).join('')}
 /** Edit the note's Google Doc inside ArNotes, full height, with Done to go back to reading. */
 /** Text an invite: the message with their personal link, ready for Messages (phone), Share, or Copy (computer). */
 function textInvite(email){
@@ -2505,7 +2638,7 @@ function textInvite(email){
 /* ---------- ArNotes Friends: share notes and whole tags with friends who use ArNotes ---------- */
 function friendName(n){var t=(n.tags||[]).filter(function(x){return S.parent[x]==='ArNotes Friends'})[0];return t||String(n.shared||'').split('@')[0]||'a friend'}
 function sharedNote(n){
-  var bar=$('#odocs')&&$('#odocs').parentNode, b=$('#nbody'), h=$('#ehint');if(!b)return;
+  var bar=$('#nvMain')||($('#odocs')&&$('#odocs').parentNode), b=$('#nbody'), h=$('#ehint');if(!b)return;
   ['ehere','eadd','nsend','nprint','ndl','nai','nmerge','nfshare'].forEach(function(k){var e=$('#'+k);if(e)e.remove()});
   if(h)h.innerHTML=icon('users','sm')+' Shared with you by <b>'+esc(friendName(n))+'</b> · <span id="shRole">checking…</span>';
   b.innerHTML='<div class="muted" style="padding:12px">Opening…</div>';
@@ -2515,10 +2648,11 @@ function sharedNote(n){
     var view=doc?'https://docs.google.com/document/d/'+n.docId+'/preview':sheet?'https://docs.google.com/spreadsheets/d/'+n.docId+'/preview':'https://drive.google.com/file/d/'+n.docId+'/preview';
     if($('#shRole'))$('#shRole').textContent=sh.canEdit?'you can edit it':'view only';
     b.innerHTML='<iframe class="editor" src="'+view+(u?'?'+u:'')+'" allow="clipboard-read; clipboard-write"></iframe>';
-    var o=$('#odocs');if(o){o.href=(sh.url||view)+(u?(String(sh.url).indexOf('?')<0?'?':'&')+u:'');o.textContent=sh.canEdit?'Edit in Google '+(sheet?'Sheets':'Docs')+' ↗':'Open in Google '+(doc?'Docs':sheet?'Sheets':'Drive')+' ↗'}
-    if(bar&&sh.canEdit&&(doc||sheet)&&!$('#shEdit')){var e=document.createElement('button');e.className='btn';e.id='shEdit';e.textContent='Edit here';e.dataset.ic='edit';e.onclick=function(){S.editing=n.id;b.innerHTML='<iframe class="editor" src="https://docs.google.com/'+(sheet?'spreadsheets':'document')+'/d/'+n.docId+'/edit?rm=minimal'+(u?'&'+u:'')+'" allow="clipboard-read; clipboard-write"></iframe>'};bar.insertBefore(e,o?o.nextSibling:null)}
-    if(bar&&sh.canCopy&&!$('#shCopy')){var c=document.createElement('button');c.className='btn';c.id='shCopy';c.textContent='Save a copy';c.dataset.ic='copy';c.title='Keep your own copy in your notes';
-      c.onclick=function(){c.disabled=true;call('api_saveSharedCopy',n.id).then(function(r){return load(true).then(function(){toast('Copy saved to your Inbox');go('note',r.id)})}).catch(function(e){c.disabled=false;toast(e.message)})};bar.appendChild(c)}
+    var o=$('#odocs');if(o){o.href=(sh.url||view)+(u?(String(sh.url).indexOf('?')<0?'?':'&')+u:'');var ol=sh.canEdit?'Edit in Google '+(sheet?'Sheets':'Docs'):'Open in Google '+(doc?'Docs':sheet?'Sheets':'Drive'),os=o.querySelector('.nvl');if(os){os.textContent=ol;o.setAttribute('aria-label',ol)}else o.textContent=ol+' ↗'}
+    if(bar&&sh.canEdit&&(doc||sheet)&&!$('#shEdit')){var e=document.createElement('button');e.className='btn primary';e.id='shEdit';e.textContent='Edit';e.dataset.ic='edit';e.onclick=function(){S.editing=n.id;b.innerHTML='<iframe class="editor" src="https://docs.google.com/'+(sheet?'spreadsheets':'document')+'/d/'+n.docId+'/edit?rm=minimal'+(u?'&'+u:'')+'" allow="clipboard-read; clipboard-write"></iframe>'};bar.insertBefore(e,o?o.nextSibling:null)}
+    if(bar&&sh.canCopy&&!$('#shCopy')){var c=document.createElement('button');c.className='btn nv-icph';c.id='shCopy';c.innerHTML='<span class="nvl">Save a copy</span>';c.setAttribute('aria-label','Save a copy');c.dataset.ic='copy';c.title='Keep your own copy in your notes';
+      c.onclick=function(){c.disabled=true;call('api_saveSharedCopy',n.id).then(function(r){return load(true).then(function(){toast('Copy saved to your Inbox');go('note',r.id)})}).catch(function(e){c.disabled=false;toast(e.message)})};bar.insertBefore(c,$('#star')&&$('#star').parentNode===bar?$('#star'):null)}
+    noteBarFit($('#main .nvbar'));
   }).catch(function(e){b.innerHTML='<div class="empty">Could not open it: '+esc(e.message)+'</div>'});
 }
 /** Share notes ({notes:[ids]}) or a whole tag ({tag}) with friends. */
