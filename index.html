@@ -1207,10 +1207,10 @@ body[data-view=trash] .list .row.nr{padding-top:0;padding-bottom:0;flex-wrap:now
 .nn-paper{background:var(--paper);color:var(--paper-text);border:1px solid var(--border);border-radius:var(--r-lg);box-shadow:var(--sh-sm);display:flex;flex-direction:column;min-height:calc(100vh - 40px)}
 .nn-tb{position:sticky;top:0;z-index:var(--z-sticky);display:flex;align-items:center;gap:var(--sp-2);padding:var(--sp-2) var(--sp-2) var(--sp-2) var(--sp-3);border-bottom:1px solid var(--border);background:var(--paper);border-radius:var(--r-lg) var(--r-lg) 0 0}
 .nn-fmt{display:flex;align-items:center;gap:2px;flex:1;min-width:0}
-.nn-f{width:var(--ctl-h-sm);padding:0;color:var(--text-2)}.nn-f:hover{color:var(--text)}
+.nn-f{width:34px;height:34px;padding:0;border:0;border-radius:var(--r-sm);color:var(--text)}.nn-f .ic{width:18px;height:18px}.nn-f:hover{background:var(--hover)}.nn-f:active{background:var(--active)}
 .nn-f.on{background:var(--accent-soft);color:var(--accent-ink)}
-.nn-ins{gap:4px;padding:0 10px 0 7px}
-.nn-sep{width:1px;height:18px;background:var(--border);margin:0 var(--sp-1h);flex:none}
+.nn-ins{gap:6px;height:34px;padding:0 12px 0 9px;font-size:var(--fs-md)}.nn-ins .ic{width:18px;height:18px}
+.nn-sep{width:1px;height:20px;background:var(--border);margin:0 var(--sp-1h);flex:none}
 .nn-act{display:flex;align-items:center;gap:var(--sp-2);flex:none}
 .nn-discard{color:var(--text-2);font-size:var(--fs-xs)}.nn-sm{display:none}
 .nn-doc{flex:1;display:flex;flex-direction:column;width:100%;max-width:760px;margin:0 auto;padding:var(--sp-10) var(--sp-8) var(--sp-8);cursor:text}
@@ -1265,7 +1265,8 @@ body[data-view=trash] .list .row.nr{padding-top:0;padding-bottom:0;flex-wrap:now
   .nn-doc{padding:var(--sp-5) 16px var(--sp-6)}
   .nn-title{font-size:var(--fs-2xl);padding-bottom:var(--sp-2)}
   .nn-body{min-height:40vh}
-  .nn-foot{border-radius:0;padding:var(--sp-2) 12px}
+  .nn{background:var(--paper)}
+  .nn-foot{border-radius:0;padding:var(--sp-2) 12px;background:var(--paper)}
   .nn-tagadd input{width:120px}
   .nn-dest{display:none}
 }
@@ -4674,7 +4675,7 @@ function viewNew(){
     else if(f==='ol'||f==='ul'||f==='chk')mkList(f);
     keep();state()}
   function state(){var n=cur();if(!n)return;var l=listOf(),b=blockOf(n),q=function(c){try{return document.queryCommandState(c)}catch(e){return false}};
-    var on={b:q('bold'),i:q('italic'),s:q('strikeThrough'),h1:!!(b&&b.tagName==='H1'),h2:!!(b&&b.tagName==='H2'),ul:!!(l&&l.tagName==='UL'&&!l.classList.contains('chk')),ol:!!(l&&l.tagName==='OL'),chk:!!(l&&l.classList.contains('chk'))};
+    var inS=(function(x){while(x&&x!==nb){if(x.nodeType===1&&/^(S|STRIKE|DEL)$/.test(x.tagName))return true;x=x.parentNode}return false})(n),on={b:q('bold'),i:q('italic'),s:inS,h1:!!(b&&b.tagName==='H1'),h2:!!(b&&b.tagName==='H2'),ul:!!(l&&l.tagName==='UL'&&!l.classList.contains('chk')),ol:!!(l&&l.tagName==='OL'),chk:!!(l&&l.classList.contains('chk'))};
     $$('#nnTb .nn-f').forEach(function(x){x.classList.toggle('on',!!on[x.dataset.f])})}
   $$('#nnTb .nn-f').forEach(function(x){x.onmousedown=function(e){e.preventDefault()};x.onclick=function(){fmt(x.dataset.f)}});
   /* Markdown-style shortcuts while typing */
@@ -4740,7 +4741,7 @@ function viewNew(){
     var c=draft.tags.length;
     $('#ntTags').innerHTML='<span class="nn-tagic" aria-hidden="true">'+icon('tag','sm')+'</span>'+
       draft.tags.map(function(t,i){return '<button class="chip" data-i="'+i+'" title="'+esc(tagPath(t))+' (click to remove)">'+esc(t)+icon('x','sm')+'</button>'}).join('')+
-      '<span class="tagadd nn-tagadd"><input id="nnTag" placeholder="'+(c?'Add another tag…':'Add tags…')+'" autocomplete="off" enterkeyhint="done" aria-label="Add a tag"><div class="tagsug" id="nnSug"></div></span>'+
+      '<span class="tagadd nn-tagadd"><input id="nnTag" placeholder="Add tag" autocomplete="off" enterkeyhint="done" aria-label="Add a tag"><div class="tagsug" id="nnSug"></div></span>'+
       '<button class="btn small ghost nn-add" id="ntAdd" title="Browse all tags">Browse…</button>'+
       '<span class="nn-dest">'+(c?'Ready to file in the Cabinet':'Saves to your Inbox')+'</span>';
     $$('#ntTags .chip[data-i]').forEach(function(x){x.onclick=function(){draft.tags.splice(+x.dataset.i,1);d.tags=draft.tags;drawTags()}});
