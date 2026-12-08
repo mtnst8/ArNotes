@@ -4902,11 +4902,11 @@ body.phsel .toast{bottom:calc(var(--phBarH,60px) + 16px)}
 /* tap targets on a touch phone: at least 40px. Small inline targets (tag names, links, crumbs) get a taller hit area
    with padding cancelled by negative margin, so nothing moves; buttons that are simply too short get 40px. */
 @media (max-width:899px) and (pointer:coarse){
-  .nv #tagbar .ntn,.nv .nvtagadd,.nv .nvmlink,.lnk,.tghdr .tgpath .cr,.sx-more{padding-top:11px!important;padding-bottom:11px!important;margin-top:-11px!important;margin-bottom:-11px!important}
+  #tagbar .ntn,.nv #tagbar.ntags .ntag .ntn,.nv .nvtagadd,.nv .nvmlink,.lnk,.tghdr .tgpath .cr,.sx-more{padding-top:14px!important;padding-bottom:14px!important;margin-top:-14px!important;margin-bottom:-14px!important}
   .sx-more{width:40px;height:40px;margin-left:-8px;margin-right:-8px;padding:0!important;margin-top:-10px!important;margin-bottom:-10px!important}
   .modal .mx{width:40px;height:40px;top:8px;right:8px}
-  .nvbar .nvback,.sx-back{height:40px}
-  .trow .tw{width:32px;height:40px;margin:-9px -5px}
+  .nvbar .nvback,#setRoot .sx-back{height:40px}
+  #ttree .trow .tw{width:32px;height:40px;margin:-9px -5px}
   /* segmented controls on a page (Cabinet, Receipts, Home cards…): one touch height */
   #main .tabs button{height:36px}
 }
