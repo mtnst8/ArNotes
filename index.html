@@ -1863,6 +1863,43 @@ main:has(.nn){background:var(--paper)}
 }
 @media (max-width:1100px) and (min-width:701px){.nn-from span{display:none}.nn-from{width:34px;padding:0}}
 @media (max-width:899px){.nn-msgp.on{display:block;position:absolute;right:12px;top:calc(100% + 4px);padding:6px 10px;border-radius:var(--r-md);background:var(--warning-soft);color:var(--warning);font-size:var(--fs-sm)}.nn-msg:not(.nn-msgp){display:none!important}}
+/* r7: tags + destination under the title (no footer); tight Insert menu; reader type scale; quiet placeholders; fuller phone bar; checklist = reader's box */
+.nn-body{font-size:var(--rd-body);line-height:var(--rd-lh)}
+.nn-title::placeholder{color:var(--text-3);opacity:.7}
+.nn-body.empty>:first-child::before{color:var(--text-3)}
+.nn-meta .nn-tagadd input::placeholder,.nn-tagadd input::placeholder{color:var(--text-3)}
+.nn-dchip{display:inline-flex;align-items:center;gap:5px;height:26px;padding:0 6px 0 8px;border:0;border-radius:var(--r-full);background:var(--surface-2);color:var(--text);font:var(--fw-medium) var(--fs-sm) var(--font-sans);cursor:pointer}
+.nn-dchip .ic:first-child{color:var(--accent)}.nn-dchip .ic:last-child{color:var(--text-2)}
+.nn-dchip:hover{background:var(--hover)}
+.nn-dsep{width:1px;height:16px;background:var(--border);margin:0 4px}
+.nn-ins{--b-bg:transparent;--b-bd:transparent;--b-fg:var(--text);background:transparent;color:var(--text);border-color:transparent;box-shadow:none}
+.nn-ins:hover{background:var(--hover)}
+.nn-menu:not(.nn-dmenu){width:240px;min-width:0}
+.nn-menu .nn-mh{margin-left:auto;padding-left:var(--sp-3);font:var(--fs-xs) var(--font-sans);color:var(--text-3);background:none;border:0}
+.nn-menu .nn-mdh{color:var(--text-2);font-size:var(--fs-sm)}.nn-menu .nn-mdh .ic{color:var(--text-3)}
+.nn-mdt{display:grid;grid-template-columns:auto 1fr;gap:8px 14px;align-items:center}
+.nn-mdt kbd{justify-self:start;font:var(--fw-medium) var(--fs-sm) var(--font-mono);padding:2px 7px;border-radius:var(--r-xs);background:var(--surface-2);border:1px solid var(--border);color:var(--text)}
+.nn-mdt span{color:var(--text-2)}
+.nn-body ul.chk{padding-left:30px}
+.nn-body ul.chk>li{margin:.3em 0}
+.nn-body ul.chk>li::before{left:-28px;top:.22em;width:18px;height:18px;border:1.5px solid var(--border-strong);border-radius:5px;background:var(--paper)}
+.nn-body ul.chk>li.on{color:var(--text-3);text-decoration:none}
+.nn-body ul.chk>li.on::before{background:var(--accent);border-color:var(--accent)}
+.nn-body ul.chk>li.on::after{left:-22px;top:calc(.22em + 3px);width:5px;height:10px;border-width:0 2px 2px 0}
+@media (min-width:701px){
+  .nn-meta{position:static;margin:0 0 var(--sp-6);padding:0;border:0;background:transparent;min-height:28px}
+  .nn-meta .tagsug{top:calc(100% + 6px);bottom:auto}
+  .nn-title{padding-bottom:var(--sp-3)}
+  .nn-body{min-height:60vh;padding-bottom:var(--sp-12)}
+}
+@media (max-width:700px){
+  .nn-dchip,.nn-dsep{display:none}
+  .nn-f[data-f=i]{display:inline-flex}
+  .nn-sep{display:none}
+  .nn-fmt{gap:0;justify-content:space-between}
+  .nn-f,.nn-ins{width:36px;height:38px;padding:0;border-radius:var(--r-sm)}
+  .nn-ins{border-radius:var(--r-sm)}
+}
 /* upload bar (kept for any caller) */
 
 
@@ -10232,17 +10269,17 @@ function viewNew(){
       '<button class="btn primary" id="nsP">Save</button></span><div class="nn-msg nn-msgp" id="nnMsgP" role="status" aria-live="polite"></div></div><div class="nn-paper">'+
     '<div class="nn-tb" id="nnTb"><div class="nn-fmt">'+
       '<span class="nn-grp nn-hist" role="group" aria-label="Undo">'+F('undo','undo','Undo ('+mod+'+Z)')+F('redo','redo','Redo ('+mod+'+Shift+Z)')+'</span><span class="nn-sep nn-hist"></span>'+
-      '<button class="btn small soft nn-ins" id="nnIns" aria-haspopup="menu" aria-label="Insert" title="Insert a checklist, table, link, code block, divider or quote">'+icon('plus')+'<span>Insert</span></button><span class="nn-sep"></span>'+
+      '<button class="btn small ghost nn-ins" id="nnIns" aria-haspopup="menu" aria-label="Insert" title="Insert a checklist, table, link, code block, divider or quote">'+icon('plus')+'<span>Insert</span></button><span class="nn-sep"></span>'+
       '<span class="nn-grp" role="group" aria-label="Headings">'+F('h1','nn-h1','Heading (type # and a space)')+F('h2','nn-h2','Subheading (type ## and a space)')+'</span><span class="nn-sep"></span>'+
-      '<span class="nn-grp" role="group" aria-label="Text style">'+F('b','nn-bold','Bold ('+mod+'+B)')+F('i','nn-italic','Italic ('+mod+'+I)')+F('s','nn-strike','Strikethrough')+'</span><span class="nn-sep"></span>'+
+      '<span class="nn-grp" role="group" aria-label="Text style">'+F('b','nn-bold','Bold ('+mod+'+B)')+F('i','nn-italic','Italic ('+mod+'+I)')+F('s','nn-strike','Strikethrough')+F('link','link','Link ('+mod+'+K)')+'</span><span class="nn-sep"></span>'+
       '<span class="nn-grp" role="group" aria-label="Lists">'+F('ul','nn-ul','Bulleted list (type - and a space)')+F('ol','nn-ol','Numbered list (type 1. and a space)')+F('chk','nn-chk','Checklist (type [] and a space)')+'</span>'+
     '</div><div class="nn-act">'+
       (restored?'<button class="lnk nn-discard" id="nnClear" title="Throw away this unsaved draft and start fresh">Discard draft</button>':'')+
       '<button class="btn ghost nn-from" id="nnFrom" aria-haspopup="menu" aria-label="New from…" title="Start other notes from photos, files, Google Drive or a spreadsheet">'+icon('camera')+'<span>New from…</span></button>'+
       '<span class="nn-msg" id="nnMsg" role="status" aria-live="polite"></span><div class="nn-save"><button class="btn primary" id="ns" data-ic="check"></button><button class="btn primary nn-caret" id="nsMore" aria-haspopup="menu" aria-label="Choose where to save" title="Choose where it goes">'+icon('chevron-down')+'</button></div></div></div>'+
     '<div class="nn-doc"><input id="nt" class="nn-title" placeholder="Title" autocomplete="off" enterkeyhint="next" aria-label="Title">'+
-    '<div id="nb" class="nn-body" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Note" data-ph="Start writing…"></div>'+
-    '<div class="nn-meta" id="ntTags"></div></div>'+
+    '<div class="nn-meta" id="ntTags"></div>'+
+    '<div id="nb" class="nn-body" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Note" data-ph="Start writing…"></div></div>'+
     '<input type="file" id="noIn" multiple hidden></div></div>';
   var nt=$('#nt'),nb=$('#nb');
   try{document.execCommand('defaultParagraphSeparator',false,'p')}catch(e){}
@@ -10270,12 +10307,13 @@ function viewNew(){
     caretIn(it,true)}
   function fmt(f){nb.focus();var l=listOf(),b=blockOf(cur());
     if(f==='undo'||f==='redo'){document.execCommand(f);keep();state();return}
+    if(f==='link'){addLink();return}
     if(f==='b')document.execCommand('bold');else if(f==='i')document.execCommand('italic');else if(f==='s')document.execCommand('strikeThrough');
     else if(f==='h1'||f==='h2'){var tg=f==='h1'?'H1':'H2';document.execCommand('formatBlock',false,b&&b.tagName===tg?'P':tg)}
     else if(f==='ol'||f==='ul'||f==='chk')mkList(f);
     keep();state()}
   function state(){var n=cur();if(!n){$$('#nnTb .nn-f.on').forEach(function(x){x.classList.remove('on')});return}var l=listOf(),b=blockOf(n),q=function(c){try{return document.queryCommandState(c)}catch(e){return false}};
-    var inS=(function(x){while(x&&x!==nb){if(x.nodeType===1&&/^(S|STRIKE|DEL)$/.test(x.tagName))return true;x=x.parentNode}return false})(n),on={b:q('bold'),i:q('italic'),s:inS,h1:!!(b&&b.tagName==='H1'),h2:!!(b&&b.tagName==='H2'),ul:!!(l&&l.tagName==='UL'&&!l.classList.contains('chk')),ol:!!(l&&l.tagName==='OL'),chk:!!(l&&l.classList.contains('chk'))};
+    var inS=(function(x){while(x&&x!==nb){if(x.nodeType===1&&/^(S|STRIKE|DEL)$/.test(x.tagName))return true;x=x.parentNode}return false})(n),on={b:q('bold'),i:q('italic'),s:inS,h1:!!(b&&b.tagName==='H1'),h2:!!(b&&b.tagName==='H2'),ul:!!(l&&l.tagName==='UL'&&!l.classList.contains('chk')),ol:!!(l&&l.tagName==='OL'),chk:!!(l&&l.classList.contains('chk')),link:!!(n&&(n.nodeType===1?n:n.parentNode).closest('a'))};
     $$('#nnTb .nn-f').forEach(function(x){x.classList.toggle('on',!!on[x.dataset.f])})}
   $$('#nnTb .nn-f').forEach(function(x){x.onmousedown=function(e){e.preventDefault()};x.onclick=function(){fmt(x.dataset.f)}});
   /* Markdown-style shortcuts while typing */
@@ -10325,13 +10363,16 @@ function viewNew(){
     if((e.ctrlKey||e.metaKey)&&(e.key==='k'||e.key==='K')){e.preventDefault();addLink();return}
     if(e.key==='Enter'&&!e.shiftKey&&!(e.ctrlKey||e.metaKey)){var n=cur();var pre=n&&(n.nodeType===1?n:n.parentNode).closest('pre');if(pre&&nb.contains(pre)){e.preventDefault();document.execCommand('insertLineBreak');keep()}}});
   /* insert menu */
+  function nnMdHelp(){var rows=[['#','Heading'],['##','Subheading'],['-','Bulleted list'],['1.','Numbered list'],['[]','Checklist'],['&gt;','Quote'],['**bold**','Bold']];
+    modal('Markdown shortcuts','Type these at the start of a line, then a space.','<div class="nn-mdt">'+rows.map(function(r){return '<kbd>'+r[0]+'</kbd><span>'+r[1]+'</span>'}).join('')+'</div>',
+      '<span class="grow"></span><button class="btn primary" id="nnMdOk">Got it</button>');$('#nnMdOk').onclick=function(){closeModal();nb.focus()}}
   function insertBlock(html){nb.focus();var b=blockOf(cur());if(!b){caretIn(nb.lastElementChild||nb,true)}document.execCommand('insertHTML',false,html);keep()}
   $('#nnIns').onmousedown=function(e){e.preventDefault()};
   $('#nnIns').onclick=function(e){e.stopPropagation();if($('#menu')){closeMenu();return}
     var m=document.createElement('div');m.className='menu nn-menu';m.id='menu';m.setAttribute('role','menu');
-    m.innerHTML='<div class="mlabel">In this note</div>'+
-      '<button data-x="chk">'+icon('nn-chk')+'Checklist</button><button data-x="table">'+icon('nn-table')+'Table</button><button data-x="link">'+icon('link')+'Link<span class="nn-mh">'+mod+'+K</span></button><button data-x="code">'+icon('nn-code')+'Code block</button><button data-x="hr">'+icon('nn-hr')+'Divider</button><button data-x="quote">'+icon('nn-quote')+'Quote</button>'+
-      '<div class="nn-mnote nn-tip">While typing: <b>#</b> heading · <b>-</b> list · <b>1.</b> numbered · <b>[]</b> checklist · <b>**bold**</b></div>';
+    var mi=function(x,ic,t,k){return '<button data-x="'+x+'" role="menuitem">'+icon(ic)+'<span>'+t+'</span>'+(k?'<kbd class="nn-mh">'+k+'</kbd>':'')+'</button>'};
+    m.innerHTML=mi('chk','nn-chk','Checklist','[ ]')+mi('table','nn-table','Table','')+mi('link','link','Link',mod+'+K')+mi('code','nn-code','Code block','')+mi('hr','nn-hr','Divider','')+mi('quote','nn-quote','Quote','&gt;')+
+      '<hr><button data-x="md" class="nn-mdh" role="menuitem" title="While typing: # heading · ## subheading · - list · 1. numbered · [] checklist · &gt; quote · **bold**">'+icon('info')+'<span>Markdown shortcuts</span></button>';
     document.body.appendChild(m);var r=this.getBoundingClientRect(),up=r.top>innerHeight/2;
     m.style.left=r.left+'px';m.style.top=(up?r.top-m.offsetHeight-6:r.bottom+6)+'px';fitMenu(m);
     m.onmousedown=function(ev){if(ev.target.closest('[data-x]'))ev.preventDefault()};
@@ -10341,7 +10382,8 @@ function viewNew(){
       else if(x==='hr')insertBlock('<hr><p><br></p>');
       else if(x==='code'){insertBlock('<pre><code><br></code></pre><p><br></p>');var pr=nb.querySelectorAll('pre');pr=pr[pr.length-1];if(pr)caretIn(pr.querySelector('code')||pr)}
       else if(x==='link')addLink();
-      else if(x==='quote'){nb.focus();document.execCommand('formatBlock',false,'BLOCKQUOTE');keep()}}});
+      else if(x==='quote'){nb.focus();document.execCommand('formatBlock',false,'BLOCKQUOTE');keep()}
+      else if(x==='md')nnMdHelp()}});
     setTimeout(function(){document.addEventListener('click',closeMenu,{once:true})},0)};
   $('#noIn').onchange=function(){var f=[].slice.call(this.files);this.value='';uploadFiles(f,{open:true})};
   /* tags: type in the footer, Enter adds */
@@ -10351,6 +10393,7 @@ function viewNew(){
   function dest(v){if(v)d.dest=v;var w=d.dest==='Cabinet'?'Cabinet':'Inbox',b=$('#ns');if(saving)return;
     b.innerHTML='<span class="nn-lg">Save to '+w+'</span><span class="nn-sm">Save</span>';b.setAttribute('aria-label','Save to '+w);
     b.title='Save to '+w+' ('+mod+'+Enter)'; b.disabled=!hasContent(); $('#nsMore').disabled=false;$('#nsP').disabled=b.disabled;$('#nnDestL').textContent=w;var di=$('#nnDest .ic');if(di)di.outerHTML=icon(w==='Cabinet'?'cabinet':'inbox','sm');
+    var d2=$('#nnDest2');if(d2){d2.innerHTML=icon(w==='Cabinet'?'cabinet':'inbox','sm')+'<span>'+w+'</span>'+icon('chevron-down','sm');d2.setAttribute('aria-label','Goes to the '+w+'. Change')}
     var wh=$('#nnWhere');if(wh)wh.innerHTML=icon(w==='Cabinet'?'cabinet':'inbox','sm')+(w==='Cabinet'?(draft.tags.length?'Goes to the Cabinet':'Cabinet needs a tag'):'Goes to the Inbox')}
   $('#nsMore').onmousedown=function(e){e.preventDefault()};
   var destMenu=function(e){e.stopPropagation();if($('#menu')){closeMenu();return}var c=draft.tags.length,w=d.dest==='Cabinet'?'Cabinet':'Inbox';
@@ -10360,7 +10403,7 @@ function viewNew(){
       '<button id="nsC" role="menuitemradio" aria-checked="'+(w==='Cabinet')+'">'+icon('cabinet')+'<span class="nn-mt"><b>Cabinet</b><span>'+(c?'Filed now, found by its tags':'Needs a tag first')+'</span></span>'+(w==='Cabinet'?icon('check'):'')+'</button>'+
       '<div class="nn-mnote">'+mod+'+Enter saves · '+mod+'+Shift+Enter saves to the Cabinet</div>';
     document.body.appendChild(m);var r=this.getBoundingClientRect(),up=r.top>innerHeight/2;
-    m.style.left=Math.max(8,this.id==='nnDest'?r.left+r.width/2-m.offsetWidth/2:r.right-m.offsetWidth)+'px';m.style.top=(up?r.top-m.offsetHeight-6:r.bottom+6)+'px';fitMenu(m);
+    m.style.left=Math.max(8,this.id==='nnDest'?r.left+r.width/2-m.offsetWidth/2:this.id==='nnDest2'?r.left:r.right-m.offsetWidth)+'px';m.style.top=(up?r.top-m.offsetHeight-6:r.bottom+6)+'px';fitMenu(m);
     $('#nnDI').onclick=function(){closeMenu();dest('Inbox')};
     $('#nsC').onclick=function(){closeMenu();dest('Cabinet');if(!draft.tags.length){say('Add a tag so you can find it in the Cabinet');$('#nnTag').focus()}};
     setTimeout(function(){document.addEventListener('click',closeMenu,{once:true})},0)};
@@ -10384,11 +10427,11 @@ function viewNew(){
     modal('Discard this note?','What you typed will be lost.','', '<button class="btn" id="nnKeep">Keep editing</button><span class="grow"></span><button class="btn danger primary" id="nnDrop">Discard</button>');
     $('#nnKeep').onclick=closeModal;$('#nnDrop').onclick=function(){closeModal();leave()}};
   function drawTags(focus){
-    $('#ntTags').innerHTML=draft.tags.map(function(t,i){return '<button class="nn-tag" data-i="'+i+'" title="'+esc(tagPath(t))+' (click to remove)">'+icon('tag','sm')+esc(t)+icon('x','sm')+'</button>'}).join('')+
+    $('#ntTags').innerHTML='<button class="nn-dchip" id="nnDest2" aria-haspopup="menu" title="Choose where it goes"></button><span class="nn-dsep" aria-hidden="true"></span>'+draft.tags.map(function(t,i){return '<button class="nn-tag" data-i="'+i+'" title="'+esc(tagPath(t))+' (click to remove)">'+icon('tag','sm')+esc(t)+icon('x','sm')+'</button>'}).join('')+
       '<span class="tagadd nn-tagadd">'+icon('plus','sm')+'<input id="nnTag" placeholder="Add tag" autocomplete="off" enterkeyhint="done" aria-label="Add tag"><div class="tagsug" id="nnSug"></div></span>'+
       '<button class="lnk nn-add" id="ntAdd" title="Pick from all your tags">Browse tags</button>';
     $$('#ntTags .nn-tag[data-i]').forEach(function(x){x.onclick=function(){draft.tags.splice(+x.dataset.i,1);d.tags=draft.tags;drawTags()}});
-    $('#ntAdd').onclick=pickTags;
+    $('#ntAdd').onclick=pickTags;$('#nnDest2').onmousedown=function(e){e.preventDefault()};$('#nnDest2').onclick=destMenu;
     var inp=$('#nnTag');var fitW=function(){inp.style.width=Math.max(7,Math.min(28,inp.value.length+2))+'ch'};fitW();inp.addEventListener('input',fitW);
     tagInput(inp,$('#nnSug'),function(t){if(draft.tags.indexOf(t)<0)draft.tags.push(t);rememberTags([t]);d.tags=draft.tags;drawTags(true)});
     var tk=inp.onkeydown;inp.onkeydown=function(e){
