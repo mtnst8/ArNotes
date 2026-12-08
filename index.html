@@ -2312,6 +2312,50 @@ body[data-view=tags]:has(.tgpage.tgsplit){--content-max:1640px}
 /* picker: the empty "On this note" line goes away while you type */
 .tpanel .pon.q .pnone{display:none}
 .tpanel .pon.q:not(:has(.chip)){min-height:0;margin:0}
+/* --- P7 round 7 --- */
+/* tag tree: sub-tags get a small group-tint dot (no repeated glyph); zero counts recede */
+.tdot{flex:none;display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px}
+.tdot::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--tc,var(--text-3));opacity:.7}
+.trow.tg .tgi.tdot{width:22px;background:none}
+.trow.tg .tgi.tdot::before{background:var(--tc,var(--text-3))}
+.trow.tg .c{font-weight:var(--fw-regular,400)}
+.trow.tg .c.z,.tpanel .pbody .trow .c.z{opacity:.4}
+/* ArNotes-pinned note in the tag ⋯ menu: one quiet line */
+.menu .mnote{white-space:nowrap;font-size:var(--fs-xs);padding:4px 10px 6px;--ic-size:13px}
+/* picker: search, "On this note" (only when something is on), one list, tree folded under All tags */
+.tpanel .pon.empty{display:none}
+.tpanel .pon:not(.empty){min-height:0;margin:2px 0 4px}
+.tpanel .sect{margin:10px 0 2px}
+.tpanel .pbody>.sect:first-child{margin-top:6px}
+.tpanel .sect.sub{margin:10px 0 2px 34px;font-size:var(--fs-2xs)}
+.tpanel .pbody .trow.prow{gap:8px}
+.tpanel .pbody .trow .tdot::before{background:var(--tc,var(--text-3))}
+.tpanel .pbody .trow.prow .nm{flex:1;min-width:0;overflow:hidden;white-space:nowrap}
+.tpanel .pbody .trow.prow .nm .path{overflow:hidden;text-overflow:ellipsis}
+.tpanel .pall{display:flex;align-items:center;gap:8px;width:100%;min-height:40px;margin:8px 0 2px;padding:0 6px;border:0;border-top:1px solid var(--border);border-radius:0;background:none;color:var(--text);font:inherit;font-size:var(--fs-base);cursor:pointer;text-align:left}
+.tpanel .pbody>.pall:first-child{border-top:0;margin-top:4px}
+.tpanel .pall:hover{background:var(--hover)}
+.tpanel .pall .ic{color:var(--text-3);flex:none;--ic-size:16px}
+.tpanel .pall .pgn{font-weight:var(--fw-semibold)}
+.tpanel .pall .pgs{color:var(--text-3);font-size:var(--fs-sm)}
+.tpanel .pbody .trow.pcreate{min-height:48px}
+.tpanel .pbody .trow.pcreate .pcn{display:flex;flex-direction:column;align-items:flex-start;gap:1px;line-height:1.3}
+.tpanel .pcreate .ptip{font-size:var(--fs-xs);color:var(--text-3)}
+.tpanel .pcreate .ptip b{font-weight:var(--fw-semibold);color:var(--text-2)}
+.tpanel .pfoot:not(:has(#pinfo:not(:empty))){visibility:hidden}
+/* disabled Apply / Create: plain neutral grey in both themes */
+.modal.tpanel #pa:disabled,.modal.tdlg #dok:disabled{opacity:1;background:var(--surface-2);border-color:var(--border);color:var(--text-3);box-shadow:none;cursor:default}
+:root[data-theme=dark] .modal.tpanel #pa:disabled,:root[data-theme=dark] .modal.tdlg #dok:disabled{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.1);color:rgba(255,255,255,.4)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .modal.tpanel #pa:disabled,:root:not([data-theme=light]) .modal.tdlg #dok:disabled{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.1);color:rgba(255,255,255,.4)}}
+.tpanel .pbody .trow .c{align-self:center;line-height:1}
+.tpanel .pon:not(.empty){margin-bottom:8px}
+/* phone: a real bottom sheet on the bottom edge, up to 90% of the screen */
+@media (max-width:700px){
+  .shade:has(.modal.tpanel){align-items:flex-end;padding:0!important}
+  .modal.tpanel{height:auto!important;max-height:90%!important;min-height:min(62%,560px);border-radius:16px 16px 0 0;border-bottom:0}
+  .modal.tpanel .mf{border-radius:0}
+  .tpanel .sect.sub{margin-left:38px}
+}
 /* ===== /P7 ===== */
 /* ===== P8 Search ===== */
 #qdrop{position:fixed;left:8px;right:8px;top:60px;z-index:var(--z-popover);padding:6px 0 0;border-radius:var(--r-lg);overscroll-behavior:contain;max-height:70vh}
@@ -9441,7 +9485,7 @@ function drawTagTree(focusTag){
       (function walk(list,d){list.forEach(function(t){var kids=(S.children[t]||[]).length;html+=tagRow(t,d,kids?(S.open[t]?'open':'closed'):false,'');if(kids&&S.open[t])walk(S.children[t],d+1)})})(g[1],0)});
   }
   tree.innerHTML=html;
-  if($('#tgCount')){$('#tgCount').textContent=S.tags.length+' tags';$('#tgCount').title='Counts include notes in sub-tags. Right-click a tag (long-press on a phone) or use ⋯ to rename, merge, nest under another tag, share or delete. Keyboard: arrow keys move and open sub-tags, Enter opens a tag.'}
+  if($('#tgCount')){$('#tgCount').textContent=S.tags.length+' tags'+(matchMedia('(hover:none)').matches?' · long-press a tag to rename or nest it':'');$('#tgCount').title='Counts include notes in sub-tags. Right-click a tag (long-press on a phone) or use ⋯ to rename, merge, nest under another tag, share or delete. Keyboard: arrow keys move and open sub-tags, Enter opens a tag.'}
   /* one Expand all / Collapse all toggle, labelled with what it will do */
   var anyOpen=Object.keys(S.open).some(function(k){return S.open[k]&&(S.children[k]||[]).length}), tw=$('#tTogW');
   if(tw){tw.innerHTML=anyOpen?'<button class="btn small ghost" id="tCol" aria-label="Collapse all" title="Close every tag" data-ic="chevron-up">Collapse all</button>':'<button class="btn small ghost" id="tExp" aria-label="Expand all" title="Open every tag that has sub-tags" data-ic="chevron-down">Expand all</button>';
@@ -9461,7 +9505,7 @@ function drawTagTree(focusTag){
       else if(k==='Enter'){e.preventDefault();showTag(t)}
       else if(k==='ContextMenu'||(k==='F10'&&e.shiftKey)){e.preventDefault();tagMenu(t,r.querySelector('.more'))}};
     r.oncontextmenu=function(e){e.preventDefault();tagMenu(t,r.querySelector('.more'))};
-    var lp=null; r.addEventListener('touchstart',function(){clearTimeout(lp);lp=setTimeout(function(){lp='done';if(navigator.vibrate)navigator.vibrate(10);tagMenu(t,r.querySelector('.more')||r)},520)},{passive:true});
+    var lp=null; r.addEventListener('touchstart',function(){clearTimeout(lp);lp=setTimeout(function(){lp='done';if(navigator.vibrate)navigator.vibrate(10);var mb=r.querySelector('.more');tagMenu(t,mb&&mb.offsetParent?mb:r)},520)},{passive:true});
     r.addEventListener('touchmove',function(){clearTimeout(lp)},{passive:true});
     r.addEventListener('touchend',function(e){if(lp==='done'){e.preventDefault();lp=null}else clearTimeout(lp)});
   });
@@ -9493,7 +9537,7 @@ function tagRow(t,d,state,extra,f){
   var tc=tagTint(t);
   return '<div class="trow tg'+(d?'':' top')+(tc?' tinted':'')+'" role="treeitem" tabindex="-1" aria-level="'+(d+1)+'"'+(state?' aria-expanded="'+(state==='open')+'"':'')+' data-tag="'+esc(t)+'"'+(tc?' style="--tc:'+tc+'"':'')+'>'+ind+
     '<button class="tw'+(state?'':' leaf')+'" tabindex="-1" aria-label="'+(state==='open'?'Close':'Open')+' '+esc(t)+'">'+icon(state==='open'?'chevron-down':'chevron-right','sm')+'</button>'+
-    '<span class="tgi">'+tagIcon(t)+'</span>'+
+    (S.parent[t]?'<span class="tgi tdot" aria-hidden="true"></span>':'<span class="tgi">'+tagIcon(t)+'</span>')+   // sub-tags: a group-tint dot, not the same glyph on every row
     '<span class="nm">'+(par?'<span class="tpath">'+esc(tagPath(par))+' › </span>':'')+hlMatch(t,f||'')+(!d&&!f&&TAG_DESC_[t]?'<span class="desc">'+TAG_DESC_[t]+'</span>':'')+
       (mine?'<span class="mypin" title="Kept at the top (⋯ → Unpin from top)">'+icon('pin','sm')+'</span>':'')+extra+'</span>'+
     '<span class="c'+(n?'':' z')+'" title="'+n+' note'+(n===1?'':'s')+'">'+n+'</span><button class="more" tabindex="-1" aria-label="Actions for '+esc(t)+'" title="Rename, nest under, share, delete…" data-ic="more"></button></div>';
@@ -9556,7 +9600,7 @@ function bindNewTag(after){
 function tagMenu(t,anchor){
   closeMenu();
   var m=document.createElement('div');m.className='menu';m.id='menu';
-  m.innerHTML='<div class="mlabel tmhead">'+esc(tagPath(t))+'<span>'+tagCount(t)+' notes</span></div><button data-a="open" data-ic="note">Show notes</button><button data-a="fshare" data-ic="users">Share with friends…</button><button data-a="share" data-ic="link">Share a link…</button><hr><button data-a="sub" data-ic="plus">New sub-tag…</button>'+(isSysTag(t)?'':'<button data-a="rename" data-ic="edit">Rename / merge…</button><button data-a="move" data-ic="tag">Nest under…</button>')+tagOrderItems(t)+''+(isSysTag(t)?'':'<hr><button data-a="delete" data-ic="trash" style="color:var(--danger)">Delete tag…</button>')+'';
+  m.innerHTML='<div class="mlabel tmhead">'+esc(tagPath(t))+'<span>'+tagCount(t)+' note'+(tagCount(t)===1?'':'s')+'</span></div><button data-a="open" data-ic="note">Show notes</button><button data-a="fshare" data-ic="users">Share with friends…</button><button data-a="share" data-ic="link">Share a link…</button><hr><button data-a="sub" data-ic="plus">New sub-tag…</button>'+(isSysTag(t)?'':'<button data-a="rename" data-ic="edit">Rename / merge…</button><button data-a="move" data-ic="tag">Nest under…</button>')+tagOrderItems(t)+''+(isSysTag(t)?'':'<hr><button data-a="delete" data-ic="trash" style="color:var(--danger)">Delete tag…</button>')+'';
   document.body.appendChild(m);
   var r=anchor.getBoundingClientRect();m.style.top=Math.min(r.bottom+4,window.innerHeight-200)+'px';m.style.left=Math.max(8,Math.min(r.right-170,window.innerWidth-180))+'px';fitMenu(m);
   m.onclick=function(e){var bt=e.target.closest('button');var a=bt&&bt.dataset.a;if(!a)return;closeMenu();
@@ -9733,17 +9777,26 @@ function openTagPanel(ids,onDone,why,prefill,ext){
     '<label class="tgsearch pqwrap">'+icon('search','sm')+'<input class="field" id="pq" title="↑ ↓ pick · Enter ticks · Ctrl/⌘+Enter applies · Backspace unticks the last one" placeholder="Search or create a tag…" autocomplete="off" role="combobox" aria-controls="pbody"></label><div id="pon" class="pon"></div><div id="pbody" class="pbody"></div>',
     '<span class="grow pfoot"><span id="pinfo" role="status"></span></span><button class="btn" id="pc">Cancel</button><button class="btn primary" id="pa">Apply</button>');
   sh.querySelector('.modal').classList.add('tpanel');
+  if(why){$('#pa').textContent='Tag & file';$('#pa').title=why}
+  /* phone: the sheet sits on the bottom edge; keep it above the on-screen keyboard (Android Chrome only shrinks the visual viewport) */
+  var vv=window.visualViewport;
+  if(vv&&matchMedia('(max-width:700px)').matches){var vfit=function(){if(!sh.isConnected){vv.removeEventListener('resize',vfit);vv.removeEventListener('scroll',vfit);return}
+      sh.style.top=vv.offsetTop+'px';sh.style.height=vv.height+'px';sh.style.bottom='auto'};
+    vv.addEventListener('resize',vfit);vv.addEventListener('scroll',vfit);vfit()}
   var q=$('#pq'), hi=0; if(prefill) q.value=prefill; setTimeout(function(){q.focus()},30);
   var cnt=tagCountMap();
   function cb(t){var s=state[t]||0;return '<input type="checkbox" tabindex="-1" data-t="'+esc(t)+'"'+(s===1?' checked':'')+' aria-label="'+esc(t)+'">'}
   function cn(t){var c=cnt[t]||0;return '<span class="c'+(c?'':' z')+'">'+c+'</span>'}
+  function pickRow(t,f,quick){var st=state[t]||0,par=S.parent[t]||'',tc=tagTint(t);
+    return '<div class="trow prow'+(quick?' quick':'')+(st===1?' on':st?' mixed':'')+'" data-tag="'+esc(t)+'">'+cb(t)+
+      (par?'<span class="tdot"'+(tc?' style="--tc:'+tc+'"':'')+'></span>':'<span class="tgi"'+(tc?' style="--tc:'+tc+'"':'')+'>'+tagIcon(t)+'</span>')+
+      '<span class="nm">'+hlMatch(t,f||'')+(par?'<span class="path">'+esc(tagPath(par))+'</span>':'')+'</span>'+cn(t)+'</div>'}
   /* tags on the note(s) now, as removable chips above the list */
   function drawOn(){
     var on=Object.keys(state).filter(function(t){return state[t]}).sort(function(a,b){return a.localeCompare(b)});
-    $('#pon').classList.remove('empty');
+    $('#pon').classList.toggle('empty',!on.length);   // no "nothing yet" line: the row only shows when something is on
     $('#pon').classList.toggle('q',!!q.value.trim());
-    $('#pon').innerHTML=on.length?'<span class="ponl">'+(N===1?'On this note':'On these notes')+'</span>'+on.map(function(t){return '<button class="chip'+(state[t]===0.5?' mixed':'')+'" data-on="'+esc(t)+'" title="'+esc(tagPath(t))+(state[t]===0.5?' — on some of these':'')+' — click to remove">'+esc(t)+icon('x','sm')+'</button>'}).join(''):
-      '<span class="pnone">'+(N===1?'Nothing yet — '+(matchMedia('(hover:hover)').matches?'click':'tap')+' a tag below':'No tag is on all of them yet')+'</span>';
+    $('#pon').innerHTML=on.length?'<span class="ponl">'+(N===1?'On this note':'On these notes')+'</span>'+on.map(function(t){return '<button class="chip'+(state[t]===0.5?' mixed':'')+'" data-on="'+esc(t)+'" title="'+esc(tagPath(t))+(state[t]===0.5?' — on some of these':'')+' — click to remove">'+esc(t)+icon('x','sm')+'</button>'}).join(''):'';
     $$('#pon [data-on]').forEach(function(b){b.onclick=function(){state[b.dataset.on]=0;draw()}});
   }
   function draw(){
@@ -9753,37 +9806,36 @@ function openTagPanel(ids,onDone,why,prefill,ext){
       var hits=S.tags.filter(function(t){return t.name.toLowerCase().indexOf(f)>=0}).sort(function(a,b){
         var ai=a.name.toLowerCase().indexOf(f),bi=b.name.toLowerCase().indexOf(f);return (ai?1:0)-(bi?1:0)||ai-bi||a.name.localeCompare(b.name)}).slice(0,60);
       var raw=q.value.trim(), sp=tagSplitPath(raw), exact=S.tags.some(function(t){return t.name.toLowerCase()===(sp?sp.name.toLowerCase():f)});
-      var mk=!exact?'<div class="trow pcreate" data-new="1"><span class="tgi">'+icon('plus','sm')+'</span><span class="nm">'+(sp?'Create <b>“'+esc(sp.name)+'”</b> nested under '+esc(tagPath(sp.parent)):'Create tag <b>“'+esc(raw)+'”</b>')+'</span><button class="btn small ghost" id="pnew" tabindex="-1">'+(sp?'Create':'Pick a tag…')+'</button></div>':'';
-      if(!hits.length) html+=mk+(sp?'':'<div class="pnone pnomatch">No tag matches “'+esc(raw)+'”. Tip: type <b>Parent/Child</b> to nest it right away.</div>');
-      hits.forEach(function(t){html+='<div class="trow" data-tag="'+esc(t.name)+'">'+cb(t.name)+'<span class="nm">'+hlMatch(t.name,f)+(t.parent?'<span class="path">'+esc(tagPath(t.parent))+'</span>':'')+'</span>'+cn(t.name)+'</div>'});
-      if(hits.length) html+=mk;
+      /* "Create tag…" row; the Parent/Child tip lives only here, while typing */
+      var mk=!exact?'<div class="trow pcreate" data-new="1"><span class="tgi">'+icon('plus','sm')+'</span><span class="nm pcn"><span>'+(sp?'Create <b>“'+esc(sp.name)+'”</b> nested under '+esc(tagPath(sp.parent)):'Create tag <b>“'+esc(raw)+'”</b>…')+'</span>'+
+        (sp?'':'<small class="ptip">Type <b>Parent/Child</b> to nest it in one go</small>')+'</span></div>':'';
+      hits.forEach(function(t){html+=pickRow(t.name,f)});
+      html+=mk;
     } else {
-      var rec=(store('recentTags')||[]).filter(function(t){return S.parent[t]!==undefined}), lbl='Recent';
-      if(!rec.length){lbl='Suggested';var dc=countMap();rec=Object.keys(dc).filter(function(t){return S.parent.hasOwnProperty(t)&&!(S.children[t]||[]).length}).sort(function(a,b){return dc[b]-dc[a]||a.localeCompare(b)}).slice(0,8)}
-      if(rec.length) html+='<div class="sect">'+lbl+'</div><div class="recent">'+rec.map(function(t){var o=state[t]===1;return '<button class="chip'+(o?' on':' neutral')+'" data-rt="'+esc(t)+'" title="'+esc(tagPath(t))+'">'+(o?icon('check','sm'):icon('plus','sm'))+esc(t)+'</button>'}).join('')+'</div>';
+      /* one list: recent / suggested tags first, then every tag in a tree folded under "All tags" */
+      var rec=(store('recentTags')||[]).filter(function(t){return S.parent[t]!==undefined}).slice(0,6), nRec=rec.length;
+      var dc=countMap();Object.keys(dc).filter(function(t){return S.parent.hasOwnProperty(t)&&!(S.children[t]||[]).length&&rec.indexOf(t)<0}).sort(function(a,b){return dc[b]-dc[a]||a.localeCompare(b)}).slice(0,Math.max(0,6-nRec)).forEach(function(t){rec.push(t)});
+      var lbl=!nRec?'Suggested':nRec<rec.length?'Recent & suggested':'Recent';
+      if(rec.length) html+='<div class="sect">'+lbl+'</div>'+rec.map(function(t){return pickRow(t,'',true)}).join('');
       var top=S.children['']||[], grp=[['Main groups',top.filter(function(t){return TAG_W4_.indexOf(t)>=0})],['ArNotes tags',top.filter(function(t){return TAG_OWN_.indexOf(t)>=0})],['Your tags',top.filter(function(t){return TAG_SYS_.indexOf(t)<0})]];
-      S.pgrp=S.pgrp||{};
-      html+='<div class="sect">Browse all tags</div>';
-      grp.forEach(function(g){if(!g[1].length)return;var gopen=S.pgrp[g[0]]||g[1].some(function(t){return po[t]});
-        var nOn=g[1].reduce(function(a,t){return a+descendants(t).filter(function(x){return state[x]}).length},0);
-        html+='<button class="pgrp'+(gopen?' open':'')+'" data-g="'+esc(g[0])+'" aria-expanded="'+!!gopen+'">'+icon(gopen?'chevron-down':'chevron-right','sm')+'<span class="pgn">'+g[0]+'</span><span class="pgs">'+(gopen?'':esc(g[1].join(', ')))+'</span>'+(nOn?'<span class="pgc">'+nOn+' on</span>':'')+'</button>';
-        if(!gopen) return;
+      var allOpen=!!S.pAll||!rec.length;
+      html+='<button type="button" class="pall'+(allOpen?' open':'')+'" id="pall" aria-expanded="'+allOpen+'">'+icon(allOpen?'chevron-down':'chevron-right','sm')+'<span class="pgn">All tags</span><span class="pgs">'+S.tags.length+'</span></button>';
+      if(allOpen) grp.forEach(function(g){if(!g[1].length)return;
+        html+='<div class="sect sub">'+g[0]+'</div>';
       (function walk(list,d){list.forEach(function(t){var kids=(S.children[t]||[]).length,open=po[t]||S.popen&&S.popen[t],ind='',st=state[t]||0;for(var i=0;i<d;i++)ind+='<i class="ind"></i>';
-        html+='<div class="trow'+(d?'':' top')+(st===1?' on':st?' mixed':'')+'" data-tag="'+esc(t)+'">'+ind+'<button class="tw'+(kids?'':' leaf')+'" tabindex="-1" aria-label="'+(open?'Close':'Open')+' '+esc(t)+'">'+icon(open?'chevron-down':'chevron-right','sm')+'</button>'+cb(t)+(d?'':'<span class="tgi"'+(tagTint(t)?' style="--tc:'+tagTint(t)+'"':'')+'>'+tagIcon(t)+'</span>')+'<span class="nm">'+esc(t)+'</span>'+cn(t)+'<button class="tadd" tabindex="-1" title="New tag nested under '+esc(t)+'" aria-label="New tag nested under '+esc(t)+'" data-ic="plus"></button></div>';
+        html+='<div class="trow'+(d?'':' top')+(st===1?' on':st?' mixed':'')+'" data-tag="'+esc(t)+'">'+ind+'<button class="tw'+(kids?'':' leaf')+'" tabindex="-1" aria-label="'+(open?'Close':'Open')+' '+esc(t)+'">'+icon(open?'chevron-down':'chevron-right','sm')+'</button>'+cb(t)+(d?'<span class="tdot"'+(tagTint(t)?' style="--tc:'+tagTint(t)+'"':'')+'></span>':'<span class="tgi"'+(tagTint(t)?' style="--tc:'+tagTint(t)+'"':'')+'>'+tagIcon(t)+'</span>')+'<span class="nm">'+esc(t)+'</span>'+cn(t)+'<button class="tadd" tabindex="-1" title="New tag nested under '+esc(t)+'" aria-label="New tag nested under '+esc(t)+'" data-ic="plus"></button></div>';
         if(addUnder===t) html+=newRow(t,d+1);
         if(kids&&open)walk(S.children[t],d+1)})})(g[1],0)});
-      html+=addUnder===''?newRow('',0):'<button class="ptop" id="ptop" data-ic="plus">New top-level tag</button><div class="phint">To nest a new tag, type <b>Parent/Child</b> in the search box'+(matchMedia('(hover:hover)').matches?', or use + on a row':'')+'.</div>';
+      if(addUnder==='') html+=newRow('',0);
     }
     $('#pbody').innerHTML=html;
     $$('#pbody input[type=checkbox]').forEach(function(c){var t=c.dataset.t;c.indeterminate=state[t]===0.5;c.onclick=function(e){e.stopPropagation();toggle(t)}});
     $$('#pbody .trow[data-tag]').forEach(function(r){r.onclick=function(e){if(e.target.closest('.tw,.tadd,input'))return;toggle(r.dataset.tag)}});
     $$('#pbody .tw').forEach(function(b){b.onclick=function(e){e.stopPropagation();var t=b.closest('.trow').dataset.tag;S.popen=S.popen||{};if(po[t]||S.popen[t]){delete po[t];delete S.popen[t]}else S.popen[t]=1;draw()}});
     $$('#pbody [data-rt]').forEach(function(b){b.onclick=function(){toggle(b.dataset.rt)}});
-    $$('#pbody .pgrp').forEach(function(b){b.onclick=function(){var g=b.dataset.g;S.pgrp=S.pgrp||{};if(b.classList.contains('open')){delete S.pgrp[g];(S.children['']||[]).forEach(function(t){delete po[t];if(S.popen)delete S.popen[t]})}else S.pgrp[g]=1;draw()}});
-    if($('#pnew')) $('#pnew').onclick=function(e){e.stopPropagation();createNew()};
+    if($('#pall')) $('#pall').onclick=function(){S.pAll=!this.classList.contains('open');if(!S.pAll){po={};S.popen={}}draw()};
     if($('#pbody .pcreate')) $('#pbody .pcreate').onclick=createNew;
     $$('#pbody .tadd').forEach(function(b){b.onclick=function(e){e.stopPropagation();var t=b.closest('.trow').dataset.tag;addUnder=t;po[t]=1;draw()}});
-    if($('#ptop')) $('#ptop').onclick=function(){addUnder='';draw()};
     var nu=$('#pnu');
     if(nu){ nu.focus(); nu.scrollIntoView({block:'nearest'});
       nu.onkeydown=function(e){e.stopPropagation();if(e.key==='Enter'){e.preventDefault();createUnder(nu.value,addUnder)}else if(e.key==='Escape'){e.preventDefault();addUnder=null;draw()}};
@@ -9825,9 +9877,9 @@ function openTagPanel(ids,onDone,why,prefill,ext){
   function diff(){var add=[],rem=[];Object.keys(state).forEach(function(t){var s=state[t],o=orig[t]||0;if(s===o)return;if(s===1)add.push(t);else if(s===0)rem.push(t)});return{add:add,rem:rem}}
   function info(){var d=diff(),w=[];if(d.add.length)w.push(d.add.length+' to add');if(d.rem.length)w.push(d.rem.length+' to remove');
     var any=Object.keys(state).some(function(t){return state[t]});
-    if(!w.length&&why&&!any){$('#pinfo').innerHTML=icon('info','sm')+esc(why.replace(/^Add at least one tag before filing to Cabinet\.?$/,'Pick a tag to file this note'));$('#pinfo').className='prompt';$('#pa').disabled=true;return}
+    if(!w.length&&why&&!any){$('#pinfo').textContent='';$('#pinfo').className='';$('#pa').disabled=true;return}   // the button says what happens ("Tag & file"); no footer line
     $('#pinfo').className='';
-    $('#pinfo').textContent=w.join(' · ')||'No changes';$('#pinfo').classList.toggle('dirty',!!w.length);$('#pa').disabled=!d.add.length&&!d.rem.length}
+    $('#pinfo').textContent=w.join(' · ');$('#pinfo').classList.toggle('dirty',!!w.length);$('#pa').disabled=!d.add.length&&!d.rem.length}
   q.oninput=function(){if(cm){var c=$('#cmName');if(c)c.textContent=q.value.trim();return}hi=0;draw()};
   q.onkeydown=function(e){if(cm){if(e.key==='Enter'){e.preventDefault();cmCreate()}return}
     if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();if(!$('#pa').disabled)$('#pa').click();return}
