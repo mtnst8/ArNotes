@@ -105,7 +105,7 @@
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){
   color-scheme:dark;
   --bg:#141514;--surface:#1c1d1c;--surface-2:#242524;--surface-raised:#292a28;--surface-overlay:#2e2f2d;
-  --side-bg:#1d1e1d;
+  --side-bg:#0e0f0e;            /* dark: one clear step below the canvas (#141514), which sits below cards/reader (--surface) */
   --hover:rgba(255,255,255,.06);--active:rgba(255,255,255,.1);--scrim:rgba(0,0,0,.7);
   --text:#ecebe8;--text-2:#aeaca6;--text-3:#9a978f;--text-disabled:#57564f;   /* text-3: ≥4.5:1 on raised surfaces too */
   --border:#2e302e;--border-strong:#41433f;
@@ -125,7 +125,7 @@
 :root[data-theme=dark]{
   color-scheme:dark;
   --bg:#141514;--surface:#1c1d1c;--surface-2:#242524;--surface-raised:#292a28;--surface-overlay:#2e2f2d;
-  --side-bg:#1d1e1d;
+  --side-bg:#0e0f0e;            /* dark: one clear step below the canvas (#141514), which sits below cards/reader (--surface) */
   --hover:rgba(255,255,255,.06);--active:rgba(255,255,255,.1);--scrim:rgba(0,0,0,.7);
   --text:#ecebe8;--text-2:#aeaca6;--text-3:#9a978f;--text-disabled:#57564f;   /* text-3: ≥4.5:1 on raised surfaces too */
   --border:#2e302e;--border-strong:#41433f;
@@ -5544,6 +5544,39 @@ body.phsel .toast{bottom:calc(var(--phBarH,60px) + 16px)}
   .nlist .row.nr:hover:not(.sel):not(.act)::before,.nlist .row.nr:hover:not(.sel):not(.act)+.row.nr::before{border-top-color:var(--border)}
 }
 /* ===== /C4 ===== */
+/* ===== P1 round 4: 5-tab phone bar + floating New, centred fixed-width pages, Settings gear by the account ===== */
+@media (min-width:900px){
+  /* the page column is centred in the space beside the sidebar (fixed-width pages no longer hug the left edge) */
+  main,main.wide{max-width:none;margin-right:0;
+    padding-left:max(32px,calc((100% - var(--side-w) - var(--content-max)) / 2));padding-right:max(32px,calc((100% - var(--side-w) - var(--content-max)) / 2))}
+  :root[data-theme=dark] #side{border-right-color:var(--border-strong)}
+  #side .who{display:flex;align-items:center;gap:2px}
+  #side .who .whob{flex:1;min-width:0}
+  #side .whog{flex:none;width:32px;height:32px;display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:var(--r-md);background:none;color:var(--text-3);cursor:pointer;padding:0;--ic-size:17px}
+  #side .whog::before{margin:0}
+  #side .whog:hover{background:var(--hover);color:var(--text)}
+  body[data-view=settings] #side .whog{color:var(--accent-ink,var(--accent))}
+  body.sidemini:not(.sidefloat) #side .who{flex-direction:column;gap:4px}
+}
+@media (min-width:900px) and (prefers-color-scheme:dark){:root:not([data-theme=light]) #side{border-right-color:var(--border-strong)}}
+#side .whog{display:none}
+@media (min-width:900px){#side .whog{display:inline-flex}}
+@media (max-width:899px){
+  /* five tabs; New is a floating round button above the bar (bottom-right), like Android apps */
+  nav#nav{grid-template-columns:repeat(5,1fr)}
+  nav#nav button{font-size:12px}
+  nav#nav .newbtn{position:absolute;right:16px;bottom:calc(100% + 16px);width:56px;height:56px;border-radius:50%;padding:0;gap:0;
+    background:var(--accent)!important;color:var(--on-accent);box-shadow:var(--sh-md);z-index:1;order:9}
+  nav#nav .newbtn svg{width:26px;height:26px;padding:0;margin:0;background:none!important;color:var(--on-accent);stroke-width:2.2}
+  nav#nav .newbtn span{display:none}
+  nav#nav .newbtn:active{transform:scale(.96)}
+  body:is([data-view=note],[data-view=settings]) nav#nav .newbtn,body:has(#phv) nav#nav .newbtn,body:has(.rcbar) nav#nav .newbtn{display:none}
+  /* the Inbox count sits on the icon's top-right corner, not over it */
+  nav#nav .nc.hot:not(.z){top:3px;left:calc(50% + 9px);min-width:17px;height:17px;line-height:17px;font-size:10.5px;padding:0 4px}
+  /* lists end above the floating button */
+  main{padding-bottom:calc(var(--tabbar-h) + 96px + env(safe-area-inset-bottom))}
+}
+/* ===== /P1 r4 ===== */
 </style>
 </head>
 <body>
@@ -6168,8 +6201,8 @@ function openMore(){
 }
 $('#navMore').onclick=openMore;
 function whoHtml(){var u=S.user||'';return '<button type="button" class="whob" title="Account and settings"><b class="av">'+esc((u[0]||'?').toUpperCase())+'</b><span class="wt"><span class="wn">'+esc(u)+'</span><span class="ws">Account &amp; settings</span></span>'+icon('chevron-right','sm')+'</button>'}
-function paintWho(){var w=$('#who');if(!w)return;w.innerHTML=whoHtml();var b=w.querySelector('.whob');b.setAttribute('aria-haspopup','menu');b.title='Account, settings and appearance';
-  b.querySelector('.ws').textContent='Settings · appearance';b.onclick=function(e){e.stopPropagation();acctMenu(b)};b.classList.toggle('on',S.view==='settings')}
+function paintWho(){var w=$('#who');if(!w)return;w.innerHTML=whoHtml()+'<button type="button" class="whog" id="whoSet" data-ic="settings" aria-label="Settings" title="Settings"></button>';$('#whoSet').onclick=function(){go('settings')};var b=w.querySelector('.whob');b.setAttribute('aria-haspopup','menu');b.title='Account, settings and appearance';
+  b.querySelector('.ws').textContent='Account & theme';b.onclick=function(e){e.stopPropagation();acctMenu(b)};b.classList.toggle('on',S.view==='settings')}
 /** Sidebar account block → a small popover: who you are, Settings, and Light / Dark / Auto (same setting as Settings → Appearance). */
 function acctMenu(b){if($('#menu.acctmenu')){closeMenu();return}
   var cur=store('theme')||'', th=function(t,l){return {label:l,checked:cur===t,onClick:function(){store('theme',t);setTheme(t);var v=$('#sxThemeV');if(v)v.textContent=l}}};
