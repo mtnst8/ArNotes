@@ -1901,6 +1901,52 @@ body[data-view=tags]:has(.tgpage.tgsplit){--content-max:1640px}
 .tpanel .pbody input[type=checkbox]:indeterminate::after{content:"";width:10px;height:2px;background:var(--on-accent);border-radius:1px}
 .tpanel .pbody .trow mark{background:none;color:var(--accent-ink);font-weight:var(--fw-bold);padding:0}
 .tpanel .pbody .trow.pcreate #pnew{color:var(--accent-ink)}
+/* --- P7 round 4 --- */
+/* tag lists: the tag is the page, so the #tag column is noise */
+.tgnotes .row.nr .rtg{display:none}
+/* tag header: title + ghost icon actions on one line */
+.tghdr .tgtrow{display:flex;align-items:center;gap:var(--sp-2);min-width:0}
+.tghdr .tgtrow .tgtitle{flex:1;min-width:0;margin:2px 0 0}
+.crumbs.tghdr{display:block}
+.tghdr .tgact{display:flex;gap:2px;margin:0;align-self:center;flex:none}
+.tghdr .tgact .btn.ghost.icon{width:36px;height:36px;padding:0;color:var(--text-2);--ic-size:18px;border-color:transparent;background:transparent;box-shadow:none}
+.tghdr .tgact .btn.ghost.icon:hover{background:var(--hover);color:var(--text)}
+.tghdr .subtags{margin-top:var(--sp-3)}
+@media (max-width:700px){.tghdr .tgact{order:initial;margin:0}.tghdr .tgact .btn.ghost.icon{width:40px;height:40px}.tghdr .tgact .tmore{margin-left:0}}
+/* tag chip component (note view + tag bar): quiet pill with a tag icon, × on hover/focus */
+.chip.tchip{height:26px;padding:0;gap:0;background:var(--surface-2);color:var(--text-2);font-size:var(--fs-sm);font-weight:var(--fw-medium);overflow:hidden;margin:0}
+.chip.tchip button{border:0;background:none;color:inherit;font:inherit;cursor:pointer;height:100%;display:inline-flex;align-items:center}
+.chip.tchip .ntn{gap:5px;padding:0 10px 0 8px}
+.chip.tchip .ntn .ic{--ic-size:12px;opacity:.6}
+.chip.tchip .ntx{display:none;padding:0 7px 0 0;--ic-size:12px;opacity:.6}
+.chip.tchip:hover,.chip.tchip:focus-within{background:var(--accent-soft);color:var(--accent-ink)}
+.chip.tchip:hover .ntn,.chip.tchip:focus-within .ntn{padding-right:4px}
+.chip.tchip:hover .ntx,.chip.tchip:focus-within .ntx{display:inline-flex}
+.chip.tchip .ntx:hover{opacity:1}
+@media (hover:none){.chip.tchip .ntx{display:none!important}.chip.tchip .ntn{padding:0 12px 0 10px!important}.chip.tchip{height:32px}}
+.ntags .ntag .ntn::before{content:none}
+/* touch: a faint ⋯ on tree rows (iOS Safari has no long-press contextmenu) */
+@media (hover:none){.trow.tg .more{display:inline-flex!important;opacity:.45}}
+/* one highlight: a selected row doesn't also get the focus ring */
+.trow.tg.sel:focus-visible{box-shadow:none}
+/* picker: no jump when the first tag is ticked; zero counts quiet */
+.tpanel .pon{min-height:58px;align-content:flex-start}
+.tpanel .pon .pnone{width:100%;font-size:var(--fs-sm);color:var(--text-3);line-height:32px}
+.tpanel .pbody .trow .c.z{opacity:.55}
+/* dialogs in dark: lighter surface, real edge, Apply that reads as a button even when disabled */
+.modal.tpanel #pa:disabled,.modal.tdlg #dok:disabled{background:var(--accent);border-color:var(--accent);color:var(--on-accent);opacity:.4;box-shadow:none}
+.modal.tdlg{border:1px solid var(--border-strong)}
+:root[data-theme=dark] .modal.tpanel,:root[data-theme=dark] .modal.tdlg{background:#363835;border-color:rgba(255,255,255,.14);--surface-overlay:#363835}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .modal.tpanel,:root:not([data-theme=light]) .modal.tdlg{background:#363835;border-color:rgba(255,255,255,.14);--surface-overlay:#363835}}
+:root[data-theme=dark] .modal.tpanel .pgrp{background:rgba(255,255,255,.04)}
+@media (max-width:700px){
+  .tghdr .tghl{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:8px}
+  .tghdr .tgtrow{display:contents}
+  .tghdr .tgpath{grid-column:1;grid-row:1}
+  .tghdr .tgact{grid-column:2;grid-row:1}
+  .tghdr .tgtitle,.tghdr .tgsub{grid-column:1/-1}
+}
+.tpanel .pon{min-height:40px}
 /* ===== /P7 ===== */
 /* ===== P8 Search ===== */
 #qdrop{position:fixed;left:8px;right:8px;top:60px;z-index:var(--z-popover);padding:6px 0 0;border-radius:var(--r-lg);overscroll-behavior:contain;max-height:70vh}
@@ -5042,7 +5088,7 @@ function viewAll(){ var arr=byRecent(S.notes), nI=arr.filter(function(n){return 
 function viewList(o){ if(o&&o.search!=null){S.lastList=null;$('#q').value=o.search;runSearch();return} S.lastList=o;
   if(o.tag){ if(!S.parent.hasOwnProperty(o.tag)){go('tags');return} o.notes=tagNotes(o.tag);
     if(o.tag===TASK_TAG&&S.tkMode!=='notes'){viewTasks(o);bindRows();return}   // P10: the Tasks tag is a to-do list
-    $('#main').innerHTML=tagCrumbs(o.tag)+(o.notes.length?listHtml(o.notes):'<p class="muted">No notes with this tag yet.</p>');
+    $('#main').innerHTML=tagCrumbs(o.tag)+(o.notes.length?'<div class="tgnotes">'+listHtml(o.notes)+'</div>':'<p class="muted">No notes with this tag yet.</p>');
     $$('#main [data-crumb]').forEach(function(b){b.onclick=function(){var c=b.dataset.crumb;if(c)showTag(c);else go('tags')}});
     bindNewTag(function(){viewList(o)});
     bindTagHead(o.tag);
@@ -5767,7 +5813,7 @@ function drawTagDetail(){
   var d=$('#tgd'), t=S.tagSel; if(!d) return;
   if(!t||!S.parent.hasOwnProperty(t)){d.innerHTML='<div class="empty">Pick a tag to see its notes.</div>';return}
   var notes=tagNotes(t);
-  d.innerHTML=tagCrumbs(t)+(notes.length?listHtml(notes):'<div class="tgnone">'+icon('note')+'<b>No notes tagged “'+esc(t)+'” yet</b><span>Tag a note with it and it shows up here.</span></div>');
+  d.innerHTML=tagCrumbs(t)+(notes.length?'<div class="tgnotes">'+listHtml(notes)+'</div>':'<div class="tgnone">'+icon('note')+'<b>No notes tagged “'+esc(t)+'” yet</b><span>Tag a note with it and it shows up here.</span></div>');
   $$('#tgd [data-crumb]').forEach(function(b){b.onclick=function(){var c=b.dataset.crumb;if(!c){S.tagSel='';S.open={};drawTagTree();return}var y=S.parent[c];while(y){S.open[y]=1;y=S.parent[y]}if(S.parent[c]!==undefined&&(S.children[S.parent[c]]||[]).length)S.open[S.parent[c]]=1;S.tagSel=c;drawTagTree();var r=$('#ttree .trow.sel');if(r)r.scrollIntoView({block:'nearest'})}});
   bindTagHead(t); bindNewTag(function(){drawTagTree()}); bindRows();
 }
@@ -5793,11 +5839,20 @@ function tagCrumbs(t){
   var kids=(S.children[t]||[]), n=tagNotes(t).length;
   return '<div class="crumbs tghdr"><div class="tghl">'+
     '<div class="tgpath"><button class="cr" data-crumb="">'+icon('tag','sm')+'Tags</button>'+chain.map(function(c){return '<span class="sep">'+icon('chevron-right','sm')+'</span><button class="cr" data-crumb="'+esc(c)+'">'+esc(c)+'</button>'}).join('')+'</div>'+
-    '<h2 class="page-title tgtitle"><span class="tgti">'+tagIcon(t)+'</span><b>'+esc(t)+'</b></h2><div class="tgsub">'+n+' note'+(n===1?'':'s')+(kids.length?' · '+kids.length+' sub-tag'+(kids.length===1?'':'s'):'')+'</div></div>'+
-    '<div class="tgact">'+(kids.length?'':newTagChip(t))+'<button class="btn small" id="tShareM" aria-haspopup="menu" title="Share every note with this tag" data-ic="users">Share'+icon('chevron-down','sm')+'</button>'+
-      '<button class="btn small icon tmore" id="tMore" aria-label="Tag actions" title="Rename, nest under, delete…" data-ic="more"></button></div>'+
-    (kids.length?'<div class="subtags">'+kids.map(function(k){var c=tagCount(k);return '<button class="chip neutral" data-crumb="'+esc(k)+'">'+tagIcon(k)+esc(k)+'<span class="cn">'+c+'</span></button>'}).join('')+newTagChip(t)+'</div>':'')+'</div>';
+    '<div class="tgtrow"><h2 class="page-title tgtitle"><span class="tgti">'+tagIcon(t)+'</span><b>'+esc(t)+'</b></h2>'+
+      '<div class="tgact"><button class="btn ghost icon" id="tShareM" aria-haspopup="menu" aria-label="Share" title="Share every note with this tag" data-ic="users"></button>'+
+      '<button class="btn ghost icon tmore" id="tMore" aria-label="Tag actions" title="New sub-tag, rename, nest under, delete…" data-ic="more"></button></div></div>'+
+    '<div class="tgsub">'+n+' note'+(n===1?'':'s')+(kids.length?' · '+kids.length+' sub-tag'+(kids.length===1?'':'s'):'')+'</div></div>'+
+    (kids.length?'<div class="subtags">'+kids.map(function(k){var c=tagCount(k);return '<button class="chip neutral" data-crumb="'+esc(k)+'">'+tagIcon(k)+esc(k)+'<span class="cn">'+c+'</span></button>'}).join('')+'</div>':'')+'</div>';
 }
+/** A tag as a quiet pill: tag icon + name (click shows its notes); with {removable:true} an × to take it off (on hover / focus).
+ *  Shared by the note view and the tag bar. Wire with bindTagChips(root,onRemove). */
+function tagChipHtml(tag,o){o=o||{};
+  return '<span class="chip tchip ntag" data-tag="'+esc(tag)+'"><button type="button" class="ntn" title="'+esc(tagPath(tag))+' — show notes with this tag">'+icon('tag','sm')+'<span>'+esc(tag)+'</span></button>'+
+    (o.removable?'<button type="button" class="ntx" title="Remove “'+esc(tag)+'”" aria-label="Remove '+esc(tag)+'">'+icon('x','sm')+'</button>':'')+'</span>'}
+function bindTagChips(root,onRemove){(root||document).querySelectorAll('.tchip[data-tag]').forEach(function(c){var t=c.dataset.tag;
+  c.querySelector('.ntn').onclick=function(e){e.stopPropagation();showTag(t)};
+  var x=c.querySelector('.ntx'); if(x) x.onclick=function(e){e.stopPropagation();if(onRemove)onRemove(t)}})}
 /** Wire the header from tagCrumbs(): Share ▾ (friends / link) and ⋯ (tag menu). */
 function bindTagHead(t){
   if($('#tShareM')) $('#tShareM').onclick=function(e){e.stopPropagation();closeMenu();var b=this,m=document.createElement('div');m.className='menu';m.id='menu';
@@ -5829,7 +5884,7 @@ function bindNewTag(after){
 function tagMenu(t,anchor){
   closeMenu();
   var m=document.createElement('div');m.className='menu';m.id='menu';
-  m.innerHTML='<div class="mlabel tmhead">'+esc(tagPath(t))+'<span>'+tagCount(t)+' notes</span></div><button data-a="open" data-ic="note">Show notes</button><button data-a="fshare" data-ic="users">Share with friends…</button><button data-a="share" data-ic="link">Share a link…</button><hr><button data-a="sub" data-ic="plus">New tag nested under this…</button><button data-a="rename" data-ic="edit">Rename / merge…</button><button data-a="move" data-ic="tag">Nest under… (parent tag)</button>'+tagOrderItems(t)+'<hr><button data-a="delete" data-ic="trash" style="color:var(--danger)">Delete tag…</button>';
+  m.innerHTML='<div class="mlabel tmhead">'+esc(tagPath(t))+'<span>'+tagCount(t)+' notes</span></div><button data-a="open" data-ic="note">Show notes</button><button data-a="fshare" data-ic="users">Share with friends…</button><button data-a="share" data-ic="link">Share a link…</button><hr><button data-a="sub" data-ic="plus">New sub-tag…</button><button data-a="rename" data-ic="edit">Rename / merge…</button><button data-a="move" data-ic="tag">Nest under… (parent tag)</button>'+tagOrderItems(t)+'<hr><button data-a="delete" data-ic="trash" style="color:var(--danger)">Delete tag…</button>';
   document.body.appendChild(m);
   var r=anchor.getBoundingClientRect();m.style.top=Math.min(r.bottom+4,window.innerHeight-200)+'px';m.style.left=Math.max(8,Math.min(r.right-170,window.innerWidth-180))+'px';fitMenu(m);
   m.onclick=function(e){var bt=e.target.closest('button');var a=bt&&bt.dataset.a;if(!a)return;closeMenu();
@@ -5954,7 +6009,7 @@ function tagDialog(kind,t,name){
     foot+='<button class="btn danger" id="dok" data-ic="trash">Delete tag</button>';
     modal('Delete tag',esc(tagPath(t)),body,foot);
   }
-  $('#dc').onclick=closeModal;
+  $('#dc').onclick=closeModal; var md=$('#shade .modal'); if(md) md.classList.add('tdlg');
   if($('#ppt')) pk=bindParentPicker(kind==='move'?t:'',kind==='move'?(S.parent[t]||''):(t||''),kind==='new'?prev:null);
   var dn=$('#dn'), ok=$('#dok');
   function exists(nm){nm=nm.toLowerCase();return S.tags.filter(function(x){return x.name.toLowerCase()===nm})[0]}
@@ -5981,7 +6036,7 @@ function tagDialog(kind,t,name){
     var b=this;b.disabled=true;
     var p, after=null;
     if(kind==='new'){var raw=$('#dn').value.trim(),sp=tagSplitPath(raw),nm=sp?sp.name:raw,par=sp?sp.parent:$('#dp').value;if(!nm||exists(nm)){b.disabled=false;return}
-      p=call('api_createTag',nm,par);var x0=par;while(x0){S.open[x0]=1;x0=S.parent[x0]}after=function(){toast('Created “'+nm+'”'+(par?' under '+par:''));if(S.view==='tags')drawTagTree(nm)}}
+      p=call('api_createTag',nm,par);var x0=par;while(x0){S.open[x0]=1;x0=S.parent[x0]}after=function(){toast('Created “'+nm+'”'+(par?' under '+par:''));if(S.view==='tags'){if($('#tgd'))S.tagSel=nm;drawTagTree(nm)}}}
     else if(kind==='rename'){var nn=$('#dn').value.trim();if(!nn||nn===t){closeModal();return}
       S.notes.forEach(function(n){var i=n.tags.indexOf(t);if(i>=0){n.tags.splice(i,1);if(n.tags.indexOf(nn)<0)n.tags.splice(i,0,nn)}});
       if(S.open[t])S.open[nn]=1; p=call('api_renameTag',t,nn); after=function(){if(S.view==='list'&&S.lastList&&S.lastList.tag===t)showTag(nn)}}
@@ -6003,19 +6058,19 @@ function openTagPanel(ids,onDone,why,prefill,ext){
   var po={}; Object.keys(have).forEach(function(t){var x=S.parent[t];while(x){po[x]=1;x=S.parent[x]}});
   var title=N===1?'Tags':'Tags for '+N+' '+noun, sub=N===1?esc(src[ids[0]].title):'Click a tag to add it to all; click again to remove it from all.';
   var sh=modal(title,sub,
-    '<label class="tgsearch pqwrap">'+icon('search','sm')+'<input class="field" id="pq" placeholder="Search or create a tag…" autocomplete="off" role="combobox" aria-controls="pbody"></label><div id="pon" class="pon"></div><div id="pbody" class="pbody"></div>',
-    '<span class="grow pfoot"><span id="pinfo" role="status"></span><span class="pkeys"><kbd>↑</kbd><kbd>↓</kbd> pick · <kbd>Enter</kbd> tick · <kbd>'+(/Mac|iP/.test(navigator.platform)?'⌘':'Ctrl')+'</kbd><kbd>Enter</kbd> apply</span></span><button class="btn" id="pc">Cancel</button><button class="btn primary" id="pa">Apply</button>');
+    '<label class="tgsearch pqwrap">'+icon('search','sm')+'<input class="field" id="pq" title="↑ ↓ pick · Enter ticks · Ctrl/⌘+Enter applies · Backspace unticks the last one" placeholder="Search or create a tag…" autocomplete="off" role="combobox" aria-controls="pbody"></label><div id="pon" class="pon"></div><div id="pbody" class="pbody"></div>',
+    '<span class="grow pfoot"><span id="pinfo" role="status"></span></span><button class="btn" id="pc">Cancel</button><button class="btn primary" id="pa">Apply</button>');
   sh.querySelector('.modal').classList.add('tpanel');
   var q=$('#pq'), hi=0; if(prefill) q.value=prefill; setTimeout(function(){q.focus()},30);
   var cnt=tagCountMap();
   function cb(t){var s=state[t]||0;return '<input type="checkbox" tabindex="-1" data-t="'+esc(t)+'"'+(s===1?' checked':'')+' aria-label="'+esc(t)+'">'}
-  function cn(t){var c=cnt[t]||0;return c?'<span class="c">'+c+'</span>':''}
+  function cn(t){var c=cnt[t]||0;return '<span class="c'+(c?'':' z')+'">'+c+'</span>'}
   /* tags on the note(s) now, as removable chips above the list */
   function drawOn(){
     var on=Object.keys(state).filter(function(t){return state[t]}).sort(function(a,b){return a.localeCompare(b)});
-    $('#pon').classList.toggle('empty',!on.length);
+    $('#pon').classList.remove('empty');
     $('#pon').innerHTML=on.length?'<span class="ponl">'+(N===1?'On this note':'On these notes')+'</span>'+on.map(function(t){return '<button class="chip'+(state[t]===0.5?' mixed':'')+'" data-on="'+esc(t)+'" title="'+esc(tagPath(t))+(state[t]===0.5?' — on some of these':'')+' — click to remove">'+esc(t)+icon('x','sm')+'</button>'}).join(''):
-      '';
+      '<span class="pnone">'+(N===1?'Nothing yet — tap a tag below':'No tag is on all of them yet')+'</span>';
     $$('#pon [data-on]').forEach(function(b){b.onclick=function(){state[b.dataset.on]=0;draw()}});
   }
   function draw(){
@@ -6923,13 +6978,11 @@ function renderTags(n){
   var bar=$('#tagbar'); if(!bar) return;
   var recent=noteTagSugg(n);   // P6: suggestions come from this note (its title), not from the last note tagged
   bar.classList.add('ntags');
-  bar.innerHTML=n.tags.map(function(t,i){return '<span class="chip ntag" data-i="'+i+'"><button class="ntn" title="'+esc(tagPath(t))+' — show notes with this tag">'+esc(t)+'</button><button class="ntx" title="Remove “'+esc(t)+'” from this note" aria-label="Remove '+esc(t)+'">'+icon('x','sm')+'</button></span>'}).join('')+
+  bar.innerHTML=n.tags.map(function(t){return tagChipHtml(t,{removable:true})}).join('')+
     '<span class="tagadd">'+icon('plus','sm')+'<input id="tagIn" placeholder="Add tag" title="'+(triageCtx()?'Type a tag and press Enter; Enter on an empty box files the note':'Type a tag and press Enter')+'" autocomplete="off" aria-label="Add a tag"><div id="tagSug" class="tagsug"></div></span>'+
     recent.map(function(t){return '<button class="chip ghost" data-r="'+esc(t)+'" title="Add “'+esc(tagPath(t))+'” (suggested from the title)" data-ic="plus">'+esc(t)+'</button>'}).join('')+
     '<button class="btn small ghost" id="etags" title="Pick tags from the whole tag tree" data-ic="tag">All tags…</button>';
-  bar.querySelectorAll('.ntag').forEach(function(c){var t=n.tags[+c.dataset.i];
-    c.querySelector('.ntn').onclick=function(){showTag(t)};
-    c.querySelector('.ntx').onclick=function(e){e.stopPropagation();batch({removeTags:[t]},'Removed “'+t+'”',[n.id]);renderTags(n)}});
+  bindTagChips(bar,function(t){batch({removeTags:[t]},'Removed “'+t+'”',[n.id]);renderTags(n)});
   bar.querySelectorAll('.chip[data-r]').forEach(function(c){c.onclick=function(){addTagTo(n,c.dataset.r,false)}});
   $('#etags').onclick=function(){openTagPanel([n.id])};
   var inp=$('#tagIn'), sug=$('#tagSug'), items=[], k=0;
