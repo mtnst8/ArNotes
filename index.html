@@ -993,6 +993,61 @@ body.selmode .lscol .row.nr.act:not(.sel),body.txsel .lscol .row.nr.act:not(.sel
 /* Trash hover actions: on the title line at the right, not a new line */
 .txlist .row.nr .txra{position:absolute;right:var(--sp-2);top:50%;transform:translateY(-50%);margin:0;background:inherit;padding-left:var(--sp-2)}
 .txlist .row.nr:hover .txra{background:color-mix(in srgb,var(--text) 7%,var(--bg))}
+/* r7: list + reader as one surface. The list column carries the page header (compact); the reader is a full-height pane
+   from the same top line with a slim toolbar. Shared pattern (P6 can adopt it): .lsplit > .lscol (> .lshead + list) + .lpv (> .lpvbar + body);
+   lsSelSummary(el) for the multi-select state. */
+@media (min-width:1100px){
+  main.lsw{padding-top:0!important;padding-bottom:0;padding-right:0!important}
+  .lpvbar .grow{flex:1}
+  .lshead .cbhead{flex-wrap:wrap;gap:6px}.lshead .cbht{flex:1 1 100%}
+  .lshead .tabs{flex-basis:100%;margin-left:0!important;justify-content:flex-start}
+  .lshead .lhead>div:first-child{min-width:0}
+  body.selmode main.lsw,body.txsel main.lsw{padding-top:0!important}
+  .lsplit{min-height:100vh}
+  .lscol{padding-top:var(--sp-3);padding-bottom:var(--sp-8)}
+  .lshead{position:sticky;top:0;z-index:3;background:var(--bg);margin:calc(var(--sp-3) * -1) 0 var(--sp-1);padding:var(--sp-3) 0 var(--sp-2);border-bottom:1px solid var(--border)}
+  .lshead .lhead,.lshead .lhead:has(>.page-title),.lshead .txhead,.lshead .ibhead{margin:0;min-height:36px;flex-wrap:wrap;row-gap:4px}
+  .lshead .page-title,.lshead h2.page-title{font-size:var(--fs-xl);letter-spacing:-.012em}
+  .lshead .page-title .tic,.lshead .page-title .ic{--ic-size:18px}
+  .lshead .crumbs{margin:0 0 2px;font-size:var(--fs-xs)}
+  .lshead .muted,.lshead .lsub,.lshead .pgsub,.lshead p{font-size:var(--fs-xs);margin:2px 0 0}
+  .lshead .txcap{margin:2px 0 6px}
+  .lshead .txbar{margin:4px 0 0}
+  .lshead .tabs{margin-top:6px}
+  .lshead .hscroll,.lshead .subtags{margin:6px 0 0}
+  .lscol>.lshead+.lgrp,.lscol>.lshead+.list{margin-top:var(--sp-2)}
+  .lpv{top:0;height:100vh;margin:0;background:var(--paper);border-left:1px solid var(--border)}
+  .lpvbar{flex:none;display:flex;align-items:center;gap:var(--sp-1h);height:61px;padding:0 var(--sp-5);border-bottom:1px solid var(--border);background:var(--paper)}
+  .lpvwhere{font-size:var(--fs-xs);color:var(--text-3);text-transform:uppercase;letter-spacing:var(--tracking-caps);font-weight:var(--fw-semibold)}
+  .lpvh{padding-top:var(--sp-6)}
+  .lpvh::after{display:none}
+  .lpvb{overflow:hidden}
+}
+/* multi-select: the ticked notes as a small stack of real cards, and the main actions as big buttons */
+.lpvsum{gap:var(--sp-3)}
+.lpvstack{position:relative;width:min(420px,90%);margin-bottom:var(--sp-3)}
+.lpvcard{display:flex;flex-direction:column;gap:4px;text-align:left;padding:var(--sp-4) var(--sp-5);background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);box-shadow:var(--sh-sm);
+  margin:calc(var(--i) * -10px) calc(var(--i) * 10px) 0;position:relative;z-index:calc(5 - var(--i))}
+.lpvcard+.lpvcard{margin-top:-14px;padding-top:calc(var(--sp-4) + 14px)}
+.lpvcard:nth-child(2){opacity:.92}.lpvcard:nth-child(3){opacity:.84}
+.lpvcard b{font-size:var(--fs-base);color:var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lpvcard span{font-size:var(--fs-sm);color:var(--text-2);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.lpvcard em{font-style:normal;font-size:var(--fs-xs);color:var(--text-3)}
+.lpvbtns{display:flex;gap:var(--sp-2);flex-wrap:wrap;justify-content:center;margin-top:var(--sp-2)}
+.lpvsum h4{margin-top:var(--sp-4)}
+/* phone selection mode: page actions step aside; boxes have a clear edge */
+@media (max-width:899px){
+  body.selmode #main #triage,body.selmode #main .ibhead .btn,body.selmode #main .lhead .btn,body.selmode #main .ibn,body.selmode #main .pgn,body.selmode #main .lsub,body.selmode #main .hscroll,body.selmode #main .subtags,body.selmode #main .tabs{display:none!important}
+}
+@media (pointer:coarse){.row.nr .cb:not(:checked){border-color:var(--text-3)!important}}
+@media (max-width:899px){body.selmode #pTitle .ptn,body.selmode #pActs,body.selmode #sideQ,body.selmode #hdrMore,body.selmode #pCrumb{display:none!important}}
+/* Trash: days left always shows; hover actions sit at the right end of the title line; near expiry in amber */
+.txlist .row.nr:hover .txleft,.txlist .row.nr:focus-within .txleft{display:inline!important}
+.txlist .row.nr .txra{top:6px;transform:none}
+.txleft.warn{color:var(--warning)!important}
+@media (min-width:900px){body[data-view=trash].txsel main{padding-top:12px}}
+/* thumbnails read as pictures, not empty boxes */
+.row.nr .rth,.ibth{border-color:var(--border-strong)!important;box-shadow:inset 0 0 0 1px rgba(0,0,0,.04)}
 /* ===== /P2 ===== */
 /* ===== P3 Note view ===== */
 .nv{max-width:860px;margin:0 auto}
@@ -6377,6 +6432,12 @@ function lsMount(o){
   start.parentNode.insertBefore(wrap,start);
   for(var x=wrap.nextSibling;x;){var nx=x.nextSibling;if(!(x.classList&&x.classList.contains('actbar')))col.appendChild(x);x=nx}
   wrap.appendChild(col); wrap.insertAdjacentHTML('beforeend','<aside class="lpv" id="lpv" aria-label="Preview" aria-live="polite"></aside>');
+  // the page's own header (title, counts, crumbs, tabs, chips, Trash's bar) moves to the top of the list column,
+  // so list and reader start on the same top line as one surface (Bear / Apple Notes)
+  var hd=document.createElement('div'); hd.className='lshead', lvl=wrap, outer=[];
+  while(lvl&&lvl.id!=='main'){var pre=[];for(var y=lvl.previousElementSibling;y;y=y.previousElementSibling)if(!(y.classList.contains('actbar')||y.tagName==='SCRIPT'))pre.unshift(y);outer.unshift(pre);lvl=lvl.parentElement}
+  outer.forEach(function(pre){pre.forEach(function(y){hd.appendChild(y)})});
+  if(hd.children.length) col.insertBefore(hd,col.firstChild);
   $('#main').classList.add('wide','lsw');
   var ids=lsIds(); if(!LS.id||ids.indexOf(LS.id)<0) LS.id=ids[0]||null;
   lsShow(LS.id);
@@ -6392,7 +6453,7 @@ function lsShow(id){
   var el=$('#lpv'); if(!el) return;
   var sel=lsSelIds();
   if(sel.length){
-    var key='sum:'+sel.length; if(LS.mode===key) return; LS.mode=key;
+    var key='sum:'+sel.join(','); if(LS.mode===key) return; LS.mode=key;
     lsSelSummary(el,sel,LS.o.trash?lsNote:null,LS.o.trash);
     return;
   }
@@ -6404,10 +6465,10 @@ function lsShow(id){
   var acts=LS.o.trash
     ?'<button class="btn small primary" id="lpvRes" data-ic="restore">Restore</button><button class="btn small ghost danger" id="lpvDel" data-ic="trash">Delete forever</button>'
     :(ro?'':'<button class="btn small" id="lpvEd" data-ic="edit" title="Edit this note">Edit</button>')+'<button class="btn small" id="lpvOpen" data-ic="external" title="Open the full note (Enter or double-click)">Open</button>';
-  el.innerHTML='<div class="lpvh"><div class="lpvt">'+(k?'<span class="rk" title="'+k[1]+'">'+icon(k[0])+'</span>':'')+'<h2>'+esc(dispTitle(n).t||'Untitled')+'</h2>'+(n.starred?'<span class="s" title="Bookmarked">'+icon('star-fill','sm')+'</span>':'')+'</div>'+
+  el.innerHTML='<div class="lpvbar"><span class="lpvwhere">'+esc(LS.o.trash?'Trash':n.notebook||'')+'</span><span class="grow"></span>'+acts+'</div><div class="lpvh"><div class="lpvt">'+(k?'<span class="rk" title="'+k[1]+'">'+icon(k[0])+'</span>':'')+'<h2>'+esc(dispTitle(n).t||'Untitled')+'</h2>'+(n.starred?'<span class="s" title="Bookmarked">'+icon('star-fill','sm')+'</span>':'')+'</div>'+
       '<div class="lpvm"><span>'+(LS.o.trash?esc((LS.o.desc&&LS.o.desc(n))||'In Trash'):(d?'Updated '+esc(new Date(d).toLocaleString(undefined,{month:'short',day:'numeric',year:'numeric',hour:'numeric',minute:'2-digit'})):''))+'</span>'+
       (n.notebook&&!LS.o.trash?'<span>'+esc(n.notebook)+'</span>':'')+(n.att?'<span>'+icon('paperclip','sm')+n.att+'</span>':'')+'</div>'+
-      (tags?'<div class="lpvtags">'+tags+'</div>':'')+'<div class="lpva">'+acts+'</div></div>'+
+      (tags?'<div class="lpvtags">'+tags+'</div>':'')+'</div>'+
     (n.shared?'<div class="empty"><div class="em-ic">'+icon('users')+'</div><p>A friend\'s note opens in Google\'s viewer.</p><button class="btn small" id="lpvOpen2" data-ic="external">Open it</button></div>':'<div class="lpvb">'+readerHtml()+'</div>');
   if(!n.shared){var f=$('#lpv .reader');if(f)fillReader(f,n.id)}
   var open=function(){go('note',n.id)};
@@ -6417,13 +6478,22 @@ function lsShow(id){
   if($('#lpvDel'))$('#lpvDel').onclick=function(){LS.o.purge([n.id])};
   $$('#lpv .lpvtag').forEach(function(b){b.onclick=function(){if(!LS.o.trash)showTag(b.dataset.tag)}});
 }
+/** Phone: while notes are ticked the page's large title reads "N selected" (Apple Notes); it comes back when the selection clears. */
+function selTitle(n){
+  var t=$('#main .page-title'); if(!t) return;
+  if(n&&window.innerWidth<900){if(t.dataset.p2t==null)t.dataset.p2t=t.innerHTML;t.textContent=n+' selected'}
+  else if(t.dataset.p2t!=null){t.innerHTML=t.dataset.p2t;delete t.dataset.p2t}
+}
 /** The one "N notes selected" summary for any preview pane (P6's Inbox preview can call it too):
     lsSelSummary(el) fills el for the current selection; ids/find/trash are optional. */
 function lsSelSummary(el,ids,find,trash){
   if(!el) return; ids=ids||Object.keys(S.sel); find=find||function(id){return S.byId[id]};
-  var names=ids.slice(0,6).map(function(x){var n=find(x);return n?'<li>'+esc(n.title||'Untitled')+'</li>':''}).join('')+(ids.length>6?'<li class="muted">and '+(ids.length-6)+' more</li>':'');
-  el.innerHTML='<div class="lpvsum"><div class="em-ic">'+icon('check-circle')+'</div><h4>'+ids.length+' note'+(ids.length===1?'':'s')+' selected</h4><ul>'+names+'</ul><p>'+
-    (trash?'Restore or delete them with the bar above.':'Tag, file or delete them with the bar above.')+'</p></div>';
+  var top=ids.slice(0,3).map(find).filter(Boolean), n=ids.length;
+  var cards=top.map(function(x,i){var sn=rowSnip(x)||'';return '<div class="lpvcard" style="--i:'+i+'"><b>'+esc(x.title||'Untitled')+'</b>'+(sn?'<span>'+esc(sn)+'</span>':'')+'<em>'+esc(rowDate(x.updated||x.created))+(x.tags[0]?' · #'+esc(x.tags[0]):'')+'</em></div>'}).join('');
+  var btns=trash?'<button class="btn lg primary" data-lsa="trRes" data-ic="restore">Restore '+n+'</button><button class="btn lg danger" data-lsa="trDel" data-ic="trash">Delete forever</button>'
+    :'<button class="btn lg primary" data-lsa="aTags" data-ic="tag">Tags…</button>'+(Object.keys(S.sel).some(function(id){var x=S.byId[id];return x&&x.notebook==='Inbox'})?'<button class="btn lg" data-lsa="aFile" data-ic="cabinet">File → Cabinet</button>':'')+'<button class="btn lg" data-lsa="aDel" data-ic="trash">Delete</button>';
+  el.innerHTML='<div class="lpvsum"><div class="lpvstack">'+cards+'</div><h4>'+n+' note'+(n===1?'':'s')+' selected</h4>'+(n>3?'<p>and '+(n-3)+' more</p>':'')+'<div class="lpvbtns">'+btns+'</div></div>';
+  [].forEach.call(el.querySelectorAll('[data-lsa]'),function(b){b.onclick=function(){var t=document.getElementById(b.dataset.lsa);if(t)t.click();if(b.dataset.lsa==='aDel'&&t&&t.dataset.arm){b.textContent=t.textContent;b.classList.add('danger')}}});
 }
 /** After the selection changes: refresh the preview (summary while ticked, the focused note otherwise). */
 function lsSel(){if(lsOn()){LS.mode='';lsShow(LS.id)}}
@@ -6700,7 +6770,7 @@ function paintSel(){
   if(!G) Object.keys(S.sel).forEach(function(id){if(!S.byId[id])delete S.sel[id]});   // deleted notes leave the selection
   var n=Object.keys(S.sel).length; if(G){guestPaint();}
   $$('.row[data-id]').forEach(function(r){var on=!!S.sel[r.dataset.id];r.classList.toggle('sel',on);var c=r.querySelector('.cb');if(c)c.checked=on});
-  $('#actbar').classList.toggle('on',n>0); document.body.classList.toggle('selmode',n>0); pvLock(); lsSel();
+  $('#actbar').classList.toggle('on',n>0); document.body.classList.toggle('selmode',n>0); pvLock(); lsSel(); selTitle(n);
   $('#selN').textContent=n+' note'+(n===1?'':'s')+' selected';
   ['aTags','aFile','aInbox','aTask','aFShare','aStar','aUnstar','aDel','aPrint','aCard'].forEach(function(k){$('#'+k).disabled=!n});
   $('#aMerge').disabled=n<2; $('#aMerge').title=n<2?'Select two or more notes to merge':'Combine the selected notes into one';
