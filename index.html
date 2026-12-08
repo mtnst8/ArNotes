@@ -4543,6 +4543,39 @@ body.pvon .menu{z-index:calc(var(--z-overlay) + 4)}
   .modal.rcdm .mf .grow{display:none}
   .modal.rcdm .mf .btn.ghost{flex:1 1 0;justify-content:center}
 }
+/* round 3 */
+.rcvn2{flex-direction:column;align-items:flex-start;justify-content:center;gap:0;min-width:0}
+.rcvn2 .rcvl{display:flex;align-items:center;gap:4px;max-width:100%;min-width:0}
+.rcvn2 small{font-size:var(--fs-2xs);font-weight:var(--fw-semibold);letter-spacing:.04em;text-transform:uppercase;color:var(--text-3);line-height:1.2}
+.rct td.vn,.rct td.vn .rcvw{max-width:240px}
+.rcct{max-width:150px}
+.rct td.pw .rcct{max-width:120px}
+.rcnh{margin-left:2px}
+.rcnav .rcnh select{max-width:none;flex:1;font-weight:var(--fw-semibold);color:var(--text);font-size:var(--fs-sm)}
+.rcdimg.noimg>a:first-child{color:var(--text-3)}
+.rdmore{border:1px solid var(--border);border-radius:var(--r-lg);background:var(--surface);overflow:hidden}
+.rdmore>summary{display:flex;align-items:center;gap:var(--sp-2);min-height:46px;padding:0 14px;cursor:pointer;list-style:none;font-size:var(--fs-md);font-weight:var(--fw-medium);color:var(--text)}
+.rdmore>summary::-webkit-details-marker{display:none}
+.rdmore>summary::after{content:"";margin-left:auto;width:8px;height:8px;border-right:1.75px solid var(--text-3);border-bottom:1.75px solid var(--text-3);transform:rotate(45deg) translate(-2px,-2px);transition:transform var(--dur) var(--ease)}
+.rdmore[open]>summary::after{transform:rotate(225deg) translate(-2px,-2px)}
+.rdmore>summary small{color:var(--text-3);font-size:var(--fs-xs);font-weight:var(--fw-regular);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rdmore>summary:hover{background:var(--hover)}
+.rdmore .rdg{border:0;border-top:1px solid var(--border);border-radius:0}
+.rdg1+.rdmore{margin-top:calc(-1 * var(--sp-1))}
+@media (max-width:700px){
+  .modal.rcdm .mb{padding-top:0}
+  .rcd{gap:var(--sp-3)}
+  .rcdimg{margin:0 -20px}
+  .rcdimg>a:first-child{height:190px;border-radius:0;border-left:0;border-right:0;background:var(--media-bg)}
+  .rcdimg>a:first-child img{object-fit:cover;object-position:50% 12%}
+  .rcdimg.noimg>a:first-child{background:var(--surface-2)}
+  .rcdimg .rcdorig{right:12px;bottom:10px}
+  .rdsum{display:grid;grid-template-columns:1fr auto;align-items:baseline;column-gap:var(--sp-3)}
+  .rdamt{grid-column:2;grid-row:1/3;text-align:right;font-size:var(--fs-2xl)}
+  .rdven{grid-column:1;grid-row:1}.rdmeta{grid-column:1;grid-row:2}
+  .rcdf{gap:var(--sp-2)}
+  .rdst{min-height:40px}
+}
 /* ===== /P17 ===== */
 /* ===== P18 Business cards & places ===== */
 /* small map (OSM tiles + pin / circle) */
@@ -10300,7 +10333,7 @@ function rcPill(r,id){
 function rcTax(v){return v===null||v===undefined||isNaN(v)||Math.abs(+v)<0.005?'':money(v)}
 /** Phone row: a compact status toggle (dot + word) that is still the real Billed checkbox. */
 function rcMini(r){return '<label class="rcmini'+(r.billed?' on':'')+'" title="'+(r.billed?'Billed '+esc(rcDate(r.billed,1))+' — tap to mark not billed':'Not billed yet — tap when billed')+'"><input type="checkbox" data-bill="'+esc(r.noteId)+'"'+(r.billed?' checked':'')+' aria-label="Billed to the customer"><i aria-hidden="true"></i><span>'+(r.billed?'Billed':'Not billed')+'</span></label>'}
-function rcThumb(r,w){return '<span class="rcth">'+icon('receipt')+(r.fileId?'<img loading="lazy" src="'+phThumbUrl(r.fileId,w||120)+'" alt="" onerror="this.remove()">':'')+'</span>'}
+function rcThumb(r,w){return '<span class="rcth">'+icon(r.kind==='invoice'?'file':'receipt')+(r.fileId&&r.kind!=='invoice'?'<img loading="lazy" src="'+phThumbUrl(r.fileId,w||120)+'" alt="" onerror="this.remove()">':'')+'</span>'}
 /** Billed on/off for one receipt, saved at once, with Undo. redraw() repaints whatever shows it. */
 function rcBillOne(id,on,redraw,row){var r=row||rcRow(id);if(!r)return;
   var was=r.billed||'';r.billed=on?rcToday():'';redraw();
@@ -10359,15 +10392,17 @@ function rcDraw(){
   var ubHtml=function(rs){var ub=sum(rs.filter(function(r){return !r.billed}),'total');return ub>0.004?'<span class="rcub">'+money(ub)+' not billed</span>':'<span class="rcok">'+icon('check','sm')+'All billed</span>'};
   // ---- desktop table
   var colHtml=function(r,i){var v=r.cols[i];return '<td class="rcc'+i+'">'+(v.length?'<span class="rcct" title="'+esc(v.join(', '))+'">'+esc(v.join(', '))+'</span>':'<span class="rcnone">—</span>')+(i===0&&v.length>1?' <span class="rcw" title="Tagged with more than one">'+icon('warning','sm')+v.length+'</span>':'')+'</td>'};
+  var gcol=/^c\d$/.test(RC.grp||'')?+RC.grp.slice(1):-1;
+  var vend2=function(r){return '<span class="rcvn rcvn2"><span class="rcvl">'+(r.check?'<span class="rcw" title="Merchant, date or total missing — tap to fix">'+icon('warning','sm')+'</span>':'')+'<span class="truncate" title="'+esc(r.vendor||'')+'">'+esc(r.vendor||'(no merchant)')+'</span></span>'+(r.kind==='invoice'?'<small>Invoice</small>':'')+'</span>'};
   var vend=function(r){return '<span class="rcvn">'+(r.check?'<span class="rcw" title="Merchant, date or total missing — tap to fix">'+icon('warning','sm')+'</span>':'')+'<span class="truncate">'+esc(r.vendor||'(no merchant)')+'</span>'+(r.kind==='invoice'?'<span class="rcinv">Invoice</span>':'')+'</span>'};
   var trow=function(r){return '<tr data-n="'+esc(r.noteId)+'" tabindex="0"'+(S.rcSel[r.noteId]?' class="sel"':'')+'><td class="ck"><label><input type="checkbox" class="rck"'+(S.rcSel[r.noteId]?' checked':'')+' aria-label="Select"></label></td>'+
-      '<td class="dt">'+esc(rcDate(r.date)||'—')+'</td><td class="vn"><div class="rcvw">'+rcThumb(r)+vend(r)+'</div></td>'+cols.map(function(c,i){return colHtml(r,i)}).join('')+
+      '<td class="dt">'+esc(rcDate(r.date)||'—')+'</td><td class="vn"><div class="rcvw">'+rcThumb(r)+vend2(r)+'</div></td>'+cols.map(function(c,i){return i===gcol?'':colHtml(r,i)}).join('')+
       '<td class="pw">'+(r.paid?'<span class="rcct" title="'+esc(r.paid)+'">'+esc(r.paid)+'</span>':'<span class="rcnone">—</span>')+'</td><td class="bl">'+rcPill(r)+'</td><td class="n tx">'+(rcTax(r.tax)||'<span class="rcnone">—</span>')+'</td><td class="n am">'+money(r.total)+'</td></tr>'};
-  var ncol=5+cols.length, tb='';
+  var ncol=5+cols.length-(gcol>=0?1:0), tb='';
   if(groups) groups.forEach(function(gr,gi){tb+='<tr class="rcg"><td class="ck"><label><input type="checkbox" class="rcgk" data-g="'+gi+'"'+(allSel(gr.rows)?' checked':'')+' aria-label="Select all in '+esc(gr.lab)+'"></label></td><td colspan="'+(ncol-1)+'"><span class="rcgn">'+esc(gr.lab)+'</span><span class="badge">'+gr.rows.length+'</span>'+ubHtml(gr.rows)+'</td><td class="n tx">'+(rcTax(sum(gr.rows,'tax'))||'<span class="rcnone">—</span>')+'</td><td class="n am">'+money(sum(gr.rows,'total'))+'</td></tr>'+gr.rows.map(trow).join('')});
   else tb=rows.map(trow).join('');
   var table='<div class="rcwrap"><table class="rct"><thead><tr><th class="ck"><label><input type="checkbox" id="rckAll" title="Select all shown" aria-label="Select all shown"'+(allSel(rows)?' checked':'')+'></label></th><th class="dt">Date</th><th>Merchant</th>'+
-    cols.map(function(c){return '<th>'+esc(c.name)+'</th>'}).join('')+'<th>Paid with</th><th>Billed</th><th class="n">Tax</th><th class="n">Amount</th></tr></thead><tbody>'+tb+
+    cols.map(function(c,i){return i===gcol?'':'<th>'+esc(c.name)+'</th>'}).join('')+'<th>Paid with</th><th>Billed</th><th class="n">Tax</th><th class="n">Amount</th></tr></thead><tbody>'+tb+
     '</tbody></table></div>';
   // ---- phone cards
   var card=function(r){var meta=[rcDate(r.date)||'No date'].concat(r.cols.map(function(v){return v.join(', ')}).filter(Boolean),r.kind==='invoice'?['Invoice']:[]);
@@ -10394,13 +10429,15 @@ function rcDraw(){
   if($('#rckAll')) $('#rckAll').onclick=function(){var on=this.checked;rows.forEach(function(r){if(on)S.rcSel[r.noteId]=1;else delete S.rcSel[r.noteId]});rcDraw()};
   $$('#rcBody .rcgk').forEach(function(c){c.onclick=function(e){e.stopPropagation();var on=c.checked;groups[+c.dataset.g].rows.forEach(function(r){if(on)S.rcSel[r.noteId]=1;else delete S.rcSel[r.noteId]});rcDraw()}});
   function bill(on){var ids=Object.keys(S.rcSel),before={};d.rows.forEach(function(r){if(S.rcSel[r.noteId])before[r.noteId]=r.billed});
-    var td=rcToday();
-    d.rows.forEach(function(r){if(S.rcSel[r.noteId])r.billed=on?(r.billed||td):''});S.rcSel={};rcDraw();
-    var pr=call('api_receiptBilled',ids.filter(function(id){return on?!before[id]:true}),on);
-    undoToast((on?'Marked billed':'Marked not billed')+' ('+ids.length+')',function(){return pr.then(function(){
-      var gs={};ids.forEach(function(id){var k=before[id]||'';(gs[k]=gs[k]||[]).push(id)});
+    var ch=ids.filter(function(id){return on?!before[id]:!!before[id]}), td=rcToday();
+    S.rcSel={};
+    if(!ch.length){rcDraw();toast(on?'Those are already billed':'Those are already not billed');return}
+    d.rows.forEach(function(r){if(ch.indexOf(r.noteId)>=0)r.billed=on?td:''});rcDraw();
+    var pr=call('api_receiptBilled',ch,on);
+    undoToast((on?'Marked billed':'Marked not billed')+(ch.length>1?' ('+ch.length+')':''),function(){return pr.then(function(){
+      var gs={};ch.forEach(function(id){var k=before[id]||'';(gs[k]=gs[k]||[]).push(id)});
       return Promise.all(Object.keys(gs).map(function(k){return call('api_receiptBilled',gs[k],k||false)}))}).then(function(){
-      d.rows.forEach(function(r){if(r.noteId in before)r.billed=before[r.noteId]||''});rerc()})})}
+      d.rows.forEach(function(r){if(ch.indexOf(r.noteId)>=0)r.billed=before[r.noteId]||''});rerc()})})}
   if($('#rcBill')) $('#rcBill').onclick=function(){bill(true)};
   if($('#rcUnbill')) $('#rcUnbill').onclick=function(){bill(false)};
   if($('#rcSelX')) $('#rcSelX').onclick=function(){S.rcSel={};rcDraw()};
@@ -10471,7 +10508,7 @@ function rcPrint(o){var w=window.open('','_blank');if(!w){toast('Allow pop-ups t
     '<table><thead><tr><th>Date</th><th>Merchant</th>'+cols.map(function(c){return '<th>'+esc(c.name)+'</th>'}).join('')+'<th>Paid with</th><th>Billed</th><th class="n">Tax</th><th class="n">Amount</th></tr></thead><tbody>'+body+
     '</tbody><tfoot><tr><td colspan="'+ncol+'">Total</td><td class="n">'+money(sum(rows,'tax'))+'</td><td class="n">'+money(sum(rows,'total'))+'</td></tr></tfoot></table>'+
     '<footer>Printed '+esc(rcDate(rcToday(),1))+' from ArNotes</footer>'+
-    (o.pics&&rows.length?'<div class="pics">'+rows.map(function(r){return '<div class="pic"><b>'+esc(rcDate(r.date,1)+' · '+(r.vendor||'')+' · '+money(r.total))+'</b><img src="'+phThumbUrl(r.fileId,1600)+'"></div>'}).join('')+'</div>':'')+'</body></html>');
+    (o.pics&&rows.length?'<div class="pics">'+rows.filter(function(r){return r.kind!=='invoice'}).map(function(r){return '<div class="pic"><b>'+esc(rcDate(r.date,1)+' · '+(r.vendor||'')+' · '+money(r.total))+'</b><img src="'+phThumbUrl(r.fileId,1600)+'"></div>'}).join('')+'</div>':'')+'</body></html>');
   w.document.close();w.focus();
   var imgs=[].slice.call(w.document.images),left=imgs.length,go2=function(){if(go2.done)return;go2.done=1;setTimeout(function(){w.print()},300)};
   if(!left)go2();imgs.forEach(function(im){if(im.complete){if(!--left)go2()}else im.onload=im.onerror=function(){if(!--left)go2()}});setTimeout(go2,20000)}
@@ -10492,8 +10529,8 @@ function rcNav(d,path,base){
   var item=function(a,l2){return '<button type="button" class="rcn'+(l2?' l2':'')+(a.on?' on':'')+'" data-i="'+a.i+'" data-v="'+esc(a.v)+'"'+(a.on?' aria-current="true"':'')+'><span class="nm"><span class="truncate">'+esc(a.lab)+'</span><span class="ct">'+a.rs.length+'</span></span><span class="am">'+money(a.tot)+'</span>'+
     (a.ub>0.004?'<span class="ub2">'+(a.ub<a.tot-0.004?money(a.ub)+' not billed':'Not billed')+'</span>':'')+'</button>'};
   var i0=path[0], i1=path[1], tot=base.reduce(function(s,r){return s+(+r.total||0)},0), any=!!RC.f[cols[i0].name];
-  var L1=level(base,i0), h='<div class="rcnh"><span>'+esc(cols[i0].name)+'</span>'+(cols.length>1?'<select id="rcStart" aria-label="Drill down order">'+cols.map(function(c,i){var o=[i].concat(cols.map(function(x,j){return j}).filter(function(j){return j!==i}));
-    return '<option value="'+o.join(',')+'"'+(i===i0?' selected':'')+'>Start with '+esc(c.name)+'</option>'}).join('')+'</select>':'')+'</div>'+
+  var L1=level(base,i0), h='<div class="rcnh">'+(cols.length>1?'':'<span>By '+esc(cols[i0].name)+'</span>')+(cols.length>1?'<select id="rcStart" aria-label="Drill down order">'+cols.map(function(c,i){var o=[i].concat(cols.map(function(x,j){return j}).filter(function(j){return j!==i}));
+    return '<option value="'+o.join(',')+'"'+(i===i0?' selected':'')+'>Group by: '+esc(c.name)+'</option>'}).join('')+'</select>':'')+'</div>'+
     '<button type="button" class="rcn rcall'+(any?'':' on')+'" data-all="1"><span class="nm"><span class="truncate">All receipts</span><span class="ct">'+base.length+'</span></span><span class="am">'+money(tot)+'</span></button>';
     L1.forEach(function(a){h+=item(a);if(i1!==undefined&&a.on)h+='<div class="rcsub">'+level(a.rs,i1).map(function(b){return item(b,1)}).join('')+'</div>'});
   el.innerHTML=h;
@@ -10511,25 +10548,27 @@ function rcDetails(noteId){
     var cardOpts=d.seenCards.concat(Object.keys(d.cards)).filter(function(c,i,a){return a.indexOf(c)===i});
     var orig='https://drive.google.com/file/d/'+esc(r.fileId)+'/view'+(S.user?'?authuser='+encodeURIComponent(S.user):'');
     var sh=modal(r.kind==='invoice'?'Invoice':'Receipt','',
-      '<div class="rcd"><div class="rcdimg"><a href="'+orig+'" target="_blank" title="Open the full picture / PDF in Drive">'+icon('receipt','xl')+'<img src="'+phThumbUrl(r.fileId,800)+'" alt="Receipt picture" onerror="this.remove()"></a>'+
+      '<div class="rcd"><div class="rcdimg'+(r.kind==='invoice'?' noimg':'')+'"><a href="'+orig+'" target="_blank" title="Open the whole picture / PDF in Drive">'+icon(r.kind==='invoice'?'file':'receipt','xl')+(r.kind==='invoice'?'':'<img src="'+phThumbUrl(r.fileId,800)+'" alt="Receipt picture" onerror="this.remove()">')+'</a>'+
         '<a class="rcdorig" href="'+orig+'" target="_blank" data-ic="external">Open original</a></div><div class="rcdf">'+
       '<div class="rdsum"><div class="rdamt">'+(money(r.total)||'—')+'</div><div class="rdven">'+esc(r.vendor||'(no merchant)')+'</div><div class="rdmeta">'+esc([rcDate(r.date,1),r.paid,rcTax(r.tax)?'tax '+rcTax(r.tax):''].filter(Boolean).join(' · '))+'</div></div>'+
       '<div class="rdst'+(r.billed?' on':'')+'" id="rdSt"><label class="rdstl"><input type="checkbox" id="rdBill"'+(r.billed?' checked':'')+'><span id="rdBillT">'+(r.billed?'Billed to the customer':'Not billed yet')+'</span></label><input class="field" type="date" id="rdBillD" value="'+esc(r.billed||'')+'" aria-label="Billed on"'+(r.billed?'':' style="display:none"')+'></div>'+
       (r.check?'<p class="rdwarn">'+icon('warning','sm')+'Merchant, date or total is missing — fill it in below.</p>':'')+
-      '<div class="section-label rdgl">Details · tap to change</div><div class="rdg">'+
+      (d.cols.length?'<div class="rdg rdg1">'+
+      d.cols.map(function(c,i){var opts=descendants(c.parent).filter(function(t){return t!==c.parent}).sort(function(a,b){return a.localeCompare(b)}),cur=r.cols[i][0]||'';
+        return '<label'+(r.cols[i].length>1?' class="s2"':'')+'>'+esc(c.name)+(r.cols[i].length>1?' <span class="rcw">'+icon('warning','sm')+' has '+r.cols[i].length+': '+esc(r.cols[i].join(', '))+' — saving keeps one</span>':'')+'<select class="field" data-rcol="'+i+'"><option value="">—</option>'+
+          opts.map(function(t){return '<option'+(t===cur?' selected':'')+'>'+esc(t)+'</option>'}).join('')+'</select></label>'}).join('')+'</div>':'')+
+      '<details class="rdmore"'+(r.check?' open':'')+'><summary><span>Edit details</span><small>merchant, amount, date, paid with</small></summary><div class="rdg">'+
       '<label class="s2">Merchant<input class="field" id="rdVen" value="'+esc(r.vendor)+'"></label>'+
       '<label>Total<input class="field" id="rdTot" inputmode="decimal" value="'+(r.total===null?'':r.total.toFixed(2))+'"></label><label>Tax<input class="field" id="rdTax" inputmode="decimal" value="'+(r.tax===null?'':r.tax.toFixed(2))+'"></label>'+
       '<label>Date<input class="field" type="date" id="rdDate" value="'+esc(r.date)+'"></label>'+
       '<label>Paid with<select class="field" id="rdPay">'+[['','—'],['card','Card'],['cash','Cash'],['check','Check']].map(function(o){return '<option value="'+o[0]+'"'+(r.pay===o[0]?' selected':'')+'>'+o[1]+'</option>'}).join('')+'</select></label>'+
       '<label id="rdCardL" class="s2">Card (last 4)<input class="field" id="rdCard" inputmode="numeric" maxlength="4" list="rdCards" value="'+esc(r.card)+'"'+(d.cards[r.card]?' title="'+esc(d.cards[r.card])+'"':'')+'><datalist id="rdCards">'+cardOpts.map(function(c){return '<option value="'+c+'">'+esc(d.cards[c]||'')+'</option>'}).join('')+'</datalist></label>'+
       '<label id="rdChkL" class="s2">Check #<input class="field" id="rdChk" value="'+esc(r.checkNo)+'"></label>'+
-      d.cols.map(function(c,i){var opts=descendants(c.parent).filter(function(t){return t!==c.parent}).sort(function(a,b){return a.localeCompare(b)}),cur=r.cols[i][0]||'';
-        return '<label'+(r.cols[i].length>1?' class="s2"':'')+'>'+esc(c.name)+(r.cols[i].length>1?' <span class="rcw">'+icon('warning','sm')+' has '+r.cols[i].length+': '+esc(r.cols[i].join(', '))+' — saving keeps one</span>':'')+'<select class="field" data-rcol="'+i+'"><option value="">—</option>'+
-          opts.map(function(t){return '<option'+(t===cur?' selected':'')+'>'+esc(t)+'</option>'}).join('')+'</select></label>'}).join('')+
-      '</div>'+(r.other.length?'<p class="rdother">'+icon('tag','sm')+'<span>'+esc(r.other.join(', '))+'</span></p>':'')+
+      '</div></details>'+(r.other.length?'<p class="rdother">'+icon('tag','sm')+'<span>'+esc(r.other.join(', '))+'</span></p>':'')+
       '</div></div>',
       '<button class="btn ghost" id="rdNote" data-ic="note">Open note</button><button class="btn ghost" id="rdNo" title="Take it out of Receipts; it stays as a regular note">Not a receipt</button><span class="grow"></span><button class="btn" id="rdX">Cancel</button><button class="btn primary" id="rdSave">Save</button>');
     var m=sh&&sh.querySelector('.modal');if(m)m.classList.add('rcdm');
+    var tt=$('#toast');if(tt){clearTimeout(tt._h);tt.classList.remove('on','undo')}   // a toast must not sit over the sheet
     var show=function(){var p=$('#rdPay').value;$('#rdCardL').style.display=p==='card'?'':'none';$('#rdChkL').style.display=p==='check'?'':'none'};show();$('#rdPay').onchange=show;
     $('#rdX').onclick=closeModal;
     $('#rdNo').onclick=function(){notReceipt(noteId)};
@@ -10550,7 +10589,7 @@ function rcCardHtml(r,cols,n,pv){
   var said=!pv&&n&&r.vendor&&r.total!==null&&n.title.indexOf(r.vendor)>=0&&n.title.indexOf(String(r.total.toFixed(2)))>=0;   // the note title already names merchant + amount
   var orig='https://drive.google.com/file/d/'+esc(r.fileId)+'/view'+(S.user?'?authuser='+encodeURIComponent(S.user):'');
   var row=function(k,v){return '<div class="rcrow"><span>'+k+'</span><b>'+v+'</b></div>'};
-  return '<div class="rcpv'+(pv?'':' rcnv')+(said?' said':'')+'">'+(pv?'<a class="rcpvimg" href="'+orig+'" target="_blank" title="Open the full picture / PDF"><img src="'+phThumbUrl(r.fileId,800)+'" alt="" onerror="this.parentNode.classList.add(\'rcnoimg\');this.remove()"><span class="rcph">'+icon('file')+'<span>Open the original</span></span></a>':'')+
+  return '<div class="rcpv'+(pv?'':' rcnv')+(said?' said':'')+'">'+(pv?'<a class="rcpvimg'+(r.kind==='invoice'?' rcnoimg':'')+'" href="'+orig+'" target="_blank" title="Open the full picture / PDF">'+(r.kind==='invoice'?'':'<img src="'+phThumbUrl(r.fileId,800)+'" alt="" onerror="this.parentNode.classList.add(\'rcnoimg\');this.remove()">')+'<span class="rcph">'+icon('file')+'<span>Open the original</span></span></a>':'')+
     '<div class="rcpvf">'+(said?'<div class="rcpvh rcpvh2"><span class="rcpvi">'+icon('receipt')+'</span><div class="rcpvd">'+esc([r.paid,rcTax(r.tax)?'Tax '+rcTax(r.tax):''].filter(Boolean).join(' · ')||'Receipt')+'</div></div>':'')+'<div class="rcpvh"><span class="rcpvi">'+icon('receipt')+'</span><div class="rcpvt"><div class="rcpvv truncate">'+esc(r.vendor||'(no merchant)')+(r.kind==='invoice'?' <span class="rcinv">Invoice</span>':'')+'</div>'+
       '<div class="rcpvd">'+esc([rcDate(r.date,1)||'No date',r.paid].filter(Boolean).join(' · '))+'</div></div><div class="rcpva">'+(money(r.total)||'—')+(r.tax?'<small>Tax '+money(r.tax)+'</small>':'')+'</div></div>'+
     '<div class="rcpvs">'+rcPill(r,pv?'pvRcBill':'nvRcBill')+cols.map(function(c,i){return r.cols[i].length?'<span class="chip neutral" title="'+esc(c.name)+'">'+esc(r.cols[i].join(', '))+'</span>':'<span class="chip ghost rcnotag" title="'+esc(c.name)+' not tagged">No '+esc(c.name.toLowerCase())+'</span>'}).join('')+'</div>'+
