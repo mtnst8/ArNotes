@@ -5495,6 +5495,45 @@ body.phsel .toast{bottom:calc(var(--phBarH,60px) + 16px)}
   .pacts.on:not(:has(>:not(.pov))){display:contents}
 }
 /* ===== /P1 r3 ===== */
+/* ===== C4 Coherence pass 4: one reading scale for reader + editor, phone tag path, dark accent fills, receipt amounts in rows ===== */
+/* 1. editor type = reader type. P3 owns the scale (--rd-*); the in-place desktop editor and the phone editor read the same tokens,
+      with the reader's rhythm (p .5em, li .18em, headings 700 / 1.25 / 1.3em .45em), so nothing moves when Edit opens. */
+.qe-pg .qeseg,.qe-m .qeseg{font-size:var(--rd-body);line-height:var(--rd-lh)}
+.qe-pg .qeseg p,.qe-m .qeseg p{margin:0 0 .5em}
+.qe-pg .qeseg li,.qe-m .qeseg li{margin:.18em 0;padding-left:.2em}
+.qe-pg .qeseg ul,.qe-pg .qeseg ol,.qe-m .qeseg ul,.qe-m .qeseg ol{margin:3.2px 0 12.8px;padding-left:24.8px}
+.qe-pg .qeseg :is(h1,h2,h3),.qe-m .qeseg :is(h1,h2,h3){font-weight:700;line-height:1.25;letter-spacing:-.012em;margin:1.3em 0 .45em}
+.qe-pg .qeseg h1,.qe-m .qeseg h1{font-size:var(--rd-h1)}
+.qe-pg .qeseg h2,.qe-m .qeseg h2{font-size:var(--rd-h2)}
+.qe-pg .qeseg h3,.qe-m .qeseg h3{font-size:var(--rd-h3)}
+.qe-pg .qeseg>:first-child,.qe-m .qeseg>:first-child{margin-top:0}
+.qe-pg .qetbl table,.qe-m .qetbl table{font-size:var(--rd-cell)}
+.qe-pg :is(.qetbl,.qepic,.qefix,.qehr)+.qeseg>:is(h1,h2,h3):first-child,.qe-m :is(.qetbl,.qepic,.qefix,.qehr)+.qeseg>:is(h1,h2,h3):first-child{margin-top:1.3em}
+/* 3. phone tag page: the path is a small muted line above the header title (desktop shows it above the title in the page) */
+.pcrumb{display:none}
+@media (max-width:899px){
+  body.ptcrumb:not(.qopen) #side header{row-gap:0}
+  body.ptcrumb:not(.qopen) #side .pcrumb{display:flex;grid-row:1;grid-column:1/-1;align-items:center;gap:0 1px;min-width:0;height:24px;margin:0 0 0 -6px;
+    font-size:var(--fs-sm);overflow:hidden;white-space:nowrap}
+  body.ptcrumb #side .pcrumb .cr{border:0;background:none;color:var(--text-2);font:inherit;font-weight:var(--fw-medium);display:inline-flex;align-items:center;gap:5px;
+    padding:0 6px;height:24px;border-radius:var(--r-sm);cursor:pointer;flex:none;max-width:10em;overflow:hidden;text-overflow:ellipsis}
+  body.ptcrumb #side .pcrumb .cr .ic{--ic-size:13px;opacity:.8}
+  body.ptcrumb #side .pcrumb .cr:active{background:var(--hover)}
+  body.ptcrumb #side .pcrumb .sep{display:inline-flex;color:var(--text-3);--ic-size:12px}
+  body.ptcrumb:not(.qopen) #side :is(.ptitle,.pacts.on,.sideq,.hmore){grid-row:2}
+  body.ptcrumb:not(.qopen) .pacts .pov{top:calc(34px + env(safe-area-inset-top))}
+  body.ptcrumb #main .tghdr:not(.cbtghdr) .tgpath{display:none}
+}
+/* 4. dark mode: every accent-filled action matches P13's primary button (deep green, white glyph); links and states keep the bright accent */
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) :is(nav#nav .newbtn,#side nav .newbtn,.trdock #file.nvfile,.actbar #aTags,.txab .abp #trRes,.pv-pill.on,.qehead #qeOk,.modal.tpanel #pa,.modal.tdlg #dok){--accent:var(--green-600);--accent-hover:var(--green-700);--on-accent:#ffffff}}
+:root[data-theme=dark] :is(nav#nav .newbtn,#side nav .newbtn,.trdock #file.nvfile,.actbar #aTags,.txab .abp #trRes,.pv-pill.on,.qehead #qeOk,.modal.tpanel #pa,.modal.tdlg #dok){--accent:var(--green-600);--accent-hover:var(--green-700);--on-accent:#ffffff}
+/* 5. receipts in rows: the short name, the total as quiet tabular meta (dispTitle) */
+.ramt{flex:none;font-weight:var(--fw-regular);color:var(--text-2);font-variant-numeric:tabular-nums;letter-spacing:0;white-space:nowrap}
+.row.nr .tl .ramt{order:1;font-size:var(--fs-sm)}
+.row.sr .srt .ramt{font-size:var(--fs-sm)}
+.hct .ramt,.sctt .ramt{margin-left:6px;font-size:var(--fs-sm)}
+.mini li .ramt{font-size:var(--fs-sm)}
+/* ===== /C4 ===== */
 </style>
 </head>
 <body>
@@ -6081,8 +6120,16 @@ function ptPaint(){
   else txt=PT_NAMES_[S.view]||'';
   var html=esc(txt)+(n?'<span class="ptn">'+esc(n)+'</span>':'');
   if(t._h!==html){t._h=html;t.innerHTML=html;$('#pTopT').textContent=txt}
+  ptCrumb(t);
   ptScroll();
 }
+/* C4: on a tag page the path (Tags › What › Jobs) sits as a small muted line above the header title, as it sits above the title on desktop.
+   It mirrors the page's own .tgpath (hidden on phone by CSS); a tap goes where the in-page crumb goes. */
+function ptCrumb(t){var tp=S.view==='list'&&!$('#main .qhead')?$('#main .tghdr .tgpath'):null,h=tp?tp.innerHTML:'',pc=$('#pCrumb');
+  if(!pc){if(!h)return;pc=document.createElement('div');pc.id='pCrumb';pc.className='pcrumb';pc.setAttribute('role','navigation');pc.setAttribute('aria-label','Tag path');t.parentNode.insertBefore(pc,t);
+    pc.onclick=function(e){var b=e.target.closest&&e.target.closest('[data-crumb]');if(!b)return;var c=b.dataset.crumb;if(c)showTag(c);else go('tags')}}
+  if(pc._h!==h){pc._h=h;pc.innerHTML=h}
+  document.body.classList.toggle('ptcrumb',!!h)}
 function ptScroll(){var t=$('#pTitle');if(!t||isSplit())return;var r=t.getBoundingClientRect();
   var c=S.view!=='note'&&t.offsetParent!==null&&r.bottom<4;document.body.classList.toggle('ptcompact',c);
   var a=$('#pActs'),home=c?$('#pTop'):$('#side header');if(a&&a.parentNode!==home)home.insertBefore(a,c?$('#pTopQ'):$('#sideQ'))
@@ -6193,7 +6240,7 @@ function rowSnipPump(){
 }
 function rowSnipPut(r,s){var b=r.querySelector('.sn');if(!b||!s)return;b.textContent=s;r.classList.add('hs')}
 function day0_(d){var x=new Date(d);x.setHours(0,0,0,0);return x}
-/** Short date for a row: time today, "Yesterday", weekday this week, "Dec 3" this year, "12/3/25" before. */
+/** Short date for a row: time today, "Yesterday", weekday this week, "Dec 3" this year, "Nov 2, 2025" before (one format app-wide). */
 function rowDate(d){
   if(!d) return ''; var x=new Date(d); if(isNaN(x)) return '';
   var days=Math.round((day0_(Date.now())-day0_(x))/864e5);
@@ -6201,8 +6248,16 @@ function rowDate(d){
   if(days===1) return 'Yesterday';
   if(days<7) return x.toLocaleDateString(undefined,{weekday:'short'});
   if(x.getFullYear()===new Date().getFullYear()) return x.toLocaleDateString(undefined,{month:'short',day:'numeric'});
-  return x.toLocaleDateString(undefined,{month:'numeric',day:'numeric',year:'2-digit'});
+  return x.toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'});
 }
+/** C4: one display title for every place a note is named (rows, cards, search, preview, note view). The stored title is never changed:
+    file extensions drop; a receipt's " — Dec 5, 2026 — $96.44" comes off and the amount is returned on its own (shown as muted meta).
+    drv: also take a trailing date/amount off non-receipts (Cabinet → By Drive). */
+function dispTitle(n,drv){var raw=String((n&&n.title)||''),t=raw.replace(/\.(pdf|jpe?g|png|heic|heif|gif|webp|tiff?|docx?|xlsx?|pptx?|txt|csv)$/i,'');
+  var rc=!!(n&&n.tags&&n.tags.indexOf('Receipt')>=0);
+  if(rc||drv){var st=dvSplitTitle(t);return {t:st.t||raw,amt:st.amt}}
+  return {t:t.trim()||raw,amt:''}}
+function dispAmt(n){var a=dispTitle(n).amt;return a?'<span class="ramt" title="Receipt total">'+esc(a)+'</span>':''}
 /** Date group a note falls in (Apple Notes style): Today, Yesterday, Previous 7 days, Previous 30 days, then months, then years. */
 function rowGroup(d){
   var x=new Date(d); if(!d||isNaN(x)) return 'Older';
@@ -6224,8 +6279,8 @@ function rowHtml(n,o){
   return '<div class="row nr'+(on?' sel':'')+(th?' hasth':'')+(sn?' hs':'')+(o.meta?' rmeta':'')+'" data-id="'+n.id+'">'+
     '<span class="cbw" title="Select (Shift-click for a range)"><input type="checkbox" class="cb"'+(on?' checked':'')+' aria-label="Select '+esc(n.title)+'" tabindex="-1"></span>'+
     '<div class="rb">'+
-      '<div class="tl t"><span class="tt">'+esc(n.title||'Untitled')+'</span>'+(k?'<span class="rk" title="'+k[1]+'">'+icon(k[0],'sm')+'</span>':'')+
-        (n.starred?'<span class="s" title="Bookmarked (in Shortcuts)">'+icon('star-fill','sm')+'</span>':'')+'</div>'+
+      '<div class="tl t"><span class="tt"'+(dispTitle(n).t!==(n.title||'')?' title="'+esc(n.title)+'"':'')+'>'+esc(dispTitle(n).t||'Untitled')+'</span>'+(k?'<span class="rk" title="'+k[1]+'">'+icon(k[0],'sm')+'</span>':'')+
+        (n.starred?'<span class="s" title="Bookmarked (in Shortcuts)">'+icon('star-fill','sm')+'</span>':'')+dispAmt(n)+'</div>'+
       (o.meta?'<span class="rmt">'+o.meta+'</span>':'<span class="sn">'+esc(sn)+'</span>')+
       (o.meta||here?'':'<span class="rtg">'+(tag?'<button class="rtag" data-tag="'+esc(tag)+'" title="'+esc(tags.length>1?tags.map(function(t){return '#'+t}).join('  '):tagPath(tag))+'" tabindex="-1">#'+esc(tag)+(tags.length>1?'<span class="rmore">+'+(tags.length-1)+'</span>':'')+'</button>':'')+'</span>')+
       '<span class="ri">'+(n.att?'<span title="'+n.att+' attachment'+(n.att>1?'s':'')+'">'+icon('paperclip','sm')+'</span>':'')+
@@ -6339,7 +6394,7 @@ function lsShow(id){
   var acts=LS.o.trash
     ?'<button class="btn small primary" id="lpvRes" data-ic="restore">Restore</button><button class="btn small ghost danger" id="lpvDel" data-ic="trash">Delete forever</button>'
     :(ro?'':'<button class="btn small" id="lpvEd" data-ic="edit" title="Edit this note">Edit</button>')+'<button class="btn small" id="lpvOpen" data-ic="external" title="Open the full note (Enter or double-click)">Open</button>';
-  el.innerHTML='<div class="lpvh"><div class="lpvt">'+(k?'<span class="rk" title="'+k[1]+'">'+icon(k[0])+'</span>':'')+'<h2>'+esc(n.title||'Untitled')+'</h2>'+(n.starred?'<span class="s" title="Bookmarked">'+icon('star-fill','sm')+'</span>':'')+'</div>'+
+  el.innerHTML='<div class="lpvh"><div class="lpvt">'+(k?'<span class="rk" title="'+k[1]+'">'+icon(k[0])+'</span>':'')+'<h2>'+esc(dispTitle(n).t||'Untitled')+'</h2>'+(n.starred?'<span class="s" title="Bookmarked">'+icon('star-fill','sm')+'</span>':'')+'</div>'+
       '<div class="lpvm"><span>'+(LS.o.trash?esc((LS.o.desc&&LS.o.desc(n))||'In Trash'):(d?'Updated '+esc(new Date(d).toLocaleString(undefined,{month:'short',day:'numeric',year:'numeric',hour:'numeric',minute:'2-digit'})):''))+'</span>'+
       (n.notebook&&!LS.o.trash?'<span>'+esc(n.notebook)+'</span>':'')+(n.att?'<span>'+icon('paperclip','sm')+n.att+'</span>':'')+'</div>'+
       (tags?'<div class="lpvtags">'+tags+'</div>':'')+'<div class="lpva">'+acts+'</div></div>'+
@@ -6408,7 +6463,7 @@ function pvLock(){var pv=$('#pv');if(!pv)return;var n=G?0:Object.keys(S.sel).len
   if(!b){b=document.createElement('div');b.id='pvSelNote';pv.insertBefore(b,pv.firstChild)}
   b.className='pvstack';   // P6: a quiet stack of the ticked notes; the selection bar is the only place to act on them
   var ids=Object.keys(S.sel), show=ids.slice(0,5);
-  b.innerHTML='<div class="pvst">'+show.map(function(id,i){var x=S.byId[id];return x?'<div class="pvsc" style="--i:'+i+'"><b>'+esc(x.title||'Untitled')+'</b><span>'+esc(rowSnip(x)||(x.tags.length?'#'+x.tags.join('  #'):''))+'</span></div>':''}).join('')+'</div>'+
+  b.innerHTML='<div class="pvst">'+show.map(function(id,i){var x=S.byId[id];return x?'<div class="pvsc" style="--i:'+i+'"><b>'+esc(dispTitle(x).t||'Untitled')+'</b><span>'+esc(rowSnip(x)||(x.tags.length?'#'+x.tags.join('  #'):''))+'</span></div>':''}).join('')+'</div>'+
     '<div class="pvstn">'+n+' note'+(n>1?'s':'')+'</div>'+(ids.length>5?'<div class="pvstm">and '+(ids.length-5)+' more</div>':'')+'<div class="pvstm">Use the bar at the top to tag, file or delete them.</div>'}
 /** Notes ArNotes made from scanning a photo (they can go back to being just a photo). */
 function isScanNote(n){return !!(n&&n.link&&(['Document','Receipt','Business Card'].some(function(t){return n.tags.indexOf(t)>=0})||/^(Document|Receipt|Business card) —/i.test(n.title)))}
@@ -6829,7 +6884,7 @@ function scTiles(arr){
   var el=$('#scTiles'); if(!el) return;
   function tile(n){var k=rowKind(n), sn=rowSnip(n), v=nvGet(n.id), tg=n.tags[0];
     var pv=sn?esc(sn):n.link?esc(cbFileType(n)[1])+' in Google Drive':(v&&v.html!=null)?'<span class="subtle">Empty note</span>':'<span class="skel line"></span><span class="skel line" style="width:70%"></span>';
-    return '<article class="sct" data-open="'+n.id+'" tabindex="0" title="'+esc(n.title||'Untitled')+'" aria-label="'+esc(n.title||'Untitled')+'"><div class="sctt">'+(k?'<span class="sck">'+icon(k[0],'sm')+'</span>':'')+esc(n.title||'Untitled')+'</div>'+
+    return '<article class="sct" data-open="'+n.id+'" tabindex="0" title="'+esc(n.title||'Untitled')+'" aria-label="'+esc(n.title||'Untitled')+'"><div class="sctt">'+(k?'<span class="sck">'+icon(k[0],'sm')+'</span>':'')+esc(dispTitle(n).t||'Untitled')+dispAmt(n)+'</div>'+
       '<div class="scpv">'+pv+'</div><div class="scf"><span>'+rowDate(n.updated||n.created)+'</span>'+(tg?'<span class="sctg">#'+esc(tg)+'</span>':'')+'</div></article>'}
   el.innerHTML=arr.map(tile).join('');
   var drag=null;
@@ -7045,7 +7100,7 @@ function dvSplitTitle(t0){var t=String(t0||''),amt='',m,g=0,sep='\\s+[—–-]\\
   return {t:t.trim()||String(t0||''),amt:amt}}
 /** By Drive file row: the coloured file-type tile (Link Drive dialog look) sits where the account avatars sit; on a mouse the tick box
     takes the tile's place on hover / when ticking, on touch it stays at the row's end. Still a note row (tick, open, keys). */
-function dvFileRow(n){var ft=cbFileType(n), on=!!S.sel[n.id], tg=n.tags.filter(function(t){return TAG_OWN_.indexOf(t)<0}), d=n.updated||n.created, st=dvSplitTitle(n.title);
+function dvFileRow(n){var ft=cbFileType(n), on=!!S.sel[n.id], tg=n.tags.filter(function(t){return TAG_OWN_.indexOf(t)<0}), d=n.updated||n.created, st=dispTitle(n,1);
   var meta=[ft[1]].concat(tg.length?['#'+tg[0]+(tg.length>1?' +'+(tg.length-1):'')]:[]).join(' · ');
   return '<div class="row nr dvfr'+(on?' sel':'')+'" data-id="'+n.id+'" title="'+esc(n.title||'Untitled')+'">'+
     '<span class="dvlead"><span class="lkfi ft-'+ft[0]+'">'+icon(dvIc(n,ft))+'</span>'+
@@ -7094,7 +7149,7 @@ function drawCabDrive(cab){
     var fl=files.length?'<div class="dvsec"><span>'+(depth?'Files':'All linked files')+'</span><span class="lgn">'+files.length+'</span></div>'+
       (grid?'<div class="dvgrid">'+files.map(function(n){var ft=cbFileType(n),th=thumbUrl(n);
           return '<button class="dvtile" data-open="'+n.id+'" title="'+esc(n.title)+'"><span class="dvth ft-'+ft[0]+(th?(ft[0]==='img'?' img':' page'):' noth')+'">'+(th?'<img alt="" src="'+th+'">':'<span class="lkfi ft-'+ft[0]+'">'+icon(dvIc(n,ft))+'</span>')+'</span>'+
-            '<span class="dvtn"><span class="dvfti ft-'+ft[0]+'" title="'+ft[1]+'">'+icon(dvIc(n,ft),'sm')+'</span><span class="dvtt">'+esc(dvSplitTitle(n.title).t||'Untitled')+'</span></span><span class="dvtm">'+(dvSplitTitle(n.title).amt?esc(dvSplitTitle(n.title).amt):ft[1])+' · '+rowDate(n.updated||n.created)+'</span></button>'}).join('')+'</div>'
+            '<span class="dvtn"><span class="dvfti ft-'+ft[0]+'" title="'+ft[1]+'">'+icon(dvIc(n,ft),'sm')+'</span><span class="dvtt">'+esc(dispTitle(n,1).t||'Untitled')+'</span></span><span class="dvtm">'+(dispTitle(n,1).amt?esc(dispTitle(n,1).amt):ft[1])+' · '+rowDate(n.updated||n.created)+'</span></button>'}).join('')+'</div>'
         :'<div class="list dvlist dvfiles">'+files.map(dvFileRow).join('')+'</div>'):'';
     var crumbs='<div class="dvcrumbs" role="navigation" aria-label="Folder path"><button class="cr" data-cp="-1">'+icon('folder','sm')+'Drive</button>'+steps.map(function(st,i){var lb=st.names.map(esc).join('<span class="dvfold"> › </span>');return '<span class="sep">'+icon('chevron-right','sm')+'</span>'+(i<steps.length-1?'<button class="cr" data-cp="'+st.end+'">'+lb+'</button>':'<b>'+lb+'</b>')}).join('')+'</div>';
     var upName=upTo<0?'Drive':steps[steps.length-2].names[steps[steps.length-2].names.length-1], cur=steps.length?steps[steps.length-1]:null;
@@ -7172,7 +7227,7 @@ function cardHtml(n){
   var k=rowKind(n)||(n.tags.indexOf(TASK_TAG)>=0?['task','Task']:['note','Note']), img=cardImg(n), tag=n.tags[0];
   var cover=img||n.link;   // linked files always get a picture slot (filled when the thumbnail arrives)
   return '<article class="hc'+(cover?' hasimg':'')+'" data-open="'+n.id+'" tabindex="0" title="'+esc(n.title||'Untitled')+'">'+
-    '<div class="hcb"><div class="hctop"><div class="hct">'+esc(n.title||'Untitled')+'</div>'+
+    '<div class="hcb"><div class="hctop"><div class="hct">'+esc(dispTitle(n).t||'Untitled')+dispAmt(n)+'</div>'+
       (cover?'<div class="th">'+(img?'<img alt="" loading="lazy" src="'+esc(img)+'" onerror="this.remove()">':'<div class="skel block"></div>')+'</div>':'')+'</div>'+cardPrev(n,false)+'</div>'+
     '<div class="hcf"><span class="hck" title="'+esc(k[1])+'">'+icon(k[0],'sm')+'</span><span class="hcd">'+rowDate(n.updated||n.created)+'</span>'+
       (tag?'<span class="hctg">#'+esc(tag)+(n.tags.length>1?' <span>+'+(n.tags.length-1)+'</span>':'')+'</span>':'<span class="grow"></span>')+
@@ -7181,7 +7236,7 @@ function cardHtml(n){
 }
 function miniList(arr,o){o=o||{};return '<ul class="mini">'+arr.map(function(n){var k=rowKind(n)||['note'];
   return '<li data-open="'+n.id+'">'+(o.lead?o.lead(n):'<span class="mk">'+icon(n.starred&&o.star?'star-fill':k[0],'sm')+'</span>')+
-    '<span class="t">'+esc(n.title||'Untitled')+'</span><span class="d">'+(o.meta?o.meta(n):rowDate(n.updated||n.created))+'</span></li>'}).join('')+'</ul>'}
+    '<span class="t">'+esc(dispTitle(n).t||'Untitled')+'</span>'+dispAmt(n)+'<span class="d">'+(o.meta?o.meta(n):rowDate(n.updated||n.created))+'</span></li>'}).join('')+'</ul>'}
 var HOME_NAMES={notes:'Recent notes',tasks:'Tasks',scratch:'Scratch pad',pin:'Pinned note',inbox:'Inbox',shortcuts:'Shortcuts',shared:'Shared with me',tags:'Tags'};
 function homeHidden(){return (store('homeHide')||[]).filter(function(k){return HOME_BOXES.indexOf(k)>=0})}
 function hBox(k,inner,o){o=o||{};
@@ -9133,7 +9188,7 @@ function srHtml(n,words,tok){
   return '<div class="row nr sr'+(on?' sel':'')+'" data-id="'+n.id+'">'+
     '<span class="cbw" title="Select (Shift-click for a range)"><input type="checkbox" class="cb"'+(on?' checked':'')+' aria-label="Select '+esc(n.title)+'" tabindex="-1"></span>'+
     '<div class="srb"><div class="srk"><span class="srnb">'+esc(n.notebook||'')+'</span>'+(tag?'<span class="srdot">·</span><button class="rtag" data-tag="'+esc(tag)+'" title="'+esc(tagPath(tag))+'" tabindex="-1">#'+esc(tag)+'</button>':'')+'<span class="srdp"><span class="srdot">·</span>'+esc(rowDate(d))+'</span></div>'+
-    '<div class="srt"><span class="tt">'+hl(n.title||'Untitled',words)+'</span>'+(n.starred?'<span class="s" title="Bookmarked">'+icon('star-fill','sm')+'</span>':'')+'</div>'+
+    '<div class="srt"><span class="tt">'+hl(dispTitle(n).t||'Untitled',words)+'</span>'+(n.starred?'<span class="s" title="Bookmarked">'+icon('star-fill','sm')+'</span>':'')+dispAmt(n)+'</div>'+
     '<div class="qsn"><span class="skel qskel"></span></div></div>'+
     '<div class="srth'+(pic?'':' none')+'"'+(k?' title="'+esc(k[1])+'"':'')+'>'+(pic?'<img alt="" loading="lazy" src="'+esc(pic)+'">':'')+'</div>'+
     '<div class="srd"><span>'+esc(rowDate(d))+'</span>'+att+'</div></div>';   // a picture only when the note has one
@@ -9410,10 +9465,7 @@ function viewNote(id,keep){
     if(isTriage) triageGo(); else go('home'); }
 }
 /** The title as the reader shows it (the stored title is never changed): no file extension; on receipts no " — date — $amount" (the receipt card shows them). */
-function nvShortTitle(n){var t=String(n.title||'');
-  t=t.replace(/\.(pdf|jpe?g|png|heic|heif|gif|webp|tiff?|docx?|xlsx?|pptx?|txt|csv)$/i,'');
-  if(n.tags.indexOf('Receipt')>=0)t=t.replace(/\s+[—–-]\s+[A-Z][a-z]{2,8}\.? \d{1,2}, \d{4}(\s+[—–-]\s+-?\$[\d,.]+)?$/,'');
-  return t.trim()||String(n.title||'')}
+function nvShortTitle(n){return dispTitle(n).t}
 /** A note's attachments as small file cards (name + kind), each opening the file in Drive. */
 function attCards(atts){return atts.map(function(a){var nm=String(a.filename||'file'),ext=(nm.match(/\.([a-z0-9]{1,5})$/i)||[])[1]||'',
     ic=/^(jpe?g|png|gif|heic|webp|tiff?|bmp)$/i.test(ext)?'image':/^(xlsx?|csv|ods)$/i.test(ext)?'sheet':/^pdf$/i.test(ext)?'file':'paperclip';
