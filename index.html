@@ -1297,6 +1297,10 @@ body.selmode .lscol .row.nr.act:not(.sel),body.txsel .lscol .row.nr.act:not(.sel
 @media (max-width:700px){
   .nv .nv-title{font-size:var(--fs-2xl)!important}
 }
+/* --- r7: tags on their own row; embeds fill the column --- */
+.nv-meta .nvbr{flex-basis:100%;height:0;margin:0}
+.nv-meta.notags .nvbr{display:none}
+.nv #nbody .pdfview canvas{width:100%!important;height:auto!important;border-radius:6px;box-shadow:0 0 0 1px var(--border),0 1px 3px rgba(0,0,0,.08)!important;margin:0 0 16px!important}
 /* ===== /P3 ===== */
 /* ===== P4 Editor ===== */
 /* full-screen quick editor: a calm page (paper) with a header, a sticky formatting bar and a centred writing column */
@@ -5965,7 +5969,7 @@ function readerAuto(h,o){o=o||{};var nonce=Math.random().toString(36).slice(2)+D
     'html body>h1:first-child,html body>h2:first-child,html body>h3:first-child{margin-top:0!important}'+
     'html body td,html body th,html body td p,html body td div,html body td span{font-size:'+rd('cell','14.5px')+'!important;line-height:1.45!important}'+
     // tables: hairline rows, tinted header, no grid; wide ones scroll sideways with a fade at the cut edge
-    'html body table{border-collapse:collapse!important;border:0!important;margin:0!important}'+
+    'html body table{border-collapse:collapse!important;border:0!important;margin:0!important;min-width:100%}'+
     // a spreadsheet reads as a table: no A B C letters or row numbers, row 1 is the header, cells on one line (long ones end in …)
     (o.sheet?'html body table{min-width:100%}html body table th{display:none!important}'+
       'html body table td{white-space:nowrap!important;text-align:left!important;font-variant-numeric:tabular-nums}html body table td .cl{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;white-space:normal;min-width:150px;max-width:300px}'+
@@ -5980,16 +5984,19 @@ function readerAuto(h,o){o=o||{};var nonce=Math.random().toString(36).slice(2)+D
     '.arw.less::before,.arw.more::after{opacity:1}'+
     '.arhint{position:absolute;right:4px;top:50%;transform:translateY(-50%);z-index:2;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:600 18px/1 system-ui;'+
       'background:'+(tok('--surface-raised')||'#fff')+';color:'+(tok('--text-2')||'#666')+';box-shadow:0 1px 3px rgba(0,0,0,.2),0 0 0 1px '+pb+';pointer-events:none;opacity:0;transition:opacity .15s}.arw.more .arhint{opacity:0;display:none}'+
+    '.arw .arnote{display:none;margin-top:6px;font:500 12px/1.3 system-ui,sans-serif;color:'+(tok('--text-3')||'#888')+';text-align:right}.arw.scr .arnote{display:block}'+
     // pictures: never taller than most of the screen, soft edge, a little dimmer in dark mode
-    (o.photo?'html body{text-align:left!important}html body img{display:block;width:auto!important;max-width:100%!important;height:auto!important;max-height:'+cap+'px!important;border-radius:12px;box-shadow:0 0 0 1px '+pb+'!important;margin:0!important;background:'+p2+'}'+
+    (o.photo?'html body{text-align:left!important}html body img{display:block;width:100%!important;max-width:100%!important;height:auto!important;max-height:'+cap+'px!important;object-fit:contain;border-radius:10px;box-shadow:0 0 0 1px '+pb+',0 1px 3px rgba(0,0,0,.08)!important;margin:0!important;background:'+p2+'}'+
       'html body p{font-size:13px!important;color:'+(tok('--text-3')||'#888')+'!important;text-align:left!important;margin:8px 0 0!important}':
-    'html body img{max-width:100%!important;max-height:'+cap+'px!important;width:auto!important;height:auto!important;border-radius:10px;box-shadow:0 0 0 1px '+pb+'!important}')+
+    'html body img{max-width:100%!important;max-height:'+cap+'px!important;width:auto!important;height:auto!important;border-radius:10px;box-shadow:0 0 0 1px '+pb+'!important}html body img.arwide{width:100%!important;object-fit:contain;background:'+p2+'}')+
     (dark?'html body img{filter:brightness(.92)}':'')+'</style>'+
     '<script nonce="'+nonce+'">(function(){var l=-1;function s(){var b=document.body;if(!b)return;var h=Math.ceil(b.getBoundingClientRect().height);if(h!==l){l=h;parent.postMessage({arnH:h,arnK:"'+RDK+'"},"*")}}'+
       (o.sheet?'function clamp(){[].forEach.call(document.querySelectorAll("td"),function(d){if(d.children.length||d.textContent.length<22)return;var c=document.createElement("span");c.className="cl";c.textContent=d.textContent;d.title=d.textContent;d.textContent="";d.appendChild(c)})}':'function clamp(){}')+
       'function wrap(){clamp();[].forEach.call(document.querySelectorAll("table"),function(t){if(t.parentNode.classList&&t.parentNode.classList.contains("arsc"))return;var w=document.createElement("div"),sc=document.createElement("div"),hi=document.createElement("span");w.className="arw";sc.className="arsc";hi.className="arhint";hi.textContent="›";t.parentNode.insertBefore(w,t);w.appendChild(sc);w.appendChild(hi);sc.appendChild(t);'+
-        'function u(){w.classList.toggle("more",sc.scrollLeft+sc.clientWidth<sc.scrollWidth-2);w.classList.toggle("less",sc.scrollLeft>2)}sc.addEventListener("scroll",u,{passive:true});addEventListener("resize",u);u()})}'+
-      'addEventListener("load",s);document.addEventListener("load",s,true);addEventListener("DOMContentLoaded",function(){wrap();s();try{new ResizeObserver(s).observe(document.body)}catch(e){}});setTimeout(s,300);setTimeout(s,1500)})()<\/script>';
+        'var nt=document.createElement("div");nt.className="arnote";nt.textContent="'+(innerWidth<=700?'Swipe sideways for more \u2192':'Scroll sideways for more \u2192')+'";w.appendChild(nt);'+
+        'function u(){w.classList.toggle("scr",sc.scrollWidth>sc.clientWidth+2);w.classList.toggle("more",sc.scrollLeft+sc.clientWidth<sc.scrollWidth-2);w.classList.toggle("less",sc.scrollLeft>2)}sc.addEventListener("scroll",u,{passive:true});addEventListener("resize",u);u()})}'+
+      'function wide(){[].forEach.call(document.images,function(i){function f(){if(i.naturalWidth>=320)i.classList.add("arwide");s()}if(i.complete)f();else i.addEventListener("load",f)})}'+
+      'addEventListener("load",s);addEventListener("DOMContentLoaded",wide);document.addEventListener("load",s,true);addEventListener("DOMContentLoaded",function(){wrap();s();try{new ResizeObserver(s).observe(document.body)}catch(e){}});setTimeout(s,300);setTimeout(s,1500)})()<\/script>';
   h=String(h).replace(/<script\b[\s\S]*?<\/script>/gi,'');
   return /<head[^>]*>/i.test(h)?h.replace(/<head[^>]*>/i,function(m){return m+head}):head+h}
 window.addEventListener('message',function(e){var d=e.data;if(!d||typeof d.arnH!=='number'||d.arnK!==RDK)return;
@@ -9470,7 +9477,7 @@ function viewNote(id,keep){
     noteBarHtml(lead,acts,star,{title:n.title})+
     '<div class="nvhead"><div class="note-head"><textarea class="title nv-title" id="title" data-id="'+n.id+'" rows="1" spellcheck="false" aria-label="Title" title="'+esc(n.title)+' · click to rename">'+esc(nvShortTitle(n))+'</textarea></div>'+
     '<div class="nv-meta'+(n.tags.length?'':' notags')+'">'+meta.map(function(x){return '<span class="nvm">'+x+'</span>'}).join('<span class="nvdot" aria-hidden="true">·</span>')+
-      '<div id="tagbar"></div><button class="nvtagadd" id="nTagAdd" title="Add a tag">+ Tag</button></div></div>'+
+      '<span class="nvbr" aria-hidden="true"></span><div id="tagbar"></div><button class="nvtagadd" id="nTagAdd" title="Add a tag">+ Tag</button></div></div>'+
     '<div class="muted" id="ehint"></div>'+(isRc?'<div id="nvRc" class="nvrc"></div>':'')+
     '<div id="nbody">'+readerHtml()+'</div><div class="atts" id="atts"></div></div>';
   noteBarBind($('#main .nvbar'));
