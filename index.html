@@ -3718,9 +3718,15 @@ mark.sx-hl{background:var(--hl);color:var(--hl-text);border-radius:2px;padding:0
 .dvth{height:128px;display:flex;align-items:center;justify-content:center;background:color-mix(in srgb,var(--ft,var(--text-3)) 9%,var(--surface-2));color:var(--ft,var(--text-3));border-bottom:1px solid var(--border);overflow:hidden}
 .dvth .ic{--ic-size:40px;stroke-width:1.4}
 .dvth.img{background:var(--paper)}
+/* a document's first page sits on a tinted ground like a sheet of paper; no thumbnail → a big coloured type tile */
+.dvth.page{align-items:flex-end;padding:14px 18% 0;background:color-mix(in srgb,var(--ft,var(--text-3)) 12%,var(--surface-2))}
+.dvth.page img{height:100%;border-radius:3px 3px 0 0;box-shadow:0 1px 3px rgba(0,0,0,.18);background:#fff}
+.dvth.noth .lkfi{width:56px;height:56px;border-radius:var(--r-lg);--ic-size:28px;background:color-mix(in srgb,var(--ft,var(--text-3)) 16%,var(--surface))}
+.dvfold{color:var(--text-3);font-weight:var(--fw-regular)}
 .dvth img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block}
 .dvtn{display:flex;align-items:flex-start;gap:8px;min-width:0;padding:10px 12px 2px;font-weight:var(--fw-medium);font-size:var(--fs-md);line-height:1.35;letter-spacing:-.006em}
-.dvtt{min-width:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere;min-height:2.7em}
+.dvtt{min-width:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.dvtile .dvtm{margin-top:auto;padding-top:4px}
 .dvtn .truncate{min-width:0}
 .dvfti{flex:none;display:inline-flex;color:var(--ft,var(--text-3));--ic-size:16px;margin-top:1px}
 .dvtm{padding:0 12px 10px 36px;font-size:var(--fs-xs);color:var(--text-2);font-variant-numeric:tabular-nums}
@@ -3791,15 +3797,32 @@ body:not([data-view=note]) #main .cbtghdr .page-title.tgtitle{display:flex}
   .cbtghdr .subtags{margin-top:var(--sp-2)}
 }
 /* By Drive: file rows look like the Link Drive dialog (coloured type tile, name over one muted line) */
-.dvfiles .row.nr.dvfr{align-items:center;gap:12px;min-height:56px;padding:0 var(--sp-3) 0 0}
-.dvfiles .row.nr.dvfr+.row.nr.dvfr::before{left:86px}
-.dvfiles .row.nr.dvfr .cbw{align-self:stretch;align-items:center;padding-top:0;padding-bottom:0}
-.dvfr .dvmd{display:none}
+/* same card and left edge as the accounts / folders list above: tile where the avatars are, hairlines edge to edge */
+#cabDrive .list.dvfiles{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);box-shadow:none;overflow:hidden;padding:0}
+#cabDrive .dvfiles .row.nr.dvfr{align-items:center;gap:12px;min-height:56px;padding:0 var(--sp-4) 0 var(--sp-3);margin:0;border-radius:0;border-top:1px solid var(--border)}
+#cabDrive .dvfiles .row.nr.dvfr:first-child{border-top:0}
+#cabDrive .dvfiles .row.nr.dvfr::before{display:none}
+#cabDrive .dvfiles .row.nr.dvfr:hover{background:color-mix(in srgb,var(--text) 6%,var(--surface))}
+#cabDrive .dvfiles .row.nr.dvfr.sel{background:var(--accent-soft)}
+.dvlead{position:relative;flex:none;width:34px;height:34px;display:flex;align-items:center;justify-content:center}
+.dvlead .lkfi{width:34px;height:34px;--ic-size:18px}
+#cabDrive .dvfiles .row.nr.dvfr .dvlead .cbw{position:absolute;inset:0;width:auto;height:auto;margin:0;padding:0;display:flex;align-items:center;justify-content:center;border-radius:var(--r-md);opacity:0}
+#cabDrive .dvfiles .row.nr.dvfr:is(:hover,.sel,.kb) .dvlead .cbw,body.selmode #cabDrive .dvfr .dvlead .cbw,#cabDrive .dvfr .dvlead .cbw:focus-within{opacity:1;background:var(--surface)}
+#cabDrive .dvfiles .row.nr.dvfr.sel .dvlead .cbw{background:transparent}
+.dvfr .dvr{flex:none;display:flex;align-items:baseline;gap:var(--sp-4)}
+.dvfr .dvamt{flex:none;font-size:var(--fs-sm);color:var(--text-2);font-variant-numeric:tabular-nums;min-width:64px;text-align:right}
+.dvfr .dvd{min-width:52px;text-align:right}
+/* touch: the tick box stays visible, at the row's end */
+@media (hover:none),(pointer:coarse){
+  .dvlead{display:contents}
+  #cabDrive .dvfiles .row.nr.dvfr .dvlead .cbw{position:static;order:9;opacity:1;width:40px;align-self:stretch;margin-right:-8px;background:none!important}
+  .dvlead .lkfi{order:0}
+  .dvfr .dvfn{order:1}.dvfr .dvr{order:2}
+}
 .dvfr .dvfn{gap:2px}
 .dvfr .dvft{font-size:var(--fs-base);font-weight:var(--fw-regular);color:var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .dvfr .dvft .s{color:var(--star);--ic-size:13px;vertical-align:-1px}
 .dvfr .dvfn small{font-size:var(--fs-sm);color:var(--text-2)}
-.dvfr .lkfi{width:32px;height:32px;--ic-size:18px}
 .dvlist .dvrow .dvfn b{font-size:var(--fs-base)}
 .dvmb,.dvcur2{display:none}
 @media (max-width:700px){
@@ -3812,13 +3835,14 @@ body:not([data-view=note]) #main .cbtghdr .page-title.tgtitle{display:flex}
   .dvcur{display:flex;align-items:center;gap:8px;min-width:0;font-size:var(--fs-xl);font-weight:var(--fw-semibold);color:var(--text);--ic-size:20px}
   .dvcur .ic{color:var(--accent);flex:none}
   .dvcur span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  .dvcur2{display:flex;order:3;flex:1 0 100%;margin:2px 0 var(--sp-1)}
-  .dvfiles .row.nr.dvfr{min-height:64px;padding-right:var(--sp-2)}
-  .dvfiles .row.nr.dvfr+.row.nr.dvfr::before{left:104px}
-  .dvfr .lkfi{width:36px;height:36px;--ic-size:20px}
-  .dvfiles .row.nr.dvfr{gap:10px}
-  .dvfiles .row.nr.dvfr .cbw{width:40px}
-  .dvfr .dvd{display:none}.dvfr .dvmd{display:inline}
+  .dvcur2{display:flex;order:3;flex:1 0 100%;margin:2px 0 var(--sp-1);align-items:flex-end}
+  .dvcur2 .dvcn{display:flex;flex-direction:column;min-width:0}
+  .dvcur2>.ic{margin-bottom:6px}
+  .dvcur2 .dvcn small{font-size:var(--fs-sm);font-weight:var(--fw-regular);color:var(--text-2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  #cabDrive .dvfiles .row.nr.dvfr{min-height:64px;gap:10px;padding:0 var(--sp-2) 0 var(--sp-3)}
+  .dvfr .dvr{flex-direction:column;align-items:flex-end;gap:2px}
+  .dvfr .dvamt{min-width:0;font-size:var(--fs-md);color:var(--text)}
+  .dvfr .dvd{min-width:0;font-size:var(--fs-sm)}
   .dvgrid .dvtile .dvtt{-webkit-line-clamp:2}
 }
 /* Shortcuts: "Jump back in" cards above the ordered list */
@@ -3836,6 +3860,13 @@ body:not([data-view=note]) #main .cbtghdr .page-title.tgtitle{display:flex}
 .scf{flex:none;margin-top:auto;display:flex;gap:8px;align-items:center;font-size:var(--fs-xs);color:var(--text-3);font-variant-numeric:tabular-nums;min-width:0}
 .sctg{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--text-2)}
 .lgrp.scall{margin-top:0}
+.cbhintm{display:none}
+@media (max-width:700px){.cbhintm{display:inline}.sctt{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}.scpv{-webkit-line-clamp:2;max-height:calc(2 * 1.45em)}}
+.sct{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.sct.scdrag{border-color:var(--accent);box-shadow:var(--sh-md);transform:scale(1.02);z-index:2;position:relative}
+#scTiles.scdragging,#scTiles.scdragging *{cursor:grabbing!important}
+@media (max-width:700px){.cbseg.scseg{grid-template-columns:repeat(2,1fr)}}
+@media (hover:hover) and (pointer:fine){.sct{cursor:pointer}.sctiles:not(.scdragging) .sct:active{cursor:grabbing}}
 @media (max-width:700px){
   .sctiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--sp-2);margin-bottom:var(--sp-4)}
   .sctiles>.sct:nth-child(n+5){display:none}
@@ -6460,35 +6491,66 @@ function byRecent(arr){return arr.slice().sort(function(a,b){return String(b.upd
 /* ---------- P11 Shortcuts: bookmarked notes as a pinned set, in your order (drag the grip, or ↑/↓ on it) ---------- */
 function cbHead(title,sub,right){return '<div class="cbhead"><div class="cbht"><h2 class="page-title">'+title+'</h2>'+(sub?'<div class="cbsub">'+sub+'</div>':'')+'</div>'+(right||'')+'</div>'}
 function plural(n,w){return n+' '+w+(n===1?'':'s')}
+/* Cards (default): up to 8 shortcuts as cards, drag a card to reorder (touch: press and hold, then drag); more than 8 → the first 4 as cards
+   and the rest as rows below. List: every shortcut as a row with ☐ and a grip (drag, or ↑/↓ on the grip). */
 function viewShortcuts(){
-  var arr=bookmarks();
-  $('#main').innerHTML='<div class="cbpage cb-sc">'+cbHead('Shortcuts',arr.length?plural(arr.length,'bookmarked note')+(arr.length>1?'<span class="cbhint"> · drag '+icon('grip','sm')+' to put them in your order</span>':''):'')+
-    (arr.length?'<div class="sctiles" id="scTiles" aria-label="Jump back in"></div>'+(arr.length>1?'<div class="lgrp scall"><span>All shortcuts</span><span class="lgn">'+arr.length+'</span></div>':'')+'<div class="list scl" id="scList">'+arr.map(function(n){return rowHtml(n)}).join('')+'</div>'
+  var arr=bookmarks(), list=S.scView==='list'||arr.length<2, nT=list?0:(arr.length<=8?arr.length:4), rest=arr.slice(nT);
+  var seg=arr.length>1?'<div class="tabs cbseg scseg" role="tablist" aria-label="Show shortcuts as"><button role="tab" data-scv="cards" data-ic="grid" aria-selected="'+!list+'"'+(list?'':' class="on"')+'>Cards</button><button role="tab" data-scv="list" data-ic="list" aria-selected="'+list+'"'+(list?' class="on"':'')+' title="Rows with tick boxes; reorder with the grip or ↑/↓">List</button></div>':'';
+  var hint=arr.length>1?'<span class="cbhint"> · '+(list?'drag '+icon('grip','sm')+' or press ↑/↓ on it to reorder':'drag a card to reorder')+'</span>'+(list?'':'<span class="cbhintm"> · hold a card to move it</span>'):'';
+  $('#main').innerHTML='<div class="cbpage cb-sc">'+cbHead('Shortcuts',arr.length?plural(arr.length,'bookmarked note')+hint:'',seg)+
+    (arr.length?(nT?'<div class="sctiles" id="scTiles" aria-label="Shortcuts"></div>':'')+
+      (rest.length?(nT?'<div class="lgrp scall"><span>More shortcuts</span><span class="lgn">'+rest.length+'</span></div>':'')+'<div class="list scl" id="scList">'+rest.map(function(n){return rowHtml(n)}).join('')+'</div>':'')
       :'<div class="empty cbempty"><div class="em-ic">'+icon('star')+'</div><h4>No shortcuts yet</h4><p>Bookmark the notes you open most (the '+icon('star','sm')+' on a note, or tick notes in a list → Bookmark) and they line up here, in the order you choose.</p></div>')+'</div>';
-  if(arr.length>1) $$('#scList .row[data-id]').forEach(function(r){var n=S.byId[r.dataset.id],g=document.createElement('button');
+  if(rest.length>1) $$('#scList .row[data-id]').forEach(function(r){var n=S.byId[r.dataset.id],g=document.createElement('button');
     g.type='button';g.className='scgrip';g.title='Drag to reorder (or focus and press ↑ / ↓)';g.setAttribute('aria-label','Move '+((n&&n.title)||'note')+' up or down');g.innerHTML=icon('grip','sm');r.insertBefore(g,r.firstChild)});
-  bindRows(); scDrag(); scTiles();
+  $$('#main [data-scv]').forEach(function(b){b.onclick=function(){if(S.scView===b.dataset.scv||(!S.scView&&b.dataset.scv==='cards'))return;S.scView=b.dataset.scv;viewShortcuts()}});
+  bindRows(); scDrag(); scTiles(arr.slice(0,nT));
 }
-/** "Jump back in": the first shortcuts as cards (title + a few lines of the note), in your order. */
-function scTiles(){
+/** Save the order shown: cards first, then rows. */
+function scSave(){
+  var ids=$$('#scTiles .sct[data-open]').map(function(t){return t.dataset.open}).concat($$('#scList .row[data-id]').map(function(r){return r.dataset.id}));
+  S.order=ids; S.listIds=$$('#scList .row[data-id]').map(function(r){return r.dataset.id});
+  call('api_setBookmarkOrder',ids).catch(function(e){toast('Could not save the order: '+e.message)});
+}
+/** The cards: title + a few lines of the note, in your order; drag one onto another's place to reorder. */
+function scTiles(arr){
   var el=$('#scTiles'); if(!el) return;
-  var ids=$$('#scList .row[data-id]').map(function(r){return r.dataset.id}), arr=ids.map(function(id){return S.byId[id]}).filter(Boolean).slice(0,8);
   function tile(n){var k=rowKind(n), sn=rowSnip(n), v=nvGet(n.id), tg=n.tags[0];
     var pv=sn?esc(sn):n.link?esc(cbFileType(n)[1])+' in Google Drive':(v&&v.html!=null)?'<span class="subtle">Empty note</span>':'<span class="skel line"></span><span class="skel line" style="width:70%"></span>';
-    return '<article class="sct" data-open="'+n.id+'" tabindex="0" title="'+esc(n.title||'Untitled')+'"><div class="sctt">'+(k?'<span class="sck">'+icon(k[0],'sm')+'</span>':'')+esc(n.title||'Untitled')+'</div>'+
+    return '<article class="sct" data-open="'+n.id+'" tabindex="0" title="'+esc(n.title||'Untitled')+'" aria-label="'+esc(n.title||'Untitled')+'"><div class="sctt">'+(k?'<span class="sck">'+icon(k[0],'sm')+'</span>':'')+esc(n.title||'Untitled')+'</div>'+
       '<div class="scpv">'+pv+'</div><div class="scf"><span>'+rowDate(n.updated||n.created)+'</span>'+(tg?'<span class="sctg">#'+esc(tg)+'</span>':'')+'</div></article>'}
   el.innerHTML=arr.map(tile).join('');
-  $$('#scTiles .sct').forEach(function(t){t.onclick=function(){go('note',t.dataset.open)};t.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();go('note',t.dataset.open)}}});
+  var drag=null;
+  function bind(t){
+    t.onclick=function(){if(t._dragged){t._dragged=false;return}go('note',t.dataset.open)};
+    t.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();go('note',t.dataset.open)}};
+    t.oncontextmenu=function(e){if(drag||t._hold)e.preventDefault()};
+    t.onpointerdown=function(e){ if(e.button||arr.length<2) return;
+      var x0=e.clientX,y0=e.clientY,touch=e.pointerType!=='mouse',live=false,timer=null,id=e.pointerId;
+      function start(){live=true;drag=t;t._hold=true;t.classList.add('scdrag');el.classList.add('scdragging');try{t.setPointerCapture(id)}catch(x){}if(navigator.vibrate)try{navigator.vibrate(10)}catch(x){}}
+      if(touch) timer=setTimeout(start,380);
+      t.onpointermove=function(ev){var dx=ev.clientX-x0,dy=ev.clientY-y0;
+        if(!live){ if(Math.abs(dx)+Math.abs(dy)>8){ if(touch){clearTimeout(timer);end();return} start() } else return }
+        var o=document.elementFromPoint(ev.clientX,ev.clientY), tg=o&&o.closest&&o.closest('#scTiles .sct');
+        if(!tg||tg===t) return; var r=tg.getBoundingClientRect(), after=ev.clientX>r.left+r.width/2;
+        el.insertBefore(t,after?tg.nextElementSibling:tg); t._moved=true};
+      function end(){clearTimeout(timer);t.onpointermove=t.onpointerup=t.onpointercancel=null;
+        if(live){t.classList.remove('scdrag');el.classList.remove('scdragging');t._dragged=true;setTimeout(function(){t._dragged=false;t._hold=false},50);if(t._moved){t._moved=false;scSave()}}
+        drag=null}
+      t.onpointerup=t.onpointercancel=end;
+    };
+  }
+  if(!scTiles.tm){scTiles.tm=1;document.addEventListener('touchmove',function(e){if(document.querySelector('#scTiles.scdragging'))e.preventDefault()},{passive:false})}
+  $$('#scTiles .sct').forEach(bind);
   var seq=scTiles.seq=(scTiles.seq||0)+1;
   arr.filter(function(n){return !n.link&&!nvGet(n.id)}).reduce(function(p,n){return p.then(function(){
-    if(seq!==scTiles.seq||!el.isConnected) return; return nvFetch(n.id).then(function(){var c=el.querySelector('.sct[data-open="'+n.id+'"]');if(c&&c.isConnected)c.outerHTML=tile(n);
-      var t=el.querySelector('.sct[data-open="'+n.id+'"]');if(t){t.onclick=function(){go('note',n.id)};t.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();go('note',n.id)}}}},function(){})})},Promise.resolve());
+    if(seq!==scTiles.seq||!el.isConnected) return; return nvFetch(n.id).then(function(){var c=el.querySelector('.sct[data-open="'+n.id+'"]');if(!c||!c.isConnected||c.classList.contains('scdrag'))return;
+      var w=document.createElement('div');w.innerHTML=tile(n);var nt=w.firstChild;c.replaceWith(nt);bind(nt)},function(){})})},Promise.resolve());
 }
 function scDrag(){
   var list=$('#scList'); if(!list) return;
   function rows(){return [].slice.call(list.querySelectorAll('.row[data-id]'))}
-  function save(){var ids=rows().map(function(r){return r.dataset.id}); S.order=ids; S.listIds=ids; scTiles();
-    call('api_setBookmarkOrder',ids).catch(function(e){toast('Could not save the order: '+e.message)})}
+  function save(){scSave()}
   [].slice.call(list.querySelectorAll('.scgrip')).forEach(function(g){var row=g.parentNode;
     g.onclick=function(e){e.stopPropagation()};
     g.onkeydown=function(e){if(e.key!=='ArrowUp'&&e.key!=='ArrowDown')return; e.preventDefault(); e.stopPropagation();
@@ -6520,11 +6582,12 @@ function mountTagTree(el,o){
     function row(t,d){
       var c=o.count(t), kids=(S.children[t]||[]).filter(vis).length, open=!!(q||T.open[t]), ind='';
       for(var i=0;i<d;i++) ind+='<i class="ind"></i>';
-      h+='<div class="trow tg ttr'+(d?'':' top')+(t===o.sel?' sel':'')+(q&&!hit[t]?' dim':'')+'" role="treeitem" tabindex="-1" data-tn="'+esc(t)+'" title="'+esc(tagPath(t))+'"'+(kids?' aria-expanded="'+open+'"':'')+'>'+ind+
+      h+='<div class="trow tg ttr'+(d?'':' top')+(t===o.sel?' sel':'')+(q&&!hit[t]?' dim':'')+'" role="treeitem" tabindex="-1" data-tn="'+esc(t)+'" title="'+esc(tagPath(t))+(c[0]&&c[1]?' — '+plural(c[0],'note')+' · '+plural(c[1],'photo'):'')+'"'+(kids?' aria-expanded="'+open+'"':'')+'>'+ind+
         '<button class="tw'+(kids?'':' leaf')+'"'+(kids?' data-tw="'+esc(t)+'"':'')+' tabindex="-1" aria-label="'+(open?'Close':'Open')+' '+esc(t)+'">'+icon(open?'chevron-down':'chevron-right','sm')+'</button>'+
         '<span class="tgi">'+tagIcon(t)+'</span><span class="nm">'+hlMatch(t,q)+'</span>'+
-        (c[1]?'<span class="tph" title="'+plural(c[1],'photo')+'">'+icon('image','sm')+c[1]+'</span>':'')+
-        (c[0]||!c[1]?'<span class="c'+(c[0]?'':' z')+'" title="'+plural(c[0]||0,'note')+'">'+(c[0]||0)+'</span>':'')+'</div>';
+        // one number: notes (photos too in its tooltip); a tag with only photos shows its photo count with a picture icon
+        (c[0]||!c[1]?'<span class="c'+(c[0]?'':' z')+'" title="'+plural(c[0]||0,'note')+(c[1]?' · '+plural(c[1],'photo'):'')+'">'+(c[0]||0)+'</span>'
+          :'<span class="tph" title="'+plural(c[1],'photo')+'">'+icon('image','sm')+c[1]+'</span>')+'</div>';
       if(kids&&open) walk(S.children[t],d+1);
     }
     function walk(list,d){list.forEach(function(t){if(vis(t))row(t,d)})}
@@ -6656,18 +6719,28 @@ function cbThumbs(arr){
   var need=arr.filter(function(n){return !thumbUrl(n)}).slice(0,12); if(!need.length) return;
   call('api_thumbs',need.map(function(n){return n.id})).then(function(big){
     return Promise.all(need.map(function(n){return big&&big[n.id]?shrink(big[n.id]).then(function(u){THUMBS[thumbKey(n)]=u;
-      var c=document.querySelector('.dvtile[data-open="'+n.id+'"] .dvth');if(c){c.innerHTML='<img alt="" src="'+u+'">';c.classList.add('img')}}):null}))
+      var c=document.querySelector('.dvtile[data-open="'+n.id+'"] .dvth');if(c){c.innerHTML='<img alt="" src="'+u+'">';c.classList.remove('noth');c.classList.add(c.classList.contains('ft-img')?'img':'page')}}):null}))
   }).then(function(){try{localStorage.setItem('arnote.thumbs',JSON.stringify(THUMBS))}catch(e){}}).catch(function(){});
 }
 /** By Drive file row (Link Drive dialog look): ☐ · coloured 32px file-type tile · name over one muted line · date. Still a note row (tick, open, keys). */
 function dvIc(n,ft){var k=rowKind(n);return k&&/^(receipt|card)$/.test(k[0])?k[0]:ft[2]}
-function dvFileRow(n){var ft=cbFileType(n), on=!!S.sel[n.id], tg=n.tags.filter(function(t){return TAG_OWN_.indexOf(t)<0}), d=n.updated||n.created;
+/** A Drive file's name as the row shows it: receipts are named "Store — Nov 30, 2026 — $59.88"; the date has its own column
+    and the amount its own muted value, so they come off the name (display only; the note keeps its title). */
+var DV_MON_='(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec)[a-z]*\\.?';
+function dvSplitTitle(t0){var t=String(t0||''),amt='',m,g=0,sep='\\s+[—–-]\\s+';
+  var reA=new RegExp(sep+'(\\$\\s?[\\d,]+(?:\\.\\d{2})?)\\s*$'), reD=new RegExp(sep+'(?:'+DV_MON_+'\\s+\\d{1,2},?\\s+\\d{4}|\\d{4}-\\d{2}-\\d{2}|\\d{1,2}/\\d{1,2}/\\d{2,4})\\s*$','i');
+  while(g++<3){ if(!amt&&(m=t.match(reA))){amt=m[1].replace(/\s/g,'');t=t.slice(0,m.index);continue} if(m=t.match(reD)){t=t.slice(0,m.index);continue} break }
+  return {t:t.trim()||String(t0||''),amt:amt}}
+/** By Drive file row: the coloured file-type tile (Link Drive dialog look) sits where the account avatars sit; on a mouse the tick box
+    takes the tile's place on hover / when ticking, on touch it stays at the row's end. Still a note row (tick, open, keys). */
+function dvFileRow(n){var ft=cbFileType(n), on=!!S.sel[n.id], tg=n.tags.filter(function(t){return TAG_OWN_.indexOf(t)<0}), d=n.updated||n.created, st=dvSplitTitle(n.title);
   var meta=[ft[1]].concat(tg.length?['#'+tg[0]+(tg.length>1?' +'+(tg.length-1):'')]:[]).join(' · ');
-  return '<div class="row nr dvfr'+(on?' sel':'')+'" data-id="'+n.id+'">'+
-    '<span class="cbw" title="Select (Shift-click for a range)"><input type="checkbox" class="cb"'+(on?' checked':'')+' aria-label="Select '+esc(n.title)+'" tabindex="-1"></span>'+
-    '<span class="lkfi ft-'+ft[0]+'" title="'+ft[1]+'">'+icon(dvIc(n,ft))+'</span>'+
-    '<span class="dvfn"><span class="dvft">'+esc(n.title||'Untitled')+(n.starred?' <span class="s" title="Bookmarked (in Shortcuts)">'+icon('star-fill','sm')+'</span>':'')+'</span><small><span class="dvmd">'+rowDate(d)+' · </span>'+esc(meta)+'</small></span>'+
-    '<span class="dvd" title="Updated '+esc(new Date(d).toLocaleString())+'">'+rowDate(d)+'</span></div>'}
+  return '<div class="row nr dvfr'+(on?' sel':'')+'" data-id="'+n.id+'" title="'+esc(n.title||'Untitled')+'">'+
+    '<span class="dvlead"><span class="lkfi ft-'+ft[0]+'">'+icon(dvIc(n,ft))+'</span>'+
+    '<span class="cbw" title="Select (Shift-click for a range)"><input type="checkbox" class="cb"'+(on?' checked':'')+' aria-label="Select '+esc(n.title)+'" tabindex="-1"></span></span>'+
+    '<span class="dvfn"><span class="dvft">'+esc(st.t||'Untitled')+(n.starred?' <span class="s" title="Bookmarked (in Shortcuts)">'+icon('star-fill','sm')+'</span>':'')+'</span><small>'+esc(meta)+'</small></span>'+
+    '<span class="dvr">'+(st.amt?'<span class="dvamt">'+esc(st.amt)+'</span>':'')+
+    '<span class="dvd" title="Updated '+esc(new Date(d).toLocaleString())+'">'+rowDate(d)+'</span></span></div>'}
 function drawCabDrive(cab){
   var C=S.cab; C.dv=C.dv||store('cabDriveView')||'list';
   linkTree().then(function(T){ if(S.view!=='cabinet'||C.mode!=='drive'||!$('#cabDrive')) return;
@@ -6677,38 +6750,54 @@ function drawCabDrive(cab){
       while(id&&g++<20){var f=T.folders[id]; if(!f||!f.name) break; if(id===T.root) {break} segs.unshift({id:id,name:f.name}); id=f.parent}
       return [{id:'acct:'+acct,name:acct,acct:acct}].concat(segs)}
     var rows=cab.filter(function(n){return n.link}).map(function(n){return {n:n,p:pathOf(n)}}).filter(function(r){return r.p});
-    var here=rows.filter(function(r){return C.path.every(function(id,i){return r.p[i]&&r.p[i].id===id})});
-    if(C.path.length&&!here.length){C.path=[];here=rows}
-    var depth=C.path.length, kids={},order=[];
-    here.forEach(function(r){var c=r.p[depth]; if(!c) return; if(!kids[c.id]){kids[c.id]={name:c.name,acct:c.acct,n:0,last:''};order.push(c.id)} var k=kids[c.id]; k.n++; var u=String(r.n.updated||'');if(u>k.last)k.last=u});
-    order.sort(function(a,b){if(!depth){var am=kids[a].acct===T.me,bm=kids[b].acct===T.me;if(am!==bm)return am?-1:1}return kids[a].name.localeCompare(kids[b].name,undefined,{numeric:true})});
+    C.auto=(C.auto||[]).slice(0,C.path.length);
+    var here,depth,kids,order,files;
+    function level(){
+      here=rows.filter(function(r){return C.path.every(function(id,i){return r.p[i]&&r.p[i].id===id})});
+      if(C.path.length&&!here.length){C.path=[];C.auto=[];here=rows}
+      depth=C.path.length; kids={}; order=[];
+      here.forEach(function(r){var c=r.p[depth]; if(!c) return; if(!kids[c.id]){kids[c.id]={name:c.name,acct:c.acct,n:0,last:''};order.push(c.id)} var k=kids[c.id]; k.n++; var u=String(r.n.updated||'');if(u>k.last)k.last=u});
+      order.sort(function(a,b){if(!depth){var am=kids[a].acct===T.me,bm=kids[b].acct===T.me;if(am!==bm)return am?-1:1}return kids[a].name.localeCompare(kids[b].name,undefined,{numeric:true})});
+      files=byRecent((depth?here.filter(function(r){return r.p.length===depth}):here).map(function(r){return r.n}));
+    }
+    level();
+    // a folder whose only content is one sub-folder folds into the path (Drive › Ridgeline › Finance is one step)
+    while(depth>0&&depth<20&&order.length===1&&!files.length){C.path.push(order[0]);C.auto[depth]=true;level()}
     var names=C.path.map(function(id,i){var r=here[0];return r&&r.p[i]?r.p[i].name:id});
-    var files=byRecent((depth?here.filter(function(r){return r.p.length===depth}):here).map(function(r){return r.n}));
+    // path steps: each folder you picked, with the folders folded into it
+    var steps=[]; C.path.forEach(function(id,i){if(!C.auto[i]||!steps.length)steps.push({end:i,names:[names[i]]});else{var st=steps[steps.length-1];st.end=i;st.names.push(names[i])}});
+    var upTo=steps.length>1?steps[steps.length-2].end:-1;
+    // how many linked files each account has in all (Settings counts those), to say plainly that By Drive counts the Cabinet's
+    var acctAll={}; if(!depth) S.notes.forEach(function(n){var info=n.link&&T.notes[n.id];if(!info)return;var a=info.drive?'Shared drives':(info.owner||'Unknown account');acctAll[a]=(acctAll[a]||0)+1});
     var grid=C.dv==='grid';
     function fIcon(id){var k=kids[id]; if(!depth) return k.acct==='Shared drives'?'users':'user'; return 'folder'}
     function fBadge(id){var k=kids[id]; return !depth&&k.acct!=='Shared drives'?'<span class="dvfi dvav">'+esc((k.name[0]||'?').toUpperCase())+'</span>':'<span class="dvfi">'+icon(fIcon(id))+'</span>'}
-    function fSub(id){var k=kids[id]; return (!depth?(k.acct===T.me?'This account · ':k.acct==='Shared drives'?'':'Google account · '):'')+plural(k.n,'file')}
+    function fSub(id){var k=kids[id], all=acctAll[k.acct]||0;
+      if(!depth) return (k.acct===T.me?'This account · ':k.acct==='Shared drives'?'':'Google account · ')+(all>k.n?k.n+' of '+all+' in Cabinet':plural(k.n,'linked file'));
+      return plural(k.n,'file')}
+    function fTip(id){var k=kids[id], all=acctAll[k.acct]||0; return !depth&&all>k.n?' title="'+k.n+' of this account’s '+all+' linked files are filed in the Cabinet; the rest are still in the Inbox"':''}
     var folders=order.length?'<div class="dvsec"><span>'+(depth?'Folders':'Google accounts')+'</span><span class="lgn">'+order.length+'</span></div>'+
-      (grid?'<div class="dvfgrid">'+order.map(function(id){return '<button class="dvftile'+(depth?'':' acct')+'" data-cd="'+esc(id)+'">'+fBadge(id)+'<span class="dvfn"><b>'+esc(kids[id].name)+'</b><small>'+fSub(id)+'</small></span></button>'}).join('')+'</div>'
-        :'<div class="list dvlist">'+order.map(function(id){return '<button class="dvrow'+(depth?'':' acct')+'" data-cd="'+esc(id)+'">'+fBadge(id)+'<span class="dvfn"><b>'+esc(kids[id].name)+'</b><small>'+fSub(id)+'</small></span><span class="dvd">'+(kids[id].last?rowDate(kids[id].last):'')+'</span>'+icon('chevron-right','sm dvch')+'</button>'}).join('')+'</div>'):'';
+      (grid?'<div class="dvfgrid">'+order.map(function(id){return '<button class="dvftile'+(depth?'':' acct')+'" data-cd="'+esc(id)+'"'+fTip(id)+'>'+fBadge(id)+'<span class="dvfn"><b>'+esc(kids[id].name)+'</b><small>'+fSub(id)+'</small></span></button>'}).join('')+'</div>'
+        :'<div class="list dvlist">'+order.map(function(id){return '<button class="dvrow'+(depth?'':' acct')+'" data-cd="'+esc(id)+'"'+fTip(id)+'>'+fBadge(id)+'<span class="dvfn"><b>'+esc(kids[id].name)+'</b><small>'+fSub(id)+'</small></span><span class="dvd">'+(kids[id].last?rowDate(kids[id].last):'')+'</span>'+icon('chevron-right','sm dvch')+'</button>'}).join('')+'</div>'):'';
     var fl=files.length?'<div class="dvsec"><span>'+(depth?'Files':'All linked files')+'</span><span class="lgn">'+files.length+'</span></div>'+
       (grid?'<div class="dvgrid">'+files.map(function(n){var ft=cbFileType(n),th=thumbUrl(n);
-          return '<button class="dvtile" data-open="'+n.id+'" title="'+esc(n.title)+'"><span class="dvth ft-'+ft[0]+(th?' img':'')+'">'+(th?'<img alt="" src="'+th+'">':icon(ft[2],'xl'))+'</span>'+
-            '<span class="dvtn"><span class="dvfti ft-'+ft[0]+'" title="'+ft[1]+'">'+icon(dvIc(n,ft),'sm')+'</span><span class="dvtt">'+esc(n.title||'Untitled')+'</span></span><span class="dvtm">'+ft[1]+' · '+rowDate(n.updated||n.created)+'</span></button>'}).join('')+'</div>'
+          return '<button class="dvtile" data-open="'+n.id+'" title="'+esc(n.title)+'"><span class="dvth ft-'+ft[0]+(th?(ft[0]==='img'?' img':' page'):' noth')+'">'+(th?'<img alt="" src="'+th+'">':'<span class="lkfi ft-'+ft[0]+'">'+icon(dvIc(n,ft))+'</span>')+'</span>'+
+            '<span class="dvtn"><span class="dvfti ft-'+ft[0]+'" title="'+ft[1]+'">'+icon(dvIc(n,ft),'sm')+'</span><span class="dvtt">'+esc(dvSplitTitle(n.title).t||'Untitled')+'</span></span><span class="dvtm">'+(dvSplitTitle(n.title).amt?esc(dvSplitTitle(n.title).amt):ft[1])+' · '+rowDate(n.updated||n.created)+'</span></button>'}).join('')+'</div>'
         :'<div class="list dvlist dvfiles">'+files.map(dvFileRow).join('')+'</div>'):'';
-    var crumbs='<div class="dvcrumbs" role="navigation" aria-label="Folder path"><button class="cr" data-cp="-1">'+icon('folder','sm')+'Drive</button>'+names.map(function(nm,i){return '<span class="sep">'+icon('chevron-right','sm')+'</span>'+(i<names.length-1?'<button class="cr" data-cp="'+i+'">'+esc(nm)+'</button>':'<b>'+esc(nm)+'</b>')}).join('')+'</div>';
-    var mob='<div class="dvmb">'+(depth?'<button class="cr dvback" data-cp="'+(depth-2)+'" title="Back to '+esc(depth>1?names[depth-2]:'Drive')+'">'+icon('chevron-left','sm')+'<span>'+esc(depth>1?names[depth-2]:'Drive')+'</span></button>':'<b class="dvcur">'+icon('folder','sm')+'Drive</b>')+'</div>'+
-      (depth?'<div class="dvcur dvcur2">'+icon(depth===1?'user':'folder','sm')+'<span>'+esc(names[depth-1])+'</span></div>':'');
+    var crumbs='<div class="dvcrumbs" role="navigation" aria-label="Folder path"><button class="cr" data-cp="-1">'+icon('folder','sm')+'Drive</button>'+steps.map(function(st,i){var lb=st.names.map(esc).join('<span class="dvfold"> › </span>');return '<span class="sep">'+icon('chevron-right','sm')+'</span>'+(i<steps.length-1?'<button class="cr" data-cp="'+st.end+'">'+lb+'</button>':'<b>'+lb+'</b>')}).join('')+'</div>';
+    var upName=upTo<0?'Drive':steps[steps.length-2].names[steps[steps.length-2].names.length-1], cur=steps.length?steps[steps.length-1]:null;
+    var mob='<div class="dvmb">'+(depth?'<button class="cr dvback" data-cp="'+upTo+'" title="Back to '+esc(upName)+'">'+icon('chevron-left','sm')+'<span>'+esc(upName)+'</span></button>':'<b class="dvcur">'+icon('folder','sm')+'Drive</b>')+'</div>'+
+      (cur?'<div class="dvcur dvcur2">'+icon(cur.end===0?'user':'folder','sm')+'<span class="dvcn">'+(cur.names.length>1?'<small>'+cur.names.slice(0,-1).map(esc).join(' › ')+' ›</small>':'')+'<span>'+esc(cur.names[cur.names.length-1])+'</span></span></div>':'');
     var tools='<div class="dvtools">'+(depth?'<button class="btn ghost small icon" id="cabUp" title="Up one folder" aria-label="Up one folder" data-ic="arrow-up"></button>':'')+
       '<span class="tabs dvview" role="group" aria-label="View"><button data-dv="list" class="'+(grid?'':'on')+'" title="List" aria-label="List view" aria-pressed="'+!grid+'">'+icon('list','sm')+'</button><button data-dv="grid" class="'+(grid?'on':'')+'" title="Grid" aria-label="Grid view" aria-pressed="'+grid+'">'+icon('grid','sm')+'</button></span>'+
       '<button class="btn ghost small icon" id="cabRef" title="Re-read folders from Drive" aria-label="Refresh" data-ic="refresh"></button></div>';
     $('#cabDrive').innerHTML=rows.length?'<div class="dvbar">'+crumbs+mob+tools+'</div>'+folders+fl+(!order.length&&!files.length?'<div class="tgnone">'+icon('folder')+'<b>This folder is empty</b></div>':'')
       :'<div class="empty cbempty"><div class="em-ic">'+icon('folder')+'</div><h4>No linked Drive files yet</h4><p>Link a Google Drive folder and its files are filed here, sorted by account and folder just like in Drive.</p><button class="btn primary" id="cabLink" data-ic="link">Link Drive files</button></div>';
-    $$('#cabDrive [data-cp]').forEach(function(b){b.onclick=function(){C.path=C.path.slice(0,+b.dataset.cp+1);drawCabDrive(cab)}});
-    $$('#cabDrive [data-cd]').forEach(function(b){b.onclick=function(){C.path=C.path.concat([b.dataset.cd]);drawCabDrive(cab);window.scrollTo(0,0)}});
+    $$('#cabDrive [data-cp]').forEach(function(b){b.onclick=function(){C.path=C.path.slice(0,+b.dataset.cp+1);C.auto=C.auto.slice(0,C.path.length);drawCabDrive(cab)}});
+    $$('#cabDrive [data-cd]').forEach(function(b){b.onclick=function(){C.path=C.path.concat([b.dataset.cd]);C.auto=C.auto.slice(0,C.path.length-1).concat([false]);drawCabDrive(cab);window.scrollTo(0,0)}});
     $$('#cabDrive .dvtile[data-open]').forEach(function(b){b.onclick=function(){go('note',b.dataset.open)}});
     $$('#cabDrive [data-dv]').forEach(function(b){b.onclick=function(){C.dv=b.dataset.dv;store('cabDriveView',C.dv);drawCabDrive(cab)}});
-    if($('#cabUp')) $('#cabUp').onclick=function(){C.path=C.path.slice(0,-1);drawCabDrive(cab)};
+    if($('#cabUp')) $('#cabUp').onclick=function(){C.path=C.path.slice(0,upTo+1);C.auto=C.auto.slice(0,C.path.length);drawCabDrive(cab)};
     if($('#cabRef')) $('#cabRef').onclick=function(){var b=this;b.disabled=true;b.classList.add('spin');linkTree(true).then(function(){drawCabDrive(cab)}).catch(function(e){b.disabled=false;b.classList.remove('spin');toast('Could not read Drive: '+e.message)})};
     if($('#cabLink')) $('#cabLink').onclick=function(){linkDialog()};
     var dc=$('#cabDrive .dvcrumbs'); if(dc) dc.scrollLeft=dc.scrollWidth;
