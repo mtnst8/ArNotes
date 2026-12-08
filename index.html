@@ -911,7 +911,7 @@ body.guest .row.nr .rtag{pointer-events:none}
   .actbar.on{display:flex}
   .actbar .in{width:100%}
   .actbar .abp .btn{height:30px}
-  body.selmode main{padding-top:60px}
+  body.selmode main{padding-top:12px}   /* the bar lies over the page header; the list doesn't jump */
 }
 /* phone: Apple-Notes style bulk bar at the bottom: count line, then big icon-over-label actions */
 @media (max-width:899px){
@@ -937,6 +937,40 @@ body[data-view=trash] .list .row.nr{padding-top:0;padding-bottom:0;flex-wrap:now
   .row.nr .cb{opacity:0;transition:opacity var(--dur-fast) var(--ease),border-color var(--dur-fast) var(--ease)}
   .row.nr:hover .cb,.row.nr.kb .cb,.row.nr .cb:focus-visible,.row.nr.sel .cb,body.selmode .row.nr .cb,.row.nr .cbw:hover .cb{opacity:1}
 }
+/* list + preview (desktop ≥1100px) */
+.lsplit{display:grid;grid-template-columns:minmax(330px,370px) minmax(0,1fr);gap:var(--sp-5);align-items:start}
+.lscol{min-width:0}
+.lscol>.lgrp:first-child{margin-top:0}
+.lpv{position:sticky;top:12px;height:calc(100vh - 24px);display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);box-shadow:var(--sh-xs);overflow:hidden}
+.lpvh{padding:var(--sp-5) var(--sp-6) var(--sp-3);border-bottom:1px solid var(--border)}
+.lpvt{display:flex;align-items:center;gap:var(--sp-2)}
+.lpvt h2{text-transform:none;color:var(--text);margin:0;font-size:var(--fs-2xl);font-weight:var(--fw-bold);letter-spacing:-.018em;line-height:var(--lh-tight);min-width:0;overflow-wrap:anywhere}
+.lpvt .rk{color:var(--text-3);--ic-size:20px;display:inline-flex}
+.lpvt .s{color:var(--star);display:inline-flex}
+.lpvm{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-3);margin-top:var(--sp-1h);font-size:var(--fs-xs);color:var(--text-3)}
+.lpvm span{display:inline-flex;align-items:center;gap:3px}
+.lpvtags{display:flex;flex-wrap:wrap;gap:2px var(--sp-3);margin-top:var(--sp-2)}
+.lpvtag{border:0;background:none;padding:0;font:inherit;font-size:var(--fs-sm);color:var(--text-2);cursor:pointer}
+.lpvtag:hover{color:var(--accent-ink);text-decoration:underline;text-underline-offset:2px}
+.lpva{display:flex;gap:var(--sp-1h);margin-top:var(--sp-3)}
+.lpvb{flex:1;min-height:0;display:flex}
+.lpvb .reader,.lpvb .pdfview{flex:1;height:auto;min-height:0;border:0;border-radius:0;width:100%}
+.lpvsum{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--sp-2);padding:var(--sp-8);text-align:center;color:var(--text-2);font-size:var(--fs-md)}
+.lpvsum .em-ic{width:48px;height:48px;border-radius:50%;background:var(--accent-soft);color:var(--accent);display:flex;align-items:center;justify-content:center;--ic-size:24px}
+.lpvsum h4{margin:0;font-size:var(--fs-lg);color:var(--text)}
+.lpvsum ul{list-style:none;margin:0;padding:0;font-size:var(--fs-sm);color:var(--text-2);line-height:1.6}
+.lpvsum p{margin:var(--sp-1) 0 0;color:var(--text-3);font-size:var(--fs-sm)}
+.lscol .row.nr{min-height:52px}
+body.selmode .lscol .row.nr.act:not(.sel),body.txsel .lscol .row.nr.act:not(.sel){background:none;box-shadow:none}
+.lscol .row.nr .rb{padding:7px 0}
+/* a note's picture, when it has one: a small square at the end of the row (Inbox and every other list) */
+.row.nr .rth{flex:none;width:40px;height:40px;margin:0 0 0 var(--sp-2);align-self:center;border-radius:var(--r-sm);order:9}
+.row.nr .rth img{width:100%;height:100%;object-fit:cover;display:block}
+/* phone: a light tint for ticked rows, lighter empty boxes */
+@media (max-width:600px){
+  .row.nr.sel,.row.nr.sel:hover{background:color-mix(in srgb,var(--accent) 8%,transparent)}
+}
+@media (pointer:coarse){.row.nr .cb:not(:checked){border-color:color-mix(in srgb,var(--border-strong) 55%,transparent)}}
 /* ===== /P2 ===== */
 /* ===== P3 Note view ===== */
 .nv{max-width:860px;margin:0 auto}
@@ -4739,7 +4773,8 @@ function rowHtml(n,o){
   var on=!!(o.sel||S.sel)[n.id], k=rowKind(n), d=o.date||n.updated||n.created, tag=tags[0], sn=o.meta?'':rowSnip(n);
   var full=d?new Date(d).toLocaleString(undefined,{year:'numeric',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}):'';
   var inb=n.notebook==='Inbox'&&S.view!=='inbox'&&!o.meta;
-  return '<div class="row nr'+(on?' sel':'')+(sn?' hs':'')+(o.meta?' rmeta':'')+'" data-id="'+n.id+'">'+
+  var th=(!n.sheet&&!n.shared&&typeof cardImg==='function')?cardImg(n):'';   // a picture slot only when the note has one (already on this device: no extra requests)
+  return '<div class="row nr'+(on?' sel':'')+(th?' hasth':'')+(sn?' hs':'')+(o.meta?' rmeta':'')+'" data-id="'+n.id+'">'+
     '<span class="cbw" title="Select (Shift-click for a range)"><input type="checkbox" class="cb"'+(on?' checked':'')+' aria-label="Select '+esc(n.title)+'" tabindex="-1"></span>'+
     '<div class="rb">'+
       '<div class="tl t">'+(k?'<span class="rk" title="'+k[1]+'">'+icon(k[0],'sm')+'</span>':'')+'<span class="tt">'+esc(n.title||'Untitled')+'</span>'+
@@ -4749,7 +4784,7 @@ function rowHtml(n,o){
       '<span class="ri">'+(n.att?'<span title="'+n.att+' attachment'+(n.att>1?'s':'')+'">'+icon('paperclip','sm')+'</span>':'')+
         (inb?'<span class="rinb" title="In your Inbox (not filed yet)">'+icon('inbox','sm')+'</span>':'')+'</span>'+
       (o.meta?'':'<span class="rd" title="'+esc(o.dateTitle||('Updated '+full+(n.notebook?' · '+n.notebook:'')))+'">'+rowDate(d)+'</span>')+
-    '</div></div>';
+    '</div>'+(th?'<span class="ibth rth" aria-hidden="true"><img alt="" loading="lazy" src="'+esc(th)+'" onerror="this.parentNode.remove()"></span>':'')+'</div>';
 }
 /** Rows for a list. Lists in most-recent-first order get date groups (Today, Yesterday, …) when there's more than one group. */
 /** While notes are ticked a list keeps the order (and date groups) it had when ticking began, so a batch action that
@@ -4800,11 +4835,83 @@ function bindRows(ids,onOpen){
     if(e.metaKey||e.ctrlKey){ e.preventDefault(); rowKb(id,true); toggleRow(id,false); return; }   // Ctrl/⌘-click ticks too, like Finder
     if(e.shiftKey&&lastClicked){ e.preventDefault(); toggleRow(id,true); return; }
     rowKb(id,true);
-    if(onOpen) onOpen(id); else go('note',id);
+    if(onOpen) onOpen(id); else if(lsOn()) lsShow(id); else go('note',id);
   }});
+  if(!onOpen&&lsMount()) $$('#main .lscol .row.nr[data-id]').forEach(function(r){r.ondblclick=function(e){if(!e.target.closest('.cbw,.rtag'))go('note',r.dataset.id)}});
   if(S.kbId&&S.listIds.indexOf(S.kbId)<0) S.kbId=null; rowKb(S.kbId,true);
   paintSel(); clearTimeout(bindRows.t); bindRows.t=setTimeout(rowSnipFill,400);
 }
+/* ===== P2 list + preview (desktop ≥1100px): All notes, Cabinet (All), a tag's notes, Shortcuts, Trash.
+   The list sits in a fixed column (rows in their two-line form) beside a read-only preview of the focused note.
+   Click (or j/k) shows a note in the preview; double-click or Enter opens it. Below 1100px lists stay full width. ===== */
+var LS={id:null,o:{},mode:''};
+function lsWant(){
+  if(window.innerWidth<1100||G) return false; var v=S.view;
+  if(v==='all'||v==='shortcuts'||v==='trash') return true;
+  if(v==='list') return !!(S.lastList&&S.lastList.tag);
+  if(v==='cabinet') return !!(S.cab&&S.cab.mode==='all');
+  return false;
+}
+function lsOn(){return !!$('#main .lsplit')}
+/** Wrap the page's list in the list + preview layout. o: {trash:true, find(id), restore(ids), purge(ids), sel} for Trash. */
+function lsMount(o){
+  LS.o=o||{}; LS.mode='';
+  var first=$('#main .row.nr[data-id]');
+  if(!first||!lsWant()||first.closest('.lsplit')){ if(!first||!lsWant()) $('#main').classList.remove('lsw'); return lsOn() }
+  var list=first.closest('.list'), start=list, prev=list.previousElementSibling;
+  if(prev&&prev.classList.contains('lgrp')) start=prev;
+  var wrap=document.createElement('div'); wrap.className='lsplit';
+  var col=document.createElement('div'); col.className='lscol';
+  start.parentNode.insertBefore(wrap,start);
+  for(var x=wrap.nextSibling;x;){var nx=x.nextSibling;if(!(x.classList&&x.classList.contains('actbar')))col.appendChild(x);x=nx}
+  wrap.appendChild(col); wrap.insertAdjacentHTML('beforeend','<aside class="lpv" id="lpv" aria-label="Preview" aria-live="polite"></aside>');
+  $('#main').classList.add('wide','lsw');
+  var ids=lsIds(); if(!LS.id||ids.indexOf(LS.id)<0) LS.id=ids[0]||null;
+  lsShow(LS.id);
+  return true;
+}
+function lsIds(){return $$('#main .lscol .row.nr[data-id]').map(function(r){return r.dataset.id})}
+function lsNote(id){return S.byId[id]||(LS.o.find&&LS.o.find(id))||null}
+function lsSelIds(){var s=LS.o.trash?(LS.o.sel||{}):S.sel;return Object.keys(s)}
+/** Show a note (or, while notes are ticked, a short summary) in the preview. */
+function lsShow(id){
+  LS.id=id||null;
+  $$('#main .lscol .row.nr').forEach(function(r){r.classList.toggle('act',r.dataset.id===LS.id)});
+  var el=$('#lpv'); if(!el) return;
+  var sel=lsSelIds();
+  if(sel.length){
+    var key='sum:'+sel.length; if(LS.mode===key) return; LS.mode=key;
+    var names=sel.slice(0,6).map(function(x){var n=lsNote(x);return n?'<li>'+esc(n.title||'Untitled')+'</li>':''}).join('')+(sel.length>6?'<li class="muted">and '+(sel.length-6)+' more</li>':'');
+    el.innerHTML='<div class="lpvsum"><div class="em-ic">'+icon('check-circle')+'</div><h4>'+sel.length+' note'+(sel.length>1?'s':'')+' selected</h4><ul>'+names+'</ul><p>'+
+      (LS.o.trash?'Restore or delete them with the bar above.':'Tag, file or delete them with the bar above.')+'</p></div>';
+    return;
+  }
+  var n=lsNote(id);
+  if(!n){LS.mode='none';el.innerHTML='<div class="empty"><div class="em-ic">'+icon('note')+'</div><p>Pick a note to see it here.</p></div>';return}
+  var key2='n:'+n.id+':'+(n.updated||'')+':'+n.tags.join(','); if(LS.mode===key2) return; LS.mode=key2;
+  var d=n.updated||n.created, k=rowKind(n), ro=n.link||n.shared||n.sheet;
+  var tags=n.tags.map(function(t){return '<button class="lpvtag" data-tag="'+esc(t)+'" title="'+esc(tagPath(t))+'">#'+esc(t)+'</button>'}).join('');
+  var acts=LS.o.trash
+    ?'<button class="btn small primary" id="lpvRes" data-ic="restore">Restore</button><button class="btn small ghost danger" id="lpvDel" data-ic="trash">Delete forever</button>'
+    :(ro?'':'<button class="btn small" id="lpvEd" data-ic="edit" title="Edit this note">Edit</button>')+'<button class="btn small" id="lpvOpen" data-ic="external" title="Open the full note (Enter or double-click)">Open</button>';
+  el.innerHTML='<div class="lpvh"><div class="lpvt">'+(k?'<span class="rk" title="'+k[1]+'">'+icon(k[0])+'</span>':'')+'<h2>'+esc(n.title||'Untitled')+'</h2>'+(n.starred?'<span class="s" title="Bookmarked">'+icon('star-fill','sm')+'</span>':'')+'</div>'+
+      '<div class="lpvm"><span>'+(LS.o.trash?'In Trash':(d?'Updated '+esc(new Date(d).toLocaleString(undefined,{month:'short',day:'numeric',year:'numeric',hour:'numeric',minute:'2-digit'})):''))+'</span>'+
+      (n.notebook&&!LS.o.trash?'<span>'+esc(n.notebook)+'</span>':'')+(n.att?'<span>'+icon('paperclip','sm')+n.att+'</span>':'')+'</div>'+
+      (tags?'<div class="lpvtags">'+tags+'</div>':'')+'<div class="lpva">'+acts+'</div></div>'+
+    (n.shared?'<div class="empty"><div class="em-ic">'+icon('users')+'</div><p>A friend\'s note opens in Google\'s viewer.</p><button class="btn small" id="lpvOpen2" data-ic="external">Open it</button></div>':'<div class="lpvb">'+readerHtml()+'</div>');
+  if(!n.shared){var f=$('#lpv .reader');if(f)fillReader(f,n.id)}
+  var open=function(){go('note',n.id)};
+  if($('#lpvOpen'))$('#lpvOpen').onclick=open; if($('#lpvOpen2'))$('#lpvOpen2').onclick=open;
+  if($('#lpvEd'))$('#lpvEd').onclick=function(){S.editNow=n.id;go('note',n.id)};
+  if($('#lpvRes'))$('#lpvRes').onclick=function(){LS.o.restore([n.id])};
+  if($('#lpvDel'))$('#lpvDel').onclick=function(){LS.o.purge([n.id])};
+  $$('#lpv .lpvtag').forEach(function(b){b.onclick=function(){if(!LS.o.trash)showTag(b.dataset.tag)}});
+}
+/** After the selection changes: refresh the preview (summary while ticked, the focused note otherwise). */
+function lsSel(){if(lsOn()){LS.mode='';lsShow(LS.id)}}
+window.addEventListener('resize',function(){clearTimeout(lsMount.rt);lsMount.rt=setTimeout(function(){
+  var want=lsWant()&&$('#main .row.nr[data-id]'); if(!!want!==lsOn()&&['all','shortcuts','list','cabinet','trash'].indexOf(S.view)>=0){var y=window.scrollY;rerender();window.scrollTo(0,y)}},200)});
+/* ===== /P2 list + preview ===== */
 /** Keyboard cursor in a list (j/k or arrows), shown as a ring on the row. */
 function rowKb(id,quiet){
   S.kbId=id||null;
@@ -4820,22 +4927,23 @@ document.addEventListener('keydown',function(e){
   var tg=(e.target.tagName||'').toLowerCase(); if(tg==='input'&&e.target.classList.contains('cb'))tg='cb';   // a ticked row's checkbox keeps focus: keys still work
   if(tg==='input'||tg==='textarea'||tg==='select'||e.target.isContentEditable) return;
   if($('#menu')) return;                                              // menus handle their own keys (Esc closes them first)
-  var rows=$$('#main .row.nr[data-id]'); if(!rows.length||['note','new','home','trash'].indexOf(S.view)>=0) return;
+  var ls=lsOn(), tr=S.view==='trash';
+  var rows=$$(ls?'#main .lscol .row.nr[data-id]':'#main .row.nr[data-id]'); if(!rows.length||['note','new','home'].indexOf(S.view)>=0||(tr&&!ls)) return;
   var ids=rows.map(function(r){return r.dataset.id}), nSel=Object.keys(S.sel).length, split=S.view==='inbox'&&isSplit()&&$('#pv');
-  var cur=split?S.pv:S.kbId, i=ids.indexOf(cur), k=e.key, mod=e.metaKey||e.ctrlKey;
-  if(k==='Escape'&&nSel){e.preventDefault();endSelect();return}
-  if(mod&&(k==='a'||k==='A')){e.preventDefault();S.listIds.forEach(function(id){S.sel[id]=1});paintSel();return}
+  var cur=split?S.pv:ls?LS.id:S.kbId, i=ids.indexOf(cur), k=e.key, mod=e.metaKey||e.ctrlKey;
+  if(!tr&&k==='Escape'&&nSel){e.preventDefault();endSelect();return}
+  if(!tr&&mod&&(k==='a'||k==='A')){e.preventDefault();S.listIds.forEach(function(id){S.sel[id]=1});paintSel();return}
   if(mod) return;
   if((tg==='button'||tg==='a')&&(k===' '||k==='Enter')) return;
-  if((k==='x'||k===' ')&&cur&&i>=0){e.preventDefault();toggleRow(cur,false);return}
-  if((k==='Delete'||k==='Backspace')&&nSel){e.preventDefault();$('#aDel').click();return}
+  if(!tr&&(k==='x'||k===' ')&&cur&&i>=0){e.preventDefault();toggleRow(cur,false);return}
+  if(!tr&&(k==='Delete'||k==='Backspace')&&nSel){e.preventDefault();$('#aDel').click();return}
   if(split) return;                                                   // the Inbox's own handler does the rest there
   document.body.classList.add('kbnav');
   if(k==='ArrowDown'||k==='j'||k==='ArrowUp'||k==='k'){
     e.preventDefault(); var dn=k==='ArrowDown'||k==='j', j=i<0?(dn?0:ids.length-1):Math.max(0,Math.min(ids.length-1,i+(dn?1:-1)));
-    if(e.shiftKey){if(i>=0)S.sel[ids[i]]=1;S.sel[ids[j]]=1;lastClicked=ids[j];paintSel()}
-    rowKb(ids[j]); return}
-  if(k==='Enter'&&cur&&i>=0){e.preventDefault();if(S.rowOpen)S.rowOpen(cur);else go('note',cur);return}
+    if(e.shiftKey&&!tr){if(i>=0)S.sel[ids[i]]=1;S.sel[ids[j]]=1;lastClicked=ids[j];paintSel()}
+    rowKb(ids[j]); if(ls) lsShow(ids[j]); return}
+  if(k==='Enter'&&cur&&i>=0){e.preventDefault();if(S.rowOpen)S.rowOpen(cur);else if(!tr)go('note',cur);return}
   if((k==='t'||k==='T')&&nSel){e.preventDefault();$('#aTags').click();return}
   if((k==='f'||k==='F')&&nSel){e.preventDefault();$('#aFile').click();return}
 },true);
@@ -5047,7 +5155,7 @@ function paintSel(){
   if(!G) Object.keys(S.sel).forEach(function(id){if(!S.byId[id])delete S.sel[id]});   // deleted notes leave the selection
   var n=Object.keys(S.sel).length; if(G){guestPaint();}
   $$('.row[data-id]').forEach(function(r){var on=!!S.sel[r.dataset.id];r.classList.toggle('sel',on);var c=r.querySelector('.cb');if(c)c.checked=on});
-  $('#actbar').classList.toggle('on',n>0); document.body.classList.toggle('selmode',n>0); pvLock();
+  $('#actbar').classList.toggle('on',n>0); document.body.classList.toggle('selmode',n>0); pvLock(); lsSel();
   $('#selN').textContent=n+' note'+(n===1?'':'s')+' selected';
   ['aTags','aFile','aInbox','aTask','aFShare','aStar','aUnstar','aDel','aPrint','aCard'].forEach(function(k){$('#'+k).disabled=!n});
   $('#aMerge').disabled=n<2; $('#aMerge').title=n<2?'Select two or more notes to merge':'Combine the selected notes into one';
@@ -5554,7 +5662,7 @@ function viewTrash(){
   var list=(S.trashN||[]).slice(), sel={}, info={};
   function pl(n,w){return n+' '+w+(n===1?'':'s')}
   function days(){return (S.trashInfo&&S.trashInfo.days)||30}
-  function left(id){var x=info[id];return x?Math.max(0,days()-Math.floor((Date.now()-new Date(x.at))/864e5)):null}
+  function left(id){var x=info[id];return x?Math.max(0,Math.min(days(),days()-Math.max(0,Math.floor((Date.now()-new Date(x.at))/864e5)))):null}   // a clock a little behind the server's never shows 31 of 30
   function order(){list.sort(function(a,b){return new Date((info[b.id]||{}).at||0)-new Date((info[a.id]||{}).at||0)})}   // newest deletion first, always
   function meta(n){var x=info[n.id],l=left(n.id);if(!x)return '';
     return '<span class="txm">Deleted '+rowDate(x.at)+'<span class="txdot"> · </span><span class="txfrom">from </span>'+esc(x.from||'Inbox')+'</span><span class="txdot txd2"> · </span><span class="txleft'+(l<=3?' warn':'')+'" title="Deleted for good '+(l?'in '+pl(l,'day'):'today')+'">'+(l?pl(l,'day')+' left':'Last day')+'</span>'}
@@ -5579,7 +5687,10 @@ function viewTrash(){
       var rb=r.querySelector('.rb'); if(rb) rb.insertAdjacentHTML('beforeend','<span class="txra"><button class="btn ghost icon small" data-txr="'+id+'" data-ic="restore" title="Restore"></button><button class="btn ghost icon small txd" data-txd="'+id+'" data-ic="trash" title="Delete forever"></button></span>');
       r.onclick=function(e){var b=e.target.closest('[data-txr],[data-txd]');
         if(b){e.stopPropagation();if(b.dataset.txr)restore([id]);else purge([id]);return}
-        if(sel[id])delete sel[id];else sel[id]=1;draw()}});
+        if(lsOn()&&!e.target.closest('.cbw')){lsShow(id);return}   // P2: wide screens show the note beside the list; the box ticks
+        if(sel[id])delete sel[id];else sel[id]=1;draw()};
+      r.ondblclick=function(e){if(lsOn()&&!e.target.closest('.cbw,[data-txr],[data-txd]'))lsShow(id)}});
+    lsMount({trash:true,sel:sel,find:function(id){return list.filter(function(x){return x.id===id})[0]},restore:restore,purge:purge});
     if($('#trAll')){$('#trAll').indeterminate=k>0&&!all;$('#trAll').onchange=function(){sel={};if(this.checked)list.forEach(function(n){sel[n.id]=1});draw()}}
     if($('#trAll2')) $('#trAll2').onclick=function(){var was=all;sel={};if(!was)list.forEach(function(n){sel[n.id]=1});draw()};
     if($('#trClr')) $('#trClr').onclick=function(){sel={};draw()};
