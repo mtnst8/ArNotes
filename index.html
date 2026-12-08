@@ -5135,6 +5135,47 @@ body.phsel .toast{bottom:calc(var(--phBarH,60px) + 16px)}
 .mpcta .mpt b{font-weight:var(--fw-semibold);font-size:var(--fs-md)}
 .mpcta .mpt small{font-size:var(--fs-xs);opacity:.85;font-weight:var(--fw-regular)}
 @media (max-width:600px){.photosv .phmap{height:calc(100vh - 290px)}.phmap+.phmapbar{bottom:14px}}
+/* round 3: bare tiles, one check top-left, a quiet date header over each day */
+.pc .pcb{left:8px;right:auto}
+.pc .pv{top:7px;right:7px;bottom:auto}
+.pc .pt{opacity:0;transition:opacity var(--dur-fast) var(--ease)}
+@media (hover:hover){.jg .pc:hover .pt{opacity:1}}
+@media (hover:none){.pc .pt{display:none}}
+.pc.doc img{transform:scale(1.18)}
+.phday{position:absolute;left:0;max-width:100%;display:flex;align-items:flex-end;gap:0;padding:0 0 8px;border:0;background:none;box-sizing:border-box;font:inherit;font-size:13px;font-weight:var(--fw-medium);color:var(--text-2);cursor:pointer;white-space:nowrap;overflow:hidden;border-radius:var(--r-sm)}
+.phday .dt{overflow:hidden;text-overflow:ellipsis}
+.phday:hover .dt{color:var(--text)}
+.phday .dk{flex:none;width:0;height:16px;margin-bottom:0;border-radius:50%;box-sizing:border-box;border:0 solid var(--text-3);transition:width var(--dur-fast) var(--ease),margin var(--dur-fast) var(--ease)}
+.phday:hover .dk,body.phsel .phday .dk,.phday.on .dk{width:16px;border-width:1.5px;margin-right:8px}
+.phday.on .dk{background:var(--accent);border-color:var(--accent);box-shadow:inset 0 0 0 2.5px var(--bg)}
+.phday.on .dt{color:var(--text)}
+.phday:focus-visible{outline:none;box-shadow:var(--focus-ring)}
+@media (max-width:600px){.phday{left:14px;max-width:calc(100% - 28px);padding-bottom:7px}}
+/* By tag: two-column list of collections, each with its own cover */
+.phtaglist{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px 14px;margin-bottom:var(--sp-4)}
+.phcard.row{flex-direction:row;align-items:center;gap:14px;padding:6px;border-radius:var(--r-lg);background:var(--surface);border:1px solid var(--border)}
+.phcard.row:hover{background:var(--hover)}
+.phcard.row .cv{width:64px;height:64px;flex:none;aspect-ratio:1;border-radius:var(--r-md)}
+.phcard.row:hover .cv{box-shadow:none}
+.phcard.row .cl{flex:1;min-width:0;gap:2px}
+.phcard.row .cn{font-size:15px}
+.phcard.row .cn .tx{white-space:nowrap;display:block;-webkit-line-clamp:unset}
+.phcard.row .cc{font-size:var(--fs-sm)}
+@media (max-width:700px){.phtaglist{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .phcard.row{flex-direction:column;align-items:stretch;gap:8px;padding:0;background:none;border:0}
+  .phcard.row .cv{width:auto;height:auto;aspect-ratio:16/10;border-radius:var(--r-lg)}
+  .phcard.row .cl{padding:0 2px 6px}}
+/* phone: chips inset from the edge; By place 3-up so more fits above the fold */
+@media (max-width:899px){.photosv .phtabs{padding-left:16px;padding-right:16px;scroll-padding-inline:16px}}
+@media (max-width:600px){
+  .phcards{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 8px}
+  .phcards .phcard .cn{font-size:var(--fs-sm)}
+  .phcards .phcard .cc{font-size:var(--fs-xs)}
+  .phcards .phcard .cn .tx{-webkit-line-clamp:1}
+}
+/* map: a name under each group */
+.phpin .pnl{position:absolute;left:50%;right:auto;bottom:auto;top:calc(100% + 5px);transform:translateX(-50%);white-space:nowrap;max-width:150px;overflow:hidden;text-overflow:ellipsis;background:var(--surface-raised);color:var(--text);font-size:12px;font-weight:var(--fw-semibold);padding:2px 8px;border-radius:var(--r-full);box-shadow:var(--sh-sm);pointer-events:none;text-shadow:none}
+.phpin.one .pnl{font-size:11px;font-weight:var(--fw-medium)}
 /* ===== /P15 ===== */
 /* ===== C2 Coherence pass 2 (cross-piece integration) ===== */
 /* --- page headers ---
@@ -10919,26 +10960,30 @@ function phEmptyHtml(){var u=P.tab==='untagged'&&!P.q;
   return '<div class="empty phnone"><div class="em-ic">'+icon(u?'check-circle':(P.q?'search':'image'))+'</div><h4>'+(u?'Everything is tagged':P.q?'No photos match “'+esc(P.q)+'”':'No photos here')+'</h4>'+
     '<p>'+(u?'Nice. Every photo has at least one tag.':P.q?'Try a town, a place name, a tag or part of a file name.':'Photos you add, tag or file here will show up in this view.')+'</p></div>'}
 /* ----- cover photos for cards (memories, collections, places, folders): one small lookup each, a few at a time, cached ----- */
-function phCover(key,q,match){P.cov=P.cov||{};
-  if(P.cov.hasOwnProperty(key)) return Promise.resolve(P.cov[key]);
-  if(match){var hits=Object.keys(P.byId).map(function(k){return P.byId[k]}).filter(match).sort(function(a,b){return String(b.taken).localeCompare(String(a.taken))}),hit=hits.filter(function(p){return !phIsDoc(p)})[0]||hits[0];
-    if(hit){P.cov[key]=hit.id;return Promise.resolve(hit.id)}}
+function phCover(key,q,match,used){P.cov=P.cov||{};   // used: ids already on screen as covers (so each card gets its own picture)
+  function ok(id){return id&&!(used&&used[id])}
+  function take(id){if(used&&id)used[id]=1;return id}
+  if(P.cov.hasOwnProperty(key)&&(ok(P.cov[key])||!P.cov[key])) return Promise.resolve(take(P.cov[key]));
+  if(match){var hits=Object.keys(P.byId).map(function(k){return P.byId[k]}).filter(match).sort(function(a,b){return String(b.taken).localeCompare(String(a.taken))});
+    var hit=hits.filter(function(p){return !phIsDoc(p)&&ok(p.id)})[0]||hits.filter(function(p){return ok(p.id)})[0]||(used?null:hits[0]);
+    if(hit&&(!used||hits.length>=12||hits.length===(q.n||0))){P.cov[key]=hit.id;return Promise.resolve(take(hit.id))}}
   P.covQ=P.covQ||[];P.covBusy=P.covBusy||0;
-  return new Promise(function(res){P.covQ.push({key:key,q:q,res:res});phCoverPump()});
+  return new Promise(function(res){P.covQ.push({key:key,q:q,res:res,used:used});phCoverPump()});
 }
 function phCoverPump(){
   while(P.covBusy<3&&P.covQ.length){var it=P.covQ.shift();
-    if(P.cov.hasOwnProperty(it.key)){it.res(P.cov[it.key]);continue}
-    P.covBusy++;(function(it){var q={view:'all',tag:'',folder:'',region:'',town:'',named:'',nolocation:false,q:'',box:null,limit:12};Object.keys(it.q).forEach(function(k){q[k]=it.q[k]});
-      call('api_photos',q).then(function(r){var its=r.items||[],p=its.filter(function(x){return !phIsDoc(x)})[0]||its[0];if(p)P.byId[p.id]=P.byId[p.id]||p;P.cov[it.key]=p?p.id:'';it.res(P.cov[it.key])})
+    P.covBusy++;(function(it){var q={view:'all',tag:'',folder:'',region:'',town:'',named:'',nolocation:false,q:'',box:null,limit:12};Object.keys(it.q).forEach(function(k){if(k!=='n')q[k]=it.q[k]});
+      call('api_photos',q).then(function(r){var its=r.items||[],u=it.used||{};its.forEach(function(x){P.byId[x.id]=P.byId[x.id]||x});
+        var p=its.filter(function(x){return !phIsDoc(x)&&!u[x.id]})[0]||its.filter(function(x){return !u[x.id]})[0]||its[0];
+        P.cov[it.key]=p?p.id:''; if(p&&it.used) it.used[p.id]=1; it.res(P.cov[it.key])})
         .catch(function(){it.res('')}).then(function(){P.covBusy--;phCoverPump()})})(it)}
 }
 /** A cover card: picture on top, name and count below (Google Photos collections / Maps saved places). */
 function phCard(o){
   return '<button class="phcard'+(o.cls?' '+o.cls:'')+'" '+(o.attr||'')+' data-ck="'+esc(o.key)+'" title="'+esc(o.title||o.label)+'"><span class="cv">'+icon(o.ic||'image','lg')+'</span>'+
     '<span class="cl"><span class="cn">'+(o.badge||'')+'<span class="tx">'+esc(o.label)+'</span></span>'+(o.n!=null?'<span class="cc">'+plural(o.n,'photo')+'</span>':'')+'</span></button>'}
-function phCovers(root,list){
-  list.forEach(function(o){phCover(o.key,o.q,o.match).then(function(id){if(!id||!root.isConnected)return;
+function phCovers(root,list,distinct){var used=distinct?{}:null;
+  list.forEach(function(o){phCover(o.key,o.q,o.match,used).then(function(id){if(!id||!root.isConnected)return;
     var b=root.querySelector('.phcard[data-ck="'+cssq(o.key)+'"] .cv');if(!b||b.querySelector('img'))return;
     var im=new Image();im.alt='';im.decoding='async';im.draggable=false;im.onload=function(){b.classList.add('has')};im.onerror=function(){im.remove()};
     im.src=P.thumbs[id]||phThumbUrl(id,o.big?640:400);b.appendChild(im)})});
@@ -10982,7 +11027,7 @@ function phTop(){
       var own=TAG_OWN_.filter(function(t){return S.parent.hasOwnProperty(t)&&phTagCount(t)>0});
       var rest=Object.keys(S.parent).filter(function(t){return TAG_SYS_.indexOf(t)<0&&phTagCount(t)>0&&!(S.children[t]||[]).length}).sort(function(a,b){return a.localeCompare(b,undefined,{numeric:true,sensitivity:'base'})});
       cards=own.concat(rest).map(function(t){var set={};descendants(t).forEach(function(x){set[x]=1});
-        return {key:'t:'+t,label:t,n:phTagCount(t),ic:'tag',badge:'<span class="tgi">'+tagIcon(t)+'</span>',title:tagPath(t),attr:'data-pt="'+esc(t)+'"',q:{tag:t},match:function(p){return (p.tags||[]).some(function(g){return set[g]})}}});
+        return {key:'t:'+t,label:t,n:phTagCount(t),ic:'tag',badge:'<span class="tgi">'+tagIcon(t)+'</span>',title:tagPath(t),attr:'data-pt="'+esc(t)+'"',q:{tag:t,n:phTagCount(t)},match:function(p){return (p.tags||[]).some(function(g){return set[g]})}}});
     }
     var allBtn='<button class="btn ghost small" id="phAllT" data-ic="list" title="Browse every tag as a tree">All tags</button>';
     if($('#phTH')) $('#phTH').innerHTML=P.tag?
@@ -10990,7 +11035,7 @@ function phTop(){
         '<div class="crumbs phcr">'+ttCrumbs(P.tag,'Tags','data-pt')+' <span class="muted">('+nT+')</span></div>'+
         '<div class="ttopts">'+((S.children[P.tag]||[]).length?'<label class="cbex"><input type="checkbox" id="ttEx"'+(S.tt.exact?' checked':'')+'>Only “'+esc(P.tag)+'”, not its sub-tags</label>':'')+newTagChip(P.tag)+'</div>'
       : '<div class="phsech"><div><h3>Collections</h3><p class="muted">Every tag with photos in it</p></div><div class="phsecha">'+allBtn+newTagChip('')+'</div></div>'+
-         (cards.length?'<div class="phcards phtagcards">'+cards.map(phCard).join('')+'</div>':'<div class="empty phnone"><div class="em-ic">'+icon('tag')+'</div><h4>No tagged photos yet</h4><p>Select photos and type a tag in the bar, or open one and tag it.</p></div>');
+         (cards.length?'<div class="phtaglist">'+cards.map(function(o){o.cls='row';return phCard(o)}).join('')+'</div>':'<div class="empty phnone"><div class="em-ic">'+icon('tag')+'</div><h4>No tagged photos yet</h4><p>Select photos and type a tag in the bar, or open one and tag it.</p></div>');
     setTimeout(function(){
       if($('#ttBk')) $('#ttBk').onclick=function(){if(history.state&&history.state.tt)history.back();else{P.tag='';viewPhotos()}};
       if($('#phAllT')) $('#phAllT').onclick=function(){
@@ -10999,7 +11044,7 @@ function phTop(){
       $$('#phTH [data-pt]').forEach(function(b){b.onclick=function(){pick(b.dataset.pt)}});
       if($('#ttEx')) $('#ttEx').onchange=function(){S.tt.exact=this.checked;ttSave();viewPhotos()};
       bindNewTag(function(){viewPhotos()});
-      if(cards.length&&$('#phTH')) phCovers($('#phTH'),cards);
+      if(cards.length&&$('#phTH')) phCovers($('#phTH'),cards,true);
     },0);
   } else if(P.tab==='place'){
     h+='<div id="phPl"><div class="phcards">'+[1,2,3,4].map(function(){return '<span class="phcard skc"><span class="cv skel"></span><span class="skel line" style="width:60%"></span></span>'}).join('')+'</div></div>';
@@ -11050,7 +11095,8 @@ function phTop(){
   }
   $('#phTop').innerHTML=h;
   $$('#phTabs [data-t]').forEach(function(b){b.onclick=function(){P.tab=b.dataset.t;S.ttBack=null;viewPhotos()}});
-  var on=$('#phTabs .on'); if(on&&on.scrollIntoView&&$('#phTabs').scrollWidth>$('#phTabs').clientWidth) $('#phTabs').scrollLeft=Math.max(0,on.offsetLeft-40);
+  var on=$('#phTabs .on'),tb=$('#phTabs'); if(on&&tb&&tb.scrollWidth>tb.clientWidth){var rr=on.getBoundingClientRect(),tr=tb.getBoundingClientRect();   // keep the active chip in view, a little in from the edge
+    if(rr.left<tr.left+16||rr.right>tr.right-16) tb.scrollLeft=Math.max(0,tb.scrollLeft+rr.left-tr.left-(tr.width-rr.width)/2)}
   $$('#phTop [data-pt]').forEach(function(b){b.onclick=function(){P.tag=b.dataset.pt;viewPhotos()}});
   bindNewTag(function(){phTop()});
   $$('#phTop [data-pf]').forEach(function(b){b.onclick=function(){P.folder=b.dataset.pf;viewPhotos()}});
@@ -11065,6 +11111,9 @@ function phLeaflet(){var b='https://cdnjs.cloudflare.com/ajax/libs/';
     .then(function(){return loadOnce(b+'leaflet.markercluster/1.5.3/leaflet.markercluster.js')})}
 function phPoints(){if(P.pts&&Date.now()-P.pts._t<120000)return Promise.resolve(P.pts);
   return call('api_photoPoints').then(function(r){r._t=Date.now();P.pts=r;return r})}
+/** A name for a group on the map: the town most of its photos were taken in, else a saved place it sits in. */
+function phMapName(ms,ll){var c={},best='',bn=0;ms.forEach(function(m){var t=(P.byId[m.options.pid]||{}).town;if(t){c[t]=(c[t]||0)+1;if(c[t]>bn){bn=c[t];best=t}}});
+  if(best) return Object.keys(c).length>2?best+' area':best; return ll?phNamedAt(ll.lat,ll.lng):''}
 function phMap(){
   var hint=$('#phMapHint');
   if(P.box){var mb=$('#phMapBar');if(mb){mb.innerHTML='<button class="btn small" id="mpBack" data-ic="chevron-left">Back to the map</button><span class="muted">Photos in the area you picked</span>';
@@ -11077,21 +11126,25 @@ function phMap(){
     function src(id){return P.thumbs[id]||phThumbUrl(id,256)}
     // a group of photos shows its newest picture with a count, like Google Photos' map; tap to zoom in, a small group opens as photos
     var cl=L.markerClusterGroup({showCoverageOnHover:false,maxClusterRadius:80,zoomToBoundsOnClick:false,spiderfyOnMaxZoom:false,
-      iconCreateFunction:function(c){var ms=c.getAllChildMarkers(),n=c.getChildCount(),id=ms[0]&&ms[0].options.pid;
-        return L.divIcon({className:'phpin grp',html:'<img src="'+esc(src(id))+'" alt="" onerror="this.style.visibility=\'hidden\'"><span class="ct">'+n+'</span>',iconSize:[64,64],iconAnchor:[32,32]})}});
+      iconCreateFunction:function(c){var ms=c.getAllChildMarkers(),n=c.getChildCount(),best=ms.filter(function(m){return !phIsDoc(P.byId[m.options.pid])})[0]||ms[0],id=best&&best.options.pid,nm=phMapName(ms,c.getLatLng());
+        return L.divIcon({className:'phpin grp',html:'<img src="'+esc(src(id))+'" alt="" onerror="this.style.visibility=\'hidden\'"><span class="ct">'+n+'</span>'+(nm?'<span class="pnl">'+esc(nm)+'</span>':''),iconSize:[64,64],iconAnchor:[32,32]})}});
     cl.on('clusterclick',function(e){var c=e.layer,b=c.getBounds(),wide=b.getNorthEast().distanceTo(b.getSouthWest());
       if(c.getChildCount()<=30||wide<800||map.getZoom()>=16) phMapArea(b.pad(0.15)); else c.zoomToBounds({padding:[30,30]})});
-    pts.forEach(function(p){var m=L.marker([p[1],p[2]],{pid:p[0],icon:L.divIcon({className:'phpin one',html:'<img src="'+esc(src(p[0]))+'" alt="" onerror="this.style.visibility=\'hidden\'">',iconSize:[52,52],iconAnchor:[26,26]})});
-      m.on('click',function(){var d=0.0015;phMapArea(L.latLngBounds([p[1]-d,p[2]-d],[p[1]+d,p[2]+d]))}); cl.addLayer(m)});
+    function mk(p){var m=L.marker([p[1],p[2]],{pid:p[0],icon:L.divIcon({className:'phpin one',html:'<img src="'+esc(src(p[0]))+'" alt="" onerror="this.style.visibility=\'hidden\'">'+(function(){var t=(P.byId[p[0]]||{}).town;return t?'<span class="pnl">'+esc(t)+'</span>':''})(),iconSize:[52,52],iconAnchor:[26,26]})});
+      m.on('click',function(){var d=0.0015;phMapArea(L.latLngBounds([p[1]-d,p[2]-d],[p[1]+d,p[2]+d]))}); return m}
+    pts.forEach(function(p){cl.addLayer(mk(p))});
     map.addLayer(cl);
+    if(!P.mapRows||Date.now()-P.mapRows>300000){P.mapRows=Date.now();   // towns for the group labels (one lookup, then the groups redraw with names)
+      call('api_photos',{view:'all',tag:'',folder:'',region:'',town:'',named:'',nolocation:false,q:'',box:null,limit:1500}).then(function(r){(r.items||[]).forEach(function(x){P.byId[x.id]=P.byId[x.id]||x});
+        if(P.map===map){cl.clearLayers();var ms=[];pts.forEach(function(p){ms.push(mk(p))});cl.addLayers(ms)}}).catch(function(){})}
     var gold=tok('--star')||'#e6b422';
     (pp.places||[]).forEach(function(q){L.circle([q.lat,q.lng],{radius:q.r,color:gold,weight:1.5,fillColor:gold,fillOpacity:.1,interactive:false}).addTo(map);
       L.marker([q.lat,q.lng],{icon:L.divIcon({className:'phstar',html:'<span class="pi">'+icon('star-fill','sm')+'</span><span class="pl">'+esc(q.name)+'</span>',iconSize:[22,22],iconAnchor:[11,11]}),interactive:false,zIndexOffset:-500}).addTo(map)});
     if(P.mapView) map.setView(P.mapView.c,P.mapView.z);
     else if(pts.length){   // frame where most photos are (a far-off trip doesn't shrink home to a dot)
       var la=pts.map(function(p){return p[1]}).sort(function(a,b){return a-b}),lo=pts.map(function(p){return p[2]}).sort(function(a,b){return a-b}),mla=la[la.length>>1],mlo=lo[lo.length>>1];
-      var near=pts.filter(function(p){return Math.abs(p[1]-mla)<1.2&&Math.abs(p[2]-mlo)<1.5}),use=near.length>=pts.length*0.7?near:pts;
-      map.fitBounds(L.latLngBounds(use.map(function(p){return [p[1],p[2]]})),{padding:[56,56],maxZoom:13})}
+      var near=pts.filter(function(p){return Math.abs(p[1]-mla)<0.7&&Math.abs(p[2]-mlo)<0.9}),use=near.length>=pts.length*0.7?near:pts;
+      map.fitBounds(L.latLngBounds(use.map(function(p){return [p[1],p[2]]})),{padding:[48,48],maxZoom:13})}
     else map.setView([38.9,-79.8],6);
     function zcls(){el.classList.toggle('zlo',map.getZoom()<10)}
     function bar(){var b=map.getBounds(),n=0;pts.forEach(function(p){if(b.contains([p[1],p[2]]))n++});
@@ -11116,7 +11169,7 @@ window.addEventListener('popstate',function(){
 /* ----- timeline ----- */
 /* Layout: justified rows (each photo keeps its shape, every row fills the width), like Google Photos.
    Desktop: days flow side by side with the date above the first photo of each day. Phone: each day starts its own rows. */
-function phGeom(){var ph=window.innerWidth<=600;return ph?{h:96,gap:2,hb:0}:{h:window.innerWidth<1200?190:210,gap:2,hb:0}}
+function phGeom(){var ph=window.innerWidth<=600;return ph?{h:100,gap:2,hb:34,gg:10}:{h:window.innerWidth<1200?190:210,gap:2,hb:38,gg:14}}
 function phCols(){var w=($('#phTL')||{}).clientWidth||800,G=phGeom();return Math.max(2,Math.round(w/(G.h*1.33)))}
 function phIsDoc(p){return (p&&p.tags||[]).some(function(t){return t==='Receipt'||t==='Business Card'||t==='Document'})}
 /* receipts and cards are cropped to squares so the paper fills the cell instead of sitting on a grey slab */
@@ -11131,29 +11184,47 @@ function phDayLabel(d){
 /** Gapless justified rows: every row (the last one too) fills the width exactly; days flow into each other and the
     date rides on the first photo of each day. A short last row is merged into the row above when that still looks right. */
 function phJustify(items,W,g){
-  var rows=[],row=[],rw=0;
-  items.forEach(function(p){var a=phAsp(p);row.push({p:p,a:a});rw+=a*g.h+(row.length>1?g.gap:0);if(rw>=W){rows.push(row);row=[];rw=0}});
-  if(row.length) rows.push(row);
+  // groups: a day with 3+ photos gets its own header; runs of smaller days share one header (a date range)
+  var days=[],cur=null;
+  items.forEach(function(p){var d=phDay(p);if(!cur||cur.d!==d){cur={d:d,its:[]};days.push(cur)}cur.its.push(p)});
+  var groups=[],run=null;
+  days.forEach(function(dy){if(dy.its.length>=3){run=null;groups.push({days:[dy.d],its:dy.its.slice()})}
+    else{if(!run){run={days:[],its:[]};groups.push(run)}run.days.push(dy.d);run.its=run.its.concat(dy.its);if(run.its.length>=6)run=null}});
   function natH(r){var s=0;r.forEach(function(c){s+=c.a});return (W-g.gap*(r.length-1))/s}
-  if(rows.length>1){var last=rows[rows.length-1];
-    if(natH(last)>g.h*1.35){var m=rows[rows.length-2].concat(last);if(natH(m)>=g.h*0.62){rows.splice(rows.length-2,2,m)}}}
-  var out=[],y=0,prev=null;
-  rows.forEach(function(r){var h=Math.round(Math.min(natH(r),g.h*1.6)),sum=0;r.forEach(function(c){sum+=c.a});
-    var avail=W-g.gap*(r.length-1),x=0;
-    r.forEach(function(c,j){var w=j===r.length-1?W-x:Math.round(c.a/sum*avail);var d=phDay(c.p);
-      out.push({p:c.p,x:x,y:y,w:w,h:h,first:d!==prev,d:d});prev=d;x+=w+g.gap});
-    y+=h+g.gap});
-  return {cells:out,heads:[],H:Math.max(0,y-g.gap)};
+  var out=[],heads=[],y=0,cap=g.h*1.3;
+  groups.forEach(function(gr){
+    var rows=[],row=[],rw=0;
+    gr.its.forEach(function(p){var a=phAsp(p);row.push({p:p,a:a});rw+=a*g.h+(row.length>1?g.gap:0);if(rw>=W){rows.push(row);row=[];rw=0}});
+    if(row.length) rows.push(row);
+    if(rows.length>1){var last=rows[rows.length-1];
+      if(natH(last)>cap){var m=rows[rows.length-2].concat(last);if(natH(m)>=g.h*0.62)rows.splice(rows.length-2,2,m)}}
+    heads.push({days:gr.days,ids:gr.its.map(function(p){return p.id}),y:y}); y+=g.hb;
+    rows.forEach(function(r){var nh=natH(r),h=Math.round(Math.min(nh,cap)),full=nh<=cap,sum=0;r.forEach(function(c){sum+=c.a});
+      var avail=W-g.gap*(r.length-1),x=0;
+      r.forEach(function(c,j){var w=full?(j===r.length-1?W-x:Math.round(c.a/sum*avail)):Math.round(c.a*h);
+        out.push({p:c.p,x:x,y:y,w:w,h:h});x+=w+g.gap});
+      y+=h+g.gap});
+    y+=g.gg;
+  });
+  return {cells:out,heads:heads,H:Math.max(0,y-g.gap-g.gg)};
 }
+/** "Today" · "Sat, Dec 5" for one day; "Dec 1 – 5" / "Nov 28 – Dec 2" for a run of small days. */
+function phGroupLabel(days){
+  if(days.length===1) return phDayLabel(days[0]);
+  var a=days[days.length-1],b=days[0]; if(!/^\d{4}/.test(a)||!/^\d{4}/.test(b)) return phDayLabel(b);
+  var da=new Date(+a.slice(0,4),+a.slice(5,7)-1,+a.slice(8,10)),db=new Date(+b.slice(0,4),+b.slice(5,7)-1,+b.slice(8,10)),mo={month:'short'};
+  return da.getMonth()===db.getMonth()?da.toLocaleDateString(undefined,mo)+' '+da.getDate()+' – '+db.getDate():da.toLocaleDateString(undefined,{month:'short',day:'numeric'})+' – '+db.toLocaleDateString(undefined,{month:'short',day:'numeric'})}
 /** A rough height for a month that hasn't loaded yet, so the page and the scrubber have the right length. */
-function phEst(n,W,G){var per=Math.max(1,W/(G.h*1.2+G.gap));return Math.round(Math.ceil(n/per)*(G.h+G.gap))}
-function phSecHtml(s,i,W,G){var ml=monthLabel(s.k);
-  return '<section class="phsec" data-i="'+i+'" data-k="'+esc(s.k)+'"><div class="phh"><input type="checkbox" class="msel phck" title="Select this month" aria-label="Select all of '+esc(ml)+'"><span class="mt">'+esc(ml)+'</span><span class="mn">'+s.n+'</span></div>'+
+function phEst(n,W,G){var per=Math.max(1,W/(G.h*1.2+G.gap)),rows=Math.ceil(n/per);return Math.round(rows*(G.h+G.gap)+Math.max(1,Math.ceil(n/5))*(G.hb+G.gg))}
+function phSecHtml(s,i,W,G){var ml=s.flat?plural(s.n,'photo'):monthLabel(s.k);
+  return '<section class="phsec" data-i="'+i+'" data-k="'+esc(s.k)+'"><div class="phh"><input type="checkbox" class="msel phck" title="Select this month" aria-label="Select all of '+esc(ml)+'"><span class="mt">'+esc(ml)+'</span>'+(s.flat?'':'<span class="mn">'+s.n+'</span>')+'</div>'+
     '<div class="jg" style="height:'+phEst(s.n,W,G)+'px"><div class="jgload"></div></div></section>'}
 function phTimeline(){
   var gen=P.gen, tl=$('#phTL'); tl.innerHTML=phSkel();
   call('api_photoMonths',phQ()).then(function(r){ if(gen!==P.gen) return;
     P.secs=r.months.map(function(m){return {k:m[0],n:m[1],items:null,loading:false}});
+    var tot=0;P.secs.forEach(function(x){tot+=x.n});
+    if(P.tab==='place'&&(P.pl||{}).named&&tot<20&&P.secs.length>1) P.secs=[{k:'',n:tot,items:null,loading:false,flat:true}];   // a small place: one section, no month splits
     if(!P.secs.length){tl.innerHTML=phEmptyHtml();$('#phScrub').style.display='none';return}
     var G=phGeom(), W=tl.clientWidth||800;
     tl.innerHTML=P.secs.map(function(s,i){return phSecHtml(s,i,W,G)}).join('');
@@ -11170,26 +11241,23 @@ function phTimeline(){
 function phLoadSec(i){
   var s=P.secs[i], gen=P.gen; if(!s) return Promise.resolve();
   if(s.items) return Promise.resolve(); if(s.p) return s.p;
-  var q=phQ(); if(s.k){q.year=s.k.slice(0,4);q.month=s.k.slice(5,7)} else q.undated=true; q.limit=1500;
+  var q=phQ(); if(s.flat){} else if(s.k){q.year=s.k.slice(0,4);q.month=s.k.slice(5,7)} else q.undated=true; q.limit=1500;
   return s.p=call('api_photos',q).then(function(r){ if(gen!==P.gen) return;
     var once={}; s.items=r.items.filter(function(p){if(once[p.id])return false;once[p.id]=1;return true}); s.items.forEach(function(p){P.byId[p.id]=p});
     phLayoutSec(i); phPaint(); phScrubSoon();
   }).catch(function(){s.p=null});
 }
-/** Draw one month: photos at their justified positions, the date on the first photo of each day (tap it to select the day). */
+/** Draw one month: a muted date header over each day (or run of small days; tap it to select them), photos in justified rows. */
 function phLayoutSec(i){
   var s=P.secs[i], se=document.querySelector('#phTL .phsec[data-i="'+i+'"]'), g=se&&se.querySelector('.jg'); if(!g||!s||!s.items) return;
   var G=phGeom(), W=g.clientWidth||($('#phTL')||{}).clientWidth||800, L=phJustify(s.items,W,G), dpr=window.devicePixelRatio||1;
-  s.layW=W; g.style.height=L.H+'px';
-  g.innerHTML=L.cells.map(function(c){var lb=phDayLabel(c.d);
-    return phCell(c.p,'left:'+c.x+'px;top:'+c.y+'px;width:'+c.w+'px;height:'+c.h+'px',Math.ceil(c.w*dpr),
-      c.first?'<button type="button" class="pdl" data-d="'+esc(c.d)+'" title="Select '+esc(lb)+'" aria-label="Select all of '+esc(lb)+'"><span class="dk"></span><span class="dt">'+esc(lb)+'</span></button>':'')}).join('');
+  s.layW=W; g.style.height=L.H+'px'; s.heads=L.heads;
+  g.innerHTML=L.heads.map(function(hd,j){var lb=phGroupLabel(hd.days);
+      return '<button type="button" class="phday" data-h="'+j+'" style="top:'+hd.y+'px;height:'+G.hb+'px" title="Select '+esc(lb)+'" aria-label="Select all photos from '+esc(lb)+'"><span class="dk"></span><span class="dt">'+esc(lb)+'</span></button>'}).join('')+
+    L.cells.map(function(c){return phCell(c.p,'left:'+c.x+'px;top:'+c.y+'px;width:'+c.w+'px;height:'+c.h+'px',Math.ceil(c.w*dpr))}).join('');
   phBind(g); se.style.display=s.items.length?'':'none';
-  [].slice.call(g.querySelectorAll('.pdl')).forEach(function(b){
-    b.onpointerdown=function(e){e.stopPropagation()};
-    b.addEventListener('touchstart',function(e){e.stopPropagation()},{passive:true});
-    b.onclick=function(e){e.stopPropagation();e.preventDefault();var d=b.dataset.d,its=s.items.filter(function(p){return phDay(p)===d}),on=!its.every(function(p){return P.sel[p.id]});
-      its.forEach(function(p){if(on)P.sel[p.id]=1;else delete P.sel[p.id]});phPaint()}});
+  [].slice.call(g.querySelectorAll('.phday')).forEach(function(b){b.onclick=function(e){e.preventDefault();var ids=(s.heads[+b.dataset.h]||{}).ids||[],on=!ids.every(function(id){return P.sel[id]});
+    ids.forEach(function(id){if(on)P.sel[id]=1;else delete P.sel[id]});phPaint()}});
 }
 function phFlat(){var out=[];P.secs.forEach(function(s){if(s.items)out=out.concat(s.items)});return out}
 function phThumbUrl(id,w){return 'https://drive.google.com/thumbnail?id='+encodeURIComponent(id)+'&sz=w'+(w||400)+(S.user?'&authuser='+encodeURIComponent(S.user):'')}
@@ -11254,8 +11322,8 @@ function phPaint(){
   $$('#phTL .pc, #cabPh .pc').forEach(function(c){var on=!!P.sel[c.dataset.id];c.classList.toggle('sel',on);var cb=c.querySelector('.pcb');if(cb)cb.checked=on});
   $$('#phTL .phsec').forEach(function(se){var s=P.secs[+se.dataset.i];if(!s||!s.items)return;
     var m=se.querySelector('.msel');if(m)m.checked=!!s.items.length&&s.items.every(function(p){return P.sel[p.id]});
-    [].slice.call(se.querySelectorAll('.pdl')).forEach(function(b){var d=b.dataset.d,its=s.items.filter(function(p){return phDay(p)===d});
-      b.classList.toggle('on',!!its.length&&its.every(function(p){return P.sel[p.id]}))})});
+    [].slice.call(se.querySelectorAll('.phday')).forEach(function(b){var ids=((s.heads||[])[+b.dataset.h]||{}).ids||[];
+      b.classList.toggle('on',!!ids.length&&ids.every(function(id){return P.sel[id]}))})});
   var bar=$('#phBar'); if(!bar) return;
   if(!n){bar.innerHTML='';document.documentElement.style.removeProperty('--phBarH');return}
   var recent=(store('recentTags')||[]).filter(function(t){return S.parent.hasOwnProperty(t)}).slice(0,6), many=n>1;
