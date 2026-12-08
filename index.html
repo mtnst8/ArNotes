@@ -2046,6 +2046,36 @@ body[data-view=tags]:has(.tgpage.tgsplit){--content-max:1640px}
 .modal.tpanel #pa:disabled,.modal.tdlg #dok:disabled{opacity:1;background:color-mix(in srgb,var(--accent) 30%,var(--surface-overlay));border-color:transparent;color:color-mix(in srgb,var(--text) 55%,transparent)}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .tpanel :is(.sect,.ponl,.pnone,.path,.c,.pgs,.phint,.mh small){color:var(--text-2)}
   :root:not([data-theme=light]) .tpanel .recent .chip.neutral{background:rgba(255,255,255,.09);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);color:var(--text)}}
+/* --- P7 round 6 --- */
+/* sub-tag (or sibling) chips under the title: one scrolling row with an edge fade */
+.tghdr .subtags{display:flex;flex-wrap:nowrap;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px 24px 2px 0;
+  -webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 32px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 32px),transparent)}
+.tghdr .subtags::-webkit-scrollbar{display:none}
+.tghdr .subtags .chip{flex:none;height:28px;padding:0 10px;font-size:13px;gap:6px;margin:0;border-radius:var(--r-full);background:var(--surface-2);color:var(--text);box-shadow:none}
+.tghdr .subtags .chip:hover{background:var(--accent-soft);color:var(--accent-ink)}
+.tghdr .subtags .chip .cn{color:var(--text-3);font-size:12px}
+.tghdr .subtags .chip.zero{opacity:.55}
+.tghdr .subtags .chip.cur{background:var(--accent-soft);color:var(--accent-ink);font-weight:var(--fw-semibold);cursor:default}
+.tghdr .subtags .chip.cur .cn{color:inherit;opacity:.7}
+@media (max-width:899px){.tghdr .subtags{margin:10px -16px 4px 0;padding-right:40px}.tghdr .subtags .chip{height:32px}}
+/* Tags page toolbar: one ghost toggle with a fixed width, filter takes the rest */
+.tgtools{display:flex;gap:var(--sp-2);align-items:center}
+.tgtools .tgsearch{flex:1 1 auto;min-width:0}
+#tTogW{flex:none;width:120px;display:flex;justify-content:flex-end}
+#tTogW .btn{width:100%;justify-content:center;background:transparent!important;border-color:transparent!important;box-shadow:none!important;color:var(--text-2)}
+@media (hover:hover){#tTogW .btn:hover{background:var(--hover)!important;color:var(--text)}}
+#tTogW .btn{-webkit-tap-highlight-color:transparent}
+@media (max-width:899px){
+  .tghead{margin:0 0 var(--sp-3)}
+  .tghead .grow{display:block!important}
+  #tgCount{font-size:var(--fs-base);color:var(--text-3)}
+  #tTogW{width:auto}
+  #tTogW .btn{width:44px;height:44px;padding:0;font-size:0;gap:0}
+  #tTogW .btn::before{margin:0;--ic-size:20px}
+}
+/* picker: the empty "On this note" line goes away while you type */
+.tpanel .pon.q .pnone{display:none}
+.tpanel .pon.q:not(:has(.chip)){min-height:0;margin:0}
 /* ===== /P7 ===== */
 /* ===== P8 Search ===== */
 #qdrop{position:fixed;left:8px;right:8px;top:60px;z-index:var(--z-popover);padding:6px 0 0;border-radius:var(--r-lg);overscroll-behavior:contain;max-height:70vh}
@@ -7825,6 +7855,7 @@ function viewTags(){
     else if(e.key==='Enter'){e.preventDefault();var r1=$('#ttree .trow[data-tag]');if(r1)showTag(r1.dataset.tag);else if($('#tfNew'))$('#tfNew').click()}
     else if(e.key==='Escape'&&this.value){e.stopPropagation();this.value='';S.tagFilter='';drawTagTree()}};
   $('#tNew').onclick=function(){tagDialog('new','')};
+  pageActionsMove([$('#tNew')]);   // phone: New tag next to the Tags title in the header
   drawTagTree();
 }
 function drawTagTree(focusTag){
@@ -7843,7 +7874,7 @@ function drawTagTree(focusTag){
   if($('#tgCount')){$('#tgCount').textContent=S.tags.length+' tags';$('#tgCount').title='Counts include notes in sub-tags. Right-click a tag (long-press on a phone) or use ⋯ to rename, merge, nest under another tag, share or delete. Keyboard: arrow keys move and open sub-tags, Enter opens a tag.'}
   /* one Expand all / Collapse all toggle, labelled with what it will do */
   var anyOpen=Object.keys(S.open).some(function(k){return S.open[k]&&(S.children[k]||[]).length}), tw=$('#tTogW');
-  if(tw){tw.innerHTML=anyOpen?'<button class="btn small ghost" id="tCol" title="Close every tag" data-ic="chevron-up">Collapse all</button>':'<button class="btn small ghost" id="tExp" title="Open every tag that has sub-tags" data-ic="chevron-down">Expand all</button>';
+  if(tw){tw.innerHTML=anyOpen?'<button class="btn small ghost" id="tCol" aria-label="Collapse all" title="Close every tag" data-ic="chevron-up">Collapse all</button>':'<button class="btn small ghost" id="tExp" aria-label="Expand all" title="Open every tag that has sub-tags" data-ic="chevron-down">Expand all</button>';
     if($('#tExp'))$('#tExp').onclick=function(){S.tags.forEach(function(t){S.open[t.name]=1});drawTagTree()};
     if($('#tCol'))$('#tCol').onclick=function(){S.open={};drawTagTree()};}
   var split=!!$('#tgd');
@@ -7911,7 +7942,9 @@ function tagCrumbs(t){
       '<div class="tgact"><button class="btn ghost icon" id="tShareM" aria-haspopup="menu" aria-label="Share" title="Share every note with this tag" data-ic="users"></button>'+
       '<button class="btn ghost icon tmore" id="tMore" aria-label="Tag actions" title="New sub-tag, rename, nest under, delete…" data-ic="more"></button></div></div>'+
     '<div class="tgsub">'+n+' note'+(n===1?'':'s')+(kids.length?' · '+kids.length+' sub-tag'+(kids.length===1?'':'s'):'')+'</div></div>'+
-    (kids.length?'<div class="subtags">'+kids.map(function(k){var c=tagCount(k);return '<button class="chip neutral" data-crumb="'+esc(k)+'">'+tagIcon(k)+esc(k)+'<span class="cn">'+c+'</span></button>'}).join('')+'</div>':'')+'</div>';
+    (function(){var sib=!kids.length&&S.parent[t]?(S.children[S.parent[t]]||[]):[], list=kids.length?kids:sib; if(list.length<2&&!kids.length) return '';
+      return '<div class="subtags'+(kids.length?'':' sibs')+'" aria-label="'+(kids.length?'Sub-tags':'Other tags in '+esc(S.parent[t]))+'">'+list.map(function(k){var c=tagCount(k),me=k===t;
+        return '<button class="chip neutral'+(me?' cur':'')+(c?'':' zero')+'"'+(me?' aria-current="page"':' data-crumb="'+esc(k)+'"')+'>'+esc(k)+'<span class="cn">'+c+'</span></button>'}).join('')+'</div>'})()+'</div>';
 }
 /** A tag as a quiet pill: tag icon + name (click shows its notes); with {removable:true} an × to take it off (on hover / focus).
  *  Shared by the note view and the tag bar. Wire with bindTagChips(root,onRemove). */
@@ -7953,7 +7986,7 @@ function bindNewTag(after){
 function tagMenu(t,anchor){
   closeMenu();
   var m=document.createElement('div');m.className='menu';m.id='menu';
-  m.innerHTML='<div class="mlabel tmhead">'+esc(tagPath(t))+'<span>'+tagCount(t)+' notes</span></div><button data-a="open" data-ic="note">Show notes</button><button data-a="fshare" data-ic="users">Share with friends…</button><button data-a="share" data-ic="link">Share a link…</button><hr><button data-a="sub" data-ic="plus">New sub-tag…</button>'+(isSysTag(t)?'':'<button data-a="rename" data-ic="edit">Rename / merge…</button><button data-a="move" data-ic="tag">Nest under…</button>')+tagOrderItems(t)+'<hr><button data-a="delete" data-ic="trash" style="color:var(--danger)">Delete tag…</button>';
+  m.innerHTML='<div class="mlabel tmhead">'+esc(tagPath(t))+'<span>'+tagCount(t)+' notes</span></div><button data-a="open" data-ic="note">Show notes</button><button data-a="fshare" data-ic="users">Share with friends…</button><button data-a="share" data-ic="link">Share a link…</button><hr><button data-a="sub" data-ic="plus">New sub-tag…</button>'+(isSysTag(t)?'':'<button data-a="rename" data-ic="edit">Rename / merge…</button><button data-a="move" data-ic="tag">Nest under…</button>')+tagOrderItems(t)+''+(isSysTag(t)?'':'<hr><button data-a="delete" data-ic="trash" style="color:var(--danger)">Delete tag…</button>')+'';
   document.body.appendChild(m);
   var r=anchor.getBoundingClientRect();m.style.top=Math.min(r.bottom+4,window.innerHeight-200)+'px';m.style.left=Math.max(8,Math.min(r.right-170,window.innerWidth-180))+'px';fitMenu(m);
   m.onclick=function(e){var bt=e.target.closest('button');var a=bt&&bt.dataset.a;if(!a)return;closeMenu();
@@ -8138,6 +8171,7 @@ function openTagPanel(ids,onDone,why,prefill,ext){
   function drawOn(){
     var on=Object.keys(state).filter(function(t){return state[t]}).sort(function(a,b){return a.localeCompare(b)});
     $('#pon').classList.remove('empty');
+    $('#pon').classList.toggle('q',!!q.value.trim());
     $('#pon').innerHTML=on.length?'<span class="ponl">'+(N===1?'On this note':'On these notes')+'</span>'+on.map(function(t){return '<button class="chip'+(state[t]===0.5?' mixed':'')+'" data-on="'+esc(t)+'" title="'+esc(tagPath(t))+(state[t]===0.5?' — on some of these':'')+' — click to remove">'+esc(t)+icon('x','sm')+'</button>'}).join(''):
       '<span class="pnone">'+(N===1?'Nothing yet — '+(matchMedia('(hover:hover)').matches?'click':'tap')+' a tag below':'No tag is on all of them yet')+'</span>';
     $$('#pon [data-on]').forEach(function(b){b.onclick=function(){state[b.dataset.on]=0;draw()}});
