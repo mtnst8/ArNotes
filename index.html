@@ -2232,8 +2232,6 @@ body:has(#pv .pvkeys) .toast{bottom:64px;left:var(--pvx,50%)}
 #main:has(.trdock) .trtags #tagIn{width:150px;height:34px;border-radius:var(--r-full);border-style:dashed;font-size:var(--fs-md);padding:0 12px 0 30px}
 #main:has(.trdock) .trtags #tagIn:focus{width:min(260px,calc(100vw - 48px));border-style:solid}
 .trtags .tagsug.on{position:fixed;left:12px;right:12px;top:auto;bottom:calc(76px + env(safe-area-inset-bottom));min-width:0;max-height:min(45vh,340px);z-index:var(--z-popover);box-shadow:var(--sh-lg)}
-.nvtri #nbody{min-height:calc(100dvh - 380px);display:flex;flex-direction:column}
-.nvtri #nbody .reader{flex:1 1 auto;min-height:calc(100dvh - 380px)}
 /* r4: row thumbnails */
 .row.hasth{align-items:center}
 .ibth{flex:none;width:48px;height:48px;margin:6px 10px 6px 4px;border-radius:var(--r-md);overflow:hidden;background:var(--surface-2);border:1px solid var(--border);order:9}
@@ -2282,6 +2280,36 @@ body.selmode #pv .pvstack{display:flex}
 .nvtri #nbody:not(.trfirst){background:var(--paper);border:1px solid var(--border);border-radius:var(--r-lg);box-shadow:var(--sh-xs);overflow:hidden}
 .ibhead .ibgo{margin:0;flex:none!important;width:auto!important}
 .ibphone .ibhead{flex-wrap:nowrap}
+/* r5: one row rhythm — fixed height, a light 40px slot at the right for a picture or the type glyph */
+:is(#lcol,.ibphone) .row.nr{height:56px;min-height:56px;box-sizing:border-box;align-items:center;overflow:hidden}
+:is(#lcol,.ibphone) .row.nr .rk{display:none}
+:is(#lcol,.ibphone) .ibth{width:40px;height:40px;margin:0 10px 0 6px;border:0;border-radius:var(--r-md);background:var(--surface-2);display:flex;align-items:center;justify-content:center;color:var(--text-3);--ic-size:18px}
+:is(#lcol,.ibphone) .ibth.img{background:var(--surface-2)}
+:is(#lcol,.ibphone) .row.nr.act .ibth:not(.img),:is(#lcol,.ibphone) .row.nr.sel .ibth:not(.img){background:color-mix(in srgb,var(--accent) 10%,var(--surface))}
+/* r5: preview — body at a reading width, sized to the note; suggestions and the next note below */
+#pv .reader.pvread{flex:none;display:block;width:calc(100% - 48px);max-width:720px;margin:var(--sp-2) auto 0;min-height:120px;border:0;background:transparent}
+#pv .pvafter{width:calc(100% - 48px);max-width:720px;margin:var(--sp-4) auto var(--sp-5);padding-top:var(--sp-4);border-top:1px solid var(--border);display:flex;flex-direction:column;gap:var(--sp-3)}
+.pvaf{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.pvaft{font-size:var(--fs-2xs);font-weight:var(--fw-semibold);text-transform:uppercase;letter-spacing:var(--tracking-caps);color:var(--text-3);margin-right:6px}
+.pvsg{--ic-size:13px}
+.pvnext{display:flex;align-items:center;gap:var(--sp-2);width:100%;text-align:left;padding:10px 12px;border:1px solid var(--border);border-radius:var(--r-md);background:var(--surface-2);cursor:pointer;color:var(--text);font:inherit;font-size:var(--fs-md)}
+.pvnext:hover{border-color:var(--border-strong)}
+.pvnext b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:var(--fw-medium)}
+.pvnext .ic{color:var(--text-3)}
+#pv .pvacts #tagbar .chip[data-r]{display:none}
+#pv #etags,.trtags #etags{display:none!important}
+#pv .pvsug{padding:0 var(--sp-6) var(--sp-3)}
+/* r5: shared note — one frame */
+.pvshb{border:0;border-radius:0;background:transparent}
+.pvshf{border:1px solid var(--border);border-radius:var(--r-md)}
+/* r5: Inbox zero — no dead space */
+.empty.ibzero{padding:var(--sp-10) var(--sp-4)}
+@media (min-width:900px){body[data-view=inbox] .toast{left:var(--pvx,50%)}}
+/* r5: phone one-by-one */
+.trtags #tagbar{flex-wrap:wrap!important;overflow:visible}
+.ibbar.trbar{height:3px;background:color-mix(in srgb,var(--accent) 16%,transparent)}
+.nvtri #nbody:not(.trfirst){min-height:0}
+@media (max-width:899px){body:has(.trend) #side header{display:none}}
 /* ===== /P6 ===== */
 /* ===== C1 Coherence (cross-piece integration) ===== */
 /* One stacking order, low → high:
@@ -6164,17 +6192,20 @@ function ibRows(arr){return arr.map(function(n){var c=Object.create(n);c.updated
     Added after the rows are drawn (the rows themselves are P2's); linked files' thumbnails are fetched in one batch, notes' pictures appear once the note is loaded. */
 function ibThumbs(){
   var rows=$$('#main .row[data-id]'), need=[];
-  rows.forEach(function(r){var n=S.byId[r.dataset.id];if(!n||n.sheet||n.shared)return;var u=cardImg(n);
-    if(!u){if(n.link&&!r.dataset.thq){r.dataset.thq=1;need.push(n)}return}
-    var t=r.querySelector('.ibth'); if(t) return; r.classList.add('hasth');
-    r.insertAdjacentHTML('beforeend','<span class="ibth" aria-hidden="true"><img alt="" loading="lazy" src="'+esc(u)+'" onerror="this.parentNode.remove()"></span>')});
+  rows.forEach(function(r){var n=S.byId[r.dataset.id];if(!n)return;var u=(n.sheet||n.shared)?'':cardImg(n), t=r.querySelector('.ibth');
+    if(!u&&n.link&&!n.sheet&&!n.shared&&!r.dataset.thq){r.dataset.thq=1;need.push(n)}
+    if(!t){r.classList.add('hasth');r.insertAdjacentHTML('beforeend','<span class="ibth" aria-hidden="true"></span>');t=r.querySelector('.ibth')}
+    if(u){if(!t.querySelector('img')){t.classList.add('img');t.innerHTML='<img alt="" loading="lazy" src="'+esc(u)+'">';t.firstChild.onerror=function(){t.classList.remove('img');t.innerHTML=ibGlyph(n)}}}
+    else if(!t.innerHTML) t.innerHTML=ibGlyph(n)});
   if(!need.length) return;
   call('api_thumbs',need.slice(0,16).map(function(n){return n.id})).then(function(big){
     return Promise.all(need.slice(0,16).map(function(n){return big&&big[n.id]?shrink(big[n.id]).then(function(u){THUMBS[thumbKey(n)]=u}):null}))
   }).then(function(){try{localStorage.setItem('arnote.thumbs',JSON.stringify(THUMBS))}catch(e){}if(S.view==='inbox')ibThumbs()}).catch(function(){});
 }
+/** The type glyph for a row without a picture (same one in every row's slot, so the list keeps one rhythm). */
+function ibGlyph(n){var k=rowKind(n);return icon(k?k[0]:(/mail\.google\.com/.test(n.sourceUrl||'')?'mail':'note'))}
 /** P6: toasts on the Inbox sit centred in the preview pane, clear of the list. */
-function ibToastX(){var p=$('#pv');if(!p)return;var r=p.getBoundingClientRect();if(r.width)document.body.style.setProperty('--pvx',Math.round(r.left+r.width/2)+'px')}
+function ibToastX(){var p=$('#pv'),r=p&&p.getBoundingClientRect();if(!r||!r.width){p=$('#main');r=p&&p.getBoundingClientRect()}if(r&&r.width)document.body.style.setProperty('--pvx',Math.round(r.left+r.width/2)+'px')}
 window.addEventListener('resize',function(){if(S.view==='inbox')ibToastX()});
 function ibThumbsSoon(){ibThumbs();[1500,3500,7000].forEach(function(t){setTimeout(function(){if(S.view==='inbox')ibThumbs()},t)})}
 function viewInboxSplit(){
@@ -6213,7 +6244,7 @@ function drawInboxList(){
   $('#lcol').innerHTML=ibHead(inbox.length)+(inbox.length?section('Inbox',ibRows(inbox)):ibZero());
   var lh=$('#lcol .lhead'); if(lh&&inbox.length) lh.classList.add('ibhide');
   bindIbHead(); ibZeroBind();
-  setTimeout(ibThumbsSoon,0);
+  setTimeout(ibThumbsSoon,0); setTimeout(ibToastX,0);
   bindRows(null,function(id){if(id===S.pv&&$('#qe.qein'))return;if(!pvLeaveOk())return;S.pv=id;markAct();renderPv()});
   markAct();
 }
@@ -6230,15 +6261,22 @@ function pvMenuBind(){
     document.addEventListener('mousedown',out,true);document.addEventListener('keydown',k,true)};
   $$('#pvMenu button').forEach(function(x){x.addEventListener('click',function(){setTimeout(close,0)})});
 }
+/** P6: under a note in the preview: suggested tags for it (from its title) and a peek at the next note, so short notes don't end in a blank pane. */
+function pvAfter(n,po,pi){
+  var sg=noteTagSugg(n), nx=pi>=0&&po[pi+1]&&S.byId[po[pi+1]];
+  if(!sg.length&&!nx) return '';
+  return '<div class="pvafter">'+(sg.length?'<div class="pvaf"><span class="pvaft">Suggested tags</span>'+sg.map(function(t){return '<button class="chip pvsg" data-sg="'+esc(t)+'" title="Add “'+esc(tagPath(t))+'”">'+icon('plus','sm')+esc(t)+'</button>'}).join('')+'</div>':'')+
+    (nx?'<button class="pvnext" id="pvNext" title="Next note (↓)"><span class="pvaft">Next</span><b>'+esc(nx.title||'Untitled')+'</b>'+icon('arrow-down','sm')+'</button>':'')+'</div>';
+}
 function renderPv(){
   var el=$('#pv'), n=S.byId[S.pv]; if(!el) return; S.qeIn=null;
   if(!n){el.innerHTML='<div class="empty"><div class="em-ic">'+icon('inbox')+'</div><p>Pick a note on the left to see it here.</p></div>';return}
   var isRc=n.tags.indexOf('Receipt')>=0, isMail=/mail\.google\.com/.test(n.sourceUrl||''), scan=isScanNote(n), card=canCard(n);
   var po=S.pvOrder||[], pi=po.indexOf(n.id);
   var src=n.link?(scan?'Scanned photo':'Linked Drive file'):n.sheet?'Spreadsheet':isMail?'From email':n.shared?'Shared by a friend':'';
-  var sug=(isRc?'<button class="btn small" id="pvRc" data-ic="receipt">Receipt details</button>':isMail?'<button class="btn small" id="pvMk" title="Read this email as a receipt or invoice" data-ic="receipt">It\'s a receipt</button>':'')+
-    (card&&n.link?'<button class="btn small" id="pvBc" title="Read this note\'s picture (or its words) as a business card: named for the person and business, tagged Business Card" data-ic="card">It\'s a business card</button>':'')+
-    (scan?'<button class="btn small" id="pvNp" title="A new note with this picture in it, ready for you to write" data-ic="note-plus">Note with this photo</button><button class="btn small" id="pvJp" title="Not a document, receipt or card: remove this note and put the photo back in Photos" data-ic="image">Just a photo</button>':'');
+  var sug=isRc?'<button class="btn small soft" id="pvRc" data-ic="receipt">Receipt details</button>':isMail?'<button class="btn small soft" id="pvMk" title="Read this email as a receipt or invoice" data-ic="receipt">It\'s a receipt</button>':'';   // one suggestion; the rest live in ⋯
+  var more2=(card?'<button id="pvBc" title="Read this note\'s picture (or its words) as a business card: named for the person and business, tagged Business Card" data-ic="card">It\'s a business card</button>':'')+
+    (scan?'<button id="pvNp" title="A new note with this picture in it, ready for you to write" data-ic="note-plus">Note with this photo</button><button id="pvJp" title="Not a document, receipt or card: remove this note and put the photo back in Photos" data-ic="image">Just a photo</button>':'');
   el.innerHTML='<div class="pvhead"><input id="pvTitle" class="pvtitle" value="'+esc(n.title)+'" title="Click to rename" spellcheck="false">'+
     '<div class="pvmeta"><span>Created '+fmt(n.created)+'</span>'+(src?'<span>'+esc(src)+'</span>':'')+(n.att?'<span>'+icon('paperclip','sm')+n.att+'</span>':'')+(pi>=0?'<span class="grow"></span><span class="pvpos">'+(pi+1)+' of '+po.length+'</span>':'')+'</div></div>'+
     '<div class="bar pvacts"><div class="bar" id="tagbar"></div>'+
@@ -6249,16 +6287,18 @@ function renderPv(){
       '<button class="btn ghost danger" id="pvDel" data-ic="trash" aria-label="Delete" title="Delete (moves to Trash; you can undo)"></button></span>'+
       '<button class="btn primary" id="pvFile" title="Tag it, then file it in the Cabinet (F)" aria-keyshortcuts="F">File → Cabinet<kbd aria-hidden="true">F</kbd></button>'+
       '<div class="menu pvmenu" id="pvMenu" role="menu" hidden>'+(n.link||n.sheet||n.shared?'':'<button id="pvAdd" title="Type some text and it goes at the end of this note" data-ic="plus">Add text</button>')+
-        (card&&!n.link?'<button id="pvBc" title="Read this note\'s picture (or its words) as a business card: named for the person and business, tagged Business Card" data-ic="card">It\'s a business card</button><hr>':'')+'<button id="pvSend" title="Email this note to someone" data-ic="mail">Send by email</button><button id="pvPr" data-ic="print">Print</button><button id="pvDn" title="Download as PDF" data-ic="download">Download PDF</button></div></div>'+
-    (sug?'<div class="bar pvsug"><span class="pvlab">'+icon('sparkle','sm')+(isRc?'Receipt':scan?'Scan':isMail?'Email':'Picture')+'</span>'+sug+'</div>':'')+
+        (more2?more2+'<hr>':'')+'<button id="pvSend" title="Email this note to someone" data-ic="mail">Send by email</button><button id="pvPr" data-ic="print">Print</button><button id="pvDn" title="Download as PDF" data-ic="download">Download PDF</button></div></div>'+
+    (sug?'<div class="bar pvsug">'+sug+'</div>':'')+
     '<div id="pvloc"></div>'+
-    (isRc?'<div id="pvRcCard"><p class="muted">Loading receipt…</p></div><div id="pvFull" style="display:none">'+readerHtml()+'</div>':n.shared?'<div id="pvShared" class="pvshared"><div class="pvshl">'+icon('users','sm')+'Shared with you by <b>'+esc(friendName(n))+'</b> · <span id="pvShRole">opening…</span></div><div class="pvshb"><div class="empty"><p>Opening…</p></div></div></div>':readerHtml())+
+    (isRc?'<div id="pvRcCard"><p class="muted">Loading receipt…</p></div><div id="pvFull" style="display:none">'+readerHtml()+'</div>':n.shared?'<div id="pvShared" class="pvshared"><div class="pvshl">'+icon('users','sm')+'Shared with you by <b>'+esc(friendName(n))+'</b> · <span id="pvShRole">opening…</span></div><div class="pvshb"><div class="empty"><p>Opening…</p></div></div></div>':readerHtml().replace('class="reader"','class="reader autoh pvread"')+pvAfter(n,po,pi))+
     '<div class="pvkeys" aria-hidden="true"><span><kbd>↑</kbd><kbd>↓</kbd> next</span><span><kbd>T</kbd> tag</span><span><kbd>F</kbd> file</span>'+(n.link?'':'<span><kbd>E</kbd> edit</span>')+'<span><kbd>Enter</kbd> open</span><span>Enter in an empty tag box files it</span></div>';
   renderTags(n);
   if(!isRc&&!n.shared)cpMount(n,$('#pv .reader'));   // P18
   var pf=isRc||n.shared?null:fillReader($('#pv .reader'),n.id);
   if(n.shared) pvShared(n);
   ibToastX();
+  $$('#pv [data-sg]').forEach(function(b){b.onclick=function(){addTagTo(n,b.dataset.sg,false);b.remove()}});
+  if($('#pvNext')) $('#pvNext').onclick=function(){pvMove(1)};
   el.onmouseover=(!isRc&&!n.link&&!n.sheet&&!isPhone()&&store('qeAlways')!==false)?function(e){var t=e.target;if(t&&t.tagName==='IFRAME'&&t.classList.contains('reader')&&!t.classList.contains('editor')&&S.pv===n.id&&!$('#qe'))qeLoad(n)}:null;   // the reader frame gets swapped as it loads, so listen on the preview
   if(isRc) pvReceipt(n);
   if(pi>=0) setTimeout(function(){prefetchNotes([po[pi+1],po[pi-1],po[pi+2]])},300);
@@ -6923,8 +6963,8 @@ function triageGo(){
   var n=S.triage.length, d=S.trDone||0;
   S.view='note'; document.body.classList.remove('trdocked');
   $('#main').innerHTML='<div class="nv nvtri trend">'+triageHead(true)+'<div class="empty ibzero"><div class="em-ic">'+icon('arrow-right')+'</div><h4>You skipped '+n+' note'+(n>1?'s':'')+'</h4><p>'+(d?'You filed '+d+' this time. ':'')+'Go through the skipped '+(n>1?'ones':'one')+' again?</p>'+
-    '<div class="bar trendb"><button class="btn" id="trBack" data-ic="inbox">Back to Inbox</button><button class="btn primary" id="trAgain" data-ic="refresh">Go through again</button></div></div></div>';
-  $('#trX').onclick=$('#trBack').onclick=function(){S.triage=[];go('inbox')};
+    '<div class="bar trendb"><button class="btn primary" id="trAgain" data-ic="refresh">Go through again</button></div></div></div>';
+  $('#trX').onclick=function(){S.triage=[];go('inbox')};
   $('#trAgain').onclick=function(){S.trSkip={};S.trDone=0;S.trPass=(S.trPass||1)+1;triageGo()};
 }
 function triageDock(){
