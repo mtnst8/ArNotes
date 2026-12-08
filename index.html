@@ -2985,6 +2985,84 @@ label.p12opt:hover{background:none}
   :root:not([data-theme=light]) .modal.p12m{--surface-overlay:color-mix(in srgb,var(--gray-800) 86%,var(--gray-500));background:var(--surface-overlay);box-shadow:0 0 0 1px rgba(255,255,255,.16),0 24px 64px rgba(0,0,0,.75)}}
 :root[data-theme=dark] .modal.p12m,:root[data-theme=dark] .gpage,:root[data-theme=dark] .ivpage{--text-2:var(--gray-300);--text-3:var(--gray-400)}
 :root[data-theme=dark] .modal.p12m{--surface-overlay:color-mix(in srgb,var(--gray-800) 86%,var(--gray-500));background:var(--surface-overlay);box-shadow:0 0 0 1px rgba(255,255,255,.16),0 24px 64px rgba(0,0,0,.75)}
+/* --- round 3: right-sized for desktop, link card, guest previews --- */
+/* friend picker: access is a compact dropdown inside the picker; Share secondary until someone is picked */
+.p12pick{align-items:center}
+.p12pick select.p12sel{flex:none;width:auto;min-height:0;height:32px;margin:0 0 0 auto;border:0;padding:0 22px 0 8px;font-size:var(--fs-md)}
+.p12inv>#fsGo{min-width:96px;justify-content:center}
+.p12inv{flex-wrap:wrap}.p12inv>#fsSug{order:3;flex:1 1 100%;margin-top:0}.p12inv>#fsSug:empty{display:none}
+/* link card: name + "Link ready · Created …", one big Copy link; the address only on request, wrapping */
+.p12lact{display:flex;align-items:center;gap:var(--sp-2);margin-top:12px}
+.p12lact .grow{flex:1}
+.p12lact .btn.primary{padding:0 var(--sp-4)}
+.p12lact .btn.ghost:not(.icon){color:var(--text-2)}
+.p12offt{font-size:var(--fs-sm);color:var(--text-2)}
+.p12urlbox{margin-top:10px;padding:10px 12px;border-radius:var(--r-md);background:var(--surface-2);font-family:var(--font-mono);font-size:var(--fs-xs);line-height:1.5;color:var(--text-2);word-break:break-all;user-select:all}
+.p12urlbox[hidden]{display:none}
+/* guest list rows: title over a one-line preview, date at right, photo thumbnail only when the note has one */
+.gpage{max-width:800px}
+.glist .row.nr{min-height:72px;padding-top:0;padding-bottom:0}
+.glist .row.nr .rb{display:grid!important;grid-template-columns:minmax(0,1fr) auto auto;grid-template-areas:"t i d" "s s d";column-gap:var(--sp-3);row-gap:3px;align-content:center;padding:12px 0}
+.glist .row.nr .tl{grid-area:t;max-width:none;font-size:var(--fs-base)}
+.glist .row.nr .sn{grid-area:s;display:block;margin:0;font-size:var(--fs-md);color:var(--text-2)}
+.glist .row.nr .ri{grid-area:i;width:auto}.glist .row.nr .ri:empty{display:none}
+.glist .row.nr .rd{grid-area:d;width:auto;font-size:var(--fs-md);order:0}
+.glist .gth{flex:none;width:72px;height:52px;margin:0 0 0 var(--sp-3);border:0;border-radius:var(--r-md);background:var(--surface-2)}
+.glist .gth img{object-position:center}
+.glist.hasph .row.nr:not(.gph) .rb{margin-right:84px}
+.gpage .ghead h1{font-size:40px}
+.gmeta{font-size:var(--fs-md)}
+.gsearch .field{height:42px;font-size:var(--fs-base)}
+.gacts .btn{height:42px;font-size:var(--fs-base);padding:0 var(--sp-4)}
+.gfoot{font-size:var(--fs-sm)}
+/* invite */
+.ivpage{max-width:680px}
+.ivpho{white-space:nowrap;padding:0 12px;font-size:var(--fs-base)}
+.ivhint{font-size:var(--fs-md)}
+.ivlead{font-size:var(--fs-lg)}
+@media (min-width:900px){
+  .modal.p12m{max-width:560px}
+  .glist .row.nr .tl{font-size:var(--fs-lg)}.glist .row.nr .sn,.glist .row.nr .rd{font-size:var(--fs-base)}.glist .row.nr{min-height:80px}
+  .modal.p12m .mh{font-size:var(--fs-xl);padding:22px 56px 12px 24px}
+  .modal.p12m .mh small{font-size:var(--fs-md);margin-top:6px}
+  .modal.p12m .mb{padding:8px 24px 20px;font-size:var(--fs-base)}
+  .modal.p12m .mf{padding:14px 24px 18px}
+  .modal.p12m .p12av{width:36px;height:36px;font-size:var(--fs-sm)}.modal.p12m .p12av.xs{width:20px;height:20px;font-size:9px}.modal.p12m .p12av.sm{width:28px;height:28px;font-size:11px}
+  .modal.p12m .p12person{min-height:62px;padding:10px 14px}
+  .modal.p12m .p12pn b{font-size:var(--fs-base)}.modal.p12m .p12pn>span{font-size:var(--fs-md)}
+  .modal.p12m .p12lvl,.modal.p12m select.p12acc{font-size:var(--fs-base)}
+  .modal.p12m .p12hd{font-size:var(--fs-md)}
+  .modal.p12m .p12pick,.modal.p12m .p12new .field,.modal.p12m .sdto{min-height:46px}
+  .modal.p12m .p12pick input,.modal.p12m .sdto input,.modal.p12m textarea.p12msg,.modal.p12m .p12new .field{font-size:var(--fs-base)}
+  .modal.p12m .p12inv>.btn,.modal.p12m .p12new .btn{min-height:46px;font-size:var(--fs-base)}
+  .modal.p12m .mf .btn{height:40px;font-size:var(--fs-base);padding:0 var(--sp-5)}
+  .modal.p12m .p12lact .btn:not(.icon){height:40px;font-size:var(--fs-base)}
+  .modal.p12m .p12lh .shl span{font-size:var(--fs-md)}
+  .modal.p12m label.p12opt{font-size:var(--fs-base)}
+  .modal.p12m .p12foot,.modal.p12m .p12fromf{font-size:var(--fs-md)!important}
+}
+@media (max-width:600px){
+  .p12inv>#fsGo{flex:1 1 100%;min-height:44px}.p12inv>#fsSug{order:0}
+  .p12pick select.p12sel{flex:none}
+  .p12lact .btn.primary{flex:1;justify-content:center;height:44px}
+  .glist .row.nr .rb{padding:10px 0}
+  .glist .gth{width:56px;height:44px}.glist.hasph .row.nr:not(.gph) .rb{margin-right:0}
+  .glist .row.nr .rb{grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"t t t" "d s i";column-gap:var(--sp-2)}
+  .glist .row.nr .rd{font-size:var(--fs-sm);color:var(--text-2)}.glist .row.nr .sn{font-size:var(--fs-sm)}
+  .gmeta>span:nth-child(3){display:none}
+  .gpage .ghead h1{font-size:30px}
+  .ivpho{font-size:var(--fs-base)}
+}
+/* phone sheets: toasts go to the top so they never cover the row that just changed */
+@media (max-width:899px){body:has(.modal.p12m) .toast{top:calc(12px + env(safe-area-inset-top))!important;bottom:auto!important}}
+/* dark: lighter sheet, lighter scrim, readable secondary text */
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme=light]) .shade:has(.modal.p12m){background:rgba(0,0,0,.5)}
+  :root:not([data-theme=light]) .modal.p12m{--surface-overlay:color-mix(in srgb,var(--gray-800) 74%,var(--gray-500));--surface:color-mix(in srgb,var(--gray-800) 88%,var(--gray-500));--surface-2:color-mix(in srgb,var(--gray-800) 62%,var(--gray-500));--border:rgba(255,255,255,.12);--border-strong:rgba(255,255,255,.2)}
+  :root:not([data-theme=light]) .ivpage .pair.invite{background:var(--surface-2);border-color:var(--border-strong)}}
+:root[data-theme=dark] .shade:has(.modal.p12m){background:rgba(0,0,0,.5)}
+:root[data-theme=dark] .modal.p12m{--surface-overlay:color-mix(in srgb,var(--gray-800) 74%,var(--gray-500));--surface:color-mix(in srgb,var(--gray-800) 88%,var(--gray-500));--surface-2:color-mix(in srgb,var(--gray-800) 62%,var(--gray-500));--border:rgba(255,255,255,.12);--border-strong:rgba(255,255,255,.2)}
+:root[data-theme=dark] .ivpage .pair.invite{background:var(--surface-2);border-color:var(--border-strong)}
 /* ===== /P12 ===== */
 /* ===== P13 Settings & onboarding ===== */
 /* icon tiles (Apple-settings style): fixed, saturated colours that read the same in light and dark. New tokens, P13. */
@@ -8091,9 +8169,9 @@ function friendShare(o){
   var many=o.notes&&o.notes.length>1, what=o.tag?'#'+esc(o.tag):many?o.notes.length+' notes':esc((S.byId[o.notes[0]]||{}).title||'this note');
   if(o.notes&&o.notes.some(function(id){return (S.byId[id]||{}).shared})){toast('Notes friends shared with you can\'t be shared on');return}
   modal('Share with friends',what+(o.tag?' · new notes with this tag too':''),
-    '<div class="p12inv"><div class="sdto p12pick" id="fsPick"><input id="fsIn" placeholder="Add friends by name or email" autocomplete="off" spellcheck="false" aria-label="Add friends"></div>'+
-      '<select id="fsRole" class="field p12sel" aria-label="Access"><option value="reader">Can view</option><option value="writer">Can edit</option></select>'+
-      '<button class="btn primary" id="fsGo" disabled>Share</button></div><div id="fsSug" class="sdsug"></div>'+
+    '<div class="p12inv"><div class="sdto p12pick" id="fsPick"><input id="fsIn" placeholder="Add friends by name or email" autocomplete="off" spellcheck="false" aria-label="Add friends">'+
+      '<select id="fsRole" class="p12acc p12sel" aria-label="Access"><option value="reader">Can view</option><option value="writer">Can edit</option></select></div><div id="fsSug" class="sdsug"></div>'+
+      '<button class="btn" id="fsGo" data-ic="users">Share</button></div>'+
     '<div class="p12hd">People with access</div><div id="fsBody"><div class="skel block" style="height:104px"></div></div>'+
     '<div class="p12foot" title="Friends see it in their own ArNotes. It stays in your Google Drive; nothing is copied. View only: they can\'t download, print or copy. Can edit: you both see changes; they can\'t share it on.">'+icon('lock','sm')+'Shared from your Drive · nothing copied</div>',
     '');
@@ -8103,7 +8181,7 @@ function friendShare(o){
   function chips(){$$('#fsPick .chip').forEach(function(c){c.remove()});
     pick.forEach(function(e,i){var f=byMail(e)||{},c=document.createElement('span');c.className='chip';c.innerHTML=p12Av(f.name,e,'xs')+esc(f.name||e)+' <b title="Remove">'+icon('x','sm')+'</b>';
       c.querySelector('b').onclick=function(){pick.splice(i,1);chips();inp.focus()};$('#fsPick').insertBefore(c,inp)});
-    $('#fsGo').disabled=!pick.length&&!/@.+\./.test(inp.value)}
+    var on=pick.length||/@.+\./.test(inp.value),g=$('#fsGo');g.disabled=false;inp.placeholder=pick.length?'Add more':'Add friends by name or email';g.classList.toggle('primary',!!on);g.textContent=pick.length>1?'Share with '+pick.length:'Share'}
   function parse(){var v=inp.value.trim(),m=v.match(/[^\s<>,;]+@[^\s<>,;]+\.[^\s<>,;]+/);return m?{email:m[0].toLowerCase(),name:v.replace(m[0],'').replace(/[<>,;"]/g,'').trim()}:null}
   function matches(){var q=inp.value.trim().toLowerCase(),out=friends.filter(function(f){return pick.indexOf(f.email)<0&&(!q||String(f.email).toLowerCase().indexOf(q)>=0||String(f.name||'').toLowerCase().indexOf(q)>=0)}).map(function(f){return {f:f}});
     var p=parse();if(p&&!byMail(p.email))out.push({add:p});return out.slice(0,6)}
@@ -8139,8 +8217,9 @@ function friendShare(o){
       if(o.tag)friends.forEach(function(f){(f.tags||[]).forEach(function(t){if(t.tag===o.tag)current.push({email:f.email,name:f.name,role:t.role,via:''})})});
       draw();chips()}).catch(function(e){$('#fsBody').innerHTML='<p>Could not load: '+esc(e.message)+'</p>'});
   }
-  refresh(); setTimeout(function(){if(!isPhone())inp.focus()},60);
-  $('#fsGo').onclick=function(){var b=this,p=parse(),first=(p&&pick.indexOf(p.email)<0)?choose(byMail(p.email)?{f:byMail(p.email)}:{add:p}):Promise.resolve();
+  refresh(); setTimeout(function(){inp.focus()},120);
+  $('#fsGo').onclick=function(){var b=this,p=parse();if(!pick.length&&!p){inp.focus();showSug();toast('Pick a friend first');return}
+    var first=(p&&pick.indexOf(p.email)<0)?choose(byMail(p.email)?{f:byMail(p.email)}:{add:p}):Promise.resolve();
     first.then(function(){var em=pick.slice();if(!em.length)return;var role=$('#fsRole').value;b.disabled=true;b.textContent='Sharing…';
     (o.tag?call('api_shareTag',o.tag,em,role):call('api_shareNotes',o.notes,em,role)).then(function(r){b.textContent='Share';
       var msg=r.shared?'Shared'+(o.tag?' '+r.shared+' item'+(r.shared===1?'':'s'):'')+(r.more?' (the rest within 15 minutes)':''):(o.tag?'Sharing set up':'Already shared');
@@ -9481,25 +9560,25 @@ function drawMailSet(){
 function b64u(s){return btoa(unescape(encodeURIComponent(s))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
 function shareUrl(token){return location.origin+location.pathname+'#share='+b64u(CFG.api+'|'+token)}
 function copyText(t,msg){(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){toast(msg||'Copied')}).catch(function(){prompt('Copy this link:',t)})}
-/** P12: a share link written for people: the site, then the end of the token (the whole link is in the tooltip and on Copy). */
-function shareShort(token){var u=shareUrl(token);return location.host+'/…'+String(token).slice(-6)}
 function shareRows(list,showTag){
   if(!list.length) return '<div class="p12none p12nol">'+icon('link','sm')+'No links yet</div>';
   return list.map(function(s){var u=shareUrl(s.token);
     return '<div class="shrow p12link'+(s.active?'':' off')+'" data-sid="'+esc(s.id)+'">'+
-      '<div class="p12lh"><span class="p12lic">'+icon('link','sm')+'</span><div class="shl"><b>'+esc(s.label)+'</b>'+
-      '<span class="muted">'+(showTag?'#'+esc(s.tag)+' · ':'')+(s.count!=null?s.count+' note'+(s.count===1?'':'s')+' · ':'')+fmt(s.created)+'</span></div>'+
+      '<div class="p12lh"><span class="p12lic">'+icon(s.active?'link':'lock','sm')+'</span><div class="shl"><b>'+esc(s.label)+'</b>'+
+      '<span class="muted">'+(s.active?'Link ready':'Link off')+(showTag?' · #'+esc(s.tag):'')+(s.count!=null?' · '+s.count+' note'+(s.count===1?'':'s'):'')+' · Created '+fmtShort(s.created)+'</span></div>'+
       '<button type="button" class="p12sw'+(s.active?' on':'')+'" data-sa="toggle" role="switch" aria-checked="'+(!!s.active)+'" aria-label="Link on" title="'+(s.active?'On. Switch off to stop the link working':'Off. Anyone opening it sees nothing; switch on to make it work again')+'"><span class="p12swt"></span></button></div>'+
-      '<div class="p12url">'+(s.active?'<span class="p12urlt" title="'+esc(u)+'">'+esc(shareShort(s.token))+'</span><button class="btn small" data-sa="copy" data-ic="copy">Copy link</button>'
-        :'<span class="p12urlt p12offt">'+icon('lock','sm')+'Link off</span>')+
-      (s.active&&navigator.share?'<button class="btn small ghost icon" data-sa="send" data-ic="send" title="Send…" aria-label="Send"></button>':'')+
-      '<button class="btn small ghost icon p12del" data-sa="del" data-ic="trash" title="Delete link" aria-label="Delete link"></button></div></div>';
+      '<div class="p12lact">'+(s.active?'<button class="btn primary" data-sa="copy" data-ic="copy">Copy link</button><button class="btn ghost" data-sa="show">Show link</button>':'<span class="p12offt">Anyone opening it sees nothing</span>')+
+      '<span class="grow"></span>'+(s.active&&navigator.share?'<button class="btn ghost icon" data-sa="send" data-ic="send" title="Send…" aria-label="Send"></button>':'')+
+      '<button class="btn ghost icon p12del" data-sa="del" data-ic="trash" title="Delete link" aria-label="Delete link"></button></div>'+
+      (s.active?'<div class="p12urlbox" hidden>'+esc(u)+'</div>':'')+'</div>';
   }).join('');
 }
+function fmtShort(d){if(!d)return'';var x=new Date(d),y=x.getFullYear()===new Date().getFullYear();return x.toLocaleDateString(undefined,y?{month:'short',day:'numeric'}:{year:'numeric',month:'short',day:'numeric'})}
 function bindShareRows(root,list,after){
   $$(root+' [data-sa]').forEach(function(b){b.onclick=function(){
     var id=b.closest('[data-sid]').dataset.sid, s=list.filter(function(x){return x.id===id})[0], a=b.dataset.sa; if(!s) return;
     if(a==='copy'){copyText(shareUrl(s.token),'Link copied: send it to '+s.label);b.textContent='Copied';b.dataset.ic='check';setTimeout(function(){if(b.isConnected){b.textContent='Copy link';b.dataset.ic='copy'}},1600)}
+    else if(a==='show'){var bx=b.closest('[data-sid]').querySelector('.p12urlbox');if(bx){bx.hidden=!bx.hidden;b.textContent=bx.hidden?'Show link':'Hide link'}}
     else if(a==='send') navigator.share({title:'ArNotes: '+s.label,text:'Here are the notes I\'m sharing with you:',url:shareUrl(s.token)}).catch(function(){});
     else if(a==='toggle'){b.disabled=true;call('api_updateShare',s.id,{active:!s.active}).then(function(){toast(s.active?'Link switched off':'Link switched on');after()}).catch(function(){b.disabled=false})}
     else if(a==='del'){if(!b.dataset.arm){b.dataset.arm=1;b.classList.remove('icon','ghost');b.classList.add('danger');b.textContent='Delete';b.title='Tap again to delete';return}
@@ -9518,7 +9597,7 @@ function shareDialog(tag){
   $('#shWho').onkeydown=function(e){if(e.key==='Enter')$('#shNew').click()};
   $('#shNew').onclick=function(){var who=$('#shWho').value.trim();if(!who){$('#shWho').focus();return}var b=this;b.disabled=true;
     call('api_createShare',tag,who).then(function(s){$('#shWho').value='';b.disabled=false;copyText(shareUrl(s.token),'Link for '+who+' copied: paste it into an email or text');draw()}).catch(function(){b.disabled=false})};
-  if(!isPhone())setTimeout(function(){var w=$('#shWho');if(w)w.focus()},60);
+  setTimeout(function(){var w=$('#shWho');if(w)w.focus()},120);
   draw();
 }
 
@@ -9552,19 +9631,28 @@ function guestList(){
   S.view='guest'; S.sel=S.sel||{}; G.th=G.th||{};
   var q=G.q.trim().toLowerCase(), arr=G.notes.filter(function(n){return !q||n.title.toLowerCase().indexOf(q)>=0||n.tags.join(' ').toLowerCase().indexOf(q)>=0});
   var last=G.notes.reduce(function(m,n){var d=n.updated||n.created||'';return d>m?d:m},'');
-  var row=function(n){var th=G.th[n.id];return rowHtml(n).replace('<div class="rb">','<span class="gth" data-th="'+n.id+'">'+(th?'<img src="'+th+'" alt="">':icon(n.link?'link':'note'))+'</span><div class="rb">')};
+  var row=function(n){var v=nvGet(n.id),im=v?guestImg(v):'';return rowHtml(n).replace('<div class="rb">','<div class="rb">').replace(/(<div class="row nr[^"]*)"/,'$1'+(im?' gph':'')+'"').replace('</div></div>',(im?'<span class="gth"><img src="'+esc(im)+'" alt="" loading="lazy"></span>':'')+'</div></div>')};
   $('#main').innerHTML='<div class="gpage">'+guestTop()+guestBanner()+'<div class="ghead"><span class="gtagbig">'+icon('tag')+esc(G.info.tag)+'</span><h1>'+esc(G.info.label)+'</h1>'+
     '<div class="gmeta"><span>'+G.notes.length+' note'+(G.notes.length===1?'':'s')+'</span>'+(last?'<span>Updated '+fmt(last)+'</span>':'')+'<span>Shared with you</span></div></div>'+
     '<div class="gtools"><div class="gsearch"><input class="field" id="gq" type="search" placeholder="Search these notes" value="'+esc(G.q)+'" autocomplete="off" aria-label="Search these notes"></div>'+
     '<div class="gacts"><button class="btn ghost" id="gAll">Select all</button><button class="btn primary" id="gPrint" data-ic="print">Print all</button></div></div>'+
-    (arr.length?'<div class="list glist">'+arr.map(row).join('')+'</div>':'<div class="empty"><div class="em-ic">'+icon('search','lg')+'</div><p>No notes match “'+esc(G.q)+'”.</p></div>')+guestFoot()+'</div>';
+    (arr.length?'<div class="list glist'+(arr.some(function(n){var v=nvGet(n.id);return v&&guestImg(v)})?' hasph':'')+'">'+arr.map(row).join('')+'</div>':'<div class="empty"><div class="em-ic">'+icon('search','lg')+'</div><p>No notes match “'+esc(G.q)+'”.</p></div>')+guestFoot()+'</div>';
   if($('#gBack')) $('#gBack').onclick=guestExit;
   $('#gq').oninput=function(){G.q=this.value;var p=this.selectionStart;guestList();var f=$('#gq');f.focus();try{f.setSelectionRange(p,p)}catch(e){}};
   $('#gAll').onclick=function(){var all=arr.every(function(n){return S.sel[n.id]});arr.forEach(function(n){if(all)delete S.sel[n.id];else S.sel[n.id]=1});guestList()};
   $('#gPrint').onclick=function(){var k=Object.keys(S.sel);printNotes(k.length?k:arr.map(function(n){return n.id}))};
   bindRows(null,guestNote); guestPaint();
-  var need=arr.filter(function(n){return !(n.id in G.th)}).slice(0,24).map(function(n){return n.id});
-  if(need.length){need.forEach(function(id){G.th[id]=''});gCall('share_thumbs',need).then(function(m){m=m||{};need.forEach(function(id){if(m[id]){G.th[id]=m[id];var e=$('[data-th="'+id+'"]');if(e)e.innerHTML='<img src="'+m[id]+'" alt="">'}})}).catch(function(){})}
+  guestPreviews(arr);
+}
+/** P12: the guest list loads each note's text (3 at a time, visible ones first) for a one-line preview and, when it has a photo, a thumbnail.
+ *  The text lands in the note cache, so opening a note afterwards is instant. */
+function guestImg(v){var m=String(v.html||'').match(/<img[^>]+src="([^"]+)"/i);return m?m[1].replace(/&amp;/g,'&'):''}
+function guestPreviews(arr){G.pv=G.pv||{q:[],run:0,tried:{}};var P=G.pv;
+  arr.slice(0,40).forEach(function(n){if(!P.tried[n.id]&&!nvGet(n.id))P.q.push(n.id)});
+  (function pump(){while(P.run<3&&P.q.length){(function(id){if(P.tried[id])return;P.tried[id]=1;P.run++;
+    gCall('share_view',id).then(function(v){nvPut(id,v);var n=S.byId[id],r=$('#main .glist .row[data-id="'+id+'"]');if(!n||!r)return;
+      rowSnipPut(r,rowSnip(n));var im=guestImg(v);if(im&&!r.querySelector('.gth')){r.classList.add('gph');r.parentNode.classList.add('hasph');r.querySelector('.rb').insertAdjacentHTML('afterend','<span class="gth"><img src="'+esc(im)+'" alt=""></span>')}},function(){})
+      .then(function(){P.run--;pump()})})(P.q.shift())}})();
 }
 function guestPaint(){var k=Object.keys(S.sel).length,b=$('#gPrint');if(!b)return;b.disabled=false;b.textContent=k?'Print '+k+' selected':'Print all';
   if($('#gAll'))$('#gAll').textContent=G&&G.notes.length&&G.notes.every(function(n){return S.sel[n.id]})?'Clear':'Select all'}
@@ -9576,7 +9664,7 @@ function guestNote(id){
   if($('#gBack')) $('#gBack').onclick=guestExit;
   $('#gB').onclick=guestList; $('#gP').onclick=function(){printNotes([id])};
   var frame=$('#main .reader');
-  gCall('share_view',id).then(function(v){
+  (nvGet(id)?Promise.resolve(nvGet(id)):gCall('share_view',id)).then(function(v){nvPut(id,v);
     var h=String(v.html||''),extra='<base target="_blank"><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{max-width:none!important;padding:14px 16px!important;margin:0!important;word-wrap:break-word}img{max-width:100%!important;height:auto!important}</style>';
     h=/<head[^>]*>/i.test(h)?h.replace(/<head[^>]*>/i,function(m){return m+extra}):extra+h;h=readerAuto(noteDoc(h));   // P12: the note flows in the page, like a published page
     var nf=frame.cloneNode(false);nf.removeAttribute('srcdoc');nf.classList.add('autoh');nf.setAttribute('sandbox','allow-popups allow-popups-to-escape-sandbox allow-top-navigation-by-user-activation allow-scripts');nf.dataset.k=RDK;nf.srcdoc=h;if(frame.isConnected)frame.replaceWith(nf);
