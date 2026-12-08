@@ -4736,6 +4736,22 @@ body.pvon .menu{z-index:calc(var(--z-overlay) + 4)}
   .rcdf{gap:var(--sp-2)}
   .rdst{min-height:40px}
 }
+/* round 7: polish */
+.rcth,.rccd .rcth{width:32px;height:32px;padding:0;border:1px solid var(--border);border-radius:var(--r-xs);background:var(--surface-2);color:var(--text-3);--ic-size:16px}
+.rcth img{inset:0;width:100%;height:100%;border-radius:0;object-fit:cover;object-position:center;transform:scale(1.5)}
+.rcnh{margin:4px 4px 4px 10px;min-height:24px}
+.rcdf .rdg label .field:hover{background-color:transparent}
+@media (hover:hover) and (pointer:fine){.rcdf .rdg label:hover{background:var(--hover)}.rcdf .rdg label:focus-within{background:var(--accent-soft)}}
+.rcdimg>a:first-child{height:auto;min-height:200px;max-height:460px;background:var(--media-bg);border-color:transparent}
+.rcdimg>a:first-child img{position:static;display:block;width:100%;height:auto;max-height:460px;object-fit:contain}
+.rcdimg.noimg>a:first-child{height:240px;background:var(--surface-2);border-color:var(--border)}
+@media (max-width:700px){
+  .rcdimg>a:first-child{height:190px;min-height:0;max-height:none}
+  .rcdimg>a:first-child img{position:absolute;inset:0;height:100%;max-height:none;object-fit:cover}
+  .rcf{padding-right:0}
+  .rcf::after{content:"";flex:0 0 calc(14px - var(--sp-1h));height:1px}
+  .rcf.end{-webkit-mask-image:none;mask-image:none}
+}
 /* ===== /P17 ===== */
 /* ===== P18 Business cards & places ===== */
 /* small map (OSM tiles + pin / circle) */
@@ -10895,6 +10911,7 @@ function rcDraw(){
   $$('#rcBody .rcpill,#rcBody .rcmini').forEach(function(l){l.onclick=function(e){e.stopPropagation()}});   // the Billed tick works right in the row
   $$('#rcBody [data-bill]').forEach(function(cb){cb.onchange=function(){rcBillOne(cb.dataset.bill,cb.checked,rerc)}});
   rcHoverThumbs();
+  var rf=$('#rcBody .rcf');if(rf){var fe=function(){rf.classList.toggle('end',rf.scrollLeft+rf.clientWidth>=rf.scrollWidth-2)};rf.addEventListener('scroll',fe,{passive:true});fe()}   // phone: drop the edge fade at the end
   // ---- report title, CSV, print, more
   var title=(crumb.length?crumb.map(function(c){return c[1]==='__none'?'No '+cols[c[0]].name:c[1]}).join(' › ')+' — ':'')+'Receipts '+(rg[0]||'')+(rg[1]?' to '+rg[1]:'');
   var csv=function(){
@@ -10913,7 +10930,8 @@ function rcDraw(){
     {label:'Open the receipts spreadsheet',icon:'external',title:'The Receipt report tab: one value per cell, ready for filters and pivot tables',onClick:function(){window.open(d.url,'_blank')}},
     '-',
     {label:'Include receipt pictures when printing',icon:RC.pics!==false?'check':'image',checked:RC.pics!==false,onClick:function(){RC.pics=RC.pics===false;rcSave();toast(RC.pics?'Printing includes the receipt pictures':'Printing without pictures')}},
-    {label:'Report columns & card names…',icon:'settings',onClick:function(){S.setOpen='rp';go('settings')}}],{align:'right'})};
+    {label:'Report columns & card names…',icon:'settings',onClick:function(){S.setOpen='rp';go('settings')}}].concat(
+    cols.length>1&&$('#rcNav')&&$('#rcNav').offsetParent?['-'].concat(cols.map(function(c,i){return {label:'Side panel: '+rcPlural(c.name)+' first',icon:i===path[0]?'check':'filter',checked:i===path[0],title:'Drill down by '+c.name+' first, then the other columns',onClick:function(){if(i!==path[0])rcStartWith(i,cols)}}})):[]),{align:'right'})};
   $('#rcMore').onclick=more;if($('#rcMoreN'))$('#rcMoreN').onclick=more;
   if($('#rcMoreN')) pageActionsMove([$('#rcMoreN')]);   // phone: ⋯ (print, export…) in the header; the tabs get the whole row
 }
@@ -10960,6 +10978,9 @@ function markReceipt(id,btn){if(btn){btn.disabled=true;btn.textContent='Reading�
     S.rcData=null;rerender();rcDetails(id)}).catch(function(e){toast(e.message);if(btn){btn.disabled=false;btn.textContent='It\'s a receipt'}})}
 /** Drill down by the report columns (e.g. Job › Category), with counts, totals and what's not billed yet.
     Desktop: a panel on the left. Phone: two rows of chips above the list. */
+function rcPlural(w){w=String(w||'');return /s$/i.test(w)?w:/[^aeiou]y$/i.test(w)?w.slice(0,-1)+'ies':w+'s'}
+/** Side panel order (desktop): start the drill-down with column i, the rest after it. */
+function rcStartWith(i,cols){RC.lv=[i].concat(cols.map(function(x,j){return j}).filter(function(j){return j!==i}));cols.forEach(function(c){delete RC.f[c.name]});S.rcSel={};rcSave();rcDraw()}
 function rcNav(d,path,base){
   var cols=d.cols, el=$('#rcNav'); if(!el) return;
   var key=function(r,i){return r.cols[i].length?r.cols[i]:['__none']};
@@ -10969,12 +10990,10 @@ function rcNav(d,path,base){
   var item=function(a,l2){return '<button type="button" class="rcn'+(l2?' l2':'')+(a.on?' on':'')+'" data-i="'+a.i+'" data-v="'+esc(a.v)+'"'+(a.on?' aria-current="true"':'')+'><span class="nm"><span class="truncate">'+esc(a.lab)+'</span><span class="ct">'+a.rs.length+'</span></span><span class="am">'+money(a.tot)+'</span>'+
     (a.ub>0.004?'<span class="ub2">'+(a.ub<a.tot-0.004?money(a.ub)+' not billed':'Not billed')+'</span>':'')+'</button>'};
   var i0=path[0], i1=path[1], tot=base.reduce(function(s,r){return s+(+r.total||0)},0), any=!!RC.f[cols[i0].name];
-  var L1=level(base,i0), h='<div class="rcnh">'+(cols.length>1?'':'<span>By '+esc(cols[i0].name)+'</span>')+(cols.length>1?'<select id="rcStart" aria-label="Drill down order">'+cols.map(function(c,i){var o=[i].concat(cols.map(function(x,j){return j}).filter(function(j){return j!==i}));
-    return '<option value="'+o.join(',')+'"'+(i===i0?' selected':'')+'>Group by: '+esc(c.name)+'</option>'}).join('')+'</select>':'')+'</div>'+
+  var L1=level(base,i0), h='<div class="rcnh"><span>'+esc(rcPlural(cols[i0].name))+'</span></div>'+   // one grouping control (the Group by menu); the panel order lives in ⋯
     '<button type="button" class="rcn rcall'+(any?'':' on')+'" data-all="1"><span class="nm"><span class="truncate">All receipts</span><span class="ct">'+base.length+'</span></span><span class="am">'+money(tot)+'</span></button>';
     L1.forEach(function(a){h+=item(a);if(i1!==undefined&&a.on)h+='<div class="rcsub">'+level(a.rs,i1).map(function(b){return item(b,1)}).join('')+'</div>'});
   el.innerHTML=h;
-  if($('#rcStart')) $('#rcStart').onchange=function(){RC.lv=this.value.split(',').map(Number);cols.forEach(function(c){delete RC.f[c.name]});S.rcSel={};rcSave();rcDraw()};
   $$('#rcBody [data-all]').forEach(function(b){b.onclick=function(){cols.forEach(function(c){delete RC.f[c.name]});S.rcSel={};rcSave();rcDraw()}});
   $$('#rcBody .rcn[data-i]').forEach(function(n){n.onclick=function(){var i=+n.dataset.i,v=n.dataset.v,c=cols[i].name;
     if(RC.f[c]===v){delete RC.f[c];if(i===i0&&i1!==undefined)delete RC.f[cols[i1].name]}
