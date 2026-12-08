@@ -36,7 +36,7 @@
   /* --- semantic: text --- */
   --text:#1b1a18;               /* primary */
   --text-2:#605d58;             /* secondary: meta, labels */
-  --text-3:#7d7a74;             /* tertiary: placeholders, hints */
+  --text-3:#74716b;             /* tertiary: placeholders, hints (≥4.5:1 on --bg) */
   --text-disabled:#b3b0aa;
   /* --- semantic: borders --- */
   --border:#e6e4df;             /* hairlines, card borders */
@@ -105,7 +105,7 @@
   color-scheme:dark;
   --bg:#141514;--surface:#1c1d1c;--surface-2:#242524;--surface-raised:#292a28;--surface-overlay:#2e2f2d;
   --hover:rgba(255,255,255,.06);--active:rgba(255,255,255,.1);--scrim:rgba(0,0,0,.7);
-  --text:#ecebe8;--text-2:#aeaca6;--text-3:#87857f;--text-disabled:#57564f;
+  --text:#ecebe8;--text-2:#aeaca6;--text-3:#9a978f;--text-disabled:#57564f;   /* text-3: ≥4.5:1 on raised surfaces too */
   --border:#2e302e;--border-strong:#41433f;
   --accent:#4fbf86;--accent-hover:#6ccc9a;--accent-soft:rgba(79,191,134,.14);--accent-soft-2:rgba(79,191,134,.22);--accent-ink:#8ad9ae;--on-accent:#0b1d13;
   --danger:#ff8a7e;--danger-soft:rgba(255,138,126,.13);--on-danger:#2a0906;
@@ -124,7 +124,7 @@
   color-scheme:dark;
   --bg:#141514;--surface:#1c1d1c;--surface-2:#242524;--surface-raised:#292a28;--surface-overlay:#2e2f2d;
   --hover:rgba(255,255,255,.06);--active:rgba(255,255,255,.1);--scrim:rgba(0,0,0,.7);
-  --text:#ecebe8;--text-2:#aeaca6;--text-3:#87857f;--text-disabled:#57564f;
+  --text:#ecebe8;--text-2:#aeaca6;--text-3:#9a978f;--text-disabled:#57564f;   /* text-3: ≥4.5:1 on raised surfaces too */
   --border:#2e302e;--border-strong:#41433f;
   --accent:#4fbf86;--accent-hover:#6ccc9a;--accent-soft:rgba(79,191,134,.14);--accent-soft-2:rgba(79,191,134,.22);--accent-ink:#8ad9ae;--on-accent:#0b1d13;
   --danger:#ff8a7e;--danger-soft:rgba(255,138,126,.13);--on-danger:#2a0906;
@@ -4884,7 +4884,7 @@ body.phsel .toast{bottom:calc(var(--phBarH,60px) + 16px)}
   .acctmenu button.on:hover{background:var(--hover)}
 }
 /* ===== /P1 ===== */
-/* ===== C Coherence pass: shared fixes across pieces (token-based; keeps every piece's own layout) ===== */
+/* ===== C3 Coherence pass 3: page actions on phone, tap targets, list consistency (token-based; keeps every piece's own layout) ===== */
 /* phone header page actions (pageActions / pageActionsMove): one look for every page, the same as the search and camera icons */
 @media (max-width:899px){
   .pacts.on .btn{width:40px;height:40px;min-width:40px;padding:0;gap:0;font-size:0;border:0;border-radius:50%;background:none;box-shadow:none;color:var(--text-2);--ic-size:21px;justify-content:center}
@@ -4907,8 +4907,26 @@ body.phsel .toast{bottom:calc(var(--phBarH,60px) + 16px)}
   .modal .mx{width:40px;height:40px;top:8px;right:8px}
   .nvbar .nvback,.sx-back{height:40px}
   .trow .tw{width:32px;height:40px;margin:-9px -5px}
+  /* segmented controls on a page (Cabinet, Receipts, Home cards…): one touch height */
+  #main .tabs button{height:36px}
 }
-/* ===== /C ===== */
+/* lists: every note row's title reads the same (P2's weight and size), By Drive file rows included */
+.dvfr .dvft{font-size:var(--fs-md);font-weight:var(--fw-semibold);letter-spacing:-.006em}
+@media (max-width:600px){.dvfr .dvft{font-size:var(--fs-base)}}
+/* Trash in the list + preview column (desktop ≥1100px): the column is narrow, so rows stack like on a phone
+   (title · a line of text · "Deleted Fri · Cabinet · 27 days left") instead of squeezing the text to a letter */
+.lscol .txlist .row.nr .rb{flex-wrap:wrap;align-content:center;row-gap:2px;padding:8px 0}
+.lscol .txlist .row.nr .tl{flex:0 0 100%;max-width:100%}
+.lscol .txlist .row.nr .txsn{flex:0 0 100%;order:0;margin:0;font-size:var(--fs-sm);color:var(--text-2)}
+.lscol .txlist .row.nr .txsn:empty{display:none}
+.lscol .txlist .row.nr .rmt{flex:1 0 100%;order:1;justify-content:flex-start;margin:0;font-size:var(--fs-sm);color:var(--text-3)}
+.lscol .txlist .txfrom{display:none}
+.lscol .txlist .txd2{display:inline;flex:none;white-space:pre}
+.lscol .txleft{width:auto;text-align:left}
+/* focus: header page actions and settings rows show the shared ring like every other control */
+.pacts.on .btn:focus-visible{box-shadow:var(--focus-ring)}
+.srow.nav:focus-visible{box-shadow:inset 0 0 0 2px var(--focus)}
+/* ===== /C3 ===== */
 </style>
 </head>
 <body>
