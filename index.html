@@ -5533,6 +5533,16 @@ body.phsel .toast{bottom:calc(var(--phBarH,60px) + 16px)}
 .row.sr .srt .ramt{font-size:var(--fs-sm)}
 .hct .ramt,.sctt .ramt{margin-left:6px;font-size:var(--fs-sm)}
 .mini li .ramt{font-size:var(--fs-sm)}
+/* 6a. phone: every in-page find/filter field has the header search's look (filled, no border, 40px, --r-lg); focus = surface + accent */
+@media (max-width:899px){
+  #main .tgsearch .field,#main .sx-q .field,#main .phsearch .field{height:40px;background-color:var(--surface-2);border-color:transparent;border-radius:var(--r-lg);box-shadow:none}
+  #main .tgsearch .field:focus,#main .sx-q .field:focus,#main .phsearch .field:focus{background-color:var(--surface);border-color:var(--accent)}
+}
+/* 6b. touch: a tapped row doesn't stay grey after the tap (sticky :hover); selection / current row tints are kept */
+@media (hover:none){
+  .row:hover:not(.sel):not(.act):not(:active),#cabDrive .dvfiles .row.nr.dvfr:hover:not(.sel):not(:active),.mini li:hover:not(.on):not(:active),.trow:hover:not(.on):not(.sel):not(:active),.ttr:hover:not(:active),.rcn:hover:not(.on):not(:active){background:inherit}
+  .nlist .row.nr:hover:not(.sel):not(.act)::before,.nlist .row.nr:hover:not(.sel):not(.act)+.row.nr::before{border-top-color:var(--border)}
+}
 /* ===== /C4 ===== */
 </style>
 </head>
