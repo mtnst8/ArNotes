@@ -2598,6 +2598,30 @@ body.hdragging,body.hdragging *{cursor:grabbing!important;user-select:none!impor
   .hcfoot .btn{color:var(--text-2)}
 }
 @media (max-width:600px){.hc{height:164px}.hcs{-webkit-line-clamp:3!important}}
+
+/* round 4: thumbnails beside the title, pinned "Show all" row, Home-scoped task rows, phone customize */
+.hctop{display:flex;gap:var(--sp-2);align-items:flex-start;flex:none}
+.hctop .hct{flex:1;min-width:0}
+.hc .hctop .th{flex:none;width:56px;height:56px;border-radius:var(--r-md);border:1px solid var(--border);border-bottom:1px solid var(--border);background:var(--surface-2);overflow:hidden}
+.hc .hctop .th img{object-position:center}
+.hc.hasimg .hcs{-webkit-line-clamp:2!important}
+.hcf{font-size:var(--fs-xs);--ic-size:13px}
+.hpbody{margin-bottom:0;border-radius:0}
+.hpmore{position:static;transform:none;display:flex;align-items:center;justify-content:center;gap:4px;width:calc(100% + 2 * var(--sp-4));margin:0 calc(-1 * var(--sp-4)) calc(-1 * var(--sp-4));height:38px;padding:0;border:0;border-top:1px solid var(--border);border-radius:0 0 var(--r-lg) var(--r-lg);background:var(--surface);box-shadow:none;color:var(--accent);font-size:var(--fs-sm);--ic-size:14px}
+.hpmore:hover{background:var(--hover);color:var(--accent-hover)}
+.hpbody::after{height:48px}
+.home #htasks .tkt{font-size:var(--fs-base)!important;font-weight:var(--fw-regular);line-height:21px!important;white-space:normal!important;text-overflow:clip;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.home #htasks .tk{padding:6px 2px 6px 4px;gap:10px}
+.home #htasks .tkx,.home #htasks .tkx *{font-size:var(--fs-xs)!important;color:var(--text-3)}
+@media (pointer:coarse){.home #htasks .tk{padding:8px 2px 8px 4px;min-height:40px;gap:12px;align-items:flex-start}.home #htasks .tkt{font-size:15px!important}.home #htasks .tkck{width:20px;height:20px;margin-top:0}}
+@media (hover:none){.home #htasks .tk:hover,.home #htasks .tk:focus-within{background:none}.home .mini li:hover{background:none}}
+@media (max-width:700px){
+  .hcust .hw>.wg{display:none}
+  .hcust .hw{padding:var(--sp-1);gap:0}
+  .hcust .hcz{border:0;background:none;padding:4px 2px}
+  .hcust .hgrid{gap:var(--sp-2)}
+}
+@media (min-width:1181px){.hgrid>.hw-tasks{grid-column:1 / span 2}}   /* Tasks keeps its place and width when other boxes move */
 /* ===== /P9 ===== */
 /* ===== P10 Tasks ===== */
 /* quick add: a + in the check column, so it reads as the next row */
@@ -6458,7 +6482,7 @@ function loadThumbs(arr){
     need.forEach(function(n){if(m[n.id])THUMBS[thumbKey(n)]=m[n.id]});
     var keys=Object.keys(THUMBS); while(keys.length>80){delete THUMBS[keys.shift()]}
     try{localStorage.setItem('arnote.thumbs',JSON.stringify(THUMBS))}catch(e){THUMBS={}}
-    need.forEach(function(n){var c=document.querySelector('.ncard[data-open="'+n.id+'"] .th');if(c&&m[n.id])c.innerHTML='<img alt="" src="'+m[n.id]+'">'});
+    need.forEach(function(n){var c=document.querySelector('.hc[data-open="'+n.id+'"] .th');if(c&&m[n.id])c.innerHTML='<img alt="" src="'+m[n.id]+'">'});
   }).catch(function(){});
 }
 /* P9: Home. A greeting, one strip of real note cards (Recently captured / Inbox / Shortcuts), then widget boxes.
@@ -6497,12 +6521,12 @@ function cardHtml(n){
   var k=rowKind(n)||(n.tags.indexOf(TASK_TAG)>=0?['task','Task']:['note','Note']), img=cardImg(n), tag=n.tags[0];
   var cover=img||n.link;   // linked files always get a picture slot (filled when the thumbnail arrives)
   return '<article class="hc'+(cover?' hasimg':'')+'" data-open="'+n.id+'" tabindex="0" title="'+esc(n.title||'Untitled')+'">'+
-    (cover?'<div class="th">'+(img?'<img alt="" loading="lazy" src="'+esc(img)+'">':'<div class="skel block"></div>')+'</div>':'')+
-    '<div class="hcb"><div class="hct">'+esc(n.title||'Untitled')+'</div>'+cardPrev(n,!!cover)+'</div>'+
+    '<div class="hcb"><div class="hctop"><div class="hct">'+esc(n.title||'Untitled')+'</div>'+
+      (cover?'<div class="th">'+(img?'<img alt="" loading="lazy" src="'+esc(img)+'" onerror="this.remove()">':'<div class="skel block"></div>')+'</div>':'')+'</div>'+cardPrev(n,false)+'</div>'+
     '<div class="hcf"><span class="hck" title="'+esc(k[1])+'">'+icon(k[0],'sm')+'</span><span class="hcd">'+rowDate(n.updated||n.created)+'</span>'+
       (tag?'<span class="hctg">#'+esc(tag)+(n.tags.length>1?' <span>+'+(n.tags.length-1)+'</span>':'')+'</span>':'<span class="grow"></span>')+
       (n.starred?'<span class="hcst" title="In Shortcuts">'+icon('star-fill','sm')+'</span>':'')+
-      (n.notebook==='Inbox'&&S.homeTab!=='inbox'?'<span class="hcin" title="In your Inbox (not filed yet)">'+icon('inbox','sm')+'</span>':'')+'</div></article>';
+'</div></article>';
 }
 function miniList(arr,o){o=o||{};return '<ul class="mini">'+arr.map(function(n){var k=rowKind(n)||['note'];
   return '<li data-open="'+n.id+'">'+(o.lead?o.lead(n):'<span class="mk">'+icon(n.starred&&o.star?'star-fill':k[0],'sm')+'</span>')+
@@ -6935,7 +6959,7 @@ function drawPin(){
   if(!n){ el.innerHTML=hHead('Pinned note')+'<div class="empty"><div class="em-ic">'+icon('pin')+'</div>Pin a note you use often to keep it handy.<button class="btn small" id="pinPick">Choose a note</button></div>'; }
   else el.innerHTML=hHead('Pinned note',null,'<button class="btn ghost icon small" id="pinMore" aria-label="Pinned note options" title="Pinned note options" data-ic="more"></button>')+
     '<button class="hpt" data-open="'+n.id+'" title="Open the note">'+icon('pin','sm')+'<span>'+esc(n.title||'Untitled')+'</span>'+icon('chevron-right','sm')+'</button>'+
-    '<div class="hpbody"><button class="hpmore" data-open="'+n.id+'">Show all</button><iframe class="reader hpr" sandbox="allow-popups allow-popups-to-escape-sandbox allow-top-navigation-by-user-activation" title="'+esc(n.title)+'" srcdoc="'+esc('<p style="font:13px sans-serif;color:#888;padding:8px">Loading…</p>')+'"></iframe></div>';
+    '<div class="hpbody"><iframe class="reader hpr" sandbox="allow-popups allow-popups-to-escape-sandbox allow-top-navigation-by-user-activation" title="'+esc(n.title)+'" srcdoc="'+esc('<p style="font:13px sans-serif;color:#888;padding:8px">Loading…</p>')+'"></iframe></div><button class="hpmore" data-open="'+n.id+'">Show all'+icon('chevron-right','sm')+'</button>';
   if($('#pinPick')) $('#pinPick').onclick=pickPin;
   if(n) pinFill($('#hpin .hpr'),n.id);
   if($('#pinMore')) $('#pinMore').onclick=function(e){e.stopPropagation();moreMenu(this,[
