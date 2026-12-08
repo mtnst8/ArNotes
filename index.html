@@ -4828,6 +4828,70 @@ body.phsel .toast{bottom:calc(var(--phBarH,60px) + 16px)}
   body[data-view=new] .toast,body.qeon .toast{bottom:calc(72px + env(safe-area-inset-bottom))!important}
 }
 /* ===== /C2 ===== */
+/* ===== P1 App shell & navigation (round 2): collapsed phone search, page-actions slot, quieter compose, account popover ===== */
+#side .qx,#side .pacts,.p1top .pacts{display:none}
+@media (max-width:899px){
+  /* header = one row: big title · page actions · search icon · camera. The search field only shows on search results,
+     or in place of the title row after tapping the magnifier (with Cancel). */
+  #side header{grid-template-columns:minmax(0,1fr) auto auto auto;padding-bottom:6px}
+  #side .ptitle{grid-column:1;grid-row:1}
+  #side .pacts.on{display:flex;grid-column:2;grid-row:1;align-items:center;gap:2px}
+  #side .sideq{grid-column:3;visibility:visible}
+  #side .cambtn{grid-column:4}
+  #side header #q{display:none}
+  body.qres #side header #q{display:block}
+  body.qres #side .sideq{display:none}
+  body.qopen:not(.qres) #side header #q{display:block;grid-row:1;grid-column:1/4;margin-right:4px}
+  body.qopen:not(.qres) #side :is(.ptitle,.pacts,.sideq,.cambtn){display:none}
+  body.qopen:not(.qres) #side .qx{display:inline-flex;grid-row:1;grid-column:4;align-items:center;height:40px;padding:0 8px;border:0;background:none;
+    color:var(--accent-ink,var(--accent));font:inherit;font-size:var(--fs-base);font-weight:var(--fw-medium);cursor:pointer}
+  /* Settings has its own "Find a setting" field: no second search there */
+  body[data-view=settings] #side .sideq,body[data-view=settings] #pTopQ{display:none}
+  .p1top .pacts.on{display:flex;align-items:center;gap:2px}
+  /* compact bar: solid, with a hairline, so sticky chips and pills never show through it */
+  .p1top{background:var(--bg);backdrop-filter:none;-webkit-backdrop-filter:none;border-bottom:1px solid var(--border);box-shadow:none}
+  /* tab bar: the compose slot is the same width as the others, a filled circle with a label */
+  nav#nav .newbtn{color:var(--text-2)}
+  nav#nav .newbtn svg{width:20px;height:20px;padding:6px;margin:0 10px;border-radius:50%;box-shadow:none;stroke-width:2.4;color:var(--on-accent)}
+  nav#nav .newbtn span{position:static;width:auto;height:auto;overflow:visible;clip:auto;font-size:0}
+  nav#nav .newbtn span::after{content:'New';font-size:11px}
+  /* More: lit only by its label colour, never the pill (it holds several pages) */
+  nav#nav .navmore.on svg{background:none;color:var(--text)}
+  /* More sheet: one grouped-list style for every row */
+  .moresh .mgrid,.moresh .mlist,.moresh .mwho{display:flex;flex-direction:column;gap:0;margin:0 0 12px;border:1px solid var(--border);border-radius:var(--r-lg);overflow:hidden;background:var(--surface)}
+  .moresh .mrow{border:0;border-radius:0;height:50px}
+  .moresh :is(.mgrid,.mlist) .mrow+.mrow{border-top:1px solid var(--border)}
+  .moresh .mrow.on{border-color:var(--border);background:var(--accent-soft)}
+  .moresh .mwho .whob{height:58px;padding:0 14px;border-radius:0;background:var(--surface)}
+  .moresh .mwho .whob .av{width:28px;height:28px}
+}
+@media (max-width:899px) and (min-width:601px){.moresh .mgrid{display:flex}}
+@media (min-width:900px){
+  #side .pacts,#side .qx{display:none!important}
+  /* Settings lives in the account block (popover), not twice */
+  #nav button[data-v=settings]{display:none}
+  #side .whob.on{background:var(--accent-soft)}
+  #side .whob.on .wn{font-weight:var(--fw-semibold)}
+  /* New note: compact — a small filled + and a green label, no big pill (selected pages keep the soft fill) */
+  #side nav .newbtn{height:34px;margin:2px 0 10px;padding:0 10px 0 7px;gap:9px;justify-content:flex-start;border-radius:var(--r-md);background:none;color:var(--accent-ink,var(--accent));box-shadow:none;font-weight:var(--fw-semibold)}
+  #side nav .newbtn:hover{background:var(--accent-soft);color:var(--accent-ink,var(--accent))}
+  #side nav .newbtn svg,#side nav .newbtn:hover svg,#side nav .newbtn.on svg{box-sizing:content-box;width:14px;height:14px;padding:4px;border-radius:50%;background:var(--accent);color:var(--on-accent)!important;stroke:currentColor;stroke-width:2.6}
+  #side nav .newbtn.on{background:var(--accent-soft);color:var(--accent-ink,var(--accent));box-shadow:none}
+  body.sidemini:not(.sidefloat) #side nav .newbtn{width:44px;height:40px;justify-content:center;padding:0}
+  body.sidemini:not(.sidefloat) #side nav .newbtn svg{width:16px;height:16px;padding:6px}
+  #side .who .whob>.ic{transform:rotate(-90deg)}
+  /* account popover */
+  .menu.acctmenu{min-width:250px}
+  .acctmenu .amh{display:flex;align-items:center;gap:10px;padding:8px 10px 6px}
+  .acctmenu .amh .av{flex:none;width:32px;height:32px;border-radius:50%;background:var(--accent);color:var(--on-accent);display:flex;align-items:center;justify-content:center;font-size:var(--fs-sm)}
+  .acctmenu .amh span{display:flex;flex-direction:column;min-width:0;line-height:1.3}
+  .acctmenu .amh b{font-size:var(--fs-sm);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .acctmenu .amh small{font-size:var(--fs-xs);color:var(--text-3)}
+  .acctmenu button.on{background:none;font-weight:var(--fw-medium)}
+  .acctmenu button.on::after{content:'';margin-left:auto;width:12px;height:7px;border:solid var(--accent);border-width:0 0 2px 2px;transform:translateY(-2px) rotate(-45deg)}
+  .acctmenu button.on:hover{background:var(--hover)}
+}
+/* ===== /P1 ===== */
 </style>
 </head>
 <body>
@@ -4835,9 +4899,11 @@ body.phsel .toast{bottom:calc(var(--phBarH,60px) + 16px)}
 <header>
   <span class="brand" onclick="go('home')">ArNotes<small class="tagline">Tag — you're it.</small></span>
   <h1 class="ptitle" id="pTitle" aria-live="polite"></h1>
+  <div class="pacts" id="pActs"></div>
   <button class="sidetog" id="sideTog" type="button" aria-label="Collapse sidebar" title="Collapse sidebar" data-ic="chevron-left"></button>
   <button class="sideq" id="sideQ" type="button" aria-label="Search" title="Search" data-ic="search"></button>
   <input id="q" type="search" placeholder="Search notes" title="Tips: #tag to filter by tag, in:inbox or in:cabinet" autocomplete="off">
+  <button class="qx" id="qX" type="button">Cancel</button>
   <button class="cambtn" id="camBtn" aria-label="Add photos" title="Take or choose photos"><svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.5" r="3.6"/></svg></button>
   <input type="file" id="camIn" accept="image/*" multiple hidden>
 </header>
@@ -5224,7 +5290,7 @@ function appLinks(h){return String(h).replace(/<a\b([^>]*?)href="([^"]*)"/gi,fun
 /** Open the place an ?open=… link names: home, inbox, tags, cabinet, all, shortcuts, photos, receipts, settings[:group], tag:Name, note:id. */
 function openTarget(o){
   o=String(o||''); var i=o.indexOf(':'), k=i<0?o:o.slice(0,i), a=i<0?'':o.slice(i+1);
-  if(k==='note'&&S.byId[a]) return go('note',a);
+  if(k==='note'&&S.byId[a]){go('note',a);if(S.noteBack)S.noteBack.deep=1;navPaint('note',a);return}   // a deep link lights where the note lives
   if(k==='tag'){ if(S.parent.hasOwnProperty(a)) return showTag(a); return go('tags'); }
   if(k==='settings'){ if(a) S.setOpen=a; return go('settings'); }
   if(['home','inbox','tags','cabinet','all','shortcuts','photos','receipts','trash'].indexOf(k)>=0) return go(k);
@@ -5350,20 +5416,33 @@ $$('#nav button[data-v]').forEach(function(b){b.onclick=function(){go(b.dataset.
 /* ---------- app shell: nav state, phone More sheet, collapsible sidebar, account block ---------- */
 var NAV_MORE_=['tasks','receipts','shortcuts','all','tags','trash','settings'];   // on a phone these live under More
 function navPaint(v,arg){
-  if(v==='note'){var nb=S.noteBack,nn=S.byId&&S.byId[arg];if(nb){v=nb.v;arg=nb.arg}else v=nn&&nn.notebook==='Inbox'?'inbox':'cabinet'}   // a note keeps the tab you came from lit
+  if(v!=='note'&&v!=='new') S.navFrom={v:v,arg:arg};   // where the next note is opened from, for flows that open a note without go() recording it
+  else if(v==='new') S.navFrom=null;
+  // a note keeps the tab you came from lit (a tag page → Tags, Home → Home); a deep link, or no known origin → where the note lives
+  if(v==='note'){var nb=S.noteBack&&!S.noteBack.deep?S.noteBack:(!S.noteBack&&S.navFrom),nn=S.byId&&S.byId[arg];
+    if(nb){v=nb.v;arg=nb.arg}else v=nn&&nn.notebook==='Inbox'?'inbox':'cabinet'}
   if(v==='list'&&arg&&arg.tag) v=arg.tag===TASK_TAG?'tasks':'tags';   // a tag's notes: Tags stays lit (More on a phone)
   $$('#nav button[data-v]').forEach(function(b){var on=b.dataset.v===v;b.classList.toggle('on',on);if(on)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
   var m=$('#navMore'); if(m) m.classList.toggle('on',NAV_MORE_.indexOf(v)>=0);
   document.body.dataset.view=S.view||v||'';
   document.body.classList.remove('qopen');
+  pageActions('');                                     // each page sets its own header actions again (or none)
+  var w=$('#who .whob'); if(w) w.classList.toggle('on',v==='settings');   // the account block stands in for Settings in the sidebar
   try{refreshInboxCount()}catch(e){}
 }
+/** Page actions in the shell header (phone): a slot in the title row, left of the search icon.
+    pageActions(html) fills it and returns the slot element so the page can bind its buttons (e.g. slot.querySelector('#x').onclick=…);
+    pageActions('') empties it. Every navigation (navPaint, called by go) empties it, so a page only sets it in its own view function.
+    Use .btn.ghost.icon buttons with data-ic, at most two. When the header collapses into the compact bar the same slot moves along with it,
+    so bound handlers keep working. On desktop the slot is hidden (the sidebar is not a page header): keep a desktop copy in the page itself. */
+function pageActions(html){var el=$('#pActs');if(!el)return null;el.innerHTML=html||'';el.classList.toggle('on',!!html);return el}
 /* Phone header (Apple Notes pattern): the page's title is shown large in the header, with search under it on list pages;
    once it scrolls away a compact bar with the title slides in. The title is read from the page itself, so every view fits. */
 var PT_NAMES_={home:'Home',inbox:'Inbox',all:'All notes',cabinet:'Cabinet',shortcuts:'Shortcuts',tags:'Tags',photos:'Photos',receipts:'Receipts',trash:'Trash',settings:'Settings',list:'Notes'};
 function ptPaint(){
   var t=$('#pTitle');if(!t)return;
   var h=$('#main .qhead')?null:$('#main .page-title, #main .home>h1'), txt='', n='';
+  document.body.classList.toggle('qres',!!$('#main .qhead'));
   if($('#main .qhead')) txt='Search';
   else if(h){txt=(h.textContent||'').trim();var m=txt.match(/^(.*?)\s*\((\d[\d,]*)\)$/);if(m){txt=m[1];n=m[2]}
     var b=h.parentNode&&h.parentNode.querySelector('.ibn');if(!n&&b)n=(b.textContent||'').trim()}
@@ -5373,11 +5452,16 @@ function ptPaint(){
   ptScroll();
 }
 function ptScroll(){var t=$('#pTitle');if(!t||isSplit())return;var r=t.getBoundingClientRect();
-  document.body.classList.toggle('ptcompact',S.view!=='note'&&t.offsetParent!==null&&r.bottom<4)}
+  var c=S.view!=='note'&&t.offsetParent!==null&&r.bottom<4;document.body.classList.toggle('ptcompact',c);
+  var a=$('#pActs'),home=c?$('#pTop'):$('#side header');if(a&&a.parentNode!==home)home.insertBefore(a,c?$('#pTopQ'):$('#sideQ'))}   // page actions ride along into the compact bar
 (function(){var raf=0;new MutationObserver(function(){if(raf)return;raf=requestAnimationFrame(function(){raf=0;ptPaint()})}).observe($('#main'),{childList:true,subtree:true});
   window.addEventListener('scroll',function(){if(!raf)raf=requestAnimationFrame(function(){raf=0;ptScroll()})},{passive:true})})();
 $('#pTopC').onclick=function(){$('#camIn').click()};
-$('#pTopQ').onclick=function(){window.scrollTo({top:0,behavior:'smooth'});document.body.classList.add('qopen');setTimeout(function(){$('#q').focus()},250)};
+$('#pTopQ').onclick=function(){window.scrollTo(0,0);qOpen()};
+/** Phone: the magnifier opens the search field in the title row (focused at once, so the keyboard comes up); Cancel or leaving it empty closes it. */
+function qOpen(){document.body.classList.add('qopen');var q=$('#q');q.focus();setTimeout(function(){if(document.activeElement!==q)q.focus()},60)}
+$('#qX').onmousedown=function(e){e.preventDefault()};
+$('#qX').onclick=function(){var q=$('#q');q.value='';try{qdHide()}catch(e){}q.blur();document.body.classList.remove('qopen')};
 /** A short fade as a new view comes in (zero when the device asks for reduced motion). */
 function viewIn(){var m=$('#main');if(!m)return;m.classList.remove('vin');void m.offsetWidth;m.classList.add('vin')}
 function closeMore(){var s=$('#shade');if(s&&s.classList.contains('moresh'))closeModal()}
@@ -5394,7 +5478,16 @@ function openMore(){
 }
 $('#navMore').onclick=openMore;
 function whoHtml(){var u=S.user||'';return '<button type="button" class="whob" title="Account and settings"><b class="av">'+esc((u[0]||'?').toUpperCase())+'</b><span class="wt"><span class="wn">'+esc(u)+'</span><span class="ws">Account &amp; settings</span></span>'+icon('chevron-right','sm')+'</button>'}
-function paintWho(){var w=$('#who');if(!w)return;w.innerHTML=whoHtml();w.querySelector('.whob').onclick=function(){go('settings')}}
+function paintWho(){var w=$('#who');if(!w)return;w.innerHTML=whoHtml();var b=w.querySelector('.whob');b.setAttribute('aria-haspopup','menu');b.title='Account, settings and appearance';
+  b.querySelector('.ws').textContent='Settings · appearance';b.onclick=function(e){e.stopPropagation();acctMenu(b)};b.classList.toggle('on',S.view==='settings')}
+/** Sidebar account block → a small popover: who you are, Settings, and Light / Dark / Auto (same setting as Settings → Appearance). */
+function acctMenu(b){if($('#menu.acctmenu')){closeMenu();return}
+  var cur=store('theme')||'', th=function(t,l){return {label:l,checked:cur===t,onClick:function(){store('theme',t);setTheme(t);var v=$('#sxThemeV');if(v)v.textContent=l}}};
+  var m=moreMenu(b,[{label:'Settings',icon:'settings',onClick:function(){go('settings')}},'-',{heading:'Appearance'},
+    th('light','Light'),th('dark','Dark'),th('','Auto (match this device)')],{align:'left'});
+  if(!m)return;m.classList.add('acctmenu');var u=S.user||'';
+  m.insertAdjacentHTML('afterbegin','<div class="amh"><b class="av">'+esc((u[0]||'?').toUpperCase())+'</b><span><b>'+esc(u||'Your account')+'</b><small>Google account · your notes live in its Drive</small></span></div><hr>');
+  var r=b.getBoundingClientRect();m.style.left=r.left+'px';m.style.top=Math.max(8,r.top-4-m.offsetHeight)+'px';fitMenu(m)}
 /* Sidebar: full width, or a slim icon rail. Narrow desktop windows start as the rail; the toggle opens it over the page. */
 function sideNarrow(){return window.innerWidth>=900&&window.innerWidth<1180}
 function sidePaint(){var mini=sideNarrow()?true:!!store('sideMini');document.body.classList.toggle('sidemini',mini);
@@ -5404,7 +5497,7 @@ $('#sideTog').onclick=function(){
   if(sideNarrow()){document.body.classList.toggle('sidefloat');return}
   if(document.body.classList.contains('sidefloat')){sideFloatClose();return}
   store('sideMini',!store('sideMini'));sidePaint()};
-$('#sideQ').onclick=function(){if(isSplit()){if(document.body.classList.contains('sidemini'))document.body.classList.add('sidefloat')}else document.body.classList.add('qopen');setTimeout(function(){$('#q').focus()},30)};
+$('#sideQ').onclick=function(){if(!isSplit()){qOpen();return}if(document.body.classList.contains('sidemini'))document.body.classList.add('sidefloat');setTimeout(function(){$('#q').focus()},30)};
 $('#q').addEventListener('blur',function(){setTimeout(function(){if(!$('#q').value&&document.activeElement!==$('#q'))document.body.classList.remove('qopen')},150)});
 document.addEventListener('click',function(e){if(document.body.classList.contains('sidefloat')&&!e.target.closest('#side'))sideFloatClose()});
 window.addEventListener('resize',function(){sidePaint();if(!sideNarrow()&&!document.body.classList.contains('sidemini'))sideFloatClose()});
