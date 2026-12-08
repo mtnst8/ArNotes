@@ -5493,7 +5493,8 @@ function ptPaint(){
 }
 function ptScroll(){var t=$('#pTitle');if(!t||isSplit())return;var r=t.getBoundingClientRect();
   var c=S.view!=='note'&&t.offsetParent!==null&&r.bottom<4;document.body.classList.toggle('ptcompact',c);
-  var a=$('#pActs'),home=c?$('#pTop'):$('#side header');if(a&&a.parentNode!==home)home.insertBefore(a,c?$('#pTopQ'):$('#sideQ'))}   // page actions ride along into the compact bar
+  var a=$('#pActs'),home=c?$('#pTop'):$('#side header');if(a&&a.parentNode!==home)home.insertBefore(a,c?$('#pTopQ'):$('#sideQ'))
+  $('#pTop').setAttribute('aria-hidden',c?'false':'true')}   // while it holds the page actions, the compact bar is not hidden from assistive tech   // page actions ride along into the compact bar
 (function(){var raf=0;new MutationObserver(function(){if(raf)return;raf=requestAnimationFrame(function(){raf=0;ptPaint()})}).observe($('#main'),{childList:true,subtree:true});
   window.addEventListener('scroll',function(){if(!raf)raf=requestAnimationFrame(function(){raf=0;ptScroll()})},{passive:true})})();
 $('#pTopC').onclick=function(){$('#camIn').click()};
@@ -6813,7 +6814,7 @@ function drawTasks(){
 }
 /** The Tasks tag page: quick add, open tasks grouped Now / Next / Soon…, Completed folded at the bottom.
     "Notes list" shows the usual note list (checkboxes, batch actions) for the same tag. */
-function viewTasks(o){
+function viewTasks(o){ pageActions('');
   var list=(S.tkPend||[]).concat(tkOpen()), done=tkDoneList(), drag=matchMedia('(hover:hover)').matches, pane=innerWidth>=1100;
   if(pane){var ids=list.filter(function(n){return !n.pending}).map(function(n){return n.id});if(!S.tkCur||(ids.indexOf(S.tkCur)<0&&!(S.byId[S.tkCur]&&S.tkShowDone&&done.indexOf(S.byId[S.tkCur])>=0)))S.tkCur=ids[0]||null}
   var more='<button class="btn ghost icon tkmb" type="button" data-ic="more" aria-haspopup="menu" aria-label="Tasks options" title="Notes list, completed, share, tag options"></button>';
@@ -6826,6 +6827,7 @@ function viewTasks(o){
       :(S.parent.hasOwnProperty(DONE_TAG)?'<section class="tkdone tkdz0" data-when="'+DONE_TAG+'"><div class="tkdz">Drop here to complete</div></section>':''));
   $('#main').innerHTML='<div class="tkpage'+(pane?' tksplit':'')+'" id="tkPage"><div class="tkcol">'+lst+'</div>'+(pane?'<aside class="tkpane" id="tkPane"></aside>':'')+'</div>';
   $$('#tkPage .tkmb').forEach(function(b){b.onclick=function(e){e.stopPropagation();tkPageMenu(b,o)}});
+  pageActionsMove([$('#tkPage .tkaddrow .tkmb')]);   // phone: Tasks ⋯ in the header; the add field gets the whole row
   if($('#tkDoneH')) $('#tkDoneH').onclick=function(){S.tkShowDone=!S.tkShowDone;viewTasks(o)};
   var pg=$('#tkPage'); bindTkAdd(pg); bindTkRows(pg); if(pane) tkPaneFill();
   if($('#tkTipX')) $('#tkTipX').onclick=function(){store('tkHoldSeen',1);$('#tkTip').remove()};
