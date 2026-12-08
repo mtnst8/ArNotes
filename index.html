@@ -4934,6 +4934,34 @@ button.lkgo:hover{background:var(--active);color:var(--text)}
   .lklist{flex:0 1 auto;min-height:180px}
   .lkchips{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 56px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 56px),transparent);padding-right:40px}
 }
+/* r7: every row keeps its checkbox column (already-linked rows show a greyed tick), status lives in the meta line on phone,
+   long names wrap to two lines instead of truncating, one active-tab style (underline only, no hover pill) */
+.lkcbw input.lkcb0{opacity:1;cursor:default}
+.lkcbw input.lkcb0:checked{background:var(--border-strong);border-color:transparent;color:var(--surface)}
+.lkcbw input.lkcb0:hover{border-color:transparent}
+.lkrow.dis .lkfn b{color:var(--text)}
+.lkstx{display:none;align-items:center;gap:3px;font-weight:var(--fw-medium);color:var(--text-2);--ic-size:12px}
+.lkstx.watch{color:var(--accent-ink)}
+.lktabs button,.lktabs button:hover,.lktabs button.on,.lktabs button:active{background:none!important}
+@media (hover:hover){.lktabs button:not(.on):hover{color:var(--text)}.lktabs button:not(.on):hover::after{content:"";position:absolute;left:10px;right:10px;bottom:-1px;height:3px;border-radius:3px 3px 0 0;background:var(--border-strong)}}
+.lkplus{margin-left:2px;color:var(--text-2)}
+.lkfold .lkman{margin-left:auto;flex:none;padding:4px 6px}
+.lktip+.lktip{margin-top:8px}
+.lkav.me{font-size:var(--fs-2xs)}
+@media (max-width:600px){
+  .lkrow,.lkrows.c-none .lkrow:not(.skelrow){grid-template-columns:40px minmax(0,1fr) 30px;min-height:52px}
+  .lkrow .lkst{display:none}
+  .lkrow+.lkrow::before{left:48px}
+  .lkname{padding:6px 4px 6px 2px;gap:12px;align-items:center}
+  .lkfi{width:30px;height:30px;--ic-size:17px}
+  .lkfn{gap:1px}
+  .lkfn b{font-size:15px;line-height:1.3;white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:anywhere;letter-spacing:0}
+  .lkfn small{font-size:12px;line-height:1.35}
+  .lkfn small>span+span::before{margin-right:5px}
+  .lkstx{display:inline-flex}
+  .lkgo{width:30px}
+  .lkfold .lkfn small{white-space:normal}
+}
 /* ===== /P19 ===== */
 /* ===== P15 Photo gallery ===== */
 /* header: title, last check, Check for new, Add photos */
@@ -8020,12 +8048,12 @@ function linkExplain(r,force){
   pts.push(pt('lock','orange','Your files are safe where they are','Nothing is copied or moved. ArNotes never renames, edits or deletes a linked file, and removing a linked note leaves the file in Drive.'));
   modal(lead,'Here’s what linking does','<div class="lkx-hero" aria-hidden="true"><span class="lkx-t ft-fold">'+icon('folder','lg')+'</span><span class="lkx-ln"></span>'+icon('link','sm')+'<span class="lkx-ln"></span><span class="lkx-t ft-doc">'+icon('note','lg')+'</span></div>'+
     '<ul class="lkx">'+pts.join('')+'</ul>'+
-    '<p class="lkx-foot">Manage watched folders and account tags in <a href="#" id="lxSet">Settings → Getting things in</a>.</p>',
+    '<p class="lkx-foot">Manage watched folders and account tags in <a href="#" id="lxSet">Settings → Drive folders</a>.</p>',
     '<span class="lkx-no">'+icon('info','sm')+'Shown once. Tap “What happens now?” after a link to see it again.</span><span class="grow"></span><button class="btn primary" id="lxOk">Got it</button>');
   var m=$('#shade .modal'); if(m) m.classList.add('lkxm');
   function done(){closeModal()}
   $('#lxOk').onclick=done;
-  $('#lxSet').onclick=function(e){e.preventDefault();done();S.setOpen='in';go('settings')};
+  $('#lxSet').onclick=function(e){e.preventDefault();done();S.setOpen='lf';go('settings')};
   return true;
 }
 function linkDialog(){
@@ -8042,6 +8070,7 @@ function linkDialog(){
       '<textarea id="lnkTxt" class="field" rows="5" placeholder="https://docs.google.com/document/d/…&#10;https://drive.google.com/drive/folders/…"></textarea>'+
       '<div class="fhint">One or more links, any mix of files and folders. A folder link brings in every file in it, tagged with the folder’s name, and ArNotes keeps watching it for new ones.</div>'+
       '<div id="lkFound"></div>'+
+      '<div class="lktip"><span class="sx-ic t-blue">'+icon('folder','sm')+'</span><div><b>Watched folders and account tags</b><span>See what ArNotes watches, stop watching a folder, or rename an account tag in <a href="#" class="lkman">Settings → Drive folders</a>.</span></div></div>'+
       '<div class="lktip"><span class="sx-ic t-blue">'+icon('phone','sm')+'</span><div><b>From the Drive app</b><span>Organize → Add shortcut → <b>ArNotes › Link</b>'+(LINK_URL?' (<a href="'+LINK_URL+'" target="_blank" rel="noopener">open the Link folder</a>)':'')+'. It shows up within 15 minutes.</span></div></div>'+
     '</div>',
     '<span class="grow lkinfo" id="lkInfo" aria-live="polite"></span><button class="btn" id="lnkC">Cancel</button><button class="btn primary" id="lnkGo" data-ic="link">Link</button>');
@@ -8118,12 +8147,12 @@ function linkDialog(){
   function rowHtml(it){var ft=lkType(it), dis=it.linked||it.synced, on=!!st.sel[it.id], who=lkWho(it.owner), dt=lkDate(it.modified);
     var badge=it.linked?'<span class="lkbadge">'+icon('check','sm')+'Linked</span>':it.synced?'<span class="lkbadge watch">'+icon('refresh','sm')+'Watching</span>':'';
     return '<div class="lkrow'+(on?' on':'')+(dis?' dis':'')+(it.folder?' fold':'')+'" data-id="'+esc(it.id)+'" role="row">'+
-      (dis?'<span class="lkcbw" role="gridcell"></span>':'<label class="lkcbw" role="gridcell" title="'+(it.folder?'Link this whole folder':'Select')+'"><input type="checkbox" class="lkcb" data-id="'+esc(it.id)+'"'+(on?' checked':'')+' aria-label="'+(it.folder?'Link folder ':'Select ')+esc(it.name)+'"></label>')+
+      (dis?'<span class="lkcbw" role="gridcell" title="'+(it.linked?'Already linked':'ArNotes already watches this folder')+'"><input type="checkbox" class="lkcb0" checked disabled tabindex="-1" aria-label="'+esc(it.name)+(it.linked?' is already linked':' is already watched')+'"></span>':'<label class="lkcbw" role="gridcell" title="'+(it.folder?'Link this whole folder':'Select')+'"><input type="checkbox" class="lkcb" data-id="'+esc(it.id)+'"'+(on?' checked':'')+' aria-label="'+(it.folder?'Link folder ':'Select ')+esc(it.name)+'"></label>')+
       '<button type="button" class="lkname" role="gridcell" '+(it.folder?'data-open="1" title="Open '+esc(it.name)+'"':'title="'+esc(it.name)+'"')+'>'+
         '<span class="lkfi ft-'+ft[0]+'" title="'+ft[1]+'">'+icon(ft[2])+'</span>'+
-        '<span class="lkfn"><b>'+esc(it.name)+'</b><small>'+(it.owner&&it.owner!==S.user?'<span>'+esc(who.replace(/@.*$/,''))+'</span>':'')+(dt?'<span>'+(it.folder?'':'Modified ')+esc(dt)+'</span>':'')+'</small></span></button>'+
+        '<span class="lkfn"><b>'+esc(it.name)+'</b><small>'+(it.linked?'<span class="lkstx">'+icon('check','sm')+'Linked</span>':it.synced?'<span class="lkstx watch">'+icon('refresh','sm')+'Watching</span>':'')+(it.owner&&it.owner!==S.user?'<span>'+esc(who.replace(/@.*$/,''))+'</span>':'')+(dt?'<span>'+(it.folder?'':'Modified ')+esc(dt)+'</span>':'')+'</small></span></button>'+
       (st.col==='loc'?'<span class="lkown lkloc" role="gridcell" title="'+esc(st.loc[it.id]||'')+'">'+(st.loc[it.id]?icon(st.loc[it.id]==='Shared with me'?'users':'folder','sm')+'<span class="truncate">'+esc(st.loc[it.id])+'</span>':'')+'</span>'
-        :st.col==='own'?'<span class="lkown" role="gridcell" title="'+esc(it.owner||'')+'">'+(it.owner!==S.user?lkAv(it.owner)+'<span class="truncate">'+esc(who)+'</span>':'')+'</span>':'')+
+        :st.col==='own'?'<span class="lkown" role="gridcell" title="'+esc(it.owner||'')+'">'+lkAv(it.owner)+'<span class="truncate">'+esc(who)+'</span>'+'</span>':'')+
       '<span class="lkmod tnum" role="gridcell">'+esc(dt)+'</span>'+
       '<span class="lkst" role="gridcell">'+badge+'</span>'+
       (it.folder?'<button type="button" class="lkgo" data-go="1" aria-label="Open '+esc(it.name)+'" title="Open folder">'+icon('chevron-right','sm')+'</button>':'<span class="lkgo"></span>')+'</div>'}
@@ -8136,7 +8165,7 @@ function linkDialog(){
     var h='';
     if(inFolder) h+='<div class="lkfold'+(d.synced?' on':'')+'"><span class="lkfi ft-fold">'+icon(d.synced?'refresh':'folder')+'</span><div class="lkfn"><b>'+(d.synced?'Watching this folder':'Whole folder')+'</b>'+
         '<small>'+(d.synced?'New files come into your Inbox by themselves':'Every file in “'+esc(folderName)+'”, and new ones later')+'</small></div>'+
-        (d.synced?'<span class="lkbadge watch">'+icon('refresh','sm')+'Watching</span>':'<button type="button" class="btn small" id="lkFolder" data-ic="link">Link folder</button>')+'</div>';
+        (d.synced?'<a href="#" class="lkman" title="Settings → Drive folders">Manage</a>':'<button type="button" class="btn small" id="lkFolder" data-ic="link">Link folder</button>')+'</div>';
     if(recent){var w=(st.watched||[]), rf=(store('lkRecentF')||[]);
       if(w.length||rf.length) h+='<div class="lksec"><span>Folders</span><a href="#" class="lkman" id="lkMan">Manage watched folders</a></div><div class="lkfrow">'+
         w.map(function(f){return '<button type="button" class="lkfchip" data-w="'+esc(f.id)+'" title="Watched by ArNotes">'+icon('folder','sm')+'<span class="truncate">'+esc(f.name)+'</span>'+icon('refresh','sm lkw')+'</button>'}).join('')+
@@ -8154,7 +8183,7 @@ function linkDialog(){
     $$('#lkList .lkname[data-open],#lkList [data-go]').forEach(function(b){b.onclick=function(){load(b.closest('.lkrow').dataset.id)}});
     $$('#lkList .lkname:not([data-open])').forEach(function(b){b.onclick=function(){var r=b.closest('.lkrow');if(r.classList.contains('dis')||r.classList.contains('lkhdr'))return;var c=r.querySelector('.lkcb');c.checked=!c.checked;tick(c.dataset.id,c.checked)}});
     $$('#lkList [data-w]').forEach(function(b){b.onclick=function(){st.tab='root';$$('#lkTabs [data-t]').forEach(function(x){var on=x.dataset.t==='root';x.classList.toggle('on',on);x.setAttribute('aria-selected',on)});load(b.dataset.w)}});
-    if($('#lkMan')) $('#lkMan').onclick=function(e){e.preventDefault();closeModal();S.setOpen='in';go('settings')};
+    $$('#lkList .lkman').forEach(function(a){a.onclick=function(e){e.preventDefault();closeModal();S.setOpen='lf';go('settings')}});
     if($('#lkAll')) $('#lkAll').onchange=function(){var on=this.checked;visible().forEach(function(it){if(!(it.linked||it.synced))setSel(it,on)});draw()};
     if($('#lkFolder')) $('#lkFolder').onclick=function(){doLink(st.where,this)}}
   function setSel(it,on){if(on)st.sel[it.id]={name:it.name,folder:!!it.folder};else delete st.sel[it.id]}
@@ -8171,7 +8200,7 @@ function linkDialog(){
     if(st.tab==='paste'){var p=pasted(),nd=p.filter(function(x){return x.folder}).length;
       var sid=Object.keys(st.sel).filter(function(i){return !p.some(function(x){return x.id===i})}),snd=sid.filter(function(i){return st.sel[i].folder}).length,tot=p.length+sid.length;
       gb.textContent=tot?'Link '+what(tot-nd-snd,nd+snd):'Link';gb.disabled=!tot;
-      inf.innerHTML=sid.length?'<b>'+sid.length+' selected</b><button type="button" class="lkclr" id="lkSelX">Clear</button>':'';
+      inf.innerHTML=(p.length?'<b>'+plural(p.length,'link')+'</b>':'<span>Paste links above</span>')+(sid.length?'<span class="lkplus">+ '+sid.length+' ticked</span><button type="button" class="lkclr" id="lkSelX" title="Untick the files picked in the other tabs">Untick</button>':'');
       if($('#lkSelX')) $('#lkSelX').onclick=function(){st.sel={};if(st.data)draw();info()};
       $('#lkFound').innerHTML=p.length?'<div class="lksec"><span>Found</span><span class="lgn">'+p.length+'</span></div><div class="lkfound">'+p.map(function(x){var ft=x.folder?['fold','folder']:[x.kind==='other'?'doc':x.kind,x.kind==='sheet'?'sheet':'note'];
         return '<div class="lkfl"><span class="lkfi ft-'+ft[0]+'">'+icon(ft[1],'sm')+'</span><span class="truncate mono">'+esc(x.id)+'</span><span class="lkfk">'+(x.folder?'Folder · ArNotes will watch it':({sheet:'Spreadsheet',slide:'Presentation',doc:'Document'}[x.kind]||'File'))+'</span></div>'}).join('')+'</div>':'';return}
@@ -8180,6 +8209,7 @@ function linkDialog(){
     inf.innerHTML=n?'<b>'+n+' selected</b><button type="button" class="lkclr" id="lkSelX">Clear</button>':'Tick files or folders to link';
     if($('#lkSelX')) $('#lkSelX').onclick=function(){st.sel={};draw()}}
   $('#lnkTxt').oninput=info;
+  $$('#lkPaste .lkman').forEach(function(a){a.onclick=function(e){e.preventDefault();closeModal();S.setOpen='lf';go('settings')}});
 
   /* ----- search ----- */
   var qt=null;
