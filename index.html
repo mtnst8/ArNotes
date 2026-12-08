@@ -3295,7 +3295,6 @@ body.pvon .menu{z-index:calc(var(--z-overlay) + 4)}
 .rcn.on .am{font-weight:var(--fw-semibold)}
 .rcsub{margin:2px 0 4px 12px;padding-left:6px;border-left:1.5px solid var(--border)}
 .rcn.l2{font-size:var(--fs-sm);padding:5px 8px;margin-left:0}
-.rcn:focus-visible,.rcchip:focus-visible,.rct tr[data-n]:focus-visible,.rccd:focus-visible{outline:none;box-shadow:var(--focus-ring)}
 /* status tabs + filters */
 .rctop{display:flex;align-items:center;gap:var(--sp-2);margin:0 0 var(--sp-2)}
 .rctop>#rcGrp{margin-left:auto}
@@ -3365,15 +3364,6 @@ body.pvon .menu{z-index:calc(var(--z-overlay) + 4)}
 .rcempty{border:1px dashed var(--border-strong);border-radius:var(--r-lg);color:var(--text-2);--ic-size:28px}
 .rcempty>.ic{color:var(--text-3)}
 /* phone cards + chips: hidden on desktop */
-.rccards,.rcchips{display:none}
-.rcchr{display:flex;gap:6px;padding:2px 0 6px;scrollbar-width:none;background:none}
-.rcchr::-webkit-scrollbar{display:none}
-.rcchip{flex:none;display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 12px;border-radius:var(--r-full);border:1px solid var(--border-strong);background:var(--surface);color:var(--text);font:inherit;font-size:var(--fs-sm);font-weight:var(--fw-medium);cursor:pointer;white-space:nowrap}
-.rcchip span{color:var(--text-2);font-weight:var(--fw-regular);font-variant-numeric:tabular-nums}
-.rcchip .dot{width:6px;height:6px;border-radius:50%;background:var(--warning);flex:none}
-.rcchip.on{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}.rcchip.on span{color:var(--on-accent);opacity:.85}.rcchip.on .dot{background:var(--on-accent)}
-.rcchr.l2 .rcchip{height:30px;font-size:var(--fs-xs)}
-.rcchl{flex:none;align-self:center;font-size:var(--fs-2xs);font-weight:var(--fw-semibold);text-transform:uppercase;letter-spacing:var(--tracking-caps);color:var(--text-3);margin-right:2px}
 /* summary card (Inbox preview + note view) */
 .rcpv{gap:var(--sp-4);padding:var(--sp-3);border-radius:var(--r-lg);box-shadow:var(--sh-xs);align-items:flex-start}
 .rcpv .rcpvimg{position:relative;display:block;flex:none}
@@ -3423,8 +3413,6 @@ body.pvon .menu{z-index:calc(var(--z-overlay) + 4)}
 @media (max-width:800px){
   .rclay{grid-template-columns:minmax(0,1fr);gap:0}
   .rcnav{display:none}
-  .rcchips{display:block;margin:0 -14px var(--sp-2);padding:0 14px}
-  .rcchips .rcchr{margin:0 -14px;padding-left:14px;padding-right:14px}
 }
 @media (max-width:700px){
   .rcwrap{display:none}
@@ -3468,6 +3456,67 @@ body.pvon .menu{z-index:calc(var(--z-overlay) + 4)}
   .rcdimg>a:first-child{height:200px}
   .modal.rcdm .mf #rdX{display:none}
   .modal.rcdm .mf .btn.ghost{padding:0 8px}
+}
+
+/* round 2 */
+.rccards{display:none}
+.rcct{display:block;max-width:104px;min-width:56px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rct td.pw .rcct{max-width:108px}
+.rct td.vn{max-width:190px}
+.rct td.vn .rcvw{max-width:190px}
+.rcth{padding:2px;background:var(--surface);border-color:var(--border-strong)}
+.rcth img{inset:2px;width:calc(100% - 4px);height:calc(100% - 4px);border-radius:2px}
+:root[data-theme=dark] :is(.rcth img,.rcpop img,.rcdimg img,.rcpv img){filter:brightness(.82) contrast(.95)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) :is(.rcth img,.rcpop img,.rcdimg img,.rcpv img){filter:brightness(.82) contrast(.95)}}
+@media (min-width:801px){.rcmain .rccolsel{display:none}}
+#rcMoreN{flex:none}
+.rcbar.sel #rcSelAll{color:var(--accent)}
+/* details: read-first summary, then quiet tap-to-edit rows */
+.rdsum{display:flex;flex-direction:column;gap:2px}
+.rdamt{font-size:var(--fs-3xl);font-weight:var(--fw-bold);letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:var(--text);line-height:1.1}
+.rdven{font-size:var(--fs-lg);font-weight:var(--fw-semibold);color:var(--text)}
+.rdmeta{font-size:var(--fs-sm);color:var(--text-2)}
+.rdgl{margin:var(--sp-1) 0 calc(-1 * var(--sp-1))}
+.rdg{display:block;border:1px solid var(--border);border-radius:var(--r-lg);background:var(--surface);overflow:hidden}
+.rcdf .rdg label{display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 12px;min-height:46px;padding:4px 6px 4px 14px;border-bottom:1px solid var(--border);font-size:var(--fs-md);font-weight:var(--fw-regular);color:var(--text-2);cursor:text;box-sizing:border-box}
+.rcdf .rdg label:last-child{border-bottom:0}
+.rcdf .rdg label:focus-within{background:var(--accent-soft)}
+.rcdf .rdg label .field{flex:1 1 55%;max-width:62%;width:auto;height:36px;border:0;background-color:transparent;box-shadow:none;text-align:right;text-align-last:right;font-size:var(--fs-base);font-weight:var(--fw-medium);color:var(--text);padding:0 8px;border-radius:var(--r-sm)}
+.rcdf .rdg label select.field{padding-right:26px}
+.rcdf .rdg label .field:hover{background-color:var(--hover)}
+.rcdf .rdg label .field:focus{background-color:var(--surface);box-shadow:0 0 0 2px var(--focus)}
+.rcdf .rdg label .rcw{flex-basis:100%;order:3;font-size:var(--fs-xs)}
+.modal.rcdm .mf #rdSave{min-width:120px;height:40px;font-weight:var(--fw-semibold)}
+/* note view: one receipt card; picture right under it, map after */
+.nvrc~#nbody+.cpx{margin-top:var(--sp-4)}
+.rcnv.said .rcpvh:not(.rcpvh2){display:none}
+.rcpvh2{flex:1 1 220px;min-width:0}.rcpvh2 .rcpvd{font-size:var(--fs-md);color:var(--text-2)}
+.rcpvh2 .rcpvi{width:32px;height:32px}
+@media (max-width:700px){
+  .rchead{display:none}
+  .rcbody,.rcmain{margin-top:var(--sp-1)}
+  .rccards{display:block}
+  .rccd{align-items:center;gap:var(--sp-2);padding:9px 12px 9px 6px;min-height:60px;box-sizing:border-box}
+  .rccd .ck{height:40px;padding:0 6px}
+  .rccm{gap:2px}
+  .rcl1 .rcvn{font-size:var(--fs-base)}
+  .rcl2>.truncate{font-size:var(--fs-sm);color:var(--text-2)}
+  .rcmini{position:relative;flex:none;display:inline-flex;align-items:center;gap:5px;font-size:var(--fs-xs);font-weight:var(--fw-medium);color:var(--warning);padding:6px 0 6px 8px;margin:-6px 0;cursor:pointer;white-space:nowrap}
+  .rcmini input{position:absolute;opacity:0;width:1px;height:1px;margin:0;pointer-events:none}
+  .rcmini i{width:8px;height:8px;border-radius:50%;background:var(--warning)}
+  .rcmini.on{color:var(--accent)}.rcmini.on i{background:var(--accent)}
+  .rcmini:focus-within span{text-decoration:underline}
+  .rcf .rccolsel{display:inline-block}
+  .rcbar.sel #rcSelAll{order:2;margin-left:auto;height:34px}
+  .rcnv .rcpvf{gap:var(--sp-2) var(--sp-3)}
+  .nvrc{margin:var(--sp-2) 0 var(--sp-3)}
+  .rcpv.rcnv{padding:var(--sp-3)}
+  .rdsum{text-align:left}
+  .rdamt{font-size:var(--fs-2xl)}
+  .modal.rcdm .mf{gap:var(--sp-2)}
+  .modal.rcdm .mf #rdSave{order:-1;flex:1 1 100%;height:46px;font-size:var(--fs-base)}
+  .modal.rcdm .mf .grow{display:none}
+  .modal.rcdm .mf .btn.ghost{flex:1 1 0;justify-content:center}
 }
 /* ===== /P17 ===== */
 /* ===== P18 Business cards & places ===== */
@@ -8541,6 +8590,9 @@ function rcRow(id){var d=S.rcData;return d?d.rows.filter(function(x){return x.no
 function rcPill(r,id){
   return '<label class="rcpill'+(r.billed?' on':'')+'" title="'+(r.billed?'Billed to the customer '+esc(rcDate(r.billed,1))+' — untick to mark not billed':'Not billed yet — tick when billed to the customer')+'">'+
     '<input type="checkbox" data-bill="'+esc(r.noteId)+'"'+(id?' id="'+id+'"':'')+(r.billed?' checked':'')+' aria-label="Billed to the customer"><span'+(id?' id="'+id+'T"':'')+'>'+(r.billed?'Billed '+esc(rcDate(r.billed)):'Not billed')+'</span></label>'}
+function rcTax(v){return v===null||v===undefined||isNaN(v)||Math.abs(+v)<0.005?'':money(v)}
+/** Phone row: a compact status toggle (dot + word) that is still the real Billed checkbox. */
+function rcMini(r){return '<label class="rcmini'+(r.billed?' on':'')+'" title="'+(r.billed?'Billed '+esc(rcDate(r.billed,1))+' — tap to mark not billed':'Not billed yet — tap when billed')+'"><input type="checkbox" data-bill="'+esc(r.noteId)+'"'+(r.billed?' checked':'')+' aria-label="Billed to the customer"><i aria-hidden="true"></i><span>'+(r.billed?'Billed':'Not billed')+'</span></label>'}
 function rcThumb(r,w){return '<span class="rcth">'+icon('receipt')+(r.fileId?'<img loading="lazy" src="'+phThumbUrl(r.fileId,w||120)+'" alt="" onerror="this.remove()">':'')+'</span>'}
 /** Billed on/off for one receipt, saved at once, with Undo. redraw() repaints whatever shows it. */
 function rcBillOne(id,on,redraw,row){var r=row||rcRow(id);if(!r)return;
@@ -8576,13 +8628,13 @@ function rcDraw(){
   var tabs='<div class="tabs rcst" role="tablist" aria-label="Billed">'+[['','All',base],['nb','Not billed',nbRows],['b','Billed',bRows]].map(function(t){
       return '<button type="button" role="tab" data-bf="'+t[0]+'"'+(bf===t[0]?' class="on" aria-selected="true"':' aria-selected="false"')+'>'+t[1]+'<span class="rcstn">'+t[2].length+'</span></button>'}).join('')+'</div>';
   var grpSel='<select id="rcGrp" class="rcsel'+(RC.grp?' set':'')+'" aria-label="Group by">'+opts(grp,RC.grp)+'</select>';
-  var h='<div class="rctop">'+tabs+'<span class="grow"></span>'+(narrow?'':grpSel)+'</div>';
-  h+='<div class="rcf">'+(narrow?grpSel:'')+'<select id="rcPer" class="rcsel'+(RC.per&&RC.per!=='all'?' set':'')+'" aria-label="Dates">'+opts(per,RC.per)+'</select>'+
+  var h='<div class="rctop">'+tabs+'<span class="grow"></span>'+(narrow?'<button class="btn ghost icon" id="rcMoreN" data-ic="more" title="Print, export and more" aria-label="Print, export and more"></button>':grpSel)+'</div>';
+  h+='<div class="rcf">'+'<select id="rcPer" class="rcsel'+(RC.per&&RC.per!=='all'?' set':'')+'" aria-label="Dates">'+opts(per,RC.per)+'</select>'+
     (RC.per==='custom'?'<input type="date" id="rcFrom" value="'+esc(RC.from)+'" aria-label="From"><span class="muted">to</span><input type="date" id="rcTo" value="'+esc(RC.to)+'" aria-label="To">':'')+
     cols.map(function(c,i){var vals={};d.rows.forEach(function(r){r.cols[i].forEach(function(t){vals[t]=1})});
-      return '<select data-rcf="'+esc(c.name)+'" class="rcsel'+(RC.f[c.name]?' set':'')+'" aria-label="'+esc(c.name)+'">'+opts([['',c.name+': all']].concat(Object.keys(vals).sort().map(function(t){return [t,t]}),[['__none',c.name+': none']]),RC.f[c.name]||'')+'</select>'}).join('')+
+      return '<select data-rcf="'+esc(c.name)+'" class="rcsel rccolsel'+(RC.f[c.name]?' set':'')+'" aria-label="'+esc(c.name)+'">'+opts([['',c.name+': all']].concat(Object.keys(vals).sort().map(function(t){return [t,t]}),[['__none',c.name+': none']]),RC.f[c.name]||'')+'</select>'}).join('')+
     '<select id="rcPw" class="rcsel'+(RC.pw?' set':'')+'" aria-label="Paid with">'+opts(payOpts,RC.pw||'')+'</select>'+
-    '<span class="rcqw">'+icon('search','sm')+'<input id="rcQ" type="search" placeholder="Merchant…" value="'+esc(RC.q||'')+'" autocomplete="off" aria-label="Search merchant"></span></div>';
+    '<span class="rcqw">'+icon('search','sm')+'<input id="rcQ" type="search" placeholder="Merchant…" value="'+esc(RC.q||'')+'" autocomplete="off" aria-label="Search merchant"></span>'+(narrow?grpSel:'')+'</div>';
   var path=RC.lv&&RC.lv.length===cols.length?RC.lv:cols.map(function(c,i){return i}), crumb=[];
   path.forEach(function(i){var v=RC.f[cols[i].name];if(v)crumb.push([i,v])});
   if(crumb.length) h+='<div class="rccr"><button type="button" data-cr="-1">All receipts</button>'+crumb.map(function(c,k){var lab=c[1]==='__none'?'No '+cols[c[0]].name:c[1];
@@ -8599,33 +8651,32 @@ function rcDraw(){
   var allSel=function(rs){return rs.length>0&&rs.every(function(r){return S.rcSel[r.noteId]})};
   var ubHtml=function(rs){var ub=sum(rs.filter(function(r){return !r.billed}),'total');return ub>0.004?'<span class="rcub">'+money(ub)+' not billed</span>':'<span class="rcok">'+icon('check','sm')+'All billed</span>'};
   // ---- desktop table
-  var colHtml=function(r,i){var v=r.cols[i];return '<td class="rcc'+i+'">'+(v.length?esc(v.join(', ')):'<span class="rcnone">—</span>')+(i===0&&v.length>1?' <span class="rcw" title="Tagged with more than one">'+icon('warning','sm')+v.length+'</span>':'')+'</td>'};
+  var colHtml=function(r,i){var v=r.cols[i];return '<td class="rcc'+i+'">'+(v.length?'<span class="rcct" title="'+esc(v.join(', '))+'">'+esc(v.join(', '))+'</span>':'<span class="rcnone">—</span>')+(i===0&&v.length>1?' <span class="rcw" title="Tagged with more than one">'+icon('warning','sm')+v.length+'</span>':'')+'</td>'};
   var vend=function(r){return '<span class="rcvn">'+(r.check?'<span class="rcw" title="Merchant, date or total missing — tap to fix">'+icon('warning','sm')+'</span>':'')+'<span class="truncate">'+esc(r.vendor||'(no merchant)')+'</span>'+(r.kind==='invoice'?'<span class="rcinv">Invoice</span>':'')+'</span>'};
   var trow=function(r){return '<tr data-n="'+esc(r.noteId)+'" tabindex="0"'+(S.rcSel[r.noteId]?' class="sel"':'')+'><td class="ck"><label><input type="checkbox" class="rck"'+(S.rcSel[r.noteId]?' checked':'')+' aria-label="Select"></label></td>'+
       '<td class="dt">'+esc(rcDate(r.date)||'—')+'</td><td class="vn"><div class="rcvw">'+rcThumb(r)+vend(r)+'</div></td>'+cols.map(function(c,i){return colHtml(r,i)}).join('')+
-      '<td class="pw">'+(r.paid?esc(r.paid):'<span class="rcnone">—</span>')+'</td><td class="bl">'+rcPill(r)+'</td><td class="n tx">'+(money(r.tax)||'<span class="rcnone">—</span>')+'</td><td class="n am">'+money(r.total)+'</td></tr>'};
+      '<td class="pw">'+(r.paid?'<span class="rcct" title="'+esc(r.paid)+'">'+esc(r.paid)+'</span>':'<span class="rcnone">—</span>')+'</td><td class="bl">'+rcPill(r)+'</td><td class="n tx">'+(rcTax(r.tax)||'<span class="rcnone">—</span>')+'</td><td class="n am">'+money(r.total)+'</td></tr>'};
   var ncol=5+cols.length, tb='';
-  if(groups) groups.forEach(function(gr,gi){tb+='<tr class="rcg"><td class="ck"><label><input type="checkbox" class="rcgk" data-g="'+gi+'"'+(allSel(gr.rows)?' checked':'')+' aria-label="Select all in '+esc(gr.lab)+'"></label></td><td colspan="'+(ncol-1)+'"><span class="rcgn">'+esc(gr.lab)+'</span><span class="badge">'+gr.rows.length+'</span>'+ubHtml(gr.rows)+'</td><td class="n tx">'+money(sum(gr.rows,'tax'))+'</td><td class="n am">'+money(sum(gr.rows,'total'))+'</td></tr>'+gr.rows.map(trow).join('')});
+  if(groups) groups.forEach(function(gr,gi){tb+='<tr class="rcg"><td class="ck"><label><input type="checkbox" class="rcgk" data-g="'+gi+'"'+(allSel(gr.rows)?' checked':'')+' aria-label="Select all in '+esc(gr.lab)+'"></label></td><td colspan="'+(ncol-1)+'"><span class="rcgn">'+esc(gr.lab)+'</span><span class="badge">'+gr.rows.length+'</span>'+ubHtml(gr.rows)+'</td><td class="n tx">'+(rcTax(sum(gr.rows,'tax'))||'<span class="rcnone">—</span>')+'</td><td class="n am">'+money(sum(gr.rows,'total'))+'</td></tr>'+gr.rows.map(trow).join('')});
   else tb=rows.map(trow).join('');
   var table='<div class="rcwrap"><table class="rct"><thead><tr><th class="ck"><label><input type="checkbox" id="rckAll" title="Select all shown" aria-label="Select all shown"'+(allSel(rows)?' checked':'')+'></label></th><th class="dt">Date</th><th>Merchant</th>'+
     cols.map(function(c){return '<th>'+esc(c.name)+'</th>'}).join('')+'<th>Paid with</th><th>Billed</th><th class="n">Tax</th><th class="n">Amount</th></tr></thead><tbody>'+tb+
     '</tbody></table></div>';
   // ---- phone cards
-  var card=function(r){var meta=[rcDate(r.date)||'No date'].concat(r.cols.map(function(v){return v.join(', ')}).filter(Boolean));
-    return '<div class="rccd'+(S.rcSel[r.noteId]?' sel':'')+'" data-n="'+esc(r.noteId)+'" tabindex="0"><label class="ck"><input type="checkbox" class="rck"'+(S.rcSel[r.noteId]?' checked':'')+' aria-label="Select"></label>'+rcThumb(r)+
-      '<div class="rccm"><div class="rcl1">'+vend(r)+'<span class="am">'+(money(r.total)||'—')+'</span></div>'+
-      '<div class="rcl2"><span class="truncate">'+esc(meta.join(' · '))+'</span>'+rcPill(r)+'</div>'+
-      (r.paid?'<div class="rcl3 truncate">'+esc(r.paid)+(r.tax?' · tax '+money(r.tax):'')+'</div>':'')+'</div></div>'};
+  var card=function(r){var meta=[rcDate(r.date)||'No date'].concat(r.cols.map(function(v){return v.join(', ')}).filter(Boolean),r.kind==='invoice'?['Invoice']:[]);
+    return '<div class="rccd'+(S.rcSel[r.noteId]?' sel':'')+'" data-n="'+esc(r.noteId)+'" tabindex="0"><label class="ck"><input type="checkbox" class="rck"'+(S.rcSel[r.noteId]?' checked':'')+' aria-label="Select"></label>'+
+      '<div class="rccm"><div class="rcl1"><span class="rcvn">'+(r.check?'<span class="rcw" title="Merchant, date or total missing — tap to fix">'+icon('warning','sm')+'</span>':'')+'<span class="truncate">'+esc(r.vendor||'(no merchant)')+'</span></span><span class="am">'+(money(r.total)||'—')+'</span></div>'+
+      '<div class="rcl2"><span class="truncate">'+esc(meta.join(' · '))+'</span>'+rcMini(r)+'</div></div></div>'};
   var cards='<div class="rccards">'+(groups?groups.map(function(gr,gi){return '<div class="rccg"><label class="ck"><input type="checkbox" class="rcgk" data-g="'+gi+'"'+(allSel(gr.rows)?' checked':'')+' aria-label="Select all in '+esc(gr.lab)+'"></label><span class="rcgn truncate">'+esc(gr.lab)+'</span><span class="badge">'+gr.rows.length+'</span><span class="grow"></span><b>'+money(sum(gr.rows,'total'))+'</b></div>'+gr.rows.map(card).join('')}).join(''):rows.map(card).join(''))+'</div>';
   h+=rows.length?table+cards:'<div class="empty rcempty">'+icon('receipt','xl')+'<p>'+(d.rows.length?(bf==='nb'&&base.length?'Everything here is billed.':bf==='b'&&base.length?'Nothing here is billed yet.':'No receipts match these filters.'):'No receipts yet. Photos and emails of receipts are read automatically; for older photos select them in Photos and press <b>Scan</b>.')+'</p>'+
     (d.rows.length&&(crumb.length||RC.q||RC.pw||bf||(RC.per&&RC.per!=='all'))?'<button class="btn small" id="rcReset">Show all receipts</button>':'')+'</div>';
   // ---- sticky totals / selection bar
   var nSel=Object.keys(S.rcSel).length;
   if(nSel){var selRows=d.rows.filter(function(r){return S.rcSel[r.noteId]});
-    h+='<div class="rcbar sel" role="region" aria-label="Selection"><b>'+nSel+' selected</b><span class="rcbt">'+money(sum(selRows,'total'))+'</span><span class="grow"></span><button class="btn small primary" id="rcBill" data-ic="check">Mark billed</button><button class="btn small" id="rcUnbill">Mark not billed</button><button class="btn small ghost icon" id="rcSelX" data-ic="x" title="Clear selection" aria-label="Clear selection"></button></div>'}
+    h+='<div class="rcbar sel" role="region" aria-label="Selection"><b>'+nSel+' selected</b><span class="rcbt">'+money(sum(selRows,'total'))+'</span>'+(allSel(rows)?'':'<button class="btn small ghost" id="rcSelAll" title="Select every receipt shown">Select all '+rows.length+'</button>')+'<span class="grow"></span><button class="btn small primary" id="rcBill" data-ic="check">Mark billed</button><button class="btn small" id="rcUnbill">Mark not billed</button><button class="btn small ghost icon" id="rcSelX" data-ic="x" title="Clear selection" aria-label="Clear selection"></button></div>'}
   else if(rows.length){var ub=sum(rows.filter(function(r){return !r.billed}),'total');
     h+='<div class="rcbar" role="region" aria-label="Totals"><span class="rcbk"><b>'+rows.length+'</b> receipt'+(rows.length===1?'':'s')+'</span>'+(ub>0.004&&bf!=='nb'?'<span class="rcbk rcbub">Not billed <b>'+money(ub)+'</b></span>':'')+'<span class="rcbk rcbtx">Tax <b>'+money(sum(rows,'tax'))+'</b></span><span class="grow"></span><span class="rcbk rcbtot">Total <b>'+money(sum(rows,'total'))+'</b></span></div>'}
-  el.innerHTML=cols.length?'<div class="rclay"><aside class="rcnav" id="rcNav" aria-label="Drill down"></aside><div class="rcmain"><div class="rcchips" id="rcChips"></div>'+h+'</div></div>':'<div class="rcmain">'+h+'</div>';
+  el.innerHTML=cols.length?'<div class="rclay"><aside class="rcnav" id="rcNav" aria-label="Drill down"></aside><div class="rcmain">'+h+'</div></div>':'<div class="rcmain">'+h+'</div>';
   if(cols.length) rcNav(d,path,d.rows.filter(function(r){return inBase(r,true)}));
   // ---- wiring
   var redo=function(){rcSave();rcDraw()}, rerc=function(){if(S.view==='receipts')rcDraw()};
@@ -8646,6 +8697,7 @@ function rcDraw(){
   if($('#rcBill')) $('#rcBill').onclick=function(){bill(true)};
   if($('#rcUnbill')) $('#rcUnbill').onclick=function(){bill(false)};
   if($('#rcSelX')) $('#rcSelX').onclick=function(){S.rcSel={};rcDraw()};
+  if($('#rcSelAll')) $('#rcSelAll').onclick=function(){rows.forEach(function(r){S.rcSel[r.noteId]=1});rcDraw()};
   if($('#rcReset')) $('#rcReset').onclick=function(){RC.f={};RC.q='';RC.pw='';RC.bf='';RC.per='all';S.rcSel={};redo()};
   $('#rcPer').onchange=function(){RC.per=this.value;redo()};
   if($('#rcFrom')){$('#rcFrom').onchange=function(){RC.from=this.value;redo()};$('#rcTo').onchange=function(){RC.to=this.value;redo()}}
@@ -8656,7 +8708,7 @@ function rcDraw(){
   if($('#rcSet'))$('#rcSet').onclick=function(e){e.preventDefault();S.setOpen='rp';go('settings')};
   $$('#rcBody [data-n]').forEach(function(tr){tr.onclick=function(){rcDetails(tr.dataset.n)};
     tr.onkeydown=function(e){if(e.target===tr&&(e.key==='Enter'||e.key===' ')){e.preventDefault();rcDetails(tr.dataset.n)}}});
-  $$('#rcBody .rcpill').forEach(function(l){l.onclick=function(e){e.stopPropagation()}});   // the Billed tick works right in the row
+  $$('#rcBody .rcpill,#rcBody .rcmini').forEach(function(l){l.onclick=function(e){e.stopPropagation()}});   // the Billed tick works right in the row
   $$('#rcBody [data-bill]').forEach(function(cb){cb.onchange=function(){rcBillOne(cb.dataset.bill,cb.checked,rerc)}});
   rcHoverThumbs();
   // ---- report title, CSV, print, more
@@ -8672,12 +8724,13 @@ function rcDraw(){
   cols.forEach(function(c){var f=RC.f[c.name];if(f)filt.push(c.name+': '+(f==='__none'?'none':f))});
   if(RC.pw)filt.push('Paid with: '+(RC.pw==='__none'?'not set':RC.pw));if(RC.q)filt.push('Merchant: “'+RC.q+'”');if(bf)filt.push(bf==='nb'?'Not billed only':'Billed only');
   $('#rcPrint').onclick=function(){rcPrint({title:title,head:crumb.length?crumb.map(function(c){return c[1]==='__none'?'No '+cols[c[0]].name:c[1]}).join(' › '):'Receipts',filters:filt.join(' · '),rows:rows,groups:groups,cols:cols,pics:RC.pics!==false})};
-  $('#rcMore').onclick=function(){moreMenu(this,[
+  var more=function(){moreMenu(this,[(this.id==='rcMoreN'?{label:'Print / PDF',icon:'print',title:'A clean report of the receipts shown',onClick:function(){$('#rcPrint').click()}}:null),
     {label:'Export CSV',icon:'download',title:'The receipts shown, as a spreadsheet file',onClick:csv},
     {label:'Open the receipts spreadsheet',icon:'external',title:'The Receipt report tab: one value per cell, ready for filters and pivot tables',onClick:function(){window.open(d.url,'_blank')}},
     '-',
     {label:'Include receipt pictures when printing',icon:RC.pics!==false?'check':'image',checked:RC.pics!==false,onClick:function(){RC.pics=RC.pics===false;rcSave();toast(RC.pics?'Printing includes the receipt pictures':'Printing without pictures')}},
     {label:'Report columns & card names…',icon:'settings',onClick:function(){S.setOpen='rp';go('settings')}}],{align:'right'})};
+  $('#rcMore').onclick=more;if($('#rcMoreN'))$('#rcMoreN').onclick=more;
 }
 /** Hovering a receipt's thumbnail (desktop) shows the picture bigger, like a quick look. */
 function rcHoverThumbs(){
@@ -8723,7 +8776,7 @@ function markReceipt(id,btn){if(btn){btn.disabled=true;btn.textContent='Reading�
 /** Drill down by the report columns (e.g. Job › Category), with counts, totals and what's not billed yet.
     Desktop: a panel on the left. Phone: two rows of chips above the list. */
 function rcNav(d,path,base){
-  var cols=d.cols, el=$('#rcNav'), ch=$('#rcChips'); if(!el) return;
+  var cols=d.cols, el=$('#rcNav'); if(!el) return;
   var key=function(r,i){return r.cols[i].length?r.cols[i]:['__none']};
   function level(rows,i){var g={};rows.forEach(function(r){key(r,i).forEach(function(v){(g[v]=g[v]||[]).push(r)})});
     return Object.keys(g).sort(function(a,b){return (a==='__none')-(b==='__none')||a.localeCompare(b)}).map(function(v){var rs=g[v],tot=0,ub=0;
@@ -8734,20 +8787,14 @@ function rcNav(d,path,base){
   var L1=level(base,i0), h='<div class="rcnh"><span>'+esc(cols[i0].name)+'</span>'+(cols.length>1?'<select id="rcStart" aria-label="Drill down order">'+cols.map(function(c,i){var o=[i].concat(cols.map(function(x,j){return j}).filter(function(j){return j!==i}));
     return '<option value="'+o.join(',')+'"'+(i===i0?' selected':'')+'>Start with '+esc(c.name)+'</option>'}).join('')+'</select>':'')+'</div>'+
     '<button type="button" class="rcn rcall'+(any?'':' on')+'" data-all="1"><span class="nm"><span class="truncate">All receipts</span><span class="ct">'+base.length+'</span></span><span class="am">'+money(tot)+'</span></button>';
-  var sub=null;
-  L1.forEach(function(a){h+=item(a);if(i1!==undefined&&a.on){sub={a:a,L2:level(a.rs,i1)};h+='<div class="rcsub">'+sub.L2.map(function(b){return item(b,1)}).join('')+'</div>'}});
+    L1.forEach(function(a){h+=item(a);if(i1!==undefined&&a.on)h+='<div class="rcsub">'+level(a.rs,i1).map(function(b){return item(b,1)}).join('')+'</div>'});
   el.innerHTML=h;
-  // phone chips
-  var chip=function(a){return '<button type="button" class="rcchip'+(a.on?' on':'')+'" data-i="'+a.i+'" data-v="'+esc(a.v)+'">'+(a.ub>0.004?'<i class="dot" title="Not billed"></i>':'')+esc(a.lab)+'<span>'+money(a.tot)+'</span></button>'};
-  if(ch) ch.innerHTML='<div class="rcchr hscroll"><button type="button" class="rcchip'+(any?'':' on')+'" data-all="1">All '+esc(cols[i0].name.toLowerCase())+'s<span>'+money(tot)+'</span></button>'+L1.map(chip).join('')+'</div>'+
-    (sub?'<div class="rcchr hscroll l2"><span class="rcchl">'+esc(cols[i1].name)+'</span>'+sub.L2.map(chip).join('')+'</div>':'');
   if($('#rcStart')) $('#rcStart').onchange=function(){RC.lv=this.value.split(',').map(Number);cols.forEach(function(c){delete RC.f[c.name]});S.rcSel={};rcSave();rcDraw()};
   $$('#rcBody [data-all]').forEach(function(b){b.onclick=function(){cols.forEach(function(c){delete RC.f[c.name]});S.rcSel={};rcSave();rcDraw()}});
-  $$('#rcBody .rcn[data-i],#rcBody .rcchip[data-i]').forEach(function(n){n.onclick=function(){var i=+n.dataset.i,v=n.dataset.v,c=cols[i].name;
+  $$('#rcBody .rcn[data-i]').forEach(function(n){n.onclick=function(){var i=+n.dataset.i,v=n.dataset.v,c=cols[i].name;
     if(RC.f[c]===v){delete RC.f[c];if(i===i0&&i1!==undefined)delete RC.f[cols[i1].name]}
     else{RC.f[c]=v;if(i===i0){path.slice(1).forEach(function(j){delete RC.f[cols[j].name]})}}
-    S.rcSel={};rcSave();rcDraw();if(n.classList.contains('rcn'))window.scrollTo(0,0)}});
-  var on=ch&&ch.querySelector('.rcchip.on:not([data-all])');if(on)on.scrollIntoView({block:'nearest',inline:'center'});
+    S.rcSel={};rcSave();rcDraw();window.scrollTo(0,0)}});
 }
 /** One receipt: the photo plus its details, fixable. */
 function rcDetails(noteId){
@@ -8755,12 +8802,13 @@ function rcDetails(noteId){
   get.then(function(d){var r=d.rows.filter(function(x){return x.noteId===noteId})[0];if(!r){toast('No receipt details for this note');return}
     var cardOpts=d.seenCards.concat(Object.keys(d.cards)).filter(function(c,i,a){return a.indexOf(c)===i});
     var orig='https://drive.google.com/file/d/'+esc(r.fileId)+'/view'+(S.user?'?authuser='+encodeURIComponent(S.user):'');
-    var sh=modal(esc(r.vendor||'Receipt'),[money(r.total),rcDate(r.date,1),r.kind==='invoice'?'Invoice':''].filter(Boolean).join(' · ')||esc(r.title),
+    var sh=modal(r.kind==='invoice'?'Invoice':'Receipt','',
       '<div class="rcd"><div class="rcdimg"><a href="'+orig+'" target="_blank" title="Open the full picture / PDF in Drive">'+icon('receipt','xl')+'<img src="'+phThumbUrl(r.fileId,800)+'" alt="Receipt picture" onerror="this.remove()"></a>'+
         '<a class="rcdorig" href="'+orig+'" target="_blank" data-ic="external">Open original</a></div><div class="rcdf">'+
+      '<div class="rdsum"><div class="rdamt">'+(money(r.total)||'—')+'</div><div class="rdven">'+esc(r.vendor||'(no merchant)')+'</div><div class="rdmeta">'+esc([rcDate(r.date,1),r.paid,rcTax(r.tax)?'tax '+rcTax(r.tax):''].filter(Boolean).join(' · '))+'</div></div>'+
       '<div class="rdst'+(r.billed?' on':'')+'" id="rdSt"><label class="rdstl"><input type="checkbox" id="rdBill"'+(r.billed?' checked':'')+'><span id="rdBillT">'+(r.billed?'Billed to the customer':'Not billed yet')+'</span></label><input class="field" type="date" id="rdBillD" value="'+esc(r.billed||'')+'" aria-label="Billed on"'+(r.billed?'':' style="display:none"')+'></div>'+
       (r.check?'<p class="rdwarn">'+icon('warning','sm')+'Merchant, date or total is missing — fill it in below.</p>':'')+
-      '<div class="rdg">'+
+      '<div class="section-label rdgl">Details · tap to change</div><div class="rdg">'+
       '<label class="s2">Merchant<input class="field" id="rdVen" value="'+esc(r.vendor)+'"></label>'+
       '<label>Total<input class="field" id="rdTot" inputmode="decimal" value="'+(r.total===null?'':r.total.toFixed(2))+'"></label><label>Tax<input class="field" id="rdTax" inputmode="decimal" value="'+(r.tax===null?'':r.tax.toFixed(2))+'"></label>'+
       '<label>Date<input class="field" type="date" id="rdDate" value="'+esc(r.date)+'"></label>'+
@@ -8791,10 +8839,11 @@ function rcDetails(noteId){
 }
 /** A receipt's summary card (Inbox preview and the note view): merchant, amount, date, paid with, job/category, the Billed pill. */
 function rcCardHtml(r,cols,n,pv){
+  var said=!pv&&n&&r.vendor&&r.total!==null&&n.title.indexOf(r.vendor)>=0&&n.title.indexOf(String(r.total.toFixed(2)))>=0;   // the note title already names merchant + amount
   var orig='https://drive.google.com/file/d/'+esc(r.fileId)+'/view'+(S.user?'?authuser='+encodeURIComponent(S.user):'');
   var row=function(k,v){return '<div class="rcrow"><span>'+k+'</span><b>'+v+'</b></div>'};
-  return '<div class="rcpv'+(pv?'':' rcnv')+'">'+(pv?'<a class="rcpvimg" href="'+orig+'" target="_blank" title="Open the full picture / PDF"><img src="'+phThumbUrl(r.fileId,800)+'" alt="" onerror="this.parentNode.classList.add(\'rcnoimg\');this.remove()"><span class="rcph">'+icon('file')+'<span>Open the original</span></span></a>':'')+
-    '<div class="rcpvf"><div class="rcpvh"><span class="rcpvi">'+icon('receipt')+'</span><div class="rcpvt"><div class="rcpvv truncate">'+esc(r.vendor||'(no merchant)')+(r.kind==='invoice'?' <span class="rcinv">Invoice</span>':'')+'</div>'+
+  return '<div class="rcpv'+(pv?'':' rcnv')+(said?' said':'')+'">'+(pv?'<a class="rcpvimg" href="'+orig+'" target="_blank" title="Open the full picture / PDF"><img src="'+phThumbUrl(r.fileId,800)+'" alt="" onerror="this.parentNode.classList.add(\'rcnoimg\');this.remove()"><span class="rcph">'+icon('file')+'<span>Open the original</span></span></a>':'')+
+    '<div class="rcpvf">'+(said?'<div class="rcpvh rcpvh2"><span class="rcpvi">'+icon('receipt')+'</span><div class="rcpvd">'+esc([r.paid,rcTax(r.tax)?'Tax '+rcTax(r.tax):''].filter(Boolean).join(' · ')||'Receipt')+'</div></div>':'')+'<div class="rcpvh"><span class="rcpvi">'+icon('receipt')+'</span><div class="rcpvt"><div class="rcpvv truncate">'+esc(r.vendor||'(no merchant)')+(r.kind==='invoice'?' <span class="rcinv">Invoice</span>':'')+'</div>'+
       '<div class="rcpvd">'+esc([rcDate(r.date,1)||'No date',r.paid].filter(Boolean).join(' · '))+'</div></div><div class="rcpva">'+(money(r.total)||'—')+(r.tax?'<small>Tax '+money(r.tax)+'</small>':'')+'</div></div>'+
     '<div class="rcpvs">'+rcPill(r,pv?'pvRcBill':'nvRcBill')+cols.map(function(c,i){return r.cols[i].length?'<span class="chip neutral" title="'+esc(c.name)+'">'+esc(r.cols[i].join(', '))+'</span>':'<span class="chip ghost rcnotag" title="'+esc(c.name)+' not tagged">No '+esc(c.name.toLowerCase())+'</span>'}).join('')+'</div>'+
     (r.check?'<p class="rdwarn">'+icon('warning','sm')+'Something is missing — check the details</p>':'')+
@@ -8822,6 +8871,7 @@ function rcNoteStrip(n){
   var get=S.rcData?Promise.resolve(S.rcData):call('api_receipts').then(function(d){S.rcData=d;return d});
   get.then(function(d){var el=$('#nvRc'),t=$('#title');if(!el||!t||t.dataset.id!==n.id)return;
     var r=d.rows.filter(function(x){return x.noteId===n.id})[0];if(!r){el.remove();return}
+    var cx=el.parentNode.querySelector(':scope>.cpx'),nb=$('#nbody');if(cx&&nb)nb.after(cx);   // the picture right under the card, where-it-was-taken after it
     var paint=function(){var e=$('#nvRc'),t=$('#title');if(!e||!t||t.dataset.id!==n.id)return;e.innerHTML=rcCardHtml(r,d.cols,n,0);
       $('#nvRcEd').onclick=function(){rcDetails(n.id)};
       $('#nvRcBill').closest('label').onclick=function(e){e.stopPropagation()};
