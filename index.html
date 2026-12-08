@@ -2462,10 +2462,11 @@ body.selmode #pv .pvstack{display:flex}
 .nvtri #nbody:not(.trfirst){padding:6px 16px}
 .trtags .ntn,.trtags .chip{text-decoration:none!important}
 .nvtri #nbody.trfirst{min-height:0;margin:var(--sp-2) 0 var(--sp-3);position:relative}
-.nvtri #nbody.trfirst.trcap{max-height:50vh;overflow:hidden;border-radius:var(--r-lg)}
+.nvtri #nbody.trfirst.trcap{max-height:200px;overflow:hidden;border-radius:var(--r-lg)}
 .nvtri #nbody.trfirst.trcap::after{content:"";position:absolute;left:0;right:0;bottom:0;height:56px;background:linear-gradient(transparent,var(--bg));pointer-events:none}
 .nvtri #nbody.trfirst .reader{min-height:30vh}
 .nvtri .trmore{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);z-index:2;box-shadow:var(--sh-sm)}
+.nvtri #nbody.trcap .trmore::after{content:"";position:absolute;left:-50vw;right:-50vw;bottom:-8px;height:200px}
 .nvtri .trmore::before{order:2}
 .nvtri #nbody:not(.trfirst){background:var(--paper);border:1px solid var(--border);border-radius:var(--r-lg);box-shadow:var(--sh-xs);overflow:hidden}
 .ibhead .ibgo{margin:0;flex:none!important;width:auto!important}
@@ -2500,6 +2501,29 @@ body.selmode #pv .pvstack{display:flex}
 .ibbar.trbar{height:3px;background:color-mix(in srgb,var(--accent) 16%,transparent)}
 .nvtri #nbody:not(.trfirst){min-height:0}
 @media (max-width:899px){body:has(.trend) #side header{display:none}}
+/* r6: thumbnail slot — light tile with the type glyph; the picture fades in over it, cover-cropped from the top */
+:is(#lcol,.ibphone) .ibth.ibslot{position:relative;overflow:hidden;background:var(--surface-2);border:1px solid var(--border)}
+.ibth.ibslot .ibg{display:flex;align-items:center;justify-content:center;width:100%;height:100%;color:var(--text-3);--ic-size:18px}
+.ibth.ibslot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0;opacity:0;transition:opacity var(--dur) var(--ease)}
+.ibth.ibslot.img img{opacity:1}.ibth.ibslot.img .ibg{visibility:hidden}
+.ibth.ibslot[data-k=receipt] img{object-position:50% 30%;transform:scale(1.9);transform-origin:50% 30%}
+.ibth.ibslot[data-k=card] img{object-position:50% 62%;transform:scale(1.7);transform-origin:45% 62%}
+/* r6: desktop preview toolbar keeps one height whatever the tags */
+#pv .pvacts{height:52px;box-sizing:border-box;padding-top:0;padding-bottom:0}
+#pv .pvacts #tagbar{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;min-height:30px;padding:2px 0}
+#pv .pvacts #tagbar::-webkit-scrollbar{display:none}
+#pv .pvacts #tagbar>*{flex:none}
+#pv .tagsug.on{position:fixed}
+#pv .pvsug{padding-top:var(--sp-3)}
+/* r6: Inbox zero / pass done — a big centred block on the page, no card */
+.empty.ibzero{background:none;border:0;padding:var(--sp-16) var(--sp-4) var(--sp-10);gap:var(--sp-3);min-height:52vh}
+.empty.ibzero .em-ic{width:72px;height:72px;--ic-size:36px}
+.empty.ibzero h4{font-size:var(--fs-3xl);letter-spacing:-.02em}
+.empty.ibzero p{font-size:var(--fs-base);max-width:400px}
+.empty.ibzero .btn{margin-top:var(--sp-2)}
+.split.ibz{max-width:none;margin:0}
+.split.ibz .ibhead{max-width:720px;margin-left:auto;margin-right:auto}
+#pv .pvafter{margin-bottom:84px}
 /* ===== /P6 ===== */
 /* ===== C1 Coherence (cross-piece integration) ===== */
 /* One stacking order, low → high:
@@ -6190,7 +6214,8 @@ $('#aFile').onclick=function(){
   openTagPanel(un,function(){
     var ok=ids.filter(function(id){return S.byId[id]&&S.byId[id].tags.length}), left=ids.length-ok.length;
     batch({notebook:'Cabinet'},'Filed to Cabinet',ok).then(function(){if(left)toast(left+' still untagged — left in Inbox')});
-  },un.length+' of '+ids.length+' selected notes have no tags. Every note in Cabinet needs at least one tag.');
+  },'Every note in the Cabinet needs at least one tag. Pick tags for these, then they\'re filed with the rest.');
+  var mh=$('#shade .mh');if(mh&&mh.firstChild&&mh.firstChild.nodeType===3)mh.firstChild.nodeValue=un.length+' of '+ids.length+' need a tag';   // P6: say why the panel opened
 };
 $('#aInbox').onclick=function(){batch({notebook:'Inbox'},'Moved to Inbox')};
 $('#aTask').onclick=function(){addToTasks(Object.keys(S.sel))};
@@ -7125,11 +7150,15 @@ function ibRows(arr){return arr.map(function(n){var c=Object.create(n);c.updated
     Added after the rows are drawn (the rows themselves are P2's); linked files' thumbnails are fetched in one batch, notes' pictures appear once the note is loaded. */
 function ibThumbs(){
   var rows=$$('#main .row[data-id]'), need=[];
-  rows.forEach(function(r){var n=S.byId[r.dataset.id];if(!n)return;var u=(n.sheet||n.shared)?'':cardImg(n), t=r.querySelector('.ibth');
+  rows.forEach(function(r){var n=S.byId[r.dataset.id];if(!n)return;var u=(n.sheet||n.shared)?'':cardImg(n), t=r.querySelector('.ibth'), k=rowKind(n);
     if(!u&&n.link&&!n.sheet&&!n.shared&&!r.dataset.thq){r.dataset.thq=1;need.push(n)}
     if(!t){r.classList.add('hasth');r.insertAdjacentHTML('beforeend','<span class="ibth" aria-hidden="true"></span>');t=r.querySelector('.ibth')}
-    if(u){if(!t.querySelector('img')){t.classList.add('img');t.innerHTML='<img alt="" loading="lazy" src="'+esc(u)+'">';t.firstChild.onerror=function(){t.classList.remove('img');t.innerHTML=ibGlyph(n)}}}
-    else if(!t.innerHTML) t.innerHTML=ibGlyph(n)});
+    if(!t.dataset.k){t.dataset.k=k?k[0]:'note';t.classList.add('ibslot')}
+    if(!t.querySelector('.ibg')) t.insertAdjacentHTML('afterbegin','<span class="ibg">'+ibGlyph(n)+'</span>');   // light glyph shows until (or instead of) the picture
+    var im=t.querySelector('img');
+    if(u&&!im){t.insertAdjacentHTML('beforeend','<img alt="" src="'+esc(u)+'">');im=t.querySelector('img')}
+    if(im&&!im.dataset.b){im.dataset.b=1;im.removeAttribute('onerror');var ok=function(){t.classList.add('img')};
+      if(im.complete&&im.naturalWidth)ok();else{im.onload=ok;im.onerror=function(){im.remove();t.classList.remove('img')}}}});
   if(!need.length) return;
   call('api_thumbs',need.slice(0,16).map(function(n){return n.id})).then(function(big){
     return Promise.all(need.slice(0,16).map(function(n){return big&&big[n.id]?shrink(big[n.id]).then(function(u){THUMBS[thumbKey(n)]=u}):null}))
@@ -7169,7 +7198,7 @@ function bindIbHead(){
   $$('#ibAddM button,#ibAddM a').forEach(function(b){b.addEventListener('click',function(){setTimeout(close,0)})});
 }
 /** Inbox zero: nothing left to file. */
-function ibZero(){var d=S.ibPeak||0;return '<div class="empty ibzero"><div class="em-ic">'+icon('check-circle')+'</div><h4>Inbox zero</h4><p>'+(d?'You filed '+d+' note'+(d>1?'s':'')+'. ':'')+'Everything is tagged and in the Cabinet. New email, uploads and scanned photos will land here.</p>'+(d?'<button class="btn soft" data-go="cabinet" data-ic="cabinet">Go to Cabinet</button>':'')+'</div>'}
+function ibZero(){var d=S.ibPeak||0;return '<div class="empty ibzero"><div class="em-ic">'+icon('check-circle')+'</div><h4>Inbox zero</h4><p>'+(d?'You filed '+d+' note'+(d>1?'s':'')+'. ':'')+'Everything is tagged and in the Cabinet. New email, uploads and scanned photos will land here.</p>'+(d?'<button class="btn primary lg" data-go="cabinet" data-ic="cabinet">Go to Cabinet</button>':'')+'</div>'}
 function ibZeroBind(){var b=$('.ibzero [data-go]');if(b)b.onclick=function(){go('cabinet')}}
 function drawInboxList(){
   var inbox=inboxList(); S.pvOrder=inbox.map(function(n){return n.id});
@@ -7230,6 +7259,8 @@ function renderPv(){
   var pf=isRc||n.shared?null:fillReader($('#pv .reader'),n.id);
   if(n.shared) pvShared(n);
   ibToastX();
+  if(!el.dataset.tsp){el.dataset.tsp=1;['focusin','input','keyup','click'].forEach(function(ev){el.addEventListener(ev,pvSugPlace)})}
+  function pvSugPlace(){setTimeout(function(){var i=$('#pv #tagIn'),g=$('#pv #tagSug');if(!i||!g)return;var r=i.getBoundingClientRect();g.style.left=r.left+'px';g.style.top=(r.bottom+4)+'px'},0)}   // the toolbar clips overflow, so the suggestion list floats at the field
   $$('#pv [data-sg]').forEach(function(b){b.onclick=function(){addTagTo(n,b.dataset.sg,false);b.remove()}});
   if($('#pvNext')) $('#pvNext').onclick=function(){pvMove(1)};
   el.onmouseover=(!isRc&&!n.link&&!n.sheet&&!isPhone()&&store('qeAlways')!==false)?function(e){var t=e.target;if(t&&t.tagName==='IFRAME'&&t.classList.contains('reader')&&!t.classList.contains('editor')&&S.pv===n.id&&!$('#qe'))qeLoad(n)}:null;   // the reader frame gets swapped as it loads, so listen on the preview
@@ -7907,7 +7938,7 @@ function triageGo(){
   var n=S.triage.length, d=S.trDone||0;
   S.view='note'; document.body.classList.remove('trdocked');
   $('#main').innerHTML='<div class="nv nvtri trend">'+triageHead(true)+'<div class="empty ibzero"><div class="em-ic">'+icon('arrow-right')+'</div><h4>You skipped '+n+' note'+(n>1?'s':'')+'</h4><p>'+(d?'You filed '+d+' this time. ':'')+'Go through the skipped '+(n>1?'ones':'one')+' again?</p>'+
-    '<div class="bar trendb"><button class="btn primary" id="trAgain" data-ic="refresh">Go through again</button></div></div></div>';
+    '<div class="bar trendb"><button class="btn primary lg" id="trAgain" data-ic="refresh">Go through again</button></div></div></div>';
   $('#trX').onclick=function(){S.triage=[];go('inbox')};
   $('#trAgain').onclick=function(){S.trSkip={};S.trDone=0;S.trPass=(S.trPass||1)+1;triageGo()};
 }
@@ -7920,8 +7951,8 @@ function triageDock(){
   var tb=$('#tagbar'), meta=$('#main .nv-meta'); if(tb&&meta){var row=document.createElement('div');row.className='trtags';meta.after(row);row.appendChild(tb)}   // tags get a full-width row under the meta line
   var n=S.byId[S.triage[0]], nb=$('#nbody'), hd=$('#main .nvhead');
   function picFirst(){var v=n&&!n.link&&nvGet(n.id), h=v&&v.html?String(v.html).replace(/^[\s\S]*?<body[^>]*>/i,'').replace(/<style[\s\S]*?<\/style>/gi,''):'', ii=h.search(/<img\b/i), lead=ii<0?'':h.slice(0,ii).replace(/<[^>]*>/g,'').replace(/&[a-z#0-9]+;/gi,' ').trim();
-    if(n&&nb&&hd&&nb.isConnected&&(n.link||(ii>=0&&lead.length<60))){nb.classList.add('trfirst','trcap');hd.before(nb);var sb=document.createElement('button');sb.className='btn small trmore';sb.dataset.ic='chevron-down';sb.textContent='Show all';sb.onclick=function(){nb.classList.remove('trcap');sb.remove()};nb.appendChild(sb);return true}return !!(v&&v.html)}
-  // a photo / receipt / card / PDF, or a note that starts with a picture: the picture comes first (checked again once the note has loaded)
+    if(n&&nb&&hd&&nb.isConnected&&(n.link||(ii>=0&&lead.length<60))){nb.classList.add('trfirst','trcap');var cx=$('#main .cpx');if(cx)nb.after(cx);var sb=document.createElement('button');sb.className='btn small trmore';sb.setAttribute('aria-label','Show the whole note');sb.dataset.ic='chevron-down';sb.textContent='Show all';sb.onclick=function(){nb.classList.remove('trcap');sb.remove()};nb.appendChild(sb);return true}return !!(v&&v.html)}
+  // a photo / receipt / card / PDF, or a note that starts with a picture: title and tags stay first, the picture is a short tappable strip under them, the map after it
   if(n&&!picFirst()){var tries=0,iv=setInterval(function(){if(++tries>12||!nb.isConnected||picFirst())clearInterval(iv)},250)}
   if($('#trX')) $('#trX').onclick=function(){S.triage=[];go('inbox')};
 }
