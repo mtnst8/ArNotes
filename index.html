@@ -4225,7 +4225,7 @@ body.pvon .menu{z-index:calc(var(--z-overlay) + 4)}
 .pv-sep{width:1px;height:24px;background:var(--media-glass-2);margin:0 8px;flex:none}
 .pv-ic.pv-del:hover{background:color-mix(in srgb,var(--danger) 30%,transparent)}
 /* the viewer is a dark room on a computer: the info panel is dark whatever the app theme */
-@media (min-width:900px){
+@media all{
   .pv .pv-info{color-scheme:dark;--surface:#1c1d1c;--surface-2:#242524;--surface-raised:#292a28;--hover:rgba(255,255,255,.06);
     --text:#ecebe8;--text-2:#aeaca6;--text-3:#87857f;--border:#2e302e;--border-strong:#41433f;
     --accent:#4fbf86;--accent-hover:#6ccc9a;--accent-soft:rgba(79,191,134,.14);--accent-soft-2:rgba(79,191,134,.22);--accent-ink:#8ad9ae;--on-accent:#0b1d13;
@@ -4258,6 +4258,41 @@ body.pvon .menu{z-index:calc(var(--z-overlay) + 4)}
   body.pvon.pvsheet #toast{bottom:calc(min(62vh,560px) + 12px)!important}
   .pv-top .pv-pill,.pv-top .pv-sep{display:none}
   .pv-shp>img{height:min(38vh,300px)}
+}
+/* round 3 */
+.pv-top{background:none}
+.pv-top::before{content:"";position:absolute;left:0;right:0;top:0;height:130px;z-index:-1;pointer-events:none;background:linear-gradient(rgba(0,0,0,.72),rgba(0,0,0,.4) 45%,rgba(0,0,0,0))}
+@media (min-width:900px){
+  .pv-top .pv-ic{width:36px;height:36px;margin:0 2px;--ic-size:18px;background:var(--media-glass);border:1px solid var(--media-glass-2);box-sizing:border-box}
+  .pv-top .pv-ic:hover{background:var(--media-glass-2)}
+  .pv-top #pvX{width:40px;height:40px;background:none;border:0;--ic-size:21px}
+  .pv-top #pvX:hover{background:var(--media-glass)}
+  .pv-sep{margin:0 12px 0 14px}
+  .pv-top .pv-del{margin-right:8px}
+}
+.pv-mlab{position:absolute;left:8px;bottom:8px;z-index:1;display:flex;flex-direction:column;align-items:flex-start;max-width:calc(100% - 110px);padding:5px 10px;border-radius:var(--r-md);background:color-mix(in srgb,var(--surface) 88%,transparent);box-shadow:var(--sh-sm);text-align:left;line-height:1.25}
+.pv-mlab b{font-size:var(--fs-sm);font-weight:var(--fw-semibold);color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.pv-mlab span{font-size:var(--fs-xs);color:var(--text-2)}
+.pv-map{height:168px}
+/* share sheet: chips wrap on the sheet's own background; friends row */
+.pv-scs{flex-wrap:wrap;overflow:visible;background:none;padding:0}
+.pv-ppl{margin-top:16px}
+.pv-ppl[hidden],.pv-psend[hidden]{display:none}
+.pv-pplh{display:flex;flex-direction:column;gap:2px;margin-bottom:8px}.pv-pplh .section-label{margin:0}
+.pv-pplx{font-size:var(--fs-xs);color:var(--text-3)}
+.pv-avs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 24px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 24px),transparent);padding-right:24px}
+.pv-avs::-webkit-scrollbar{display:none}
+.pv-av{display:flex;flex-direction:column;align-items:center;gap:6px;width:72px;flex:none;padding:6px 2px;border:0;background:none;color:var(--text);font:inherit;font-size:var(--fs-sm);border-radius:var(--r-lg);cursor:pointer}
+.pv-av .p12av{width:52px;height:52px;font-size:18px;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 2px transparent;transition:box-shadow var(--dur-fast) var(--ease)}
+.pv-av:hover{background:var(--hover)}
+.pv-av.on .p12av{box-shadow:0 0 0 2px var(--surface),0 0 0 4px var(--accent)}
+.pv-av.on{color:var(--accent-ink);font-weight:var(--fw-semibold)}
+.pv-av>span:last-child{max-width:100%}
+.pv-psend{width:100%;justify-content:center;margin-top:8px}
+@media (max-width:899px){
+  .pv-bot{padding-top:40px;background:linear-gradient(rgba(0,0,0,0),rgba(0,0,0,.5) 40%,rgba(0,0,0,.72))}
+  body.pvon.pvsheet #toast{bottom:calc(14px + env(safe-area-inset-bottom))!important;left:28px;right:28px;min-height:0;padding:6px 6px 6px 14px;font-size:var(--fs-sm);border-radius:var(--r-lg)}
+  body.pvon.pvsheet #toast .ub{padding:4px 8px;font-size:var(--fs-sm)}
 }
 /* ===== /P16 ===== */
 /* ===== P17 Receipts ===== */
@@ -11717,13 +11752,14 @@ function phViewer(id){
     for(var tx=Math.floor((X-320)/256);tx<=Math.floor((X+320)/256);tx++)for(var ty=Math.floor((Y-110)/256);ty<=Math.floor((Y+110)/256);ty++)
       tl+='<img class="t" alt="" draggable="false" src="https://a.tile.openstreetmap.org/'+Z+'/'+((tx%n+n)%n)+'/'+ty+'.png" style="left:'+Math.round(tx*256-X)+'px;top:'+Math.round(ty*256-Y)+'px">';
     el.innerHTML='<div class="pv-sh"><span class="section-label">Place</span></div>'+
-      '<button type="button" class="pv-map" id="pvMap" title="Show on the Photos map" aria-label="Show on the Photos map"><span class="tw">'+tl+'</span><span class="pv-pin"><img alt="" src="'+esc(P.thumbs[p.id]||phThumbUrl(p.id,160))+'"></span><span class="pv-attr">© OpenStreetMap</span></button>'+
+      '<button type="button" class="pv-map" id="pvMap" title="Show on the Photos map" aria-label="Show on the Photos map"><span class="tw">'+tl+'</span><span class="pv-pin"><img alt="" src="'+esc(P.thumbs[p.id]||phThumbUrl(p.id,160))+'"></span><span class="pv-mlab" id="pvMlab"><b>'+esc(p.town||'Where it was taken')+'</b>'+(p.region?'<span>'+esc(p.region)+'</span>':'')+'</span><span class="pv-attr">© OpenStreetMap</span></button>'+
       '<div id="pvTown">'+row('location',p.town?esc(p.town+(p.region?', '+p.region:'')):'Town being looked up',p.town?'All photos from this town':lat.toFixed(4)+', '+lng.toFixed(4),p.town?'id="pvTownB"':'')+'</div>'+
       '<div id="pvNamed"></div>';
     $('#pvMap').onclick=function(){close();P.tab='map';P.box=null;P.mapView={c:{lat:lat,lng:lng},z:17};viewPhotos();window.scrollTo(0,0)};
     if($('#pvTownB'))$('#pvTownB').onclick=function(){close();P.tab='place';P.pl={region:p.region,town:p.town};P.q='';viewPhotos();window.scrollTo(0,0)};
     var pid=p.id;
     phPlaces().then(function(){var nb=$('#pvNamed');if(!nb||V.id!==pid)return;var nm=phNamedAt(lat,lng);
+      if(nm&&$('#pvMlab'))$('#pvMlab').innerHTML='<b>'+esc(nm)+'</b><span>'+esc([p.town,p.region].filter(Boolean).join(', '))+'</span>';
       nb.innerHTML=nm?row('star',esc(nm),'Your saved place · all photos there','id="pvNm"'):'<button type="button" class="btn small" id="pvSp" data-ic="plus">Save as a place</button>';
       if($('#pvNm'))$('#pvNm').onclick=function(){close();P.tab='place';P.pl={named:nm};P.q='';viewPhotos();window.scrollTo(0,0)};
       if($('#pvSp'))$('#pvSp').onclick=function(){phSavePlace(lat,lng,p.town)}}).catch(function(){})}
@@ -11758,7 +11794,19 @@ function phViewer(id){
         '<button type="button" class="btn ghost icon small" id="pvSI" data-ic="info" title="Who can open the link?" aria-expanded="false"></button></div>'+
         '<p class="pv-shn" id="pvSN" hidden>'+icon('lock','sm')+'<span>Copy link and Open in Drive use the photo\'s Google Drive link. Only people it\'s shared with in Drive can open it. <b>Send</b> sends a copy of the photo itself.</span></p></div>'+
       (canSend?'<button type="button" class="btn primary lg pv-send" id="pvSS" data-ic="send">'+(canFiles?'Send photo…':'Send link…')+'</button>':'<button type="button" class="btn primary lg pv-send" id="pvSL" data-ic="link">Copy link</button>')+
-      '<div class="pv-scs hscroll">'+(canSend?chip('pvSL','link','Copy link'):'')+chip('pvSD','download','Download')+chip('pvSO','external','Open in Drive')+chip('pvSNt','note-plus','Note with this photo')+'</div>','');
+      '<div class="pv-ppl" id="pvPpl" hidden><div class="pv-pplh"><span class="section-label">Share as a note with…</span><span class="pv-pplx">Makes a note with this photo, then shares that note</span></div><div class="pv-avs" id="pvAvs"></div>'+
+        '<button type="button" class="btn lg pv-psend" id="pvPS" hidden data-ic="users"></button></div>'+
+      '<div class="pv-scs">'+(canSend?chip('pvSL','link','Copy link'):'')+chip('pvSD','download','Download')+chip('pvSO','external','Open in Drive')+chip('pvSNt','note-plus','Note with this photo')+'</div>','');
+    /* friends: there's no way to send a photo itself, so it goes as a note (api_photoToNote, then api_shareNotes) — tap a person, then confirm */
+    var who=null;
+    call('api_friends').then(function(fr){var el=$('#pvAvs');if(!el||!fr||!fr.length)return;$('#pvPpl').hidden=false;
+      el.innerHTML=fr.map(function(f,i){var nm=f.name||f.email;return '<button type="button" class="pv-av" data-i="'+i+'" title="'+esc(f.email)+'">'+p12Av(nm,f.email)+'<span class="truncate">'+esc(String(nm).split(' ')[0])+'</span></button>'}).join('');
+      $$('#pvAvs .pv-av').forEach(function(b){b.onclick=function(){var f=fr[+b.dataset.i];who=who===f?null:f;$$('#pvAvs .pv-av').forEach(function(x){x.classList.toggle('on',who&&x===b)});
+        var ps=$('#pvPS');ps.hidden=!who;if(who)ps.textContent='Share as a note with '+(who.name||who.email).split(' ')[0]}});
+      $('#pvPS').onclick=function(){if(!who)return;var f=who,b=this;b.disabled=true;b.textContent='Sharing…';
+        call('api_photoToNote',pid).then(function(r){return addMadeNote(r).then(function(){return call('api_shareNotes',[r.id],[f.email],'reader')}).then(function(){closeModal();
+          toast('Shared with '+(f.name||f.email)+' as a note (view only). The note is in your Inbox.',4500)})})
+        .catch(function(e){b.disabled=false;b.textContent='Share as a note with '+(f.name||f.email).split(' ')[0];toast('Could not share: '+e.message)})}}).catch(function(){});
     $('#pvSI').onclick=function(){var n=$('#pvSN');n.hidden=!n.hidden;this.setAttribute('aria-expanded',!n.hidden);this.classList.toggle('on',!n.hidden)};
     if(canFiles){var b=$('#pvSS');b.classList.add('wait');b.dataset.l=b.textContent;b.textContent='Getting the photo ready…';   // the file must be ready before the tap: sharing has to happen right on it
       call('api_dlMeta',[pid]).then(function(m){var x=m[0]||{};if(x.error||x.google)throw new Error('no file');var parts=[];
