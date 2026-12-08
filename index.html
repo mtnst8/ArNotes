@@ -4237,6 +4237,36 @@ body.pvon .menu{z-index:calc(var(--z-overlay) + 4)}
   .bch-top{flex-wrap:wrap}.bch-s{width:100%;height:40px}
   .bch-th{width:64px;height:42px}
 }
+/* --- P18 round 3: map labels, photo strip, compact maps, card holder rows --- */
+.cplab{position:absolute;left:calc(50% + 16px);top:calc(50% - 30px);max-width:calc(50% - 24px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none;
+  font-size:var(--fs-sm);font-weight:var(--fw-semibold);color:#1f2a24;line-height:1.25;padding:2px 8px;border-radius:var(--r-sm);background:rgba(255,255,255,.88);box-shadow:0 1px 3px rgba(0,0,0,.18)}
+.cplab.below{left:50%;transform:translateX(-50%);max-width:calc(100% - 16px)}
+:root[data-theme=dark] .cplab{background:rgba(30,32,30,.88);color:#eef0ec;box-shadow:0 1px 3px rgba(0,0,0,.5)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .cplab{background:rgba(30,32,30,.88);color:#eef0ec;box-shadow:0 1px 3px rgba(0,0,0,.5)}}
+.pl-map,.plsheet .pl-map{height:140px}
+.spmap{height:140px}
+.pl-strip{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:2px;height:104px;border-bottom:1px solid var(--border);background:var(--surface-2)}
+.pls{position:relative;display:block;min-width:0;height:100%;padding:0;border:0;background:var(--surface-2);overflow:hidden;cursor:pointer}
+.pls img{width:100%;height:100%;object-fit:cover;display:block;transition:transform var(--dur) var(--ease)}
+.pls:hover img{transform:scale(1.04)}.pls:focus-visible{outline:none;box-shadow:inset 0 0 0 2px var(--focus)}
+.pls.skel{cursor:default}
+.pls.more{display:flex;align-items:center;justify-content:center;font-weight:var(--fw-semibold);color:var(--text-2);cursor:default}
+.pl-cot{display:inline-block;margin-top:2px;padding:0;border:0;background:none;font:inherit;font-size:var(--fs-xs);color:var(--text-3);cursor:pointer;font-variant-numeric:tabular-nums}
+.pl-cot:hover{color:var(--text-2);text-decoration:underline}.pl-cot.on{color:var(--text-2)}
+.bch-th{width:40px;height:40px;border-radius:50%;box-shadow:none;background:none}
+.bch-th .bc-av{width:40px;height:40px;font-size:var(--fs-sm)}
+.bch-chip{flex:none;width:32px;height:20px;border-radius:3px;overflow:hidden;box-shadow:0 0 0 1px var(--border);background:var(--surface-2);margin-right:6px}
+.bch-chip img{width:100%;height:100%;object-fit:cover;display:block}
+.bch-read{align-self:flex-start;border:0;background:none;padding:2px 0;margin-top:1px;height:auto;font:inherit;font-size:var(--fs-sm);font-weight:var(--fw-medium);color:var(--accent);cursor:pointer;border-radius:var(--r-sm)}
+.bch-read:hover{text-decoration:underline}.bch-read:disabled{color:var(--text-3);cursor:default;background:none}
+.bcbar .bcsh{margin-left:auto}
+:root[data-theme=dark] .pv-map .t,:root[data-theme=dark] .pv .pv-map .t,:root[data-theme=dark] .cpmap img{filter:invert(.88) hue-rotate(180deg) brightness(1.45) contrast(.78) saturate(.55)!important}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .pv-map .t,:root:not([data-theme=light]) .pv .pv-map .t,:root:not([data-theme=light]) .cpmap img{filter:invert(.88) hue-rotate(180deg) brightness(1.45) contrast(.78) saturate(.55)!important}}
+@media (max-width:600px){
+  .pl-strip{grid-template-columns:repeat(4,minmax(0,1fr));height:84px}.pl-strip .pls:nth-child(n+5){display:none}
+  .pl-map,.plsheet .pl-map{height:130px}
+  .bch-th{width:36px;height:36px}.bch-th .bc-av{width:36px;height:36px}
+}
 /* ===== /P18 ===== */
 /* ===== P19 Linked Drive files ===== */
 /* Link Drive files dialog: a Google-Drive-style picker */
@@ -5858,7 +5888,16 @@ function cpMap(lat,lng,o){o=o||{};lat=+lat;lng=+lng;if(!isFinite(lat)||!isFinite
   for(var tx=Math.floor((px-w/2)/256);tx<=Math.floor((px+w/2)/256);tx++)for(var ty=Math.floor((py-h/2)/256);ty<=Math.floor((py+h/2)/256);ty++){if(ty<0||ty>=n)continue;
     t+='<img alt="" draggable="false" loading="lazy" src="https://tile.openstreetmap.org/'+z+'/'+(((tx%n)+n)%n)+'/'+ty+'.png" style="left:calc(50% + '+Math.round(tx*256-px)+'px);top:calc(50% + '+Math.round(ty*256-py)+'px)">'}
   var d=o.r?Math.round(2*o.r/(m0/n)):0;
-  return '<span class="cpmap'+(o.cls?' '+o.cls:'')+'" aria-hidden="true">'+t+(d?'<i class="cpring" style="width:'+d+'px;height:'+d+'px"></i>':'')+(o.pin===false?'':'<i class="cppin">'+icon('location')+'</i>')+'</span>'}
+  var lab=o.label?'<span class="cplab'+(o.pin===false?' below':'')+'"'+(o.pin===false&&d?' style="top:calc(50% + '+Math.round(d/2+6)+'px)"':'')+'>'+esc(o.label)+'</span>':'';
+  return '<span class="cpmap'+(o.cls?' '+o.cls:'')+'" aria-hidden="true">'+t+(d?'<i class="cpring" style="width:'+d+'px;height:'+d+'px"></i>':'')+(o.pin===false?'':'<i class="cppin">'+icon('location')+'</i>')+lab+'</span>'}
+/** A row of the first photos taken at a place (filled in after the call returns; removed when there are none). */
+function plStripHtml(){return '<div class="pl-strip" aria-label="Photos here">'+[0,1,2,3,4,5].map(function(){return '<span class="pls skel"></span>'}).join('')+'</div>'}
+function plStripFill(root,q,onPick){var el=root&&root.querySelector('.pl-strip');if(!el)return;
+  q.view='all';q.limit=6;call('api_photos',q).then(function(r){var it=(r&&r.items)||[];if(!el.isConnected)return;if(!it.length){el.remove();return}
+    el.style.gridTemplateColumns='repeat('+Math.min(window.innerWidth<=600?4:6,it.length)+',minmax(0,1fr))';
+    el.innerHTML=it.slice(0,6).map(function(p){P.byId[p.id]=P.byId[p.id]||p;return '<button type="button" class="pls" data-pid="'+esc(p.id)+'" aria-label="'+esc(p.name||'Photo')+'"><img alt="" loading="lazy" src="'+esc(P.thumbs[p.id]||phThumbUrl(p.id,320))+'"></button>'}).join('')+
+      (r.total>6||it.length>6?'<span class="pls more">+'+((r.total||it.length)-6)+'</span>':'');
+    [].slice.call(el.querySelectorAll('[data-pid]')).forEach(function(b){b.onclick=function(){onPick&&onPick(b.dataset.pid)}})}).catch(function(){el.remove()})}
 function cpMapsUrl(lat,lng,q){return 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(lat!=null&&isFinite(lat)?(+lat).toFixed(6)+','+(+lng).toFixed(6):q||'')}
 function cpDirUrl(lat,lng,q){return 'https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(lat!=null&&isFinite(lat)?(+lat).toFixed(6)+','+(+lng).toFixed(6):q||'')}
 function cpCoord(lat,lng){lat=+lat;lng=+lng;return Math.abs(lat).toFixed(4)+'° '+(lat<0?'S':'N')+', '+Math.abs(lng).toFixed(4)+'° '+(lng<0?'W':'E')}
@@ -5899,11 +5938,11 @@ function bcHtml(f,n,o){o=o||{};
     '<div class="bc-top"><span class="bc-av" aria-hidden="true">'+esc(bcInitials(f))+'</span><div class="bc-id">'+
       '<div class="bc-nm">'+esc(f.name||f.business||'Business card')+'</div>'+(f.title?'<div class="bc-job">'+esc(f.title)+'</div>':'')+(f.name&&f.business?'<div class="bc-co">'+esc(f.business)+'</div>':'')+'</div></div>'+
     (rows?'<div class="bc-rows">'+rows+'</div>':'')+
-    '<div class="bc-foot">'+(miss&&!n.shared?'<button class="btn small soft" data-bc="read" data-ic="scan" title="Read the card again to pick up its phone number and email">Read phone &amp; email</button>':'')+
-      '<button class="btn small" data-bc="vcf" data-ic="user" title="A contact file (.vcf): open it to add this person to your phone\'s contacts">Save to contacts</button>'+
-      '<button class="btn small ghost" data-bc="copy" data-ic="copy">Copy details</button>'+
+    '<div class="bc-foot">'+(miss&&!n.shared?'<button class="btn small primary" data-bc="read" data-ic="scan" title="Read the card again to pick up its phone number and email">Read phone &amp; email</button>':'')+
+      (miss?'':'<button class="btn small" data-bc="vcf" data-ic="user" title="A contact file (.vcf): open it to add this person to your phone\'s contacts">Save to contacts</button>'+
+      '<button class="btn small ghost" data-bc="copy" data-ic="copy">Copy details</button>')+
       (o.dup?'<button class="btn small ghost bc-raw" data-bc="raw" data-ic="'+(o.raw?'chevron-up':'chevron-down')+'" aria-expanded="'+!!o.raw+'">'+(o.raw?'Hide repeated text':'Show original text')+'</button>':'')+
-      (miss?'<span class="bc-hint">'+(n.link?'Only the name was saved from this card.':'No phone or email in this note yet.')+'</span>':'')+'</div></section>'}
+      (miss?'<span class="bc-hint">'+(n.link?'The phone and email on the card haven\'t been read yet.':'No phone or email in this note yet.')+'</span>':'')+'</div></section>'}
 function bcText(f){return [f.name,f.title,f.business,f.phone,f.email,f.web,f.address].filter(Boolean).join('\n')}
 function bcVcf(f){var e=function(s){return String(s||'').replace(/([\;,])/g,'\\$1').replace(/\n/g,'\\n')},nm=String(f.name||'').trim().split(/\s+/),last=nm.length>1?nm.pop():'';
   var v=['BEGIN:VCARD','VERSION:3.0','N:'+e(last)+';'+e(nm.join(' '))+';;;','FN:'+e(f.name||f.business||'Contact')];
@@ -5946,20 +5985,22 @@ function bcStrip(h,n){if(!n)return {h:h,n:0};var f=bcFields(n,h),nz=function(t){
 function bcPhotoFit(h){var st='<style>html:root body img{max-height:440px!important;width:auto!important}</style>';return /<\/head>/i.test(h)?h.replace(/<\/head>/i,st+'</head>'):st+h}
 function plStrip(h){var p=plParse(h);if(!p)return h;p.els.forEach(function(e){e.remove()});return '<!DOCTYPE html>'+p.doc.documentElement.outerHTML}
 function plHtml(p){var has=p.lat!=null;
-  return '<section class="pl" aria-label="Place">'+(has?'<a class="pl-map" href="'+esc(cpMapsUrl(p.lat,p.lng))+'" target="_blank" rel="noopener" title="Open in Maps">'+cpMap(p.lat,p.lng,{w:900,h:220,z:15})+'</a>':'')+
+  return '<section class="pl" aria-label="Place">'+(has?plStripHtml()+'<a class="pl-map" href="'+esc(cpMapsUrl(p.lat,p.lng))+'" target="_blank" rel="noopener" title="Open in Maps">'+cpMap(p.lat,p.lng,{w:900,h:160,z:15,label:p.name})+'</a>':'')+
     '<div class="pl-b"><div class="pl-nm">'+esc(p.name)+'</div>'+(p.address?'<div class="pl-ad">'+esc(p.address)+'</div>':'')+(has?'<div class="pl-co">'+cpCoord(p.lat,p.lng)+'</div>':'')+
     '<div class="pl-acts"><a class="btn small primary" href="'+esc(has?cpDirUrl(p.lat,p.lng):cpDirUrl(null,null,p.address||p.name))+'" target="_blank" rel="noopener" data-ic="directions">Directions</a>'+
       '<a class="btn small soft" href="'+esc(p.open||cpMapsUrl(p.lat,p.lng,p.address||p.name))+'" target="_blank" rel="noopener" data-ic="map">Open in Maps</a>'+
       (p.address?'<button class="btn small ghost" data-plcp="'+esc(p.name+'\n'+p.address)+'" data-ic="copy">Copy address</button>':'')+
       (has?'<button class="btn small ghost" data-plcp="'+esc(p.lat.toFixed(6)+', '+p.lng.toFixed(6))+'" data-ic="location">Copy coordinates</button>':'')+'</div></div></section>'}
 /** Where a photo note's picture was taken: a small map, the named place it's in, Open in Maps / Save as a place. */
-function plPhotoHtml(lat,lng,named){
-  return '<section class="pl pl-ph" aria-label="Where it was taken"><a class="pl-map" href="'+esc(cpMapsUrl(lat,lng))+'" target="_blank" rel="noopener" title="Open in Maps">'+cpMap(lat,lng,{w:240,h:150,z:14})+'</a>'+
-    '<div class="pl-b"><small class="pl-k">'+icon('location','sm')+'Where it was taken</small><div class="pl-nm">'+(named?esc(named):cpCoord(lat,lng))+'</div>'+(named?'<div class="pl-co">'+cpCoord(lat,lng)+'</div>':'')+
+function plPhotoHtml(lat,lng,named,town){var nm=named||town||'';
+  return '<section class="pl pl-ph" aria-label="Where it was taken"><a class="pl-map" href="'+esc(cpMapsUrl(lat,lng))+'" target="_blank" rel="noopener" title="Open in Maps">'+cpMap(lat,lng,{w:240,h:150,z:14,label:nm.split(',')[0]})+'</a>'+
+    '<div class="pl-b"><small class="pl-k">'+icon('location','sm')+'Where it was taken</small><div class="pl-nm">'+(nm?esc(nm):'Photo location')+'</div>'+
+      (named&&town?'<div class="pl-ad">'+esc(town)+'</div>':'')+
+      '<button type="button" class="pl-cot" data-plco="'+esc(cpCoord(lat,lng))+'" aria-expanded="false">Show coordinates</button>'+
     '<div class="pl-acts"><a class="btn small soft" href="'+esc(cpMapsUrl(lat,lng))+'" target="_blank" rel="noopener" data-ic="map">Open in Maps</a>'+
-      (named?'':'<button class="btn small ghost" data-plsave="1" data-ic="star">Save as a place</button>')+'</div></div></section>'}
-function plBind(el,lat,lng){if(!el)return;[].slice.call(el.querySelectorAll('[data-plcp]')).forEach(function(b){b.onclick=function(){copyText(b.dataset.plcp,'Copied')}});
-  var s=el.querySelector('[data-plsave]');if(s)s.onclick=function(){phSavePlace(lat,lng,'')}}
+      (named?'':'<button class="btn small ghost" data-plsave="'+esc(town||'')+'" data-ic="star">Save as a place</button>')+'</div></div></section>'}
+function plBind(el,lat,lng){if(!el)return;var co=el.querySelector('[data-plco]');if(co)co.onclick=function(){var on=co.getAttribute('aria-expanded')!=='true';co.setAttribute('aria-expanded',on);co.textContent=on?co.dataset.plco:'Show coordinates';co.classList.toggle('on',on)};[].slice.call(el.querySelectorAll('[data-plcp]')).forEach(function(b){b.onclick=function(){copyText(b.dataset.plcp,'Copied')}});
+  var s=el.querySelector('[data-plsave]');if(s)s.onclick=function(){phSavePlace(lat,lng,s.dataset.plsave||'')}}
 /** Note view / Inbox preview: a contact card for a business card, a map sheet for a place note, where a photo was taken.
  *  `at` is the element the block goes in front of (the reader). */
 function cpMount(n,at){if(!at||!n||n.shared||n.sheet||G)return;
@@ -5972,27 +6013,34 @@ function cpMount(n,at){if(!at||!n||n.shared||n.sheet||G)return;
   if(card&&n.link){drawCard('');return}
   if(n.link){var lv=nvGet(id);if(lv&&lv.link&&lv.link.mime&&!/^(image|video)\//.test(lv.link.mime))return;
     phPoints().then(function(pts){var pt=null;for(var i=0;i<pts.length;i++)if(pts[i][0]===n.docId){pt=pts[i];break}
-      if(!pt||!live())return;return phPlaces().catch(function(){}).then(function(){if(!live())return;box.innerHTML=plPhotoHtml(pt[1],pt[2],phNamedAt(pt[1],pt[2]));plBind(box,pt[1],pt[2])})}).catch(function(){});return}
+      if(!pt||!live())return;var e=.0002,town=call('api_photos',{view:'all',box:[pt[1]-e,pt[2]-e,pt[1]+e,pt[2]+e],limit:20}).then(function(r){var x=((r&&r.items)||[]).filter(function(q){return q.id===n.docId})[0];return x&&x.town?x.town+(x.region?', '+x.region:''):''}).catch(function(){return ''});
+      return Promise.all([phPlaces().catch(function(){}),town]).then(function(a){if(!live())return;box.innerHTML=plPhotoHtml(pt[1],pt[2],phNamedAt(pt[1],pt[2]),a[1]);plBind(box,pt[1],pt[2])})}).catch(function(){});return}
   var c=nvGet(id);(c?Promise.resolve(c):nvFetch(id)).then(function(v){if(!live())return;var h=String((v&&v.html)||'');
     if(card)return drawCard(h);
-    var p=plParse(h);if(p){box.innerHTML=plHtml(p);plBind(box,p.lat,p.lng)}}).catch(function(){})}
+    var p=plParse(h);if(p){box.innerHTML=plHtml(p);plBind(box,p.lat,p.lng);
+      if(p.lat!=null)plStripFill(box,{box:[p.lat-.003,p.lng-.004,p.lat+.003,p.lng+.004]},function(){P.tab='map';P.box=null;P.mapView={c:{lat:p.lat,lng:p.lng},z:16};go('photos')})}}).catch(function(){})}
 /* --- Business Card tag page: Notes list | Card holder --- */
 function bcModeBar(o){var h=$('#main .tghdr');if(!h)return;var on=S.bcMode==='cards';
   h.insertAdjacentHTML('afterend','<div class="tkbar bcbar"><div class="tabs" role="tablist"><button role="tab" id="bcAsList" class="'+(on?'':'on')+'" aria-selected="'+!on+'" data-ic="list">Notes list</button><button role="tab" id="bcAsCards" class="'+(on?'on':'')+'" aria-selected="'+on+'" data-ic="card">Card holder</button></div></div>');
+  if(!isSplit()){var sh=$('#pActs #tShareM'),mo=$('#pActs #tMore');if(sh&&mo){pageActionsMove([mo]);sh.className='btn small ghost bcsh';sh.dataset.ic='users';sh.textContent='Share';$('#main .bcbar').appendChild(sh)}}   // phone: keep the tag's name whole in the header
   $('#bcAsList').onclick=function(){S.bcMode='';viewList(o)};$('#bcAsCards').onclick=function(){S.bcMode='cards';viewList(o)}}
 function bcHolder(o){
   var cards=o.notes.map(function(n){return {n:n,f:bcFields(n,(!n.link&&nvGet(n.id)||{}).html)}}).sort(function(a,b){return String(a.f.name||a.f.business||a.n.title).localeCompare(String(b.f.name||b.f.business||b.n.title))});
   var last='',rows=cards.map(function(c){var n=c.n,f=c.f,L=String(f.name||f.business||'#').charAt(0).toUpperCase(),img=n.link&&n.docId?phThumbUrl(n.docId,320):cardImg(n);
     var head=L!==last?'<div class="bch-l" data-l="'+esc(L)+'">'+esc(L)+'</div>':'';last=L;
     return head+'<div class="bch-row" data-open="'+n.id+'" data-q="'+esc([f.name,f.business,f.title,f.phone,f.email,n.title].join(' ').toLowerCase())+'" tabindex="0" role="link">'+
-      '<span class="bch-th">'+(img?'<img alt="" loading="lazy" src="'+esc(img)+'">':'<span class="bc-av">'+esc(bcInitials(f))+'</span>')+'</span>'+
-      '<span class="bch-tx"><b>'+esc(f.name||f.business||n.title)+'</b>'+(f.title?'<span>'+esc(f.title)+'</span>':'')+(f.name&&f.business?'<span>'+esc(f.business)+'</span>':'')+'</span>'+
-      '<span class="bch-a">'+(f.phone?'<a class="btn small ghost icon" href="'+esc(bcTel(f.phone))+'" data-ic="phone" aria-label="Call '+esc(f.name||'')+'" title="Call '+esc(f.phone)+'"></a>':'')+
+      '<span class="bch-th"><span class="bc-av">'+esc(bcInitials(f))+'</span></span>'+
+      '<span class="bch-tx"><b>'+esc(f.name||f.business||n.title)+'</b>'+(f.title?'<span>'+esc(f.title)+'</span>':'')+(f.name&&f.business?'<span>'+esc(f.business)+'</span>':'')+(!f.phone&&!f.email?'<button type="button" class="bch-read" data-read="'+n.id+'">Read phone &amp; email</button>':'')+'</span>'+
+      '<span class="bch-a">'+(img?'<span class="bch-chip" title="Card photo"><img alt="" loading="lazy" src="'+esc(img)+'"></span>':'')+(f.phone?'<a class="btn small ghost icon" href="'+esc(bcTel(f.phone))+'" data-ic="phone" aria-label="Call '+esc(f.name||'')+'" title="Call '+esc(f.phone)+'"></a>':'')+
         (f.email?'<a class="btn small ghost icon" href="mailto:'+esc(f.email)+'" data-ic="mail" aria-label="Email '+esc(f.name||'')+'" title="Email '+esc(f.email)+'"></a>':'')+'<span class="bch-chev">'+icon('chevron-right','sm')+'</span></span></div>'}).join('');
   return '<div class="bch"><div class="bch-top"><span class="bch-n"><b>All cards</b> '+cards.length+'</span><label class="bch-s">'+icon('search','sm')+'<input id="bchQ" type="search" placeholder="Search cards" autocomplete="off"></label></div>'+
     (cards.length?'<div class="bch-list" id="bchL">'+rows+'</div><p class="bch-none muted" id="bchNo" hidden>No card matches.</p>':'<div class="empty"><div class="em-ic">'+icon('card')+'</div><p>No business cards yet. In Photos, pick a card and tap <b>Business card</b>, or use <b>It\'s a business card</b> on any note.</p></div>')+'</div>'}
 function bcHolderBind(){
-  $$('#bchL .bch-row').forEach(function(r){r.onclick=function(e){if(e.target.closest('a'))return;go('note',r.dataset.open)};r.onkeydown=function(e){if(e.key==='Enter')go('note',r.dataset.open)}});
+  $$('#bchL [data-read]').forEach(function(b){b.onclick=function(e){e.stopPropagation();var id=b.dataset.read;b.disabled=true;b.textContent='Reading…';
+    call('api_markCard',[id]).then(function(r){var x=(r.results||[])[0]||{};if(x.error)throw new Error(x.error);bcStore(id,x.fields);var n=S.byId[id];if(n&&x.read&&x.title)n.title=x.title;
+      var g=n?bcFields(n,''):{};toast(g.phone||g.email?'Read: '+[g.phone,g.email].filter(Boolean).join(' · '):'No phone or email could be read from this card',3500);if(S.lastList)viewList(S.lastList)})
+    .catch(function(er){b.disabled=false;b.textContent='Read details';toast('Couldn\'t read it: '+((er&&er.message)||'try again'))})}});
+  $$('#bchL .bch-row').forEach(function(r){r.onclick=function(e){if(e.target.closest('a,button'))return;go('note',r.dataset.open)};r.onkeydown=function(e){if(e.key==='Enter')go('note',r.dataset.open)}});
   var q=$('#bchQ');if(q)q.oninput=function(){var v=q.value.trim().toLowerCase(),any=0;$$('#bchL .bch-row').forEach(function(r){var on=!v||r.dataset.q.indexOf(v)>=0;r.hidden=!on;if(on)any=1});
     $$('#bchL .bch-l').forEach(function(l){var x=l.nextElementSibling,vis=0;while(x&&!x.classList.contains('bch-l')){if(!x.hidden)vis=1;x=x.nextElementSibling}l.hidden=!vis});$('#bchNo').hidden=!!any}}
 /** After "It's a business card" on several notes: what was read, like a card scanner's results. */
@@ -10277,7 +10325,7 @@ var PLACE_SIZES=[[300,'Small','about 300 m across — a house and yard, one buil
 function placeSizeName(r){var s=PLACE_SIZES.filter(function(x){return x[0]===+r})[0];return s?s[1]:(r>=1000?(r/1000)+' km':r+' m')}
 /** Save a spot as a named place: name + size. */
 function phSavePlace(lat,lng,town){
-  var sizes=function(r){return cpMap(lat,lng,{w:560,h:200,r:r,fill:.55})};
+  var cur=1000,sizes=function(r){cur=r;var x=$('#spN'),nm=x&&x.value.trim();return cpMap(lat,lng,{w:560,h:160,vh:140,r:r,fill:.55,pin:false,label:nm||(town?String(town).split(',')[0]:'New place')})};
   modal('Save as a place','Photos taken inside the circle show up under this name in Photos → By place. Only the places you save are listed: towns are grouped for you automatically.',
     '<div class="spmap" id="spMap">'+sizes(1000)+'</div>'+
     '<label class="flabel" for="spN">Name</label><input class="field" id="spN" placeholder="e.g. Home, Camp, Smith job" autocomplete="off" value="">'+
@@ -10288,6 +10336,7 @@ function phSavePlace(lat,lng,town){
   $$('input[name=spR]').forEach(function(r){r.onchange=function(){var m=$('#spMap');if(m)m.innerHTML=sizes(+r.value)}});
   $('#spC').onclick=closeModal;
   $('#spN').onkeydown=function(e){if(e.key==='Enter')$('#spS').click()};
+  $('#spN').oninput=function(){var m=$('#spMap');if(m)m.innerHTML=sizes(cur)};
   $('#spS').onclick=function(){var n=$('#spN').value.trim();if(!n){toast('Give it a name');$('#spN').focus();return}
     var r=+(document.querySelector('input[name=spR]:checked')||{}).value||1000,b=this;b.disabled=true;
     phPlaces().then(function(pp){var list=(pp.places||[]).filter(function(p){return p.name.toLowerCase()!==n.toLowerCase()}).concat([{name:n,lat:lat,lng:lng,r:r}]);
@@ -10458,9 +10507,10 @@ function phTop(){
         body+='<div class="phcards">'+list.map(phCard).join('')+'</div><div class="phsech"><div><h3>All photos in '+esc(pl.region)+'</h3></div></div>';
       }
       if(pl.named){var np=(pp.places||[]).filter(function(p){return p.name===pl.named})[0],nc=(pp.named||{})[pl.named]||0;   // P18: the place's sheet
-        if(np) body='<section class="pl plsheet"><a class="pl-map" href="'+esc(cpMapsUrl(np.lat,np.lng))+'" target="_blank" rel="noopener" title="Open in Maps">'+cpMap(np.lat,np.lng,{w:1100,h:180,vh:180,vw:700,r:np.r,fill:.7})+'</a><div class="pl-b"><div class="pl-nm">'+esc(np.name)+'</div><div class="pl-ad">'+nc+' photo'+(nc===1?'':'s')+' · '+esc(cpSizeText(np.r))+'</div>'+
+        if(np) body='<section class="pl plsheet">'+plStripHtml()+'<a class="pl-map" href="'+esc(cpMapsUrl(np.lat,np.lng))+'" target="_blank" rel="noopener" title="Open in Maps">'+cpMap(np.lat,np.lng,{w:1100,h:160,vh:140,vw:700,r:np.r,fill:.7,label:np.name})+'</a><div class="pl-b"><div class="pl-nm">'+esc(np.name)+'</div><div class="pl-ad">'+nc+' photo'+(nc===1?'':'s')+' · '+esc(cpSizeText(np.r))+'</div>'+
           '<div class="pl-acts"><a class="btn small primary" href="'+esc(cpDirUrl(np.lat,np.lng))+'" target="_blank" rel="noopener" data-ic="directions">Directions</a><a class="btn small soft" href="'+esc(cpMapsUrl(np.lat,np.lng))+'" target="_blank" rel="noopener" data-ic="map">Open in Maps</a><button class="btn small ghost" id="plEdit" data-ic="settings">Size &amp; name</button></div></div></section>'+body}
       el.innerHTML=(phPlaceSel()?crumbs:'')+body;
+      if(np&&pl.named) plStripFill(el,{named:np.name},function(id){var c=document.querySelector('#phTL .pc[data-id="'+cssq(id)+'"]');if(c)c.click();else{var g=$('#phTL');if(g)g.scrollIntoView({block:'start',behavior:'smooth'})}});   // P18
       if($('#plEdit')) $('#plEdit').onclick=function(){S.setOpen='rp';go('settings');setTimeout(function(){var x=$('#plset');if(x)x.scrollIntoView({block:'start'})},300)};
       $$('#phPl [data-pl]').forEach(function(b){b.onclick=function(){P.pl=JSON.parse(b.dataset.pl);viewPhotos();window.scrollTo(0,0)}});
       if($('#plMng')) $('#plMng').onclick=function(){S.setOpen='rp';go('settings');setTimeout(function(){var x=$('#plset');if(x)x.scrollIntoView({block:'start'})},300)};
