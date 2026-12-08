@@ -28,6 +28,7 @@
   --bg:#f7f7f5;                 /* app canvas */
   --surface:#ffffff;            /* cards, lists, sidebar, inputs */
   --surface-2:#f2f1ee;          /* sunken / subtle fill (segmented track, code, empty icon) */
+  --side-bg:#eeede9;            /* app sidebar: a tinted surface beside the page (P1) */
   --surface-raised:#ffffff;     /* menus, popovers, toasts */
   --surface-overlay:#ffffff;    /* dialogs (one level above raised) */
   --hover:rgba(27,26,24,.05);   /* row / ghost hover */
@@ -104,6 +105,7 @@
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){
   color-scheme:dark;
   --bg:#141514;--surface:#1c1d1c;--surface-2:#242524;--surface-raised:#292a28;--surface-overlay:#2e2f2d;
+  --side-bg:#1d1e1d;
   --hover:rgba(255,255,255,.06);--active:rgba(255,255,255,.1);--scrim:rgba(0,0,0,.7);
   --text:#ecebe8;--text-2:#aeaca6;--text-3:#9a978f;--text-disabled:#57564f;   /* text-3: ≥4.5:1 on raised surfaces too */
   --border:#2e302e;--border-strong:#41433f;
@@ -123,6 +125,7 @@
 :root[data-theme=dark]{
   color-scheme:dark;
   --bg:#141514;--surface:#1c1d1c;--surface-2:#242524;--surface-raised:#292a28;--surface-overlay:#2e2f2d;
+  --side-bg:#1d1e1d;
   --hover:rgba(255,255,255,.06);--active:rgba(255,255,255,.1);--scrim:rgba(0,0,0,.7);
   --text:#ecebe8;--text-2:#aeaca6;--text-3:#9a978f;--text-disabled:#57564f;   /* text-3: ≥4.5:1 on raised surfaces too */
   --border:#2e302e;--border-strong:#41433f;
@@ -5469,6 +5472,29 @@ body.phsel .toast{bottom:calc(var(--phBarH,60px) + 16px)}
 .pacts.on .btn:focus-visible{box-shadow:var(--focus-ring)}
 .srow.nav:focus-visible{box-shadow:inset 0 0 0 2px var(--focus)}
 /* ===== /C3 ===== */
+/* ===== P1 round 3: tinted sidebar, fixed phone header set (search + ⋯), one page action, current page in More ===== */
+#side .hmore,#pTopM{display:none}
+@media (min-width:900px){
+  #side{background:var(--side-bg);border-right-color:var(--border)}
+  #side header #q{background-color:var(--surface)}
+  #side .whob:hover,#side nav button:hover{background:var(--hover)}
+  #side .who{border-top-color:var(--border)}
+}
+@media (max-width:899px){
+  /* trailing icons are the same on every page: search, ⋯ (Add photos and the page's other actions live in the ⋯) */
+  #side .cambtn,#pTopC{display:none!important}
+  #side .hmore{display:inline-flex;grid-row:1;grid-column:4;width:40px;height:40px;flex:none;border:0;background:none;color:var(--text-2);border-radius:50%;padding:0;cursor:pointer;
+    align-items:center;justify-content:center;--ic-size:21px}
+  #side .hmore::before,#pTopM::before{margin:0}
+  #side .hmore:active{background:var(--hover)}
+  #pTopM{display:inline-flex}
+  body.qopen:not(.qres) #side .hmore{display:none}
+  /* overflow page actions stay in the slot (bound), invisible, parked where the ⋯ is so a page's own menu opens from there */
+  .pacts .pov{position:absolute!important;visibility:hidden;pointer-events:none;top:calc(10px + env(safe-area-inset-top));right:8px}
+  .p1top .pacts .pov{top:calc(4px + env(safe-area-inset-top))}
+  .pacts.on:not(:has(>:not(.pov))){display:contents}
+}
+/* ===== /P1 r3 ===== */
 </style>
 </head>
 <body>
@@ -5483,8 +5509,9 @@ body.phsel .toast{bottom:calc(var(--phBarH,60px) + 16px)}
   <button class="qx" id="qX" type="button">Cancel</button>
   <button class="cambtn" id="camBtn" aria-label="Add photos" title="Take or choose photos"><svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.5" r="3.6"/></svg></button>
   <input type="file" id="camIn" accept="image/*" multiple hidden>
+  <button class="hmore" id="hdrMore" type="button" aria-label="More actions" title="More actions" aria-haspopup="menu" data-ic="more"></button>
 </header>
-<div class="p1top" id="pTop" aria-hidden="true"><span class="ptt" id="pTopT"></span><button type="button" class="ptb" id="pTopQ" tabindex="-1" aria-label="Search" data-ic="search"></button><button type="button" class="ptb" id="pTopC" tabindex="-1" aria-label="Add photos" data-ic="camera"></button></div>
+<div class="p1top" id="pTop" aria-hidden="true"><span class="ptt" id="pTopT"></span><button type="button" class="ptb" id="pTopQ" tabindex="-1" aria-label="Search" data-ic="search"></button><button type="button" class="ptb" id="pTopC" tabindex="-1" aria-label="Add photos" data-ic="camera"></button><button type="button" class="ptb" id="pTopM" tabindex="-1" aria-label="More actions" aria-haspopup="menu" data-ic="more"></button></div>
 <nav id="nav" aria-label="Main">
   <button data-v="new" class="newbtn" aria-label="New note" title="New note"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><span>New note</span></button>
   <button data-v="home" class="on" title="Home"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg><span>Home</span></button>
@@ -6014,12 +6041,33 @@ function navPaint(v,arg){
     pageActions('') empties it. Every navigation (navPaint, called by go) empties it, so a page only sets it in its own view function.
     Use .btn.ghost.icon buttons with data-ic, at most two. When the header collapses into the compact bar the same slot moves along with it,
     so bound handlers keep working. On desktop the slot is hidden (the sidebar is not a page header): keep a desktop copy in the page itself. */
-function pageActions(html){var el=$('#pActs');if(!el)return null;el.innerHTML=html||'';el.classList.toggle('on',!!html);return el}
+function pageActions(html){var el=$('#pActs');if(!el)return null;el.innerHTML=html||'';el.classList.toggle('on',!!html);paFit(el);return el}
+/** Phone header rule: at most ONE page action shows beside the title; the rest go into the header ⋯ (they stay in the slot, hidden, so their
+    handlers keep working, and are listed in the ⋯ menu by their aria-label / title). The one shown: the button marked data-pa="main",
+    else one that adds (data-ic plus/upload), else the first that isn't itself a ⋯. A page's own ⋯ never shows: the header ⋯ opens it. */
+function paIsMore(b){return /^more/.test(b.dataset.ic||'')}
+function paFit(el){var kids=[].slice.call(el.children);kids.forEach(function(b){b.classList.remove('pov')});
+  var pick=kids.filter(function(b){return b.dataset.pa==='main'})[0]||kids.filter(function(b){return /^(plus|upload|note-plus)$/.test(b.dataset.ic||'')})[0]||kids.filter(function(b){return !paIsMore(b)})[0];
+  kids.forEach(function(b){if(b!==pick)b.classList.add('pov')});el.classList.toggle('on',!!kids.length)}
+/** The header ⋯ (phone): the page's overflow actions, then Add photos. If the only overflow is the page's own ⋯, it opens that menu directly. */
+function hdrMore(btn){
+  var ov=$$('#pActs .pov'),cam={label:'Add photos',icon:'camera',onClick:function(){$('#camIn').click()}};
+  if(ov.length===1&&paIsMore(ov[0])){var before=$('#menu');ov[0].click();var m=$('#menu');
+    if(m&&m!==before){m.appendChild(document.createElement('hr'));var c=document.createElement('button');c.type='button';c.setAttribute('role','menuitem');c.dataset.ic='camera';c.textContent='Add photos';
+      c.onclick=function(e){e.stopPropagation();closeMenu();$('#camIn').click()};m.appendChild(c);fitMenu(m)}
+    else if(!m) moreMenu(btn,[cam]);
+    return}
+  var items=ov.map(function(b){var l=(b.getAttribute('aria-label')||b.title||b.textContent||'').trim();if(paIsMore(b)&&(!l||/^more$/i.test(l)))l='More options';
+    return {label:l,icon:paIsMore(b)?'more':b.dataset.ic,disabled:b.disabled,onClick:function(){b.click()}}});
+  moreMenu(btn,items.concat(items.length?['-',cam]:[cam]),{align:'right'})}
+['hdrMore','pTopM'].forEach(function(id){var b=$('#'+id);if(!b)return;
+  b.addEventListener('pointerdown',function(){b._open=!!$('#menu')});   // a second tap closes the menu instead of reopening it
+  b.onclick=function(e){e.stopPropagation();if(b._open){b._open=false;closeMenu();return}hdrMore(b)}});
 /** Phone: move a page's own (already bound) buttons into the header slot, so their handlers and ids stay as they are.
     Always empties the slot first; on desktop (split layout) it does nothing else and the buttons stay in the page. */
 function pageActionsMove(els){var el=pageActions('');els=(els||[]).filter(Boolean);if(!el||!els.length||isSplit())return null;
-  els.forEach(function(b){b.classList.remove('small','primary','soft');b.classList.add('ghost','icon');if(!b.getAttribute('aria-label'))b.setAttribute('aria-label',(b.title||b.textContent||'').split(/[:(]/)[0].trim());el.appendChild(b)});
-  el.classList.add('on');return el}
+  els.forEach(function(b){if(b.classList.contains('primary')&&!els.some(function(x){return x.dataset.pa==='main'}))b.dataset.pa='main';b.classList.remove('small','primary','soft');b.classList.add('ghost','icon');if(!b.getAttribute('aria-label'))b.setAttribute('aria-label',(b.title||b.textContent||'').split(/[:(]/)[0].trim());el.appendChild(b)});
+  paFit(el);return el}
 /* Phone header (Apple Notes pattern): the page's title is shown large in the header, with search under it on list pages;
    once it scrolls away a compact bar with the title slides in. The title is read from the page itself, so every view fits. */
 var PT_NAMES_={home:'Home',inbox:'Inbox',all:'All notes',cabinet:'Cabinet',shortcuts:'Shortcuts',tags:'Tags',photos:'Photos',receipts:'Receipts',trash:'Trash',settings:'Settings',list:'Notes'};
@@ -10243,13 +10291,7 @@ function bindThemePicker(root){$$(root+' [data-thm]').forEach(function(b){b.oncl
   $$(root+' [data-thm]').forEach(function(x){var on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-checked',on)});
   var v=$('#sxThemeV');if(v)v.textContent=THEMES.filter(function(o){return o[0]===t})[0][1]}})}
 
-/* Desktop Settings is one focused sheet: the app sidebar folds to its icon rail while Settings is open.
-   The user's own sidebar choice (store('sideMini')) is not touched and comes back on leaving. */
-(function(){function on(){return document.body.dataset.view==='settings'&&window.innerWidth>=900}
-  function apply(){if(on()){S.setMini=1;document.body.classList.add('sidemini')}else if(S.setMini){S.setMini=0;sidePaint()}}
-  new MutationObserver(apply).observe(document.body,{attributes:true,attributeFilter:['data-view']});
-  window.addEventListener('resize',apply);
-  var t=document.getElementById('sideTog');if(t)t.addEventListener('click',function(e){if(!S.setMini)return;e.stopImmediatePropagation();document.body.classList.toggle('sidefloat')},true)})();
+/* (P1) Desktop Settings keeps the full sidebar like every other page: the shell never changes shape by page. */
 /* Settings → ArNotes Friends / Shared links pages */
 function sxDrawFriends(){call('api_friends').then(function(l){var el=$('#frl');if(!el)return;
     el.innerHTML=sxCard((l.length?l.map(function(f){return '<div class="srow sx-person">'+sxAv(f.name||f.email)+'<div class="sl"><b>'+esc(f.name)+'</b><span>'+esc(f.email)+'</span>'+
