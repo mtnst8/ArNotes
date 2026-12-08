@@ -2909,6 +2909,60 @@ mark.sx-hl{background:var(--hl);color:var(--hl-text);border-radius:2px;padding:0
   .sx-cat .sx-cn b{font-weight:var(--fw-regular)}.sx-cat.on b{font-weight:var(--fw-medium)}}
 @media (max-width:600px){.sx-addr{flex-wrap:nowrap!important}.sx-addr .sv{flex:none}
   .sx-person .sl{padding-right:32px}.sx-person .sx-dots{position:absolute;top:8px;right:8px}.sx-person .sv:has(>.sx-dots:only-child){display:contents}}
+/* round 3: desktop Settings is one focused sheet (app sidebar shows as its rail, see JS), 15px rows */
+.srow .sl>b{font-size:var(--fs-base)}
+.srow .sl>span{font-size:var(--fs-sm)}
+.sx-card .srow{min-height:56px;padding-top:11px;padding-bottom:11px}
+.sx-lh{font-size:var(--fs-xs);font-weight:var(--fw-semibold);letter-spacing:.05em;text-transform:uppercase;color:var(--text-3);margin:var(--sp-1) var(--sp-2) var(--sp-1)}
+.sx-btns{display:inline-flex;gap:var(--sp-2);flex:none;margin-left:auto}
+.sx-saved{margin-left:8px;text-transform:none;letter-spacing:0;font-weight:var(--fw-medium);color:var(--text-3);display:inline-flex;align-items:center;gap:3px;opacity:0;transition:opacity var(--dur) var(--ease)}
+.sx-saved:not(:empty){opacity:1}.sx-saved.on{color:var(--accent)}
+.sx-saved .ic{width:14px;height:14px}
+.sx-cardn .sl>b{white-space:nowrap}
+.sx-pickb{justify-content:flex-start}
+@media (min-width:900px){
+  body[data-view=settings]{--content-max:1200px}
+  .sset{grid-template-columns:248px minmax(0,1fr);gap:48px}
+  .sx-panes{max-width:880px}
+  .sx-cat{padding:8px 10px;min-height:40px}
+  .sx-cat .sx-cn b{font-size:var(--fs-base)}
+  .sx-list{gap:2px}
+  .sx-list:has(+.sx-lh){border-bottom:0;padding-bottom:0}
+  .sx-lh{margin-top:var(--sp-2)}
+}
+@media (max-width:899px){
+  body[data-view=settings] #side header .sideq,body[data-view=settings] #side header .cambtn,body[data-view=settings] #pTopQ,body[data-view=settings] #pTopC{display:none!important}
+  .sx-lh{margin:0 var(--sp-4) var(--sp-2)}
+  .sx-col{flex-wrap:wrap}.sx-col .field{flex:1 1 calc(100% - 40px);max-width:none}.sx-col .sx-pickb{margin-left:34px}
+}
+@media (max-width:600px){
+  .sx-person .sv:has(>.btn:not(.sx-dots)){position:absolute;top:8px;right:8px;flex-basis:auto;padding:0;display:flex;gap:2px}
+  .sx-person .sv:has(>.btn:not(.sx-dots)) .sx-dots{position:static}
+  .sx-person .sv>.btn:not(.sx-dots){font-size:0;width:34px;padding:0;gap:0;justify-content:center}
+  .sx-person:has(.sv>.btn:not(.sx-dots)) .sl{padding-right:76px}
+  .sx-person .sl>span{overflow-wrap:normal;word-break:normal;overflow:hidden;text-overflow:ellipsis}
+  .sx-add .sx-btns{flex-basis:100%;justify-content:flex-end}.sx-add .sx-btns .btn{margin-left:0}
+  .sx-col{flex-wrap:wrap!important}
+}
+/* pairing: a centred sheet, brand panel beside the Connect form on desktop */
+.pr-sheet{display:contents}.pr-brand{display:contents}
+.pr-art{display:none}
+.pr-hero{order:1}.pr-card{order:2}.pr-pts{order:3}.pr-trust{order:4}.pr-foot{order:5}
+.pr-card .err{margin:8px 0}.pr-card .err:empty{min-height:0;margin:4px 0}
+@media (min-width:900px){
+  body.unpaired .pr{max-width:920px;min-height:calc(100vh - 2 * var(--sp-8));justify-content:center;padding:var(--sp-8) 0;box-sizing:border-box}
+  .pr-sheet{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:var(--surface);border:1px solid var(--border);border-radius:var(--r-xl);box-shadow:var(--sh-md);overflow:hidden;order:1}
+  .pr-brand{display:flex;flex-direction:column;gap:var(--sp-6);position:relative;overflow:hidden;padding:40px;background:linear-gradient(160deg,var(--accent-soft),var(--surface-2) 75%)}
+  .pr-brand .pr-hero{flex-direction:column;align-items:flex-start;gap:var(--sp-5)}
+  .pr-brand .pr-hero h1{font-size:30px;margin-bottom:var(--sp-2)}
+  .pr-brand .pr-lead{font-size:var(--fs-base)}
+  .pr-brand .pr-pts{padding:0}
+  .pr-art{display:block;position:absolute;right:-80px;bottom:-100px;color:var(--accent);opacity:.09;pointer-events:none}
+  .pr-art .ic{width:240px;height:240px;stroke-width:1.2;transform:rotate(-12deg)}
+  .pr-sheet .pr-card{border:0;border-radius:0;box-shadow:none;padding:40px;display:flex;flex-direction:column;justify-content:center}
+  .pr-trust,.pr-foot{order:2}
+  .pr-trust{margin-top:var(--sp-1)}
+}
 /* ===== /P13 ===== */
 /* ===== P11 Cabinet & browse ===== */
 /* page header: title + count on the left, view switch on the right (below the title on a phone) */
@@ -8402,6 +8456,38 @@ function bindThemePicker(root){$$(root+' [data-thm]').forEach(function(b){b.oncl
   $$(root+' [data-thm]').forEach(function(x){var on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-checked',on)});
   var v=$('#sxThemeV');if(v)v.textContent=THEMES.filter(function(o){return o[0]===t})[0][1]}})}
 
+/* Desktop Settings is one focused sheet: the app sidebar folds to its icon rail while Settings is open.
+   The user's own sidebar choice (store('sideMini')) is not touched and comes back on leaving. */
+(function(){function on(){return document.body.dataset.view==='settings'&&window.innerWidth>=900}
+  function apply(){if(on()){S.setMini=1;document.body.classList.add('sidemini')}else if(S.setMini){S.setMini=0;sidePaint()}}
+  new MutationObserver(apply).observe(document.body,{attributes:true,attributeFilter:['data-view']});
+  window.addEventListener('resize',apply);
+  var t=document.getElementById('sideTog');if(t)t.addEventListener('click',function(e){if(!S.setMini)return;e.stopImmediatePropagation();document.body.classList.toggle('sidefloat')},true)})();
+/* Settings → ArNotes Friends / Shared links pages */
+function sxDrawFriends(){call('api_friends').then(function(l){var el=$('#frl');if(!el)return;
+    el.innerHTML=sxCard((l.length?l.map(function(f){return '<div class="srow sx-person">'+sxAv(f.name||f.email)+'<div class="sl"><b>'+esc(f.name)+'</b><span>'+esc(f.email)+'</span>'+
+        '<span>You share '+(f.notes?f.notes+' item'+(f.notes===1?'':'s'):'nothing yet')+(f.tags.length?' · tags: '+f.tags.map(function(t){return esc(t.tag)+(t.role==='writer'?' (can edit)':'')}).join(', '):'')+'</span></div>'+
+        '<div class="sv">'+sxDots(' data-frm="'+esc(f.email)+'" data-frn="'+esc(f.name||f.email)+'"')+'</div></div>'}).join(''):'')+
+      '<div class="srow sx-add"><input class="field" id="frName" placeholder="Name"><input class="field" id="frMail" placeholder="Their Google account email" autocomplete="off"><button class="btn small" id="frAdd" data-ic="plus">Add friend</button></div>')+
+      sxFoot('Friends who also use ArNotes.','Share a note with <b>Share</b> on it, or a whole tag from its ⋯ menu. Notes they share with you show up in <b>Shared with me</b> on Home, under <b>ArNotes Friends › their name</b>.');
+    $('#frAdd').onclick=function(){var m=$('#frMail').value.trim();if(!m){toast('Enter their email');return}call('api_friendAdd',m,$('#frName').value.trim()).then(function(){toast('Friend added');return load(true)}).then(sxDrawFriends).catch(function(e){toast(e.message)})};
+    $('#frMail').onkeydown=function(e){if(e.key==='Enter')$('#frAdd').click()};
+    $$('#frl [data-frm]').forEach(function(b){b.onclick=function(){var m=b.dataset.frm,n=b.dataset.frn;moreMenu(b,[{label:'Stop sharing and remove',icon:'trash',danger:true,onClick:function(){
+      sxConfirm('Remove '+esc(n)+'?','Stops sharing everything with them and takes them off this list. Nothing is deleted.','Remove',function(){return call('api_friendRemove',m).then(function(){toast('Stopped sharing with them');sxDrawFriends()})})}}])}});
+  }).catch(function(){})}
+function sxDrawShares(){call('api_shares').then(function(all){var el=$('#sset');if(!el)return;
+    el.innerHTML=all.length?sxCard(all.map(function(x){return sxRow({cls:x.active?'':'off',ic:'link',tone:'gray',at:' data-sid="'+esc(x.id)+'"',t:esc(x.label),
+        s:'#'+esc(x.tag)+(x.count!=null?' · '+x.count+' notes':'')+' · '+(x.active?'on':'switched off')+' · made '+fmt(x.created),
+        r:(x.active?'<button class="btn small" data-sl="copy" data-ic="copy">Copy link</button>':'<button class="btn small" data-sl="toggle">Switch on</button>')+sxDots(' data-sl="more"')})}).join(''))+sxFoot('Read-only links to a tag\'s notes. No Google account needed.')
+      :sxCard(sxRow({ic:'link',tone:'gray',t:'No shared links yet',s:'Open a tag and choose <b>Share…</b> to give someone a read-only link to its notes.'}));
+    $$('#sset [data-sl]').forEach(function(b){b.onclick=function(){var id=b.closest('[data-sid]').dataset.sid,x=all.filter(function(y){return y.id===id})[0],a=b.dataset.sl;if(!x)return;
+      var tog=function(){return call('api_updateShare',x.id,{active:!x.active}).then(function(){toast(x.active?'Link switched off':'Link switched on');sxDrawShares()}).catch(function(){})};
+      if(a==='copy')copyText(shareUrl(x.token),'Link copied: send it to '+x.label);
+      else if(a==='toggle'){b.disabled=true;tog()}
+      else moreMenu(b,[x.active&&navigator.share?{label:'Send…',icon:'send',onClick:function(){navigator.share({title:'ArNotes: '+x.label,text:'Here are the notes I\'m sharing with you:',url:shareUrl(x.token)}).catch(function(){})}}:null,
+        {label:x.active?'Switch off':'Switch on',icon:x.active?'eye':'link',onClick:tog},'-',
+        {label:'Delete link',icon:'trash',danger:true,onClick:function(){sxConfirm('Delete “'+esc(x.label)+'”?','The link stops working for good. The notes themselves aren\'t touched.','Delete',function(){return call('api_deleteShare',x.id).then(function(){toast('Link deleted');sxDrawShares()})})}}])}});
+  }).catch(function(){})}
 function viewSettings(){
   var own=!!(S.lic&&S.lic.owner), u=S.user||'';
   var LD=function(id){return '<div id="'+id+'">'+sxLoading()+'</div>'};
@@ -8434,42 +8520,22 @@ function viewSettings(){
       }},
     {k:'rp',t:'Receipts & photos',ic:'receipt',tone:'orange',sub:'Report columns, card names and photo places',
       html:sec('rc','Receipts',LD('rcpt'))+sec('pl','Photo places',LD('plset')),load:function(){drawRcSet();drawPlaceSet()}},
-    {k:'sh',t:'Sharing & people',ic:'users',tone:'green',sub:(own?'People, releases':'Updates')+', friends and shared links',
-      html:(own?sec('ppl0','People using ArNotes',LD('ppl')):sec('up','Updates',LD('upd')))+sec('fr','ArNotes Friends',LD('frl'))+sec('sl','Shared links',LD('sset')),
-      load:function(){if(own)drawPeople();else drawUpdates();
-  function drawFriends(){call('api_friends').then(function(l){var el=$('#frl');if(!el)return;
-    el.innerHTML=sxCard((l.length?l.map(function(f){return '<div class="srow sx-person">'+sxAv(f.name||f.email)+'<div class="sl"><b>'+esc(f.name)+'</b><span>'+esc(f.email)+'</span>'+
-        '<span>You share '+(f.notes?f.notes+' item'+(f.notes===1?'':'s'):'nothing yet')+(f.tags.length?' · tags: '+f.tags.map(function(t){return esc(t.tag)+(t.role==='writer'?' (can edit)':'')}).join(', '):'')+'</span></div>'+
-        '<div class="sv">'+sxDots(' data-frm="'+esc(f.email)+'" data-frn="'+esc(f.name||f.email)+'"')+'</div></div>'}).join(''):'')+
-      '<div class="srow sx-add"><input class="field" id="frName" placeholder="Name"><input class="field" id="frMail" placeholder="Their Google account email" autocomplete="off"><button class="btn small" id="frAdd" data-ic="plus">Add friend</button></div>')+
-      sxFoot('Friends who also use ArNotes.','Share a note with <b>Share</b> on it, or a whole tag from its ⋯ menu. Notes they share with you show up in <b>Shared with me</b> on Home, under <b>ArNotes Friends › their name</b>.');
-    $('#frAdd').onclick=function(){var m=$('#frMail').value.trim();if(!m){toast('Enter their email');return}call('api_friendAdd',m,$('#frName').value.trim()).then(function(){toast('Friend added');return load(true)}).then(drawFriends).catch(function(e){toast(e.message)})};
-    $('#frMail').onkeydown=function(e){if(e.key==='Enter')$('#frAdd').click()};
-    $$('#frl [data-frm]').forEach(function(b){b.onclick=function(){var m=b.dataset.frm,n=b.dataset.frn;moreMenu(b,[{label:'Stop sharing and remove',icon:'trash',danger:true,onClick:function(){
-      sxConfirm('Remove '+esc(n)+'?','Stops sharing everything with them and takes them off this list. Nothing is deleted.','Remove',function(){return call('api_friendRemove',m).then(function(){toast('Stopped sharing with them');drawFriends()})})}}])}});
-  }).catch(function(){})}
-  drawFriends();
-  function drawShares(){call('api_shares').then(function(all){var el=$('#sset');if(!el)return;
-    el.innerHTML=all.length?sxCard(all.map(function(x){return sxRow({cls:x.active?'':'off',ic:'link',tone:'gray',at:' data-sid="'+esc(x.id)+'"',t:esc(x.label),
-        s:'#'+esc(x.tag)+(x.count!=null?' · '+x.count+' notes':'')+' · '+(x.active?'on':'switched off')+' · made '+fmt(x.created),
-        r:(x.active?'<button class="btn small" data-sl="copy" data-ic="copy">Copy link</button>':'<button class="btn small" data-sl="toggle">Switch on</button>')+sxDots(' data-sl="more"')})}).join(''))+sxFoot('Read-only links to a tag\'s notes. No Google account needed.')
-      :sxCard(sxRow({ic:'link',tone:'gray',t:'No shared links yet',s:'Open a tag and choose <b>Share…</b> to give someone a read-only link to its notes.'}));
-    $$('#sset [data-sl]').forEach(function(b){b.onclick=function(){var id=b.closest('[data-sid]').dataset.sid,x=all.filter(function(y){return y.id===id})[0],a=b.dataset.sl;if(!x)return;
-      var tog=function(){return call('api_updateShare',x.id,{active:!x.active}).then(function(){toast(x.active?'Link switched off':'Link switched on');drawShares()}).catch(function(){})};
-      if(a==='copy')copyText(shareUrl(x.token),'Link copied: send it to '+x.label);
-      else if(a==='toggle'){b.disabled=true;tog()}
-      else moreMenu(b,[x.active&&navigator.share?{label:'Send…',icon:'send',onClick:function(){navigator.share({title:'ArNotes: '+x.label,text:'Here are the notes I\'m sharing with you:',url:shareUrl(x.token)}).catch(function(){})}}:null,
-        {label:x.active?'Switch off':'Switch on',icon:x.active?'eye':'link',onClick:tog},'-',
-        {label:'Delete link',icon:'trash',danger:true,onClick:function(){sxConfirm('Delete “'+esc(x.label)+'”?','The link stops working for good. The notes themselves aren\'t touched.','Delete',function(){return call('api_deleteShare',x.id).then(function(){toast('Link deleted');drawShares()})})}}])}});
-  }).catch(function(){})}
-  drawShares();}},
+    own?{k:'sh',t:'People',ic:'users',tone:'green',sub:'Who can use your ArNotes, and their invites',html:sec('ppl0','People using ArNotes',LD('ppl')),load:function(){drawPeople()}}:null,
+    {k:own?'fr':'sh',t:'ArNotes Friends',ic:'user',tone:'green',sub:'Friends you share notes and tags with',html:sec('fr','ArNotes Friends',LD('frl')),load:function(){sxDrawFriends()}},
+    {k:'sl',t:'Shared links',ic:'link',tone:'green',sub:'Read-only links to a tag\'s notes',html:sec('sl','Shared links',LD('sset')),load:function(){sxDrawShares()}},
+    own?{k:'rel',t:'Releases & texts',ic:'send',tone:'green',sub:'Hand out this version; edit the invite and help texts',
+      html:sec('rl','Release',LD('relBox'))+sec('tx','Texts you can edit',sxCard([['invite','Invite email','The email new people get','mail'],['steps','Setup steps','Shown on the invite page','task'],['guide','Getting started','The welcome tour','sparkle'],['releases','Release notes','What\'s new, per release','info']].map(function(x){
+        return sxRow({ic:x[3],tone:'gray',nav:true,at:' data-adm="'+x[0]+'"',t:x[1],s:x[2]})}).join(''))+
+        sxFoot('Ordinary notes in your Cabinet; edits apply right away.','Setup steps and getting started update within 2 minutes. Invite email: keep the <i>Subject:</i> first line and the {invite button} line; {first name} is filled in. Setup steps: keep the headings <i>On a computer</i>, <i>iPhone</i>, <i>Android</i>, <i>No smartphone</i>; {account} and {copy link} are filled in. Release notes: lines under <i>Next release</i> become the next release\'s What\'s new.')),
+      load:function(){drawRelease();
+  $$('#setRoot [data-adm]').forEach(function(b){b.onclick=function(){if(b.dataset.busy)return;b.dataset.busy=1;b.classList.add('busy');call('api_adminNote',b.dataset.adm).then(function(r){return load(true).then(function(){go('note',r.id)})}).catch(function(e){toast(e.message);delete b.dataset.busy;b.classList.remove('busy')})}})}}:null,
     {k:'help',t:'Help & backup',ic:'help',tone:'purple',sub:'Getting started, privacy, what\'s new and backups',
       html:sec('gs','Help',sxCard(sxRow({ic:'sparkle',tone:'green',nav:true,at:' id="gdOpen"',t:'Getting started',s:'A short tour of ArNotes'})+
           sxRow({ic:'lock',tone:'blue',nav:true,at:' id="pmOpen"',t:'Permissions & privacy',s:'What ArNotes can and can\'t do with your Google account'})+
           sxRow({ic:'info',tone:'orange',nav:true,at:' id="wnOpen"',t:'What\'s new',s:S.rel?'You\'re on release '+esc(S.rel):'Recent changes to ArNotes'})))+
-        sec('bk','Backup',LD('bkset')),
-      load:function(){$('#gdOpen').onclick=function(){showGuide(false)};$('#pmOpen').onclick=showPerms;$('#wnOpen').onclick=function(){relNotesModal()};drawBackupSet()}}
-  ];
+        (own?'':sec('up','Updates',LD('upd')))+sec('bk','Backup',LD('bkset')),
+      load:function(){$('#gdOpen').onclick=function(){showGuide(false)};$('#pmOpen').onclick=showPerms;$('#wnOpen').onclick=function(){relNotesModal()};if(!own)drawUpdates();drawBackupSet()}}
+  ].filter(Boolean);
   var byK={};C.forEach(function(c){byK[c.k]=c});
   var phone=function(){return matchMedia('(max-width:899px)').matches};
   var saved='';try{var o=JSON.parse(localStorage.getItem('arnote.setOpen')||'{}');for(var k in o)if(o[k]&&byK[k]){saved=k;break}}catch(e){}
@@ -8482,8 +8548,9 @@ function viewSettings(){
       '<label class="sx-q">'+icon('search','sm')+'<input id="setQ" class="field" placeholder="Find a setting" autocomplete="off" aria-label="Find a setting"></label>'+
       '<button type="button" class="sx-mecard" data-k="dev">'+sxAv(u)+'<span class="sx-cn"><b>'+esc(u||'Your account')+'</b><small>Google account · this device</small></span><span class="sx-chev">'+icon('chevron-right','sm')+'</span></button>'+
       '<div class="sx-list">'+navBtn(C[0])+'<button type="button" class="sx-cat sx-only-phone" data-k="dev" data-sx-to="look"><span class="sx-ic lg t-gray">'+icon('eye')+'</span><span class="sx-cn"><b>Appearance</b><small>Light or dark</small></span><span class="sx-val" id="sxThemeV">'+thName+'</span><span class="sx-chev">'+icon('chevron-right','sm')+'</span></button></div>'+
-      '<div class="sx-list">'+navBtn(C[1])+navBtn(C[2])+navBtn(C[3])+'</div>'+
-      '<div class="sx-list">'+navBtn(C[4])+'</div>'+
+      '<div class="sx-list">'+navBtn(byK['in'])+navBtn(byK.rp)+'</div>'+
+      '<h4 class="sx-lh">Sharing</h4><div class="sx-list">'+['sh','fr','sl','rel'].filter(function(k){return byK[k]}).map(function(k){return navBtn(byK[k])}).join('')+'</div>'+
+      '<div class="sx-list">'+navBtn(byK.help)+'</div>'+
       '<p class="sx-about">'+icon('lock','sm')+'<span>ArNotes'+(S.rel?' · release '+esc(S.rel):'')+'<br>Your notes stay in your own Google Drive.</span></p></aside>'+
     '<div class="sx-panes">'+C.map(function(c){return '<div class="sx-pane" data-k="'+c.k+'" hidden><div class="sx-ph"><button type="button" class="btn ghost small sx-back" data-ic="chevron-left">Settings</button>'+
       '<div class="sx-pt">'+tile(c)+'<div><h2>'+esc(c.t)+'</h2><p>'+esc(c.sub)+'</p></div></div></div>'+c.html+'</div>'}).join('')+
@@ -8842,27 +8909,30 @@ function drawRcSet(){
     var cards=d.seenCards.concat(Object.keys(d.cards)).filter(function(c,i,a){return a.indexOf(c)===i}).sort();
     el.innerHTML=sxCard(sxRow({ic:'receipt',tone:'orange',t:ty.length+' receipt'+(ty.length===1?'':'s')+' this year',s:money(ty.reduce(function(s,r){return s+(+r.total||0)},0))+' in total',
         r:'<button class="btn small" id="rcGo" data-ic="arrow-right">Open Receipts</button>'}))+
-      sxHead('Report columns')+sxCard(cols.map(function(c,i){return '<div class="srow sx-col"><span class="sx-num">'+(i+1)+'</span><input class="field" data-rcn="'+i+'" placeholder="Column name" value="'+esc(c.name)+'">'+sel(i,c.parent)+'</div>'}).join(''))+
+      sxHead('Report columns <span class="sx-saved" id="rcSaved" aria-live="polite"></span>')+sxCard(cols.map(function(c,i){return '<div class="srow sx-col"><span class="sx-num">'+(i+1)+'</span><input class="field" data-rcn="'+i+'" placeholder="Column name" value="'+esc(c.name)+'">'+sel(i,c.parent)+'</div>'}).join(''))+
       sxFoot('Each column lists the tags under the parent tag you pick.','For example <i>Job</i> → your “Jobs” tag, <i>Category</i> → “Expense Categories”.')+
       sxHead('Card names')+sxCard(cards.map(function(c){return '<div class="srow sx-cardn"><span class="sx-ic t-gray">'+icon('card','sm')+'</span><div class="sl"><b>Card …'+c+'</b></div><input class="field" data-rcc="'+c+'" placeholder="e.g. MSBC Visa" value="'+esc(d.cards[c]||'')+'"></div>'}).join('')+
         '<div class="srow sx-add"><input class="field sx-l4" id="rcNewC" placeholder="Last 4" maxlength="4" inputmode="numeric"><input class="field" id="rcNewN" placeholder="Name"><button class="btn small" id="rcAddC" data-ic="plus">Add card</button></div>')+
-      sxFoot('Shown as “Paid with” on receipts.'+(cards.length?'':' Cards appear here once a receipt shows one.'))+
-      '<div class="sx-actions"><button class="btn primary" id="rcSaveCfg">Save receipt settings</button></div>';
+      sxFoot('Shown as “Paid with” on receipts. Changes save by themselves.'+(cards.length?'':' Cards appear here once a receipt shows one.'));
     $('#rcGo').onclick=function(){go('receipts')};
     $$('#rcpt [data-rcpb]').forEach(function(b){b.onclick=function(){var i=b.dataset.rcpb,h=$('[data-rcp="'+i+'"]'),nm=$('[data-rcn="'+i+'"]').value.trim()||'this column';
       var shd=modal('Tag for “'+esc(nm)+'”','Receipts tagged with anything under this tag fill the column.',parentPicker(),
         '<button class="btn" id="ppClr">Clear</button><span class="grow"></span><button class="btn" id="ppX">Cancel</button><button class="btn primary" id="ppOk">Use this tag</button>');
       shd.classList.add('rcpick'); bindParentPicker(null,h.value); if(!h.value) $('#ppCur').textContent='(none yet)';
       $('#ppX').onclick=closeModal;
-      $('#ppClr').onclick=function(){h.value='';b.textContent='Choose parent tag…';closeModal()};
+      $('#ppClr').onclick=function(){h.value='';b.textContent='Choose parent tag…';closeModal();auto()};
       $('#ppOk').onclick=function(){var v=$('#dp').value;if(!v){toast('Pick a tag first');return}h.value=v;b.textContent=tagPath(v);closeModal();
-        var n=$('[data-rcn="'+i+'"]');if(!n.value.trim())n.value=v.replace(/^[^A-Za-z0-9]+/,'')};
+        var n=$('[data-rcn="'+i+'"]');if(!n.value.trim())n.value=v.replace(/^[^A-Za-z0-9]+/,'');auto()};
     }});
     function collect(){var cs=[0,1,2].map(function(i){return {name:$('[data-rcn="'+i+'"]').value.trim(),parent:$('[data-rcp="'+i+'"]').value}}).filter(function(c){return c.name&&c.parent});
       var cd={};$$('#rcpt [data-rcc]').forEach(function(x){if(x.value.trim())cd[x.dataset.rcc]=x.value.trim()});return {cols:cs,cards:cd}}
     function save(cfg,b){if(b)b.disabled=true;call('api_receiptCfg',cfg).then(function(){toast('Receipt settings saved');drawRcSet()}).catch(function(){if(b)b.disabled=false})}
     $('#rcAddC').onclick=function(){var v=$('#rcNewC').value.replace(/\D/g,''),n=$('#rcNewN').value.trim();if(v.length!==4||!n){toast('Enter the last 4 digits and a name');return}var c=collect();c.cards[v]=n;save(c,this)};
-    $('#rcSaveCfg').onclick=function(){save(collect(),this)};
+    var last=JSON.stringify(collect());
+    function auto(){var c=collect(),j=JSON.stringify(c);if(j===last)return;last=j;var t=$('#rcSaved');if(t){t.className='sx-saved';t.textContent='Saving…'}
+      call('api_receiptCfg',c).then(function(){var t=$('#rcSaved');if(t){t.innerHTML=icon('check','sm')+'Saved';t.className='sx-saved on';clearTimeout(t._h);t._h=setTimeout(function(){t.className='sx-saved'},2200)}})
+        .catch(function(e){var t=$('#rcSaved');if(t)t.textContent='';last='';toast('Not saved: '+(e&&e.message||'try again'))})}
+    $$('#rcpt [data-rcn],#rcpt [data-rcc]').forEach(function(x){x.onchange=auto;x.onkeydown=function(e){if(e.key==='Enter')x.blur()}});
   }).catch(function(){var el=$('#rcpt');if(el)el.innerHTML=sxCard(sxRow({ic:'receipt',tone:'gray',t:'Not set up yet'}))});
 }
 /* ---------- people using ArNotes (only on Brian's own ArNotes) ---------- */
@@ -8876,18 +8946,14 @@ function drawPeople(list){
       if(u.lastCheckin||u.lastUsed) meta.push('<span title="'+esc(u.lastUsed||'')+'">Used '+ago(u.lastUsed)+'</span>','<span title="'+esc(u.lastCheckin||'')+'">checked in '+ago(u.lastCheckin)+'</span>');
       meta.push(u.build?'release '+esc(u.build)+(S.build&&+u.build<+S.build?' <span class="rcw" title="Behind your version '+S.build+'">'+icon('warning','sm')+'</span>':''):'not set up yet');
       if(devs) meta.push(esc(devs));
-      var pending=!off&&!u.lastCheckin, vis=off?'<button class="btn small" data-pon="'+esc(u.email)+'" data-ic="restore">Restore</button>':pending?'<button class="btn small" data-pres="'+esc(u.email)+'" title="Email the invite again" data-ic="mail">Resend</button>':'';
+      var pending=!off&&!u.lastCheckin, vis=off?'<button class="btn small" data-pon="'+esc(u.email)+'" data-ic="restore" title="Restore">Restore</button>':pending?'<button class="btn small" data-pres="'+esc(u.email)+'" title="Email the invite again" data-ic="mail">Resend</button>':'';
       return '<div class="srow sx-person'+(off?' off':'')+'">'+sxAv(u.name||u.email)+'<div class="sl"><b>'+esc(u.name||'—')+' <span class="sx-st st-'+st[1]+'">'+esc(st[0])+'</span></b>'+
         '<span title="Google account">'+esc(u.email)+'</span>'+(u.contact&&u.contact!==u.email?'<span>Email: '+esc(u.contact)+'</span>':'')+(u.note?'<span>'+esc(u.note)+'</span>':'')+
         '<span class="sx-meta">'+meta.join(' · ')+'</span></div><div class="sv">'+vis+sxDots(' data-pm="'+esc(u.email)+'"')+'</div></div>'};
     el.innerHTML=sxCard((us.length?us.map(person).join(''):sxRow({ic:'users',tone:'gray',t:'Nobody yet'}))+
-        '<div class="srow sx-add"><input class="field" id="pName" placeholder="Name"><input class="field" id="pMail" placeholder="Their email" autocomplete="off"><button class="btn small" id="pAdd" title="Email them the invite" data-ic="mail">Email invite</button><button class="btn small ghost icon" id="pAddT" title="Text them the invite instead (no email sent)" aria-label="Text invite" data-ic="phone"></button></div>')+
-      sxFoot('Only people on this list can set up and use ArNotes.','<b>Email invite</b> emails them from your Gmail with a personal link; the phone button gives you the same link in a text message instead. If an email doesn\'t arrive, have them check Spam, or choose <b>Text the invite</b> from their ⋯ menu. They confirm the Google account they\'ll use, pick their phone, and get step-by-step setup. Status goes Invited → Accepted → Set up → On phone. Each copy checks in once a day and reports only the last day it was used, its version and the kinds of device it\'s opened on, never notes, tags or photos. Removing someone stops their ArNotes within a day; their own notes and photos stay in their Drive.')+
-      sxHead('Release')+'<div id="relBox">'+sxLoading()+'</div>'+
-      sxHead('Texts you can edit')+sxCard([['invite','Invite email','The email new people get','mail'],['steps','Setup steps','Shown on the invite page','task'],['guide','Getting started','The welcome tour','sparkle'],['releases','Release notes','What\'s new, per release','info']].map(function(x){
-        return sxRow({ic:x[3],tone:'gray',nav:true,at:' data-adm="'+x[0]+'"',t:x[1],s:x[2]})}).join(''))+
-      sxFoot('Ordinary notes in your Cabinet; edits apply right away.','Setup steps and getting started update within 2 minutes. Invite email: keep the <i>Subject:</i> first line and the {invite button} line; {first name} is filled in. Setup steps: keep the headings <i>On a computer</i>, <i>iPhone</i>, <i>Android</i>, <i>No smartphone</i>; {account} and {copy link} are filled in. Release notes: lines under <i>Next release</i> become the next release\'s What\'s new.');
-    drawRelease(); sxBindNav('#ppl');
+        '<div class="srow sx-add"><input class="field" id="pName" placeholder="Name"><input class="field" id="pMail" placeholder="Their email" autocomplete="off"><span class="sx-btns"><button class="btn small" id="pAdd" title="Email them the invite" data-ic="mail">Email invite</button><button class="btn small" id="pAddT" title="Text them the invite instead (no email sent)" data-ic="phone">Text</button></span></div>')+
+      sxFoot('Only people on this list can use ArNotes.','<b>Email invite</b> emails them from your Gmail with a personal link; <b>Text</b> gives you the same link in a text message instead. If an email doesn\'t arrive, have them check Spam, or choose <b>Text the invite</b> from their ⋯ menu. They confirm the Google account they\'ll use, pick their phone, and get step-by-step setup. Status goes Invited → Accepted → Set up → On phone. Each copy checks in once a day and reports only the last day it was used, its version and the kinds of device it\'s opened on, never notes, tags or photos. Removing someone stops their ArNotes within a day; their own notes and photos stay in their Drive.');
+    sxBindNav('#ppl');
     var act=function(p){p.then(function(l){drawPeople(l)}).catch(function(e){toast(e.message)})};
     $('#pAdd').onclick=function(){var m=$('#pMail').value.trim();if(!m){toast('Enter their email');return}var b=this;b.disabled=true;b.textContent='Sending…';act(call('api_userInvite',m,$('#pName').value.trim()).then(function(l){toast('Invite sent to '+m);return l}).finally(function(){b.disabled=false;b.textContent='Email invite'}))};
     $('#pMail').onkeydown=function(e){if(e.key==='Enter')$('#pAdd').click()};
@@ -8900,7 +8966,6 @@ function drawPeople(list){
         '-',
         !off?{label:'Remove from ArNotes',icon:'x',danger:true,onClick:function(){sxConfirm('Remove '+nm+'?','Their ArNotes stops working within a day. Their own notes and photos stay in their Drive.','Remove',function(){return call('api_userSet',m,{status:'removed'}).then(function(l){drawPeople(l)})})}}:null,
         !u.lastCheckin||off?{label:'Delete from the list',icon:'trash',danger:true,onClick:function(){sxConfirm('Delete '+nm+' from the list?','For typos and test entries. This can\'t be undone.','Delete',function(){return call('api_userDelete',m).then(function(l){drawPeople(l)})})}}:null].filter(function(x,i,a){return x&&!(x==='-'&&(i===0||!a.slice(i+1).some(Boolean)))}))}});
-    $$('#ppl [data-adm]').forEach(function(b){b.onclick=function(){if(b.dataset.busy)return;b.dataset.busy=1;b.classList.add('busy');call('api_adminNote',b.dataset.adm).then(function(r){return load(true).then(function(){go('note',r.id)})}).catch(function(e){toast(e.message);delete b.dataset.busy;b.classList.remove('busy')})}});
     $$('#ppl [data-pres]').forEach(function(b){b.onclick=function(){b.disabled=true;act(call('api_userResend',b.dataset.pres).then(function(l){toast('Invite sent again');return l}))}});
     $$('#ppl [data-pon]').forEach(function(b){b.onclick=function(){act(call('api_userSet',b.dataset.pon,{status:'active'}))}});
   }).catch(function(e){var el=$('#ppl');if(el)el.innerHTML=sxCard(sxRow({t:'Not available',s:esc(e.message)}))});
@@ -8959,7 +9024,7 @@ function drawPlaceSet(){
         '<select class="field" data-pr="'+i+'" aria-label="Size of '+esc(p.name)+'" title="How big the place is: photos taken inside the circle get its name">'+PLACE_SIZES.map(function(s){return '<option value="'+s[0]+'"'+(s[0]===+p.r?' selected':'')+'>'+s[1]+' ('+(s[0]<1000?s[0]+' m':s[0]/1000+' km')+')</option>'}).join('')+
         (PLACE_SIZES.some(function(s){return s[0]===+p.r})?'':'<option selected value="'+p.r+'">'+placeSizeName(p.r)+'</option>')+'</select>'+
         '<button class="btn small ghost icon" data-pn="'+i+'" data-ic="edit" aria-label="Rename '+esc(p.name)+'" title="Rename"></button><button class="btn small ghost icon" data-pd="'+i+'" data-ic="trash" aria-label="Remove '+esc(p.name)+'" title="Remove (photos are not touched)"></button></div></div>'}).join(''):sxRow({ic:'location',tone:'gray',t:'No named places yet',s:'Open a photo with a location and tap <b>Save as a place</b>.'}))+
-      sxFoot('Photos are grouped by town automatically. Places you name (home, camp, a job site) are listed first in Photos → By place. Save one from any photo with a location. '+pp.withLoc+' photos have a location'+(pp.pending?' · '+pp.pending+' still being read':'')+'. Removing a place doesn\'t touch any photos.');
+      sxFoot('Named places come first in Photos → By place.','Photos are grouped by town automatically. Name a place (home, camp, a job site) from any photo with a location. '+pp.withLoc+' photos have a location'+(pp.pending?' · '+pp.pending+' still being read':'')+'. Removing a place doesn\'t touch any photos.');
     function save(){return call('api_places',list).then(function(){return drawPlaceSet()}).catch(function(e){toast(e.message)})}
     $$('#plset [data-pr]').forEach(function(s){s.onchange=function(){list[+s.dataset.pr].r=+s.value;save()}});
     $$('#plset [data-pd]').forEach(function(b){b.onclick=function(){var k=+b.dataset.pd,p=list[k];list.splice(k,1);save();
@@ -10008,7 +10073,11 @@ function prHero(h1,lead){return '<div class="pr-hero"><img class="pr-logo" src="
 function showPair(msg){
   document.body.classList.add('unpaired');
   var pt=function(ic,b,t){return '<li><span class="sx-ic">'+icon(ic,'sm')+'</span><span><b>'+b+'</b> '+t+'</span></li>'};
-  $('#main').innerHTML='<div class="pr">'+prHero('Welcome to ArNotes','Notes, photos and receipts, organized by tags and kept in your own Google Drive.')+'</div>'+
+  $('#main').innerHTML='<div class="pr"><div class="pr-sheet"><div class="pr-brand">'+prHero('Welcome to ArNotes','Notes, photos and receipts, organized by tags and kept in your own Google Drive.')+'</div>'+
+    '<ul class="pr-pts">'+pt('lock','Private to you.','Everything stays in your own Google account.')+
+      pt('phone','On all your devices.','Phone and computer use the same link.')+
+      pt('file','Always yours.','Notes are ordinary Google Docs.')+'</ul>'+
+    '<span class="pr-art" aria-hidden="true">'+icon('tag')+'</span></div>'+
     '<div class="pr-card"><h2>Connect this device</h2><p class="pr-sub">Open your <b>pairing link</b> on this device, or paste it here.</p>'+
       '<label for="plink">Pairing link</label><input class="field" id="plink" placeholder="https://…#pair=…" autocomplete="off" autocapitalize="off" spellcheck="false">'+
       '<div class="err" id="perr" role="alert">'+esc(msg||'')+'</div><button class="btn primary lg" id="pgo">Connect</button>'+
@@ -10018,10 +10087,7 @@ function showPair(msg){
         '<li>In your ArNotes spreadsheet: <b>ArNotes → Open the app</b>.</li></ul></details>'+
       '<details class="pr-more"><summary>'+icon('settings','sm')+'Enter server address and key instead</summary>'+
         '<label for="papi">Server address (Apps Script web app URL)</label><input class="field" id="papi" placeholder="https://script.google.com/macros/s/…/exec" autocomplete="off">'+
-        '<label for="pkey">Private key</label><input class="field" id="pkey" autocomplete="off"></details></div>'+
-    '<ul class="pr-pts">'+pt('lock','Private to you.','Everything stays in your own Google account.')+
-      pt('phone','On all your devices.','Phone and computer use the same link.')+
-      pt('file','Always yours.','Notes are ordinary Google Docs.')+'</ul>'+
+        '<label for="pkey">Private key</label><input class="field" id="pkey" autocomplete="off"></details></div>'+'</div>'+
     '<details class="pr-trust"><summary><span class="sx-ic">'+icon('info','sm')+'</span><span><b>Worried about Google\'s permission list?</b><small>You can use a free Google account just for ArNotes.</small></span>'+icon('chevron-down','sm')+'</summary>'+
       '<p>When ArNotes is set up, Google shows a long list of permissions. It\'s worded for the worst case. ArNotes runs entirely inside your own Google account and only does what you ask it to.</p>'+
       '<p><b>Want to keep it separate?</b> Make a free Google account just for ArNotes, so it never touches your main email or Drive. Then share only the folders you want with it.</p>'+
