@@ -2707,6 +2707,24 @@ body.selmode #pv .pvstack{display:flex}
 .split.ibz{max-width:none;margin:0}
 .split.ibz .ibhead{max-width:720px;margin-left:auto;margin-right:auto}
 #pv .pvafter{margin-bottom:84px}
+/* r7: phone selection — "N selected" title (ibSelHead), Process one by one hides, checkboxes read clearly */
+.ibphone.ibsel .ibgo,.ibphone.ibsel .ibsub,.ibphone.ibsel .ibhead{display:none}
+.ibphone .row.nr .cb:not(:checked){border-color:var(--text-3);border-width:1.5px}
+/* r7: rows without a picture get no slot (glyph tiles gone); real pictures stay cover-cropped */
+:is(#lcol,.ibphone) .ibth.ibslot{background:var(--surface-2)}
+/* r7: desktop preview — a flat full-height pane behind a hairline divider, not a floating card */
+@media (min-width:900px){
+  body[data-view=inbox] .split:not(.ibz){gap:0;align-items:stretch}
+  body[data-view=inbox] .split:not(.ibz) .lcol{padding-right:var(--sp-5)}
+  body[data-view=inbox] .split .pcol{top:0;margin:-12px -32px 0 0;height:100vh;border:0;border-left:1px solid var(--border);border-radius:0;box-shadow:none;background:var(--surface)}
+  body[data-view=inbox].selmode .split .pcol{top:52px;height:calc(100vh - 52px)}
+}
+/* r7: tags in the preview toolbar wrap instead of sliding under the action icons */
+#pv .pvacts{height:auto;min-height:52px;padding-top:var(--sp-2);padding-bottom:var(--sp-2)}
+#pv .pvacts #tagbar{flex-wrap:wrap;overflow:visible;row-gap:6px}
+/* r7: phone one-by-one on a friend's shared note — one frame (no card around Google's viewer), sized to a short note, not the whole screen */
+.nvtri #nbody:has(>iframe.editor){background:none;border:0;box-shadow:none;padding:0;border-radius:0;overflow:visible}
+.nvtri #nbody>iframe.editor{display:block;width:100%;height:min(48vh,400px);min-height:0;border:1px solid var(--border);border-radius:var(--r-lg);background:#fff}
 /* ===== /P6 ===== */
 /* ===== C1 Coherence (cross-piece integration) ===== */
 /* One stacking order, low → high:
@@ -6835,13 +6853,16 @@ document.addEventListener('keydown',function(e){
 document.addEventListener('mousedown',function(){document.body.classList.remove('kbnav');$$('.row.kb').forEach(function(r){r.classList.remove('kb')})});
 function endSelect(){S.sel={};lastClicked=null;paintSel()}
 /** While notes are ticked, the preview's own tag box and buttons step aside so tags go to the selection, not the one note shown. */
-function pvLock(){var pv=$('#pv');if(!pv)return;var n=G?0:Object.keys(S.sel).length;pv.classList.toggle('pvlock',n>0);
+function pvLock(){ibSelHead();var pv=$('#pv');if(!pv)return;var n=G?0:Object.keys(S.sel).length;pv.classList.toggle('pvlock',n>0);
   var b=$('#pvSelNote');if(!n){if(b)b.remove();return}
   if(!b){b=document.createElement('div');b.id='pvSelNote';pv.insertBefore(b,pv.firstChild)}
-  b.className='pvstack';   // P6: a quiet stack of the ticked notes; the selection bar is the only place to act on them
-  var ids=Object.keys(S.sel), show=ids.slice(0,5);
-  b.innerHTML='<div class="pvst">'+show.map(function(id,i){var x=S.byId[id];return x?'<div class="pvsc" style="--i:'+i+'"><b>'+esc(dispTitle(x).t||'Untitled')+'</b><span>'+esc(rowSnip(x)||(x.tags.length?'#'+x.tags.join('  #'):''))+'</span></div>':''}).join('')+'</div>'+
-    '<div class="pvstn">'+n+' note'+(n>1?'s':'')+'</div>'+(ids.length>5?'<div class="pvstm">and '+(ids.length-5)+' more</div>':'')+'<div class="pvstm">Use the bar at the top to tag, file or delete them.</div>'}
+  b.className='pvstack';   // P6: the same "N notes selected" summary as every other preview pane (P2's lsSelSummary); the selection bar is the only place to act on them
+  lsSelSummary(b)}
+/** P6: phone Inbox while notes are ticked: the big title says "N selected" (no count badge) and Process one by one steps aside (CSS on .ibsel). */
+function ibSelHead(){var w=$('#main .ibphone');if(!w||S.view!=='inbox')return;var n=G?0:Object.keys(S.sel).length,h=w.querySelector('.ibhead .page-title'),c=w.querySelector('.ibhead .ibn');
+  w.classList.toggle('ibsel',n>0);
+  if(c){if(c.dataset.n==null)c.dataset.n=c.textContent;var cn=n?'':c.dataset.n;if(c.textContent!==cn)c.textContent=cn}
+  var t=n?n+' selected':'Inbox';if(h&&h.textContent!==t)h.textContent=t}
 /** Notes ArNotes made from scanning a photo (they can go back to being just a photo). */
 function isScanNote(n){return !!(n&&n.link&&(['Document','Receipt','Business Card'].some(function(t){return n.tags.indexOf(t)>=0})||/^(Document|Receipt|Business card) —/i.test(n.title)))}
 /** A scanned-photo note → a real note with the picture in it (keeps its tags, minus Document); the scan note goes away. */
@@ -7117,6 +7138,7 @@ $('#aFile').onclick=function(){
     batch({notebook:'Cabinet'},'Filed to Cabinet',ok).then(function(){if(left)toast(left+' still untagged — left in Inbox')});
   },'Every note in the Cabinet needs at least one tag. Pick tags for these, then they\'re filed with the rest.');
   var mh=$('#shade .mh');if(mh&&mh.firstChild&&mh.firstChild.nodeType===3)mh.firstChild.nodeValue=un.length+' of '+ids.length+' need a tag';   // P6: say why the panel opened
+  var ms=$('#shade .mh small');if(ms)ms.textContent='Click a tag to add it to '+(un.length===1?'\u201c'+(S.byId[un[0]].title||'Untitled')+'\u201d':'the '+un.length+' untagged notes');   // P6: say which notes the tags go to
 };
 $('#aInbox').onclick=function(){batch({notebook:'Inbox'},'Moved to Inbox')};
 $('#aTask').onclick=function(){addToTasks(Object.keys(S.sel))};
@@ -8233,20 +8255,18 @@ function ibThumbs(){
   var rows=$$('#main .row[data-id]'), need=[];
   rows.forEach(function(r){var n=S.byId[r.dataset.id];if(!n)return;var u=(n.sheet||n.shared)?'':cardImg(n), t=r.querySelector('.ibth'), k=rowKind(n);
     if(!u&&n.link&&!n.sheet&&!n.shared&&!r.dataset.thq){r.dataset.thq=1;need.push(n)}
-    if(!t){r.classList.add('hasth');r.insertAdjacentHTML('beforeend','<span class="ibth" aria-hidden="true"></span>');t=r.querySelector('.ibth')}
-    if(!t.dataset.k){t.dataset.k=k?k[0]:'note';t.classList.add('ibslot')}
-    if(!t.querySelector('.ibg')) t.insertAdjacentHTML('afterbegin','<span class="ibg">'+ibGlyph(n)+'</span>');   // light glyph shows until (or instead of) the picture
+    if(!u){if(t){t.remove();r.classList.remove('hasth')}return}   // r7: a slot only for a real picture; no generic type tiles, so titles get the room
+    if(!t){r.classList.add('hasth');r.insertAdjacentHTML('beforeend','<span class="ibth ibslot" aria-hidden="true"></span>');t=r.querySelector('.ibth')}
+    t.dataset.k=k?k[0]:'note';
     var im=t.querySelector('img');
-    if(u&&!im){t.insertAdjacentHTML('beforeend','<img alt="" src="'+esc(u)+'">');im=t.querySelector('img')}
+    if(!im){t.insertAdjacentHTML('beforeend','<img alt="" src="'+esc(u)+'">');im=t.querySelector('img')}
     if(im&&!im.dataset.b){im.dataset.b=1;im.removeAttribute('onerror');var ok=function(){t.classList.add('img')};
-      if(im.complete&&im.naturalWidth)ok();else{im.onload=ok;im.onerror=function(){im.remove();t.classList.remove('img')}}}});
+      if(im.complete&&im.naturalWidth)ok();else{im.onload=ok;im.onerror=function(){t.remove();r.classList.remove('hasth')}}}});
   if(!need.length) return;
   call('api_thumbs',need.slice(0,16).map(function(n){return n.id})).then(function(big){
     return Promise.all(need.slice(0,16).map(function(n){return big&&big[n.id]?shrink(big[n.id]).then(function(u){THUMBS[thumbKey(n)]=u}):null}))
   }).then(function(){try{localStorage.setItem('arnote.thumbs',JSON.stringify(THUMBS))}catch(e){}if(S.view==='inbox')ibThumbs()}).catch(function(){});
 }
-/** The type glyph for a row without a picture (same one in every row's slot, so the list keeps one rhythm). */
-function ibGlyph(n){var k=rowKind(n);return icon(k?k[0]:(/mail\.google\.com/.test(n.sourceUrl||'')?'mail':'note'))}
 /** P6: toasts on the Inbox sit centred in the preview pane, clear of the list. */
 function ibToastX(){var p=$('#pv'),r=p&&p.getBoundingClientRect();if(!r||!r.width){p=$('#main');r=p&&p.getBoundingClientRect()}if(r&&r.width)document.body.style.setProperty('--pvx',Math.round(r.left+r.width/2)+'px')}
 window.addEventListener('resize',function(){if(S.view==='inbox')ibToastX()});
@@ -8411,9 +8431,13 @@ function refreshSplit(){
 }
 function fileNote(id,after){
   var n=S.byId[id]; if(!n) return;
-  if(!n.tags.length){openTagPanel([id],function(){if(n.tags.length){batch({notebook:'Cabinet'},'Filed',[id]);if(after)after()}},'Pick a tag for it, then it goes to the Cabinet.');return}
-  batch({notebook:'Cabinet'},'Filed',[id]); if(after) after();
+  if(!n.tags.length){openTagPanel([id],function(){if(n.tags.length){batch({notebook:'Cabinet'},fileMsg(n),[id]);if(after)after()}},'Pick a tag for it, then it goes to the Cabinet.');return}
+  batch({notebook:'Cabinet'},fileMsg(n),[id]); if(after) after();
 }
+/** P6: the filing toast names the note and where it went: Filed 'Sheetz #412' · #Receipt (+1). */
+function fileMsg(n){var t=dispTitle(n).t||n.title||'Untitled';if(t.length>34)t=t.slice(0,32).trim()+'…';
+  var tg=n.tags.filter(function(x){return x!==TASK_TAG});if(!tg.length)tg=n.tags;
+  return 'Filed \u2018'+t+'\u2019'+(tg.length?' · #'+tg[0]+(tg.length>1?' +'+(tg.length-1):''):'')}
 document.addEventListener('keydown',function(e){
   if(S.view!=='inbox'||!isSplit()||$('#shade')||!$('#pv')) return;
   var tg=(e.target.tagName||'').toLowerCase(); if(tg==='input'||tg==='textarea'||tg==='select'||e.target.isContentEditable) return;
@@ -9943,8 +9967,8 @@ function viewNote(id,keep){
   ti.onchange=function(){var v=ti.value.trim();if(!v){ti.value=n.title;fit();return}if(v===n.title)return;var old=n.title;n.title=v;var p=call('api_updateNote',n.id,{title:n.title});
     undoToast('Renamed',function(){return p.then(function(){n.title=old;return call('api_updateNote',n.id,{title:old})}).then(function(){afterUndo([n.id])})})};
   if($('#file')) $('#file').onclick=function(){
-    if(!n.tags.length){openTagPanel([id],function(){if(n.tags.length){batch({notebook:'Cabinet'},'Filed',[id]);next()}else viewNote(id)},'Pick a tag for it, then it goes to the Cabinet.');return}
-    batch({notebook:'Cabinet'},'Filed',[id]);next()};
+    if(!n.tags.length){openTagPanel([id],function(){if(n.tags.length){batch({notebook:'Cabinet'},fileMsg(n),[id]);next()}else viewNote(id)},'Pick a tag for it, then it goes to the Cabinet.');return}
+    batch({notebook:'Cabinet'},fileMsg(n),[id]);next()};
   if($('#unfile')) $('#unfile').onclick=function(){batch({notebook:'Inbox'},'Moved to Inbox',[id]);viewNote(id)};
   if($('#skip')) $('#skip').onclick=function(){triageSkip(id)};
   $('#del').onclick=function(){var b=this,lbl=n.link?'Remove link':'Delete';if(!b.dataset.arm){b.dataset.arm=1;b.textContent=n.link?'Tap again to remove':'Tap again to delete';b.classList.add('armed');setTimeout(function(){if(b.isConnected){b.textContent=lbl;b.classList.remove('armed');delete b.dataset.arm}},3000);return}
