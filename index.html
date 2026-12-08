@@ -3182,58 +3182,51 @@ mark.sx-hl{background:var(--hl);color:var(--hl-text);border-radius:2px;padding:0
 /* ===== /P11 ===== */
 /* ===== P14 Trash, downloads, print, export, merge ===== */
 /* Trash page */
-.txhead{align-items:baseline;gap:var(--sp-2)}
-.txhead h2{flex:0 1 auto}
-.txhead .grow{flex:1}
-.txhint{color:var(--text-3);font-size:var(--fs-sm)}
-.txhead .txn{color:var(--text-3);font-size:var(--fs-md);font-variant-numeric:tabular-nums}
-.txhead .txempty{align-self:center;color:var(--danger)}
-.txhead .txempty:hover{background:var(--danger-soft);color:var(--danger)}
-.txban{display:flex;gap:var(--sp-3);align-items:flex-start;padding:var(--sp-3) var(--sp-4);margin:0 0 var(--sp-4);border-radius:var(--r-lg);background:var(--surface-2);border:1px solid var(--border);color:var(--text-2);font-size:var(--fs-sm);line-height:var(--lh-snug)}
-.txban>.ic{--ic-size:20px;color:var(--text-3);margin-top:1px}
-.txban b{display:block;color:var(--text);font-size:var(--fs-md);font-weight:var(--fw-semibold);margin-bottom:2px}
-.txbar{display:flex;align-items:center;gap:var(--sp-2);min-height:40px;margin:0 0 var(--sp-2);padding:0 0 0 13px}
-.txall{display:inline-flex;align-items:center;gap:10px;cursor:pointer;color:var(--text-2);font-size:var(--fs-sm);font-weight:var(--fw-medium);user-select:none}
+@media (min-width:900px){body[data-view=trash]{--content-max:1640px}}   /* a list page: as wide as All notes */
+.txcap{display:flex;align-items:flex-start;gap:var(--sp-2);margin:calc(-1 * var(--sp-1)) 0 var(--sp-2);color:var(--text-2);font-size:var(--fs-sm);line-height:var(--lh-snug)}
+.txcap>.ic{flex:none;color:var(--text-3);margin-top:2px}
+.txbar{display:flex;align-items:center;gap:var(--sp-2);min-height:36px;margin:0 0 var(--sp-1);padding:0 0 0 12px}
+.txall{display:inline-flex;align-items:center;gap:12px;cursor:pointer;color:var(--text-2);font-size:var(--fs-sm);font-weight:var(--fw-medium);user-select:none}
 .txall input{width:17px;height:17px;margin:0}
-.txbar.on .txall{color:var(--text);font-weight:var(--fw-semibold)}
-.txact{display:flex;align-items:center;gap:var(--sp-1h)}
-.txbar:not(.on) .txact{display:none}
-.txbar.on .txhint{display:none}
-.txlist .row.nr .rmt{display:flex;align-items:center;justify-content:flex-end;gap:var(--sp-3);overflow:hidden}
+.txbar .grow{flex:1}
+.txempty{color:var(--danger)}
+.txempty:hover{background:var(--danger-soft);color:var(--danger)}
+.txlist .row.nr .rmt{display:flex;align-items:center;justify-content:flex-end;gap:0;overflow:hidden;color:var(--text-2);font-size:var(--fs-sm)}
 .txlist .txm{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.txleft{flex:none;display:inline-flex;align-items:center;height:20px;padding:0 8px;border-radius:var(--r-full);background:var(--surface-2);color:var(--text-2);font-size:var(--fs-xs);font-weight:var(--fw-medium);font-variant-numeric:tabular-nums;white-space:nowrap}
-.txleft.warn{background:var(--danger-soft);color:var(--danger)}
-.row.nr.sel .txleft:not(.warn){background:color-mix(in srgb,var(--accent) 14%,transparent);color:var(--accent-ink)}
-.txra{flex:none;display:flex;gap:2px;margin-left:var(--sp-2);width:0;overflow:hidden;opacity:0;transition:opacity var(--dur-fast) var(--ease)}
+.txlist .txd2{display:none}
+.txleft{flex:none;width:96px;text-align:right;color:var(--text-3);font-variant-numeric:tabular-nums;white-space:nowrap}
+.txleft.warn{color:var(--danger);font-weight:var(--fw-medium)}
+.txra{flex:none;display:none;gap:2px;margin-left:var(--sp-2)}
 .txra .txd{color:var(--danger)}
 .txra .txd:hover{background:var(--danger-soft)}
 @media (hover:hover) and (min-width:900px){
-  .txlist .row.nr:hover .txra,.txlist .row.nr:focus-within .txra{width:auto;opacity:1}
-  .txlist .row.nr:hover .txleft{display:none}
+  .txlist .row.nr:hover .txra,.txlist .row.nr:focus-within .txra{display:flex}
+  .txlist .row.nr:hover .txleft,.txlist .row.nr:focus-within .txleft{display:none}
 }
-.txzero{min-height:52vh}
+.txzero{min-height:calc(100vh - 160px)}
 .txzero .em-ic{width:56px;height:56px;--ic-size:26px}
 .txzero b{color:var(--text);font-size:var(--fs-lg);font-weight:var(--fw-semibold)}
 .txzero span{max-width:320px}
-@media (max-width:899px),(hover:none){.txra{display:none}}
-@media (max-width:600px){
-  .txhint{display:none}
-  .txlist .row.nr .rmt{justify-content:flex-start;gap:var(--sp-2)}
-  .txlist .row.nr .rmt .txleft{margin-left:auto}
-  .txban{padding:var(--sp-3)}
-}
-/* phone: when notes are ticked, Restore / Delete forever move to an Apple-Notes style bar at the bottom (over the tab bar) */
+/* selection bar: P2's #actbar look (top bar on desktop, icon-over-label bar at the bottom on a phone) */
+.txab .abp #trRes{--b-bg:var(--accent);--b-fg:var(--on-accent);--b-bd:var(--accent);--b-hover:var(--accent-hover)}
+@media (min-width:900px){body[data-view=trash].txsel main{padding-top:64px}}
 @media (max-width:899px){
-  body[data-view=trash].txsel nav#nav{display:none}
-  body[data-view=trash].txsel main{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
-  body[data-view=trash].txsel .toast{bottom:calc(84px + env(safe-area-inset-bottom))}
-  .txbar.on .txact{position:fixed;left:0;right:0;bottom:0;z-index:var(--z-actbar);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:var(--sp-2);padding:var(--sp-2) var(--sp-3) calc(var(--sp-2) + env(safe-area-inset-bottom));
-    background:color-mix(in srgb,var(--surface) 94%,transparent);-webkit-backdrop-filter:saturate(1.4) blur(14px);backdrop-filter:saturate(1.4) blur(14px);border-top:1px solid var(--border);box-shadow:var(--sh-bar)}
-  .txbar.on .txact .btn{height:var(--ctl-h-lg);font-size:var(--fs-md);padding:0 var(--sp-3)}
-  .txbar.on .txact .txclr{width:var(--ctl-h-lg);padding:0;--ic-size:20px}
-  .txbar.on .txact .txclr span{display:none}
-  .txbar.on .txact #trRes{--b-bg:var(--accent);--b-fg:var(--on-accent);--b-bd:var(--accent);--b-hover:var(--accent-hover)}
-  .txbar:not(.on) .txact{display:none}
+  body[data-view=trash].txsel nav#nav,body[data-view=trash].txsel .p1top{display:none}
+  body[data-view=trash].txsel main{padding-bottom:150px}
+  body[data-view=trash].txsel .toast{bottom:calc(150px + env(safe-area-inset-bottom))}
+  .txab .abp #trRes{--b-bg:transparent;--b-bd:transparent;color:var(--accent)}
+  .txab .abp #trDel{color:var(--danger)}
+}
+/* phone: stacked rows — title, then one muted line "Deleted Fri · Cabinet · 27 days left" */
+@media (max-width:600px){
+  .txcap2{display:none}
+  .txlist .row.nr{min-height:56px}
+  .txlist .row.nr .rb{flex-wrap:wrap;align-content:center;row-gap:2px;padding:8px 0}
+  .txlist .row.nr .tl{flex:0 0 100%;max-width:100%}
+  .txlist .row.nr .rmt{flex:1 0 100%;justify-content:flex-start;margin:0;font-size:13px;color:var(--text-3)}
+  .txlist .txfrom{display:none}
+  .txlist .txd2{display:inline;flex:none;white-space:pre}
+  .txleft{width:auto;text-align:left}
 }
 /* "get it ready" dialogs: download, print, export for AI, merge */
 .jb{display:flex;flex-direction:column;gap:var(--sp-3)}
@@ -4744,19 +4737,23 @@ function viewTrash(){
   function pl(n,w){return n+' '+w+(n===1?'':'s')}
   function days(){return (S.trashInfo&&S.trashInfo.days)||30}
   function left(id){var x=info[id];return x?Math.max(0,days()-Math.floor((Date.now()-new Date(x.at))/864e5)):null}
+  function order(){list.sort(function(a,b){return new Date((info[b.id]||{}).at||0)-new Date((info[a.id]||{}).at||0)})}   // newest deletion first, always
   function meta(n){var x=info[n.id],l=left(n.id);if(!x)return '';
-    return '<span class="txm">Deleted '+rowDate(x.at)+' · from '+esc(x.from||'Inbox')+'</span><span class="txleft'+(l<=3?' warn':'')+'" title="Deleted for good '+(l?'in '+pl(l,'day'):'today')+'">'+(l?pl(l,'day')+' left':'Last day')+'</span>'}
+    return '<span class="txm">Deleted '+rowDate(x.at)+'<span class="txdot"> · </span><span class="txfrom">from </span>'+esc(x.from||'Inbox')+'</span><span class="txdot txd2"> · </span><span class="txleft'+(l<=3?' warn':'')+'" title="Deleted for good '+(l?'in '+pl(l,'day'):'today')+'">'+(l?pl(l,'day')+' left':'Last day')+'</span>'}
   function draw(){
+    order();
     var k=Object.keys(sel).length, all=!!k&&k===list.length;
-    $('#main').innerHTML='<div class="lhead txhead"><h2 class="page-title">Trash</h2>'+(list.length?'<span class="txn">'+pl(list.length,'note')+'</span>':'')+'<span class="grow"></span>'+
-        (list.length?'<button class="btn small ghost txempty" id="trEmpty" data-ic="trash">Empty trash</button>':'')+'</div>'+
+    $('#main').innerHTML='<div class="lhead txhead"><h2 class="page-title">Trash'+(list.length?' ('+list.length+')':'')+'</h2></div>'+
       (list.length?
-        '<div class="txban" role="note">'+icon('clock')+'<div><b>Notes are deleted for good after '+days()+' days.</b><span>They keep their tags while they wait here. Restore puts a note back where it was.</span></div></div>'+
-        '<div class="txbar'+(k?' on':'')+'"><label class="txall" title="'+(all?'Select none':'Select all')+'"><input type="checkbox" id="trAll"'+(all?' checked':'')+'><span>'+(k?k+' selected':'Select all')+'</span></label><span class="grow"></span><span class="txhint">Tick notes to restore them or delete them forever</span>'+
-          '<div class="txact"><button class="btn small" id="trRes" data-ic="restore"'+(k?'':' disabled')+'>'+(k>1?'Restore '+k:'Restore')+'</button>'+
-          '<button class="btn small danger" id="trDel" data-ic="trash"'+(k?'':' disabled')+'>'+(k>1?'Delete '+k+' forever':'Delete forever')+'</button>'+
-          '<button class="btn small ghost txclr" id="trClr" data-ic="x" title="Cancel"><span>Cancel</span></button></div></div>'+
-        '<div class="list txlist">'+list.map(function(n){return rowHtml(n,{sel:sel,meta:meta(n)})}).join('')+'</div>'
+        '<p class="txcap">'+icon('clock','sm')+'<span>Notes are deleted for good after '+days()+' days.<span class="txcap2"> Restore puts a note back where it was, with its tags.</span></span></p>'+
+        '<div class="txbar"><label class="txall"><input type="checkbox" id="trAll"'+(all?' checked':'')+'><span>Select all</span></label><span class="grow"></span>'+
+          '<button class="btn small ghost txempty" id="trEmpty" data-ic="trash">Empty trash</button></div>'+
+        '<div class="list txlist">'+list.map(function(n){return rowHtml(n,{sel:sel,meta:meta(n)})}).join('')+'</div>'+
+        (k?'<div class="actbar on txab" role="toolbar" aria-label="Selected notes in Trash"><div class="in"><div class="abh">'+
+          '<button class="btn ghost icon small" id="trClr" data-ic="x" title="Clear selection (Esc)" aria-label="Clear selection"></button>'+
+          '<span class="cnt" aria-live="polite">'+k+' selected</span><button class="btn ghost small" id="trAll2">'+(all?'Select none':'Select all ('+list.length+')')+'</button></div>'+
+          '<div class="abp"><button class="btn small primary" id="trRes" data-ic="restore">Restore</button>'+
+          '<button class="btn small danger" id="trDel" data-ic="trash"><span class="lgl">Delete forever</span><span class="shl">Delete forever</span></button></div></div></div>':'')
       :'<div class="empty txzero"><div class="em-ic">'+icon('trash')+'</div><b>Trash is empty</b><span>Notes you delete wait here for '+days()+' days, with their tags, so you can get them back.</span></div>');
     document.body.classList.toggle('txsel',k>0);
     /* one-tap actions on each row (desktop hover); on a phone tick rows and use the bar */
@@ -4765,13 +4762,14 @@ function viewTrash(){
       r.onclick=function(e){var b=e.target.closest('[data-txr],[data-txd]');
         if(b){e.stopPropagation();if(b.dataset.txr)restore([id]);else purge([id]);return}
         if(sel[id])delete sel[id];else sel[id]=1;draw()}});
-    if($('#trAll')) $('#trAll').indeterminate=k>0&&!all;
-    if($('#trAll')) $('#trAll').onchange=function(){sel={};if(this.checked)list.forEach(function(n){sel[n.id]=1});draw()};
+    if($('#trAll')){$('#trAll').indeterminate=k>0&&!all;$('#trAll').onchange=function(){sel={};if(this.checked)list.forEach(function(n){sel[n.id]=1});draw()}}
+    if($('#trAll2')) $('#trAll2').onclick=function(){var was=all;sel={};if(!was)list.forEach(function(n){sel[n.id]=1});draw()};
     if($('#trClr')) $('#trClr').onclick=function(){sel={};draw()};
     if($('#trRes')) $('#trRes').onclick=function(){restore(Object.keys(sel))};
     if($('#trDel')) $('#trDel').onclick=function(){purge(Object.keys(sel))};
     if($('#trEmpty')) $('#trEmpty').onclick=function(){purge(list.map(function(n){return n.id}),true)};
   }
+  if(!viewTrash.esc){viewTrash.esc=1;document.addEventListener('keydown',function(e){if(e.key==='Escape'&&S.view==='trash'&&!$('#shade')){var c=$('#trClr');if(c)c.click()}})}
   function restore(ids){if(!ids.length)return;
     var where={};
     ids.forEach(function(id){var n=list.filter(function(x){return x.id===id})[0];if(!n)return;n.notebook=(info[id]&&info[id].from)||'Inbox';where[n.notebook]=1;if(!S.byId[id]){S.byId[id]=n;S.notes.push(n)}});
@@ -4792,7 +4790,7 @@ function viewTrash(){
       toast(ids.length===1?'Deleted for good':'Deleted '+ids.length+' notes for good');call('api_trashPurge',ids).catch(function(e){toast('Could not delete: '+e.message);load(true).then(function(){if(S.view==='trash')viewTrash()})})}}
   draw();
   call('api_trashList').then(function(r){S.trashInfo=r;(r.items||[]).forEach(function(x){info[x.id]=x});
-    list.sort(function(a,b){return new Date((info[b.id]||{}).at||0)-new Date((info[a.id]||{}).at||0)});if(S.view==='trash')draw()}).catch(function(){});
+    if(S.view==='trash')draw()}).catch(function(){});
 }
 /* ---------- Home boxes: Customize shows, hides and moves boxes (arrows, or drag by the grip); kept on this device ---------- */
 var HOME_BOXES=['notes','tasks','scratch','pin','inbox','shortcuts','shared','tags'];
