@@ -72,7 +72,7 @@
   /* --- type --- */
   --font-sans:"Inter var",Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI Variable Text","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif,"Apple Color Emoji","Segoe UI Emoji";
   --font-mono:ui-monospace,"SF Mono",Menlo,Consolas,"Roboto Mono",monospace;
-  --fs-2xs:11px;--fs-xs:12px;--fs-sm:13px;--fs-md:14px;--fs-base:15px;--fs-lg:17px;--fs-xl:20px;--fs-2xl:24px;--fs-3xl:30px;--fs-4xl:36px;
+  --fs-2xs:11px;--fs-xs:12px;--fs-sm:13px;--fs-md:14px;--fs-base:15px;--fs-lg:17px;--fs-xl:20px;--fs-2xl:24px;--fs-3xl:30px;--fs-4xl:36px;--fs-5xl:40px;
   --lh-tight:1.2;--lh-snug:1.35;--lh-normal:1.5;
   --fw-regular:400;--fw-medium:500;--fw-semibold:600;--fw-bold:700;
   --tracking-tight:-.011em;--tracking-caps:.06em;
@@ -1126,6 +1126,36 @@ body[data-view=trash] .list .row.nr{padding-top:0;padding-bottom:0;flex-wrap:now
 }
 @media (max-width:700px){
   .nv-meta .nvm:last-of-type{margin-right:0}
+}
+/* --- r5: a centred reading column; one muted meta line --- */
+.nv{max-width:720px}
+.nv .nv-title{font-size:var(--fs-5xl);line-height:1.12}
+.nv-meta{font-size:var(--fs-sm);color:var(--text-3);gap:2px 8px}
+.nv-meta .nvm,.nv-meta .nvmlink{color:var(--text-3)}
+.nv-meta .nvm:first-child{color:var(--text-2)}
+.nv-meta .nvmlink:hover{color:var(--text)}
+.nv #tagbar.ntags .ntag{height:auto!important;padding:0!important;margin:0!important;background:none!important;box-shadow:none!important;border:0!important;color:var(--text-2)!important;font-size:var(--fs-sm)!important}
+.nv #tagbar.ntags .ntag .ntn{padding:0!important;gap:0!important}
+.nv #tagbar.ntags .ntag .ntn .ic{display:none!important}
+.nv #tagbar.ntags .ntag .ntn>span::before{content:"#";opacity:.5;margin-right:1px}
+.nv #tagbar.ntags .ntag:hover .ntn{color:var(--accent-ink);text-decoration:underline!important;text-underline-offset:2px}
+.nv #tagbar.ntags .ntag .ntx{padding:0 0 0 2px!important;margin:0!important}
+.nv #tagbar.ntags .ntag.nvdup{display:none!important}
+.nv #tagbar.ntags.adding .ntag{background:var(--surface-2)!important;padding:0 6px 0 9px!important;border-radius:var(--r-full);height:24px!important}
+.nvtagadd{border:0!important;padding:0 2px!important;height:auto!important;color:var(--text-3)!important;font-size:var(--fs-sm)!important;background:none!important}
+.nvtagadd:hover{color:var(--accent-ink)!important;text-decoration:underline!important;text-underline-offset:2px}
+.nvmain .btn.nvshort .nvl{display:none}.nvmain .btn.nvshort .nvs{display:inline}
+.nvmain .btn.nvfile.nvshort{color:var(--accent-ink);--b-bd:transparent;--b-hover:var(--accent-soft);box-shadow:none}
+.trdock #file.nvshort .nvs{display:none}.trdock #file.nvshort .nvl{display:inline}
+.nvmenu .nv-mi.nv-ph{display:none}
+.nvmhead{display:none}
+@media (max-width:700px){
+  .nv .nv-title{font-size:var(--fs-3xl)}
+  .nvmenu .nv-mi.nv-ph{display:flex}
+  .nvmhead{display:flex;align-items:center;gap:12px;padding:2px 14px 10px;margin:0 0 4px;border-bottom:1px solid var(--border)}
+  .nvmhead b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:var(--fs-base);font-weight:var(--fw-semibold)}
+  .nvmhead .nvmcancel{width:auto;flex:none;min-height:0}
+  .nvmcancel{border:0;background:none;color:var(--accent-ink);font:inherit;font-size:var(--fs-base);font-weight:var(--fw-medium);padding:8px 0 8px 8px;cursor:pointer}
 }
 /* ===== /P3 ===== */
 /* ===== P4 Editor ===== */
@@ -4434,14 +4464,18 @@ function readerAuto(h,o){o=o||{};var nonce=Math.random().toString(36).slice(2)+D
     '<style>html:root{color-scheme:'+cs+'}html:root,html body{background:transparent!important}'+
     'html body{max-width:none!important;margin:0!important;padding:2px 0 12px!important;overflow-y:hidden!important}'+
     // reading type: 17px / 1.6, headings in full-strength text
-    'html body p,html body li,html body div,html body blockquote{font-size:17px!important;line-height:1.6!important}'+
+    'html body p,html body li,html body div,html body blockquote{font-size:'+(innerWidth>700?18:17)+'px!important;line-height:1.6!important}'+
     'html body h1,html body h2,html body h3,html body h4{color:'+(tok('--text')||'#1b1a18')+'!important;font-weight:700!important;letter-spacing:-.012em;line-height:1.25!important;margin:1.3em 0 .45em!important}'+
-    'html body h1{font-size:26px!important}html body h2{font-size:22px!important}html body h3,html body h4{font-size:18.5px!important}'+
+    'html body h1{font-size:29px!important}html body h2{font-size:24px!important}html body h3,html body h4{font-size:20px!important}'+
     'html body>h1:first-child,html body>h2:first-child,html body>h3:first-child{margin-top:0!important}'+
     'html body td,html body th,html body td p,html body td div{font-size:15px!important;line-height:1.45!important}'+
     // tables: hairline rows, tinted header, no grid; wide ones scroll sideways with a fade at the cut edge
     'html body table{border-collapse:collapse!important;border:0!important;margin:0!important}'+
-    (o.sheet?'html body table{min-width:100%}html body td{white-space:nowrap}html body td:last-child{white-space:normal;min-width:150px;max-width:320px}html body tr>td:first-child{width:1%;color:'+(tok('--text-3')||'#888')+'}':'')+
+    // a spreadsheet reads as a table: no A B C letters or row numbers, row 1 is the header, cells on one line (long ones end in …)
+    (o.sheet?'html body table{min-width:100%}html body table th{display:none!important}'+
+      'html body table td{white-space:nowrap!important;max-width:260px;overflow:hidden;text-overflow:ellipsis;text-align:left!important;font-variant-numeric:tabular-nums}'+
+      'html body table tr:nth-child(2)>td{background:'+p2+'!important;font-weight:600!important;color:'+(tok('--text')||'#1b1a18')+'!important;border-bottom-color:'+(tok('--border-strong')||pb)+'!important}'+
+      'html body table tr:nth-child(2)>td:nth-child(2){border-radius:8px 0 0 8px}html body table tr:nth-child(2)>td:last-child{border-radius:0 8px 8px 0}':'')+
     'html body table td,html body table th{border:0!important;border-bottom:1px solid '+pb+'!important;padding:8px 14px!important;vertical-align:top}'+
     'html body table tr:first-child>td,html body table th{background:'+p2+'!important;font-weight:600!important;border-bottom-color:'+pb+'!important}'+
     'html body table tr:first-child>td:first-child,html body table th:first-child{border-radius:8px 0 0 8px}html body table tr:first-child>td:last-child,html body table th:last-child{border-radius:0 8px 8px 0}'+
@@ -7419,7 +7453,7 @@ window.addEventListener('popstate',function(){if(S.view==='note'&&S.noteBack&&!(
 function backLabel(v){return {home:'Home',inbox:'Inbox',cabinet:'Cabinet',list:'list',all:'All notes',shortcuts:'Shortcuts',tags:'Tags',photos:'Photos',receipts:'Receipts',settings:'Settings'}[v]||'back'}
 /* ===== P3 note toolbar: a slim bar with a few main actions and one ⋯ menu for the rest. Reusable (Inbox preview).
    acts: [{id,label,ic,title,cls,href,main:true,ph:'icon'(icon only on a phone),keep:true(menu stays open),sep:true}] ===== */
-function noteBarHtml(lead,acts,end){
+function noteBarHtml(lead,acts,end,opt){opt=opt||{};
   var icons='',prim='',more='';
   function attrs(a){return (a.id?' id="'+a.id+'"':'')+(a.ic?' data-ic="'+a.ic+'"':'')+(a.title?' title="'+esc(a.title)+'"':'')+(a.keep?' data-keep="1"':'')+(a.href?' target="_blank" rel="noopener" href="'+esc(a.href)+'"':'')}
   function item(a){var t=a.href?'a':'button';return '<'+t+' role="menuitem" class="nv-mi'+(a.cls?' '+a.cls:'')+'"'+attrs(a)+'>'+esc(a.label)+'</'+t+'>'}
@@ -7437,7 +7471,7 @@ function noteBarHtml(lead,acts,end){
   more=more.replace(/<hr>$/,'');
   return '<div class="nvbar"><div class="nvlead">'+(lead||'')+'</div><div class="nvmain" id="nvMain">'+icons+(end||'')+prim+
     (more?'<span class="nvmore"><button class="btn ghost icon" id="nvMore" data-ic="more" aria-label="More actions" title="More actions" aria-haspopup="menu" aria-expanded="false"></button>'+
-      '<div class="menu nvmenu" role="menu" aria-label="More actions" hidden>'+more+'</div></span>':'')+'</div></div>'}
+      '<div class="menu nvmenu" role="menu" aria-label="More actions" hidden>'+(opt.title?'<div class="nvmhead"><b>'+esc(opt.title)+'</b><button type="button" class="nvmcancel">Cancel</button></div>':'')+more+'</div></span>':'')+'</div></div>'}
 /** Wire the ⋯ menu of a bar made by noteBarHtml (the actions keep their own ids and handlers). */
 function noteBarFit(root){if(!root)return;root.classList.remove('tight');var bs=root.querySelector('.nvback span');if(bs&&bs.scrollWidth>bs.clientWidth+1)root.classList.add('tight')}   // crowded (phone): the back button shows just its arrow
 function noteBarBind(root){
@@ -7455,6 +7489,7 @@ function noteBarBind(root){
     document.addEventListener('pointerdown',out,true);document.addEventListener('keydown',key,true);addEventListener('resize',close);
     var f=m.querySelector('.nv-mi');if(f&&!isPhone())f.focus({preventScroll:true})}
   b.onclick=function(e){e.stopPropagation();if(m.hidden)open();else close()};
+  var mc=m.querySelector('.nvmcancel');if(mc)mc.onclick=function(){close();b.focus()};
   m.addEventListener('click',function(e){var it=e.target.closest('.nv-mi');
     if(it&&it.classList.contains('nv-grp')){var sub=it.nextElementSibling,on=sub.hidden;sub.hidden=!on;it.setAttribute('aria-expanded',on?'true':'false');if(on){var f=sub.querySelector('.nv-mi');if(f&&!isPhone())f.focus({preventScroll:true});if(!scrim)fitMenu(m)}return}
     if(it&&!it.dataset.keep)setTimeout(close,0);
@@ -7472,7 +7507,7 @@ function viewNote(id,keep){
     backTo?'<button class="btn small ghost nvback" id="nBack" data-ic="chevron-left" aria-label="Back to '+esc(backTo)+'" title="Back to '+esc(backTo)+'"><span>'+esc(backTo)+'</span></button>':
     '<button class="btn small ghost nvback" id="nCrumb" data-ic="'+(inbox?'inbox':'cabinet')+'" title="Go to '+esc(n.notebook)+'"><span>'+esc(n.notebook)+'</span></button>';
   var acts=[
-    inbox?{id:'file',label:'File → Cabinet',ic:'cabinet',main:1,icon:1,cls:'nvfile',title:'File → Cabinet: done with it, tag it and put it away'}:null,
+    inbox?{id:'file',label:'File → Cabinet',short:'File',ic:'cabinet',main:1,cls:'ghost nvfile nvshort',title:'File → Cabinet: done with it, tag it and put it away'}:null,
     isTriage?{id:'skip',label:'Skip',main:1}:null,
     n.link?{id:'odocs',label:'Open in Drive',short:'Open',ic:'external',href:linkUrl(n),main:1,cls:'primary',title:'Open the file where it lives in Google Drive'}:
       n.shared?{id:'odocs',label:'Open in Google Docs',short:'Open',ic:'external',href:docUrl(n.docId,true),main:1,cls:'primary'}:
@@ -7500,16 +7535,16 @@ function viewNote(id,keep){
     {sep:1},
     {id:'del',label:n.link?'Remove link':'Delete',ic:'trash',cls:'danger',keep:1}];
   var star='<button class="btn ghost icon starbtn nv-dsk'+(n.starred?' on':'')+'" id="star" title="'+(n.starred?'Bookmarked (in Shortcuts): click to remove':'Bookmark (adds it to Shortcuts)')+'" aria-label="Bookmark" aria-pressed="'+(n.starred?'true':'false')+'">'+(n.starred?icon('star-fill'):icon('star'))+'</button>';
-  var meta=[icon(inbox?'inbox':'cabinet','sm')+'<span>'+esc(n.notebook)+'</span>','<span title="Created '+esc(fmt(n.created))+'">'+fmt(n.updated)+'</span>'];
-  if(n.link)meta.splice(1,0,'<button class="nvmlink" id="nLinked" data-ic="link" title="Linked file: it stays where it is in your Drive. Click for where.">Linked file</button>');
-  if(n.sheet)meta.splice(1,0,icon('sheet','sm')+'<span>Spreadsheet</span>');
+  var meta=['<span>'+esc(n.notebook)+'</span>','<span title="Created '+esc(fmt(n.created))+'">'+fmt(n.updated)+'</span>'];
+  if(n.link)meta.splice(1,0,'<button class="nvmlink" id="nLinked" title="Linked file: it stays where it is in your Drive. Click for where.">Linked file</button>');
+  if(n.sheet)meta.splice(1,0,'<span>Spreadsheet</span>');
   if(isTriage) acts.forEach(function(a){if(a&&a.main&&a.id!=='file'&&a.id!=='skip')a.main=0});   // P6: triage card is content-first; the rest lives in ⋯
   $('#main').innerHTML='<div class="nv'+(isTriage?' nvtri':'')+'">'+
     (isTriage?triageHead():'')+
-    noteBarHtml(lead,acts,star)+
+    noteBarHtml(lead,acts,star,{title:n.title})+
     '<div class="nvhead"><div class="note-head"><textarea class="title nv-title" id="title" data-id="'+n.id+'" rows="1" spellcheck="false" aria-label="Title" title="Click to rename">'+esc(n.title)+'</textarea></div>'+
     '<div class="nv-meta'+(n.tags.length?'':' notags')+'">'+meta.map(function(x){return '<span class="nvm">'+x+'</span>'}).join('<span class="nvdot" aria-hidden="true">·</span>')+
-      '<div id="tagbar"></div><button class="nvtagadd" id="nTagAdd" data-ic="plus" title="Add a tag">Tag</button></div></div>'+
+      '<div id="tagbar"></div><button class="nvtagadd" id="nTagAdd" title="Add a tag">+ Tag</button></div></div>'+
     '<div class="muted" id="ehint"></div>'+(isRc?'<div id="nvRc" class="nvrc"></div>':'')+
     '<div id="nbody">'+readerHtml()+'</div><div class="atts" id="atts"></div></div>';
   noteBarBind($('#main .nvbar'));
@@ -7521,6 +7556,10 @@ function viewNote(id,keep){
   renderTags(n);
   if(isRc) rcNoteStrip(n);   // P17: receipt summary card above the picture
   var tb=$('#tagbar'),tmeta=$('.nv-meta');
+  if(isRc&&window.MutationObserver){var dup=function(){var shown={};$$('#nvRc .rcpvs .chip.neutral').forEach(function(c){c.textContent.split(',').forEach(function(t){shown[t.trim()]=1})});
+      $$('#tagbar .ntag').forEach(function(c){c.classList.toggle('nvdup',!!shown[c.dataset.tag||n.tags[+c.dataset.i]])})},
+    mo=new MutationObserver(function(){if(!tb.isConnected){mo.disconnect();return}dup()});
+    mo.observe(tb,{childList:true});if($('#nvRc'))mo.observe($('#nvRc'),{childList:true,subtree:true});dup();setTimeout(dup,400);setTimeout(dup,1500)}
   function tagsOpen(on){tb.classList.toggle('adding',on);tmeta.classList.toggle('adding',on)}
   $('#nTagAdd').onclick=function(){tagsOpen(true);var i=$('#tagIn');if(i){i.focus();if(i.oninput)i.oninput()}};
   if(isTriage)tagsOpen(true);   // processing the Inbox: the tag box stays open (P6 makes it big)
