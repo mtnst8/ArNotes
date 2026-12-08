@@ -2024,20 +2024,11 @@ body[data-view=tags]:has(.tgpage.tgsplit){--content-max:1640px}
 /* phone rows: no ⋯ (long-press opens the menu; the tag page has ⋯) */
 @media (hover:none){.trow.tg .more{display:none!important}.trow.tg.sel .more{display:inline-flex!important;opacity:.5}}
 #tgCount{text-decoration:none;cursor:default;color:var(--text-3)}
-/* phone tag page: no global search box between the title and the tag; path is a kicker above our own title */
+/* phone tag page: the tag's name is the shell header title (with Share · ⋯ in its page-actions slot); the path is a kicker under it */
 @media (max-width:899px){
-  body[data-view=list]:has(#main .tghdr:not(.cbtghdr)):not(.qopen) #side header #q{display:none}
-  body[data-view=list]:has(#main .tghdr:not(.cbtghdr)):not(.qopen) #side header .sideq{visibility:visible}
-  body[data-view=list]:has(#main .tghdr:not(.cbtghdr)) #side .ptitle{display:none}
-  body[data-view=list]:has(#main .tghdr:not(.cbtghdr)) #side header{padding-bottom:0;min-height:0}
-  body:not([data-view=note]) #main .tghdr:not(.cbtghdr) .page-title.tgtitle{display:flex!important;font-size:30px;line-height:1.15;margin:0}
-  .tghdr:not(.cbtghdr) .tghl{display:block}
-  .tghdr:not(.cbtghdr) .tgtrow{display:flex;align-items:center}
-  .tghdr:not(.cbtghdr) .tgtrow .tgtitle{order:1;flex:1;min-width:0}
-  .tghdr:not(.cbtghdr) .tgtrow .tgact{order:2;margin-left:auto}
   .tghdr:not(.cbtghdr) .tgpath{font-size:var(--fs-sm);margin:0 0 2px -6px}
-  .tghdr:not(.cbtghdr) .tgtitle .tgti .ic{--ic-size:22px}
   .crumbs.tghdr:not(.cbtghdr){margin-top:0}
+  .tghdr .tgact:empty{display:none}
 }
 /* tag picker: top-anchored, sized to its content, no jumping between states */
 .shade:has(.modal.tpanel){align-items:flex-start;padding-top:10vh}
@@ -4892,6 +4883,22 @@ body.phsel .toast{bottom:calc(var(--phBarH,60px) + 16px)}
   .acctmenu button.on:hover{background:var(--hover)}
 }
 /* ===== /P1 ===== */
+/* ===== C Coherence pass: shared fixes across pieces (token-based; keeps every piece's own layout) ===== */
+/* phone header page actions (pageActions / pageActionsMove): one look for every page, the same as the search and camera icons */
+@media (max-width:899px){
+  .pacts.on .btn{width:40px;height:40px;min-width:40px;padding:0;gap:0;font-size:0;border:0;border-radius:50%;background:none;box-shadow:none;color:var(--text-2);--ic-size:21px;justify-content:center}
+  .pacts.on .btn::before{margin:0}
+  .pacts.on .btn>*:not(.ic){display:none}
+  .pacts.on .btn:hover,.pacts.on .btn:active,.pacts.on .btn.on{background:var(--hover);color:var(--text)}
+  .p1top .pacts.on .btn{--ic-size:20px}
+  .pacts.on #mailNow:disabled::before{animation:spin .9s linear infinite}
+  body:has(#hCustP) .hcfoot{display:none}
+  /* Inbox: with Check for new / Add in the header, the row under it is just "Process one by one" */
+  .ibphone .ibhead .grow:last-child{display:none}
+  /* Photos: the search field takes the whole row */
+  .phnavm .phsearch{flex:1 1 auto}
+}
+/* ===== /C ===== */
 </style>
 </head>
 <body>
@@ -5436,6 +5443,11 @@ function navPaint(v,arg){
     Use .btn.ghost.icon buttons with data-ic, at most two. When the header collapses into the compact bar the same slot moves along with it,
     so bound handlers keep working. On desktop the slot is hidden (the sidebar is not a page header): keep a desktop copy in the page itself. */
 function pageActions(html){var el=$('#pActs');if(!el)return null;el.innerHTML=html||'';el.classList.toggle('on',!!html);return el}
+/** Phone: move a page's own (already bound) buttons into the header slot, so their handlers and ids stay as they are.
+    Always empties the slot first; on desktop (split layout) it does nothing else and the buttons stay in the page. */
+function pageActionsMove(els){var el=pageActions('');els=(els||[]).filter(Boolean);if(!el||!els.length||isSplit())return null;
+  els.forEach(function(b){b.classList.remove('small','primary','soft');b.classList.add('ghost','icon');if(!b.getAttribute('aria-label'))b.setAttribute('aria-label',(b.title||b.textContent||'').split(/[:(]/)[0].trim());el.appendChild(b)});
+  el.classList.add('on');return el}
 /* Phone header (Apple Notes pattern): the page's title is shown large in the header, with search under it on list pages;
    once it scrolls away a compact bar with the title slides in. The title is read from the page itself, so every view fits. */
 var PT_NAMES_={home:'Home',inbox:'Inbox',all:'All notes',cabinet:'Cabinet',shortcuts:'Shortcuts',tags:'Tags',photos:'Photos',receipts:'Receipts',trash:'Trash',settings:'Settings',list:'Notes'};
@@ -6521,6 +6533,8 @@ function viewHome(){
     (!vis.length?'<div class="empty"><div class="em-ic">'+icon('home')+'</div>Every box is hidden.<button class="btn" id="hShowAll">Show all boxes</button></div>':'')+
    '</div>';
   if($('#hcards')) drawCards(); drawPin(); drawTasks(); bindHome(); homeDrag();
+  var hpa=!S.hcust&&!isSplit()&&$('#hCust')?pageActions('<button class="btn ghost icon" id="hCustP" data-ic="grid" aria-label="Customize Home" title="Show, hide and reorder the boxes on Home"></button>'):pageActions('');   // phone: Customize in the header, not at the bottom of the page
+  if(hpa&&$('#hCustP')) $('#hCustP').onclick=function(){$('#hCust').onclick()};
   var tw=$('#htasks'); if(tw&&tw.style.display==='none') tw.parentNode.style.display='none';
   if(tw&&window.MutationObserver){var mo=new MutationObserver(function(){var b=$('#hSumTk b');if(!b)return;var c=(typeof tkOpen==='function'?tkOpen():S.notes.filter(function(n){return n.tags.indexOf(TASK_TAG)>=0})).length;
     b.textContent=c;b.parentNode.lastChild.innerHTML='<span class="hlg"> open</span> task'+(c===1?'':'s')});mo.observe(tw,{childList:true})}
@@ -6938,7 +6952,7 @@ function viewAll(){ var arr=byRecent(S.notes), nI=arr.filter(function(n){return 
   $('#main').innerHTML=cbHead('All notes',plural(arr.length,'note')+(arr.length?' · '+(arr.length-nI)+' in the Cabinet · '+nI+' in the Inbox':''))+
     (arr.length?listHtml(arr):'<div class="empty cbempty"><div class="em-ic">'+icon('note')+'</div><h4>No notes yet</h4><p>Start one with New note, or send things to your Inbox.</p></div>');
   bindRows(); }
-function viewList(o){ if(o&&o.search!=null){S.lastList=null;qSet(o.search);return} qLeave(); S.lastList=o;
+function viewList(o){ if(o&&o.search!=null){S.lastList=null;qSet(o.search);return} qLeave(); S.lastList=o; pageActions('');
   if(o.tag){ if(!S.parent.hasOwnProperty(o.tag)){go('tags');return} o.notes=tagNotes(o.tag);
     if(o.tag===TASK_TAG&&S.tkMode!=='notes'){viewTasks(o);bindRows();return}   // P10: the Tasks tag is a to-do list
     if(o.tag==='Business Card'&&S.bcMode==='cards'){$('#main').innerHTML=tagCrumbs(o.tag)+bcHolder(o);$$('#main [data-crumb]').forEach(function(b){b.onclick=function(){var c=b.dataset.crumb;if(c)showTag(c);else go('tags')}});bindNewTag(function(){viewList(o)});bindTagHead(o.tag);bcModeBar(o);bcHolderBind();return}   // P18: card holder
@@ -7709,6 +7723,7 @@ function uploadFiles(files,opt){
 })();
 function viewInbox(){
   if(isSplit()) return viewInboxSplit();
+  pageActions('');   // a re-draw must not bind the copies still sitting in the header slot
   var inbox=inboxList();
   $('#main').innerHTML='<div class="ibphone">'+ibHead(inbox.length)+
     (inbox.length?'<button class="btn soft ibgo" id="triage" data-ic="arrow-right" title="Tag and file each note in turn">Process one by one</button>'+section('Inbox',ibRows(inbox)):ibZero())+'</div>';
@@ -7717,6 +7732,7 @@ function viewInbox(){
   bindRows(); bindIbHead(); ibZeroBind(); ibThumbsSoon();
   setTimeout(function(){prefetchNotes(inbox.map(function(n){return n.id}),40)},1200);
   if($('#triage')) $('#triage').onclick=function(){triageStart(inbox.map(function(n){return n.id}))};
+  pageActionsMove([$('#mailNow'),$('#ibAdd')]);   // phone: Check for new · Add ride in the header; Process one by one stays in the page
 }
 /** Phone "Process one by one": progress across the top, and File / Skip in a bar at the thumb. */
 function triageStart(ids){S.triage=ids.slice();S.triageN=ids.length;S.trDone=0;S.trSkip={};S.trPass=1;S.view='note';viewNote(S.triage[0])}
@@ -7885,6 +7901,7 @@ function bindTagHead(t){
     document.addEventListener('keydown',esc_,true);
     setTimeout(function(){document.addEventListener('click',closeMenu,{once:true})},0)};
   if($('#tMore')) $('#tMore').onclick=function(e){e.stopPropagation();tagMenu(t,this)};
+  if(S.view==='list'&&$('#main>.tghdr:not(.cbtghdr) #tShareM')) pageActionsMove([$('#tShareM'),$('#tMore')]);   // phone: Share · ⋯ next to the tag's name in the header
 }
 /* "＋ New Tag": create a tag under the one you're looking at, right where you are. */
 S.newTags={};
@@ -9652,7 +9669,7 @@ function viewReceipts(){
   call('api_receipts').then(function(d){S.rcData=d;if(S.view==='receipts')rcDraw()}).catch(function(){$('#rcBody').innerHTML='<div class="empty"><p>Could not load receipts.</p></div>'});
 }
 function rcDraw(){
-  var d=S.rcData, el=$('#rcBody'); if(!el||!d) return;
+  var d=S.rcData, el=$('#rcBody'); if(!el||!d) return; if($('#pActs #rcMoreN')) pageActions('');
   var cols=d.cols, rg=rcRange(), q=(RC.q||'').toLowerCase().trim(), bf=RC.bf||'', narrow=window.matchMedia('(max-width:700px)').matches;
   S.rcSel=S.rcSel||{}; RC.f=RC.f||{};
   var inBase=function(r,skipCols){
@@ -9775,6 +9792,7 @@ function rcDraw(){
     {label:'Include receipt pictures when printing',icon:RC.pics!==false?'check':'image',checked:RC.pics!==false,onClick:function(){RC.pics=RC.pics===false;rcSave();toast(RC.pics?'Printing includes the receipt pictures':'Printing without pictures')}},
     {label:'Report columns & card names…',icon:'settings',onClick:function(){S.setOpen='rp';go('settings')}}],{align:'right'})};
   $('#rcMore').onclick=more;if($('#rcMoreN'))$('#rcMoreN').onclick=more;
+  if($('#rcMoreN')) pageActionsMove([$('#rcMoreN')]);   // phone: ⋯ (print, export…) in the header; the tabs get the whole row
 }
 /** Hovering a receipt's thumbnail (desktop) shows the picture bigger, like a quick look. */
 function rcHoverThumbs(){
@@ -10249,7 +10267,7 @@ function phSavePlace(lat,lng,town){
 function monthLabel(k){if(!k)return 'No date';var d=new Date(+k.slice(0,4),+k.slice(5,7)-1,1);return d.toLocaleDateString(undefined,{month:'long',year:'numeric'})}
 function viewPhotos(){
   if(P.tab==='inbox'||P.tab==='filed') P.tab='all';
-  P.sel={}; P.gen++; P.drag=null; $('#main').classList.add('wide','photosv');
+  P.sel={}; P.gen++; P.drag=null; $('#main').classList.add('wide','photosv'); pageActions('');
   var hd=$('#side header'), hr=hd?hd.getBoundingClientRect():null;   // phone layout: the app header stays on top, so month labels stick below it
   document.documentElement.style.setProperty('--phTop',(hr&&hr.width>window.innerWidth*0.7&&/sticky|fixed/.test(getComputedStyle(hd).position)?Math.round(hr.height):0)+'px');
   var mob=window.innerWidth<=899, fin='<input type="file" id="phFile" accept="image/*,video/*" multiple hidden>';
@@ -10271,6 +10289,7 @@ function viewPhotos(){
   $('#phSrch').onsearch=function(){if(!this.value&&P.q){P.q='';viewPhotos()}};
   if($('#phSrchX')) $('#phSrchX').onclick=function(e){e.preventDefault();P.q='';viewPhotos()};
   $('#phAdd').onclick=function(){$('#phFile').click()};
+  if(mob) pageActionsMove([$('#phNow'),$('#phAdd')]);   // phone: refresh · Add in the header, the search gets the whole row
   $('#phFile').onchange=function(){var f=[].slice.call(this.files||[]);this.value='';if(f.length)phAddFiles(f)};
   $('#phNow').onclick=function(){var b=this,l=b.querySelector('.lbl');b.disabled=true;b.classList.add('busy');if(!mob)l.textContent='Checking…';
     call('api_photoSyncNow').then(function(r){toast(r.added?r.added+' new photo'+(r.added>1?'s':''):'No new photos'+(r.complete?'':' yet (still reading folders)'));return phStats(true)}).then(function(){viewPhotos()})
