@@ -5962,6 +5962,54 @@ body.phsel .toast{bottom:calc(var(--phBarH,60px) + 16px)}
 .tkpl.bare .tkpadd{display:inline-flex}
 .tkpl.bare .tkpd{margin-top:var(--sp-3)}
 /* ===== /P10 r7 ===== */
+/* ===== P16 Photo viewer ===== */
+/* top bar: borderless white icons on the scrim, no accent fill */
+.pv-top .pv-ic,.pv-top #pvX{width:40px;height:40px;margin:0;background:none;border:0;--ic-size:20px;position:relative;filter:drop-shadow(0 1px 2px rgba(0,0,0,.45))}
+.pv-top .pv-ic:hover{background:var(--media-glass)}
+.pv-top .pv-ic.on{background:var(--media-glass-2)}
+.pv-top{gap:4px}
+.pv-top #pvMore{margin-right:2px}
+.pv-infob .pv-n{display:none}
+.pv-n{background:var(--on-media);color:var(--media-bg)}
+/* prev / next: quiet, only while the mouse is over the photo */
+.pv-nav{opacity:0;background:rgba(0,0,0,.32);width:44px;height:44px;margin-top:-22px;--ic-size:24px}
+.pv-stage:hover .pv-nav,.pv-nav:focus-visible{opacity:1}
+.pv.pv-off .pv-stage:hover .pv-nav{opacity:0}
+@media (hover:none){.pv-nav{opacity:1}}
+/* phone: icon-only bottom bar, chrome fades on tap (existing pv-off) */
+.pv-bl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (max-width:899px){
+  .pv-nav{display:none!important}
+  .pv.pv-vidcur .pv-nav{display:flex!important;opacity:1}
+  .pv-bot{padding:28px 12px calc(8px + env(safe-area-inset-bottom));justify-content:space-around}
+  .pv-bot button{flex:0 0 56px;height:48px;padding:0;justify-content:center;border-radius:50%;gap:0}
+  .pv-bi{--ic-size:24px;filter:drop-shadow(0 1px 2px rgba(0,0,0,.45))}
+  .pv-bot .pv-n{top:6px;left:calc(50% + 5px)}
+  .pv-top .pv-ic{width:44px;height:44px;--ic-size:22px}
+  .pv-ibody{padding-left:16px;padding-right:16px}
+  .pv-ih{padding-left:16px}
+}
+/* the ⋯ menu is dark in both themes while the viewer is open */
+body.pvon #menu.menu{color-scheme:dark;--surface-raised:#232423;--surface:#232423;--text:#ecebe8;--text-2:#aeaca6;--text-3:#87857f;--border:#363836;--hover:rgba(255,255,255,.08);--danger:#ff8a80;
+  background:#232423;border-color:#363836;box-shadow:0 10px 30px rgba(0,0,0,.55);color:#ecebe8}
+/* Info: title/date, then the place, then tags and details */
+.pv-ttl{display:flex;flex-direction:column;gap:2px;padding:0 0 12px}
+.pv-ttl b{font-size:var(--fs-lg);font-weight:var(--fw-semibold);line-height:1.3}
+.pv-ttl span{font-size:var(--fs-sm);color:var(--text-2)}
+.pv-ttl span:empty{display:none}
+.pv-sec.pv-plsec{border-top:0;padding-top:0}
+.pv-plsec .pv-map{height:140px;margin-top:0}
+.pv-sec.pv-ttl+.pv-plsec{padding-bottom:12px}
+.pv-rec .chip[hidden]{display:none}
+.pv .pv-rec .pv-rmore{border-style:solid;color:var(--text-2)}
+.pv .pv-rec .pv-rmore::before{display:none}
+/* touch: no sticky hover fill on the action rows */
+@media (hover:none){
+  .pv-row.act:hover{background:none}
+  .pv-row.act:active{background:var(--hover)}
+  .pv-ic:hover{background:transparent}
+}
+/* ===== /P16 ===== */
 </style>
 </head>
 <body>
@@ -12395,14 +12443,14 @@ function phViewer(id){
   V.info=wide()?(P.pvInfo!=null?P.pvInfo:innerWidth>=1100):false;
   var v=document.createElement('div'); v.className='phv pv'; v.id='phv'; v.setAttribute('role','dialog'); v.setAttribute('aria-label','Photo');
   function ib(i,ic,tip,cls){return '<button type="button" class="pv-ic'+(cls?' '+cls:'')+'" id="'+i+'" data-ic="'+ic+'" data-tip="'+tip+'" aria-label="'+tip+'"></button>'}
-  function bb(i,ic,lb){return '<button type="button" id="'+i+'"><span class="pv-bi" data-ic="'+ic+'"></span>'+lb+'</button>'}
+  function bb(i,ic,lb,x){return '<button type="button" id="'+i+'" aria-label="'+lb+'"><span class="pv-bi" data-ic="'+ic+'"></span><span class="pv-bl">'+lb+'</span>'+(x||'')+'</button>'}
   v.innerHTML='<div class="pv-stage" id="pvStage"><div class="pv-track" id="pvTrack"><div class="pv-slide"></div><div class="pv-slide"></div><div class="pv-slide"></div></div>'+
       '<button type="button" class="pv-nav l" id="pvL" data-ic="chevron-left" aria-label="Previous photo (←)"></button><button type="button" class="pv-nav r" id="pvR" data-ic="chevron-right" aria-label="Next photo (→)"></button></div>'+
     '<div class="pv-top pv-chrome">'+ib('pvX','arrow-left','Back (Esc)')+'<div class="pv-when"><b id="pvDate"></b><span id="pvSub"></span></div><span class="grow"></span>'+
       ib('pvShare','share','Share','pv-wide')+ib('pvDlB','download','Download','pv-wide')+
-      '<button type="button" class="pv-pill pv-wide" id="pvTagB" data-ic="tag" data-tip="Add tags (T)">Tag<i class="pv-n" id="pvTagN2"></i></button><button type="button" class="pv-pill pv-wide" id="pvInfoB" data-ic="info" data-tip="Info (I)" aria-pressed="false">Info</button>'+
-      '<span class="pv-sep pv-wide"></span>'+ib('pvDelB','trash','Delete (Del)','pv-wide pv-del')+ib('pvMore','more-v','More')+'</div>'+
-    '<div class="pv-bot pv-chrome">'+bb('pvShare2','share','Share')+bb('pvTag2','tag','Tag<i class="pv-n" id="pvTagN"></i>')+bb('pvInfo2','info','Info')+bb('pvDel2','trash','Delete')+'</div>'+
+      '<button type="button" class="pv-ic pv-wide pv-infob" id="pvInfoB" data-ic="info" data-tip="Info &amp; tags (I, T)" aria-label="Info and tags" aria-pressed="false"><i class="pv-n" id="pvTagN2"></i></button>'+
+      ib('pvMore','more-v','More')+'</div>'+
+    '<div class="pv-bot pv-chrome">'+bb('pvShare2','share','Share')+bb('pvTag2','tag','Tag','<i class="pv-n" id="pvTagN"></i>')+bb('pvInfo2','info','Info')+bb('pvDel2','trash','Delete')+'</div>'+
     '<aside class="pv-info" id="pvPanel" aria-label="Info"><div class="pv-grab" id="pvGrab"><span></span></div>'+
       '<div class="pv-ih"><b>Info</b><span class="grow"></span><button type="button" class="btn ghost icon" id="pvIX" data-ic="x" aria-label="Close info" title="Close info (I)"></button></div>'+
       '<div class="pv-ibody" id="pvBody"></div></aside>';
@@ -12425,7 +12473,7 @@ function phViewer(id){
     big.src=phThumbUrl(p.id,2000)}
   function show(pid){
     var f=phFlat(), i=f.findIndex(function(x){return x.id===pid}); if(i<0){close();return}
-    var p=f[i]; V.id=pid; V.i=i; V.p=p; V.pend=null; clearTimeout(V.tt);
+    var p=f[i]; V.id=pid; V.i=i; V.p=p; V.pend=null; V.recAll=0; clearTimeout(V.tt);
     [f[i-1],p,f[i+1]].forEach(function(q,k){var sl=slides[k];sl.dataset.id=q?q.id:'';sl.innerHTML=slideHtml(q,k===1);sl.classList.toggle('vid',isVid(q));sl.style.transform='';sl.style.transition=''});
     track.style.transition='none'; track.style.transform=''; V.z={s:1,x:0,y:0}; v.classList.remove('pv-zoomed');
     v.classList.toggle('pv-vidcur',isVid(p));
@@ -12521,15 +12569,17 @@ function phViewer(id){
   function setInfo(on){V.info=!!on;if(wide())P.pvInfo=V.info;v.classList.toggle('pv-info-on',V.info);document.body.classList.toggle('pvsheet',V.info&&!wide());$('#pvInfoB').classList.toggle('on',V.info);$('#pvInfoB').setAttribute('aria-pressed',V.info);if(V.info)chrome(true);
     setTimeout(function(){if(V.z.s>1.01)clampZ(false)},260)}
   setInfo(V.info);
-  function focusTag(){setInfo(true);setTimeout(function(){var x=$('#pvIn');if(x)x.focus()},wide()?30:260)}
+  function focusTag(){setInfo(true);setTimeout(function(){var x=$('#pvIn');if(!x)return;x.focus({preventScroll:!wide()});
+    if(!wide()){var sec=x.closest('.pv-sec'),bd=$('#pvBody');if(sec&&bd)bd.scrollTo({top:bd.scrollTop+sec.getBoundingClientRect().top-bd.getBoundingClientRect().top,behavior:'smooth'})}},wide()?30:260)}   // phone: bring the Tags section to the top of the sheet
   function drawInfo(){var b=$('#pvBody');if(!b)return;
-    b.innerHTML='<section class="pv-sec"><div class="pv-sh"><span class="section-label">Tags</span><span class="grow"></span><button type="button" class="btn small ghost" id="pvAll" data-ic="tag" title="Pick from the whole tag tree">All tags…</button></div>'+
+    b.innerHTML='<section class="pv-sec pv-ttl" id="pvTtl"></section>'+
+      '<section class="pv-sec pv-plsec" id="pvPlace"></section>'+
+      '<section class="pv-sec"><div class="pv-sh"><span class="section-label">Tags</span><span class="grow"></span><button type="button" class="btn small ghost" id="pvAll" data-ic="tag" title="Pick from the whole tag tree">All tags…</button></div>'+
         '<div class="pv-chips" id="pvTags"></div>'+
         '<div class="tagbox pv-tin">'+icon('plus','sm')+'<input id="pvIn" placeholder="Add a tag" autocomplete="off" enterkeyhint="done" aria-label="Add a tag"><div class="tagsug" id="pvSug"></div></div>'+
         '<div class="pv-rec" id="pvRec"></div></section>'+
-      '<section class="pv-sec"><div class="pv-sh"><span class="section-label">Details</span></div><div id="pvDet"></div></section>'+
-      '<section class="pv-sec" id="pvPlace"></section>';
-    tags(); details(); place();
+      '<section class="pv-sec"><div class="pv-sh"><span class="section-label">Details</span></div><div id="pvDet"></div></section>';
+    ttl(); tags(); details(); place();
     var pid=V.id;
     tagInput($('#pvIn'),$('#pvSug'),function(t){rememberTags([t]);phUpdate([pid],{addTags:[t]},'Tagged “'+t+'”',tags);setTimeout(function(){var x=$('#pvIn');if(x)x.focus()},50)});
     $('#pvAll').onclick=function(){phTag([pid],tags)}}
@@ -12545,22 +12595,36 @@ function phViewer(id){
       rec=rec.concat(Object.keys(st).filter(function(t){return S.parent.hasOwnProperty(t)&&q.tags.indexOf(t)<0&&rec.indexOf(t)<0}).sort(function(a,b){return st[b]-st[a]||a.localeCompare(b)}).slice(0,6-rec.length))}
     $('#pvRec').innerHTML=rec.length?'<span class="pv-rl">'+lbl+'</span>'+rec.map(function(t){return '<button type="button" class="chip ghost" data-r="'+esc(t)+'" title="Add “'+esc(tagPath(t))+'”" data-ic="plus">'+esc(t)+'</button>'}).join(''):'';
     $$('#pvRec [data-r]').forEach(function(b){b.onclick=function(){rememberTags([b.dataset.r]);phUpdate([V.id],{addTags:[b.dataset.r]},'Tagged “'+b.dataset.r+'”',tags)}});
+    recFit();
     [$('#pvTagN'),$('#pvTagN2')].forEach(function(n){if(n)n.textContent=q.tags.length||''});}
+  /** Suggested/recent chips on one row; the rest behind “+N more” (tap to show them all). */
+  function recFit(){var r=$('#pvRec');if(!r)return;var cs=[].slice.call(r.querySelectorAll('[data-r]'));if(!cs.length||V.recAll)return;
+    var mb=document.createElement('button');mb.type='button';mb.className='chip ghost pv-rmore';mb.onclick=function(){V.recAll=1;tags()};r.appendChild(mb);
+    var top=(r.querySelector('.pv-rl')||cs[0]).offsetTop,hid=0;
+    function on1(el){return el.offsetTop<=top+4}
+    if(cs.every(on1)){mb.remove();return}
+    cs.forEach(function(c){c.hidden=true});
+    cs.forEach(function(c){c.hidden=false;mb.textContent='+'+(cs.length-1) +' more';if(!on1(c)||!on1(mb))c.hidden=true});   // keep every chip that fits on the first row, in order
+    hid=cs.filter(function(c){return c.hidden}).length;mb.textContent='+'+hid+' more';
+    if(!on1(mb)){for(var k=cs.length-1;k>=0&&!on1(mb);k--)if(!cs[k].hidden){cs[k].hidden=true;hid++;mb.textContent='+'+hid+' more'}}
+    mb.title='Show '+hid+' more suggested tag'+(hid>1?'s':'')}
   function row(ic,main,sub,attrs){return '<'+(attrs?'button type="button" '+attrs:'div')+' class="pv-row'+(attrs?' act':'')+'">'+icon(ic)+'<span class="pv-rt"><b>'+main+'</b>'+(sub?'<span>'+sub+'</span>':'')+'</span>'+(attrs?icon('chevron-right','sm pv-chev'):'')+'</'+(attrs?'button':'div')+'>'}
   function details(){var p=V.p,el=$('#pvDet');if(!el)return;var d=taken(p),m=V.meta[p.id]||{};
     var mp=p.w&&p.h?(p.w*p.h/1e6):0, size=[p.w&&p.h?p.w+' × '+p.h:'',mp>=.1?mp.toFixed(1)+' MP':'',m.camera||''].filter(Boolean).join(' · ');
-    el.innerHTML=row('calendar',d?esc(d.toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric',year:'numeric'})):'No date',d?esc(d.toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'})):'')+
-      row(isVid(p)?'video':'image',esc(p.name),esc(size))+
+    el.innerHTML=row(isVid(p)?'video':'image',esc(p.name),esc(size))+
       (p.folder?row('folder',esc(p.folder),'In ArNotes Photos · show this folder','id="pvFold" title="All photos in this folder"'):'');
     if($('#pvFold'))$('#pvFold').onclick=function(){var fo=p.folder;close();P.tab='folder';P.folder=fo;P.q='';viewPhotos();window.scrollTo(0,0)}}
+  /** Title of the Info panel: the day it was taken, then time and town (like Google Photos). */
+  function ttl(){var p=V.p,el=$('#pvTtl');if(!el)return;var d=taken(p);
+    el.innerHTML='<b>'+(d?esc(d.toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric',year:'numeric'})):'No date')+'</b>'+
+      '<span>'+esc([d?d.toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'}):'',p.town?p.town+(p.region?', '+p.region:''):''].filter(Boolean).join(' · '))+'</span>'}
   /** Where it was taken: a little map (OpenStreetMap tiles, no library), town, your named place, Save as a place. */
   function place(){var p=V.p,el=$('#pvPlace');if(!el)return;
-    if(!hasLoc(p)){el.innerHTML='<div class="pv-sh"><span class="section-label">Place</span></div>'+row('location','No location','This photo has no GPS position');return}
+    if(!hasLoc(p)){el.innerHTML=row('location','No location','This photo has no GPS position');return}
     var lat=+p.lat,lng=+p.lng,Z=15,n=Math.pow(2,Z),X=(lng+180)/360*n*256,rl=lat*Math.PI/180,Y=(1-Math.log(Math.tan(rl)+1/Math.cos(rl))/Math.PI)/2*n*256,tl='';
     for(var tx=Math.floor((X-320)/256);tx<=Math.floor((X+320)/256);tx++)for(var ty=Math.floor((Y-110)/256);ty<=Math.floor((Y+110)/256);ty++)
       tl+='<img class="t" alt="" draggable="false" src="https://a.tile.openstreetmap.org/'+Z+'/'+((tx%n+n)%n)+'/'+ty+'.png" style="left:'+Math.round(tx*256-X)+'px;top:'+Math.round(ty*256-Y)+'px">';
-    el.innerHTML='<div class="pv-sh"><span class="section-label">Place</span></div>'+
-      '<button type="button" class="pv-map" id="pvMap" title="Show on the Photos map" aria-label="Show on the Photos map"><span class="tw">'+tl+'</span><span class="pv-pin"><img alt="" src="'+esc(P.thumbs[p.id]||phThumbUrl(p.id,160))+'"></span><span class="pv-mlab" id="pvMlab"><b>'+esc(p.town||'Where it was taken')+'</b>'+(p.region?'<span>'+esc(p.region)+'</span>':'')+'</span><span class="pv-attr">© OpenStreetMap</span></button>'+
+    el.innerHTML='<button type="button" class="pv-map" id="pvMap" title="Show on the Photos map" aria-label="Show on the Photos map"><span class="tw">'+tl+'</span><span class="pv-pin"><img alt="" src="'+esc(P.thumbs[p.id]||phThumbUrl(p.id,160))+'"></span><span class="pv-mlab" id="pvMlab"><b>'+esc(p.town||'Where it was taken')+'</b>'+(p.region?'<span>'+esc(p.region)+'</span>':'')+'</span><span class="pv-attr">© OpenStreetMap</span></button>'+
       '<div id="pvTown">'+row('location',p.town?esc(p.town+(p.region?', '+p.region:'')):'Town being looked up',p.town?'All photos from this town':lat.toFixed(4)+', '+lng.toFixed(4),p.town?'id="pvTownB"':'')+'</div>'+
       '<div id="pvNamed"></div>';
     $('#pvMap').onclick=function(){close();P.tab='map';P.box=null;P.mapView={c:{lat:lat,lng:lng},z:17};viewPhotos();window.scrollTo(0,0)};
@@ -12583,13 +12647,14 @@ function phViewer(id){
       isVid(p)?null:{label:'Business card',icon:'card',title:'This is a business card: read it and make a Business Card note in the Inbox',onClick:function(){close();phScan([pid],true)}},
       '-',
       {label:'Share…',icon:'share',onClick:share},
+      {label:'Add a tag',icon:'plus',title:'Open Info on the tag box (T)',onClick:focusTag},
       {label:'Tags…',icon:'tag',title:'Pick from the whole tag tree',onClick:function(){phTag([pid],tags)}},
       {label:'Download original',icon:'download',onClick:function(){downloadPhotos([pid])}},
       {label:'Open in Drive',icon:'external',onClick:function(){window.open(driveUrl(pid),'_blank')}},
       hasLoc(p)?{label:'Show on map',icon:'map',onClick:function(){$('#pvMap')?$('#pvMap').click():0}}:null,
       {label:(V.info?'Hide':'Show')+' info',icon:'info',onClick:function(){setInfo(!V.info)}},
       '-',
-      {label:'Delete',icon:'trash',danger:true,title:'Move to Drive trash (Undo for a few seconds)',onClick:del}
+      {label:'Delete',icon:'trash',danger:true,title:'Move to Drive trash (Undo for a few seconds). Key: Delete',onClick:del}
     ],{align:'right'})}
   /** Share sheet: send the photo itself to another app (phone), copy the Drive link, download, open in Drive. */
   /** Share sheet (like Google Photos): big preview, one big Send action (the phone's own share menu, with the photo itself),
@@ -12629,10 +12694,10 @@ function phViewer(id){
   $('#pvX').onclick=function(){close()};
   $('#pvL').onclick=function(){go2(V.i-1)}; $('#pvR').onclick=function(){go2(V.i+1)};
   $('#pvShare').onclick=$('#pvShare2').onclick=share;
-  $('#pvTagB').onclick=$('#pvTag2').onclick=focusTag;
+  $('#pvTag2').onclick=focusTag;
   $('#pvInfoB').onclick=function(){setInfo(!V.info)}; $('#pvInfo2').onclick=function(){setInfo(true)}; $('#pvIX').onclick=function(){setInfo(false)};
   $('#pvDlB').onclick=function(){downloadPhotos([V.id])};
-  $('#pvDelB').onclick=$('#pvDel2').onclick=del;
+  $('#pvDel2').onclick=del;
   $('#pvMore').onclick=function(e){e.stopPropagation();if($('#menu')){closeMenu();return}if(V.info&&!wide())setInfo(false);moreMenuOpen()};
   (function(){var gy=null,grab=$('#pvGrab');            // drag the sheet's handle down to close it
     grab.addEventListener('pointerdown',function(e){gy=e.clientY;try{grab.setPointerCapture(e.pointerId)}catch(_){}});
