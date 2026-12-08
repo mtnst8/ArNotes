@@ -3410,6 +3410,206 @@ body.pvon .menu{z-index:calc(var(--z-overlay) + 4)}
   .pv .tagsug .sg{min-height:40px;box-sizing:border-box}
 }
 /* ===== /P16 ===== */
+/* ===== P17 Receipts ===== */
+.rchead{gap:var(--sp-2)}
+.rcpage .grow{flex:1}
+.rcbar{min-width:0;max-width:100%;box-sizing:border-box}
+.rchead #rcMore{flex:none}
+.rcskel{display:grid;gap:var(--sp-3)}.rcskel .block{height:56px}
+.rclay{grid-template-columns:220px minmax(0,1fr);gap:var(--sp-4)}
+.rcmain{min-width:0}
+/* drill-down panel */
+.rcnav{padding:var(--sp-2);border-radius:var(--r-lg);font-size:var(--fs-md);top:var(--sp-3);box-shadow:var(--sh-xs)}
+.rcnh{display:flex;align-items:center;gap:var(--sp-2);margin:2px 4px 6px 8px;min-height:28px}
+.rcnh>span{flex:1;font-size:var(--fs-xs);font-weight:var(--fw-semibold);text-transform:uppercase;letter-spacing:var(--tracking-caps);color:var(--text-2)}
+.rcnav .rcnh select{width:auto;max-width:150px;margin:0;height:26px;font-size:var(--fs-xs);padding:0 24px 0 8px;border-color:transparent;background-color:transparent;color:var(--text-2)}
+.rcnav .rcnh select:hover{border-color:var(--border-strong)}
+.rcn{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:var(--sp-2);row-gap:1px;align-items:baseline;width:100%;padding:7px 10px;border:0;border-radius:var(--r-md);background:none;color:var(--text);font:inherit;text-align:left;cursor:pointer}
+.rcn .nm{display:flex;align-items:baseline;gap:6px;min-width:0;font-weight:var(--fw-medium)}
+.rcn .ct{font-size:var(--fs-xs);color:var(--text-3);font-weight:var(--fw-regular);font-variant-numeric:tabular-nums}
+.rcn .am{font-variant-numeric:tabular-nums;color:var(--text-2);font-size:var(--fs-sm)}
+.rcn .ub2{grid-column:1/-1;font-size:var(--fs-2xs);color:var(--warning);font-weight:var(--fw-medium);display:block}
+.rcn.rcall{margin-bottom:2px}
+.rcn.on,.rcn.on:hover{background:var(--accent-soft);color:var(--accent-ink)}
+.rcn.on .ct,.rcn.on .am,.rcn.on .ub2{color:var(--accent-ink);opacity:1}
+.rcn.on .am{font-weight:var(--fw-semibold)}
+.rcsub{margin:2px 0 4px 12px;padding-left:6px;border-left:1.5px solid var(--border)}
+.rcn.l2{font-size:var(--fs-sm);padding:5px 8px;margin-left:0}
+.rcn:focus-visible,.rcchip:focus-visible,.rct tr[data-n]:focus-visible,.rccd:focus-visible{outline:none;box-shadow:var(--focus-ring)}
+/* status tabs + filters */
+.rctop{display:flex;align-items:center;gap:var(--sp-2);margin:0 0 var(--sp-2)}
+.rctop>#rcGrp{margin-left:auto}
+.rcst button{height:28px;display:inline-flex;align-items:center;gap:6px;padding:0 12px}
+.rcstn{font-size:var(--fs-2xs);font-weight:var(--fw-semibold);color:var(--text-3);font-variant-numeric:tabular-nums}
+.rcst button.on .rcstn{color:var(--accent)}
+.rcf{gap:var(--sp-1h);margin:0 0 var(--sp-3)}
+.rcf select,.rcf input{height:30px;font-size:var(--fs-sm);border-radius:var(--r-full);background-color:var(--surface)}
+.rcf select{padding:0 26px 0 12px}
+.rcsel.set,.rctop .rcsel.set{border-color:color-mix(in srgb,var(--accent) 55%,transparent);background-color:var(--accent-soft);color:var(--accent-ink);font-weight:var(--fw-medium)}
+.rctop select{height:30px;font-size:var(--fs-sm);border-radius:var(--r-full);padding:0 26px 0 12px;width:auto}
+.rcqw{position:relative;display:inline-flex;align-items:center;flex:0 1 180px;min-width:130px}
+.rcqw .ic{position:absolute;left:10px;color:var(--text-3);pointer-events:none}
+.rcf .rcqw input{width:100%;padding:0 10px 0 30px}
+.rccr{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:0 0 var(--sp-3);font-size:var(--fs-md)}
+.rccr button{color:var(--accent)}.rccr button:hover{text-decoration:underline}.rccs{color:var(--text-3)}
+.rctip{display:flex;align-items:center;gap:6px;margin:0 0 var(--sp-3);font-size:var(--fs-sm);color:var(--text-2)}
+/* the report table */
+.rcwrap{border-radius:var(--r-lg);box-shadow:var(--sh-xs)}
+.rct{font-size:var(--fs-md)}
+.rct th{padding:10px 10px;background:var(--surface);position:sticky;top:0}
+.rct td{padding:0 8px;height:48px;vertical-align:middle}
+.rct th{padding-left:8px;padding-right:8px}
+.rct td.ck,.rct th.ck{width:36px;padding:0 0 0 12px}
+.rct .ck label{display:flex;align-items:center;height:100%;cursor:pointer}
+.rct td.dt,.rct th.dt{white-space:nowrap;color:var(--text-2);font-variant-numeric:tabular-nums;width:1%}
+.rct td.vn{max-width:260px}
+.rct td.vn .rcvn{min-width:0}
+.rcvn{display:flex;align-items:center;gap:6px;min-width:0;font-weight:var(--fw-medium)}
+.rcvw{display:flex;align-items:center;gap:10px;min-width:0}
+.rct td.pw{white-space:nowrap;color:var(--text-2)}
+.rct [class^=rcc]{color:var(--text)}
+.rcnone{color:var(--text-3)}
+.rct .n{width:1%}
+.rct td.tx{color:var(--text-2)}
+.rct td.am{font-weight:var(--fw-semibold)}
+.rct tbody tr[data-n].sel{background:var(--accent-soft)}
+.rct tbody tr:last-child td{border-bottom:0}
+.rct .rcg td{background:var(--surface-2);height:40px;font-weight:var(--fw-semibold);border-bottom:1px solid var(--border)}
+.rct .rcg td .badge{margin-left:8px;background:var(--surface);vertical-align:1px}
+.rcgn{font-size:var(--fs-md)}
+.rcub,.rcok{margin-left:12px;font-size:var(--fs-xs);font-weight:var(--fw-medium);color:var(--warning)}
+.rcok{color:var(--accent);display:inline-flex;align-items:center;gap:3px}
+.rct tfoot td{height:44px;background:var(--surface-2);border-top:1px solid var(--border);font-size:var(--fs-md)}
+.rcinv{font-size:var(--fs-2xs);font-weight:var(--fw-semibold);letter-spacing:.04em;text-transform:uppercase;border:1px solid var(--border-strong);color:var(--text-2);border-radius:var(--r-xs);padding:0 5px;line-height:16px;opacity:1;flex:none}
+.rcw{display:inline-flex;align-items:center;gap:2px;color:var(--warning);flex:none;margin:0}
+/* receipt thumbnail */
+.rcth{position:relative;flex:none;width:28px;height:36px;border-radius:var(--r-xs);overflow:hidden;background:var(--surface-2);border:1px solid var(--border);display:inline-flex;align-items:center;justify-content:center;color:var(--text-3);--ic-size:16px;vertical-align:middle}
+.rcth img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top}
+.rcpop{position:fixed;z-index:var(--z-popover);width:260px;height:376px;border-radius:var(--r-lg);background:var(--surface-raised);box-shadow:var(--sh-lg);padding:6px;opacity:0;pointer-events:none;transform:translateX(-4px);transition:opacity var(--dur-fast) var(--ease),transform var(--dur-fast) var(--ease)}
+.rcpop.on{opacity:1;transform:none}
+.rcpop img{width:100%;height:100%;object-fit:contain;border-radius:var(--r-md);background:var(--surface-2)}
+/* the Billed pill (a real checkbox inside) */
+.rcpill{display:inline-flex;align-items:center;gap:5px;height:24px;padding:0 9px 0 6px;border-radius:var(--r-full);border:1px solid color-mix(in srgb,var(--warning) 35%,transparent);background:var(--warning-soft);color:var(--warning);font-size:var(--fs-xs);font-weight:var(--fw-semibold);white-space:nowrap;cursor:pointer;flex:none;user-select:none;transition:background var(--dur-fast) var(--ease)}
+.rcpill:hover{border-color:var(--warning)}
+.rcpill input{width:14px;height:14px;margin:0;flex:none;--cb-size:14px}
+.rcpill.on{background:var(--accent-soft);color:var(--accent-ink);border-color:color-mix(in srgb,var(--accent) 35%,transparent)}
+.rcpill.on:hover{border-color:var(--accent)}
+.rct .bl{color:inherit;font-size:inherit}
+/* totals / selection bar: sticks to the bottom of the screen */
+.rcbar{position:sticky;bottom:var(--sp-3);z-index:var(--z-sticky);display:flex;align-items:center;flex-wrap:wrap;gap:var(--sp-2) var(--sp-5);margin:var(--sp-3) 0 0;padding:10px 16px;border-radius:var(--r-lg);background:color-mix(in srgb,var(--surface-raised) 92%,transparent);-webkit-backdrop-filter:saturate(1.4) blur(12px);backdrop-filter:saturate(1.4) blur(12px);border:1px solid var(--border);box-shadow:var(--sh-md);font-size:var(--fs-md);color:var(--text-2)}
+.rcbar b{color:var(--text);font-variant-numeric:tabular-nums;font-weight:var(--fw-semibold)}
+.rcbar .rcbub b{color:var(--warning)}
+.rcbar .rcbtot{font-size:var(--fs-base)}.rcbar .rcbtot b{font-size:var(--fs-lg)}
+.rcbar.sel{gap:var(--sp-2);border-color:color-mix(in srgb,var(--accent) 45%,transparent);color:var(--text)}
+.rcbar.sel .rcbt{color:var(--text-2);font-variant-numeric:tabular-nums;margin-left:4px}
+.rcempty{border:1px dashed var(--border-strong);border-radius:var(--r-lg);color:var(--text-2);--ic-size:28px}
+.rcempty>.ic{color:var(--text-3)}
+/* phone cards + chips: hidden on desktop */
+.rccards,.rcchips{display:none}
+.rcchr{display:flex;gap:6px;padding:2px 0 6px;scrollbar-width:none;background:none}
+.rcchr::-webkit-scrollbar{display:none}
+.rcchip{flex:none;display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 12px;border-radius:var(--r-full);border:1px solid var(--border-strong);background:var(--surface);color:var(--text);font:inherit;font-size:var(--fs-sm);font-weight:var(--fw-medium);cursor:pointer;white-space:nowrap}
+.rcchip span{color:var(--text-2);font-weight:var(--fw-regular);font-variant-numeric:tabular-nums}
+.rcchip .dot{width:6px;height:6px;border-radius:50%;background:var(--warning);flex:none}
+.rcchip.on{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}.rcchip.on span{color:var(--on-accent);opacity:.85}.rcchip.on .dot{background:var(--on-accent)}
+.rcchr.l2 .rcchip{height:30px;font-size:var(--fs-xs)}
+.rcchl{flex:none;align-self:center;font-size:var(--fs-2xs);font-weight:var(--fw-semibold);text-transform:uppercase;letter-spacing:var(--tracking-caps);color:var(--text-3);margin-right:2px}
+/* summary card (Inbox preview + note view) */
+.rcpv{gap:var(--sp-4);padding:var(--sp-3);border-radius:var(--r-lg);box-shadow:var(--sh-xs);align-items:flex-start}
+.rcpv .rcpvimg{position:relative;display:block;flex:none}
+.rcpv img{width:200px;max-height:300px;border-radius:var(--r-md)}
+.rcpvf{min-width:240px;display:flex;flex-direction:column;gap:var(--sp-3)}
+.rcpvh{display:flex;align-items:center;gap:var(--sp-3)}
+.rcpvi{width:36px;height:36px;border-radius:var(--r-md);background:var(--accent-soft);color:var(--accent);display:flex;align-items:center;justify-content:center;flex:none;--ic-size:18px}
+.rcpvt{flex:1;min-width:0}
+.rcpvv{font-size:var(--fs-lg);font-weight:var(--fw-semibold);color:var(--text);display:flex;align-items:center;gap:6px}
+.rcpvd{font-size:var(--fs-sm);color:var(--text-2);margin-top:1px}
+.rcpva{text-align:right;font-size:var(--fs-xl);font-weight:var(--fw-bold);font-variant-numeric:tabular-nums;color:var(--text);white-space:nowrap;letter-spacing:-.01em}
+.rcpva small{display:block;font-size:var(--fs-xs);font-weight:var(--fw-regular);color:var(--text-2);letter-spacing:0}
+.rcpvs{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+.rcpvs .chip{margin:0;height:24px;font-size:var(--fs-xs)}
+.rcpvs .rcnotag{color:var(--text-2);border-color:var(--border-strong)}
+.rcpvb{margin:0;gap:var(--sp-1h)}
+.rdwarn{display:flex;align-items:center;gap:6px;margin:0;padding:6px 10px;border-radius:var(--r-md);background:var(--warning-soft);color:var(--warning);font-size:var(--fs-sm);font-weight:var(--fw-medium)}
+.nvrc{margin:0 0 var(--sp-4)}
+.rcpv.rcnv{margin:0;padding:var(--sp-3) var(--sp-4);display:block}
+.rcnv .rcpvf{flex-direction:row;flex-wrap:wrap;align-items:center;gap:var(--sp-2) var(--sp-4);min-width:0}
+.rcnv .rcpvh{flex:1 1 320px;min-width:0}
+.rcnv .rcpvs{flex:1 1 auto}
+.rcnv #nvRcEd{margin-left:auto}
+.rcnv .rdwarn{flex-basis:100%;order:5}
+/* receipt details dialog */
+.modal.rcdm{width:min(820px,calc(100vw - 32px));max-width:none}
+.rcd{display:grid;grid-template-columns:280px minmax(0,1fr);gap:var(--sp-5);align-items:start}
+.rcd img{width:auto;max-height:none;background:none}
+.rcdimg{position:sticky;top:0}
+.rcdimg>a:first-child{position:relative;display:flex;align-items:center;justify-content:center;height:420px;border-radius:var(--r-lg);background:var(--surface-2);border:1px solid var(--border);overflow:hidden;color:var(--text-3)}
+.rcdimg>a:first-child img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;border-radius:0;max-height:none}
+.rcdimg>a:first-child:hover{border-color:var(--border-strong)}
+.rcdorig{position:absolute;right:8px;bottom:8px;height:28px;padding:0 10px;border-radius:var(--r-full);background:color-mix(in srgb,var(--surface-raised) 92%,transparent);box-shadow:var(--sh-sm);font-size:var(--fs-xs);font-weight:var(--fw-medium);color:var(--text);display:inline-flex;align-items:center;gap:4px;--ic-size:13px;text-decoration:none}
+.rcdorig:hover{color:var(--accent)}
+.rcdf{display:flex;flex-direction:column;gap:var(--sp-3);min-width:0}
+.rdst{display:flex;align-items:center;gap:var(--sp-2);min-height:44px;padding:4px 6px 4px 12px;border-radius:var(--r-md);background:var(--warning-soft);color:var(--warning);border:1px solid color-mix(in srgb,var(--warning) 30%,transparent)}
+.rdst.on{background:var(--accent-soft);color:var(--accent-ink);border-color:color-mix(in srgb,var(--accent) 30%,transparent)}
+.rcdf .rdstl{flex:1;flex-direction:row;display:flex;align-items:center;gap:var(--sp-2);font-weight:var(--fw-semibold);cursor:pointer;font-size:var(--fs-md)}
+.rdstl input{margin:0;flex:none}
+.rdst .field{width:auto;margin:0;height:34px;font-size:var(--fs-sm);background-color:var(--surface)}
+.rdg{display:grid;grid-template-columns:1fr 1fr;gap:var(--sp-3)}
+.rdg label{display:flex;flex-direction:column;gap:4px;font-size:var(--fs-xs);font-weight:var(--fw-medium);color:var(--text-2);min-width:0}
+.rdg label .field{margin:0;width:100%;color:var(--text);font-size:var(--fs-md)}
+.rdg .s2{grid-column:1/-1}
+.rdg .rcw{font-weight:var(--fw-regular)}
+.rdother{display:flex;align-items:center;gap:6px;margin:0;font-size:var(--fs-sm);color:var(--text-2)}
+@media (max-width:800px){
+  .rclay{grid-template-columns:minmax(0,1fr);gap:0}
+  .rcnav{display:none}
+  .rcchips{display:block;margin:0 -14px var(--sp-2);padding:0 14px}
+  .rcchips .rcchr{margin:0 -14px;padding-left:14px;padding-right:14px}
+}
+@media (max-width:700px){
+  .rcwrap{display:none}
+  .rccards{display:block;background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);overflow:hidden}
+  .rccd{display:flex;align-items:flex-start;gap:10px;padding:12px 12px 12px 10px;border-bottom:1px solid var(--border);cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .rccd:last-child{border-bottom:0}
+  .rccd:active{background:var(--hover)}
+  .rccd.sel{background:var(--accent-soft)}
+  .rccd .ck,.rccg .ck{display:flex;align-items:center;height:40px;padding:0 2px;margin:-2px 0}
+  .rccd .rcth{width:32px;height:40px}
+  .rccm{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+  .rcl1,.rcl2{display:flex;align-items:center;gap:var(--sp-2);min-width:0}
+  .rcl1 .rcvn{flex:1;font-size:var(--fs-base);font-weight:var(--fw-semibold)}
+  .rcl1 .am{font-size:var(--fs-base);font-weight:var(--fw-semibold);font-variant-numeric:tabular-nums;white-space:nowrap}
+  .rcl2>.truncate{flex:1;font-size:var(--fs-sm);color:var(--text-2)}
+  .rcl3{font-size:var(--fs-xs);color:var(--text-3)}
+  .rccd .rcpill{height:24px}
+  .rccg{display:flex;align-items:center;gap:var(--sp-2);padding:4px 12px 4px 10px;min-height:40px;background:var(--surface-2);border-bottom:1px solid var(--border);font-size:var(--fs-md);font-weight:var(--fw-semibold)}
+  .rccg .rcgn{min-width:0}.rccg b{font-variant-numeric:tabular-nums}.rccg .badge{background:var(--surface)}
+  .rctop{margin-bottom:var(--sp-2)}
+  .rctop .grow{display:none}
+  .rctop .rcst{flex:1;width:auto}.rctop .rcst button{flex:1;justify-content:center;height:32px}
+  .rcf{flex-wrap:nowrap;overflow-x:auto;margin:0 -14px var(--sp-3);padding:0 14px 2px;scrollbar-width:none;
+    -webkit-mask-image:linear-gradient(to right,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 28px),transparent)}
+  .rcf::-webkit-scrollbar{display:none}
+  .rcf select,.rcf input,.rcf .rcqw{flex:none;height:34px}
+  .rcf .rcqw{width:150px}
+  .rcbar{bottom:calc(var(--tabbar-h) + 10px + env(safe-area-inset-bottom));padding:8px 12px;gap:4px var(--sp-3);font-size:var(--fs-sm)}
+  .rcbar:not(.sel){flex-wrap:nowrap;white-space:nowrap}.rcbar:not(.sel) .rcbk:first-child,.rcbar .rcbtx{display:none}
+  .rcbar .rcbtot b{font-size:var(--fs-base)}
+  .rchead #rcPrint{width:40px;padding:0;justify-content:center}.rchead #rcPrint span{display:none}.rchead #rcPrint::before{margin:0}
+  .rcbar.sel .btn{height:34px}
+  .rcbar.sel{flex-wrap:wrap;padding:8px 8px 8px 14px}.rcbar.sel .grow{order:1}.rcbar.sel #rcSelX{order:2}
+  .rcbar.sel #rcBill,.rcbar.sel #rcUnbill{order:3;flex:1 1 0;justify-content:center}
+  .rcpv .rcpvimg,.rcpv img{width:100%}
+  .rcnv .rcpvh{flex-basis:100%}
+  .rcnv #nvRcEd{margin-left:0}
+  .modal.rcdm{width:auto}
+  .rcd{grid-template-columns:minmax(0,1fr);gap:var(--sp-3)}
+  .rcdimg{position:relative}
+  .rcdimg>a:first-child{height:200px}
+  .modal.rcdm .mf #rdX{display:none}
+  .modal.rcdm .mf .btn.ghost{padding:0 8px}
+}
+/* ===== /P17 ===== */
 </style>
 </head>
 <body>
@@ -5259,29 +5459,6 @@ function pvShared(n){
     b.innerHTML='<iframe class="pvshf" src="'+view+(u?'?'+u:'')+'"></iframe>';
   }).catch(function(e){var b=$('#pvShared .pvshb');if(b)b.innerHTML='<div class="empty"><p>Could not open it: '+esc(e.message)+'</p><button class="btn small" id="pvShOpen">Open the note</button></div>';var o=$('#pvShOpen');if(o)o.onclick=function(){go('note',n.id)}});
 }
-/** Inbox preview of a receipt: just the details and the picture; the full email/note is one tap away. */
-function pvReceipt(n){
-  var get=S.rcData?Promise.resolve(S.rcData):call('api_receipts').then(function(d){S.rcData=d;return d});
-  get.then(function(d){var el=$('#pvRcCard');if(!el||S.pv!==n.id)return;
-    var r=d.rows.filter(function(x){return x.noteId===n.id})[0];
-    if(!r&&!n._rcRetry){n._rcRetry=1;S.rcData=null;return pvReceipt(n)}
-    if(!r){el.innerHTML='<p class="muted">No receipt details yet.</p>';$('#pvFull').style.display='';fillReader($('#pv .reader'),n.id);return}
-    var row=function(k,v){return '<div class="rcrow"><span>'+k+'</span><b>'+v+'</b></div>'};
-    el.innerHTML='<div class="rcpv"><a href="https://drive.google.com/file/d/'+esc(r.fileId)+'/view'+(S.user?'?authuser='+encodeURIComponent(S.user):'')+'" target="_blank" title="Open the full picture / PDF"><img src="'+phThumbUrl(r.fileId,800)+'" alt="" onerror="this.parentNode.classList.add(\'rcnoimg\');this.remove()"><span class="rcph">'+icon('file')+'<span>Open the original</span></span></a><div class="rcpvf">'+
-      row('Vendor',esc(r.vendor||'—')+(r.kind==='invoice'?' <span class="rcinv">Invoice</span>':''))+row('Date',esc(r.date||'—'))+row('Total',money(r.total)||'—')+row('Tax',money(r.tax)||'—')+row('Paid with',esc(r.paid||'—'))+
-      d.cols.map(function(c,i){return row(esc(c.name),esc(r.cols[i].join(', '))||'<span class="muted">not tagged</span>')}).join('')+
-      '<div class="rcrow"><span>Billed</span><label class="pvbill"><input type="checkbox" id="pvRcBill"'+(r.billed?' checked':'')+'> <b id="pvRcBillT">'+(r.billed?'Billed to customer '+esc(r.billed):'Not billed yet')+'</b></label></div>'+(r.check?'<p class="rcw" style="margin:6px 0 0">'+icon('warning','sm')+' Something is missing — check the details</p>':'')+
-      '<div class="bar" style="margin-top:10px"><button class="btn small primary" id="pvRcEd">Fix details</button><button class="btn small" id="pvRcFull">Show full '+(/mail\.google\.com/.test(n.sourceUrl||'')?'email':'note')+'</button><button class="btn small" id="pvRcNo" title="Take it out of Receipts; it stays as a regular note">Not a receipt</button></div></div></div>';
-    $('#pvRcEd').onclick=function(){rcDetails(n.id)};
-    $('#pvRcBill').onchange=function(){var cb=this,on=cb.checked,was=r.billed||'',t=new Date(),td=t.getFullYear()+'-'+('0'+(t.getMonth()+1)).slice(-2)+'-'+('0'+t.getDate()).slice(-2);   // billed straight from the preview
-      var show=function(v){r.billed=v;var x=$('#pvRcBillT');if(x&&S.pv===n.id){x.textContent=v?'Billed to customer '+v:'Not billed yet';$('#pvRcBill').checked=!!v}};
-      show(on?td:'');cb.disabled=true;
-      var pr=call('api_receiptBilled',[n.id],on).then(function(){cb.disabled=false;if(S.view==='receipts')rcDraw()}).catch(function(e){cb.disabled=false;show(was);toast('Could not save: '+e.message)});
-      undoToast(on?'Marked billed':'Marked not billed',function(){return pr.then(function(){return call('api_receiptBilled',[n.id],was||false)}).then(function(){show(was);if(S.view==='receipts')rcDraw()})})};
-    $('#pvRcFull').onclick=function(){var f=$('#pvFull');if(f.style.display==='none'){f.style.display='';if(!f.dataset.on){f.dataset.on=1;fillReader($('#pv .reader'),n.id)}this.textContent='Hide'}else{f.style.display='none';this.textContent='Show full'}};
-    $('#pvRcNo').onclick=function(){notReceipt(n.id)};
-  }).catch(function(){var el=$('#pvRcCard');if(el)el.innerHTML='<p class="muted">Could not load the receipt.</p>'});
-}
 /** Mislabelled: remove it from Receipts (the note stays, without the Receipt tag). */
 function notReceipt(id){
   var n=S.byId[id]; if(n) n.tags=n.tags.filter(function(t){return t!=='Receipt'});
@@ -6551,7 +6728,7 @@ function viewNote(id,keep){
     '<div class="nvhead"><div class="note-head"><textarea class="title nv-title" id="title" data-id="'+n.id+'" rows="1" spellcheck="false" aria-label="Title" title="Click to rename">'+esc(n.title)+'</textarea></div>'+
     '<div class="nv-meta'+(n.tags.length?'':' notags')+'">'+meta.map(function(x){return '<span class="nvm">'+x+'</span>'}).join('<span class="nvdot" aria-hidden="true">·</span>')+
       '<div id="tagbar"></div><button class="nvtagadd" id="nTagAdd" data-ic="plus" title="Add a tag">Tag</button></div></div>'+
-    '<div class="muted" id="ehint"></div>'+
+    '<div class="muted" id="ehint"></div>'+(isRc?'<div id="nvRc" class="nvrc"></div>':'')+
     '<div id="nbody">'+readerHtml()+'</div><div class="atts" id="atts"></div></div>';
   noteBarBind($('#main .nvbar'));
   (function(){var bar=$('#main .nvbar'),lead=bar&&bar.querySelector('.nvlead');if(!lead||!window.IntersectionObserver||isTriage)return;
@@ -6560,6 +6737,7 @@ function viewNote(id,keep){
   $$('body > .nvmenu, body > .nvscrim').forEach(function(x){x.remove()});
   var rf=$('#nbody .reader');if(rf&&!n.shared)rf.classList.add('autoh');
   renderTags(n);
+  if(isRc) rcNoteStrip(n);   // P17: receipt summary card above the picture
   var tb=$('#tagbar'),tmeta=$('.nv-meta');
   function tagsOpen(on){tb.classList.toggle('adding',on);tmeta.classList.toggle('adding',on)}
   $('#nTagAdd').onclick=function(){tagsOpen(true);var i=$('#tagIn');if(i){i.focus();if(i.oninput)i.oninput()}};
@@ -7575,181 +7753,313 @@ function viewSettings(){
   show(want||(phone()?'':saved||'dev'));
 }
 
-/* ---------- Receipts: one clean report over the receipts that were read from photos ---------- */
+/* ---------- Receipts: one clean report over the receipts that were read from photos (P17) ----------
+   Desktop: drill-down panel (Job › Category) + a report table (group by, subtotals, billed pills, sticky totals bar).
+   Phone (<=700px): the same rows as cards; the drill-down becomes chip rows. The Billed tick works right in a row, with undo. */
 var RC=(function(){try{return JSON.parse(localStorage.getItem('arnote.rc')||'null')}catch(e){return null}})()||{per:'year',from:'',to:'',grp:'',f:{},q:''};
 function rcSave(){try{localStorage.setItem('arnote.rc',JSON.stringify(RC))}catch(e){}}
 function money(n){return n===null||n===undefined||isNaN(n)?'':(+n).toLocaleString(undefined,{style:'currency',currency:'USD'})}
 function rcRange(){var d=new Date(),y=d.getFullYear(),m=('0'+(d.getMonth()+1)).slice(-2),pm=new Date(y,d.getMonth()-1,1),pms=pm.getFullYear()+'-'+('0'+(pm.getMonth()+1)).slice(-2);
   return {year:[y+'-01-01',y+'-12-31'],last:[(y-1)+'-01-01',(y-1)+'-12-31'],month:[y+'-'+m+'-01',y+'-'+m+'-31'],lastmonth:[pms+'-01',pms+'-31'],all:['',''],custom:[RC.from,RC.to]}[RC.per]||['','']}
+function rcToday(){var t=new Date();return t.getFullYear()+'-'+('0'+(t.getMonth()+1)).slice(-2)+'-'+('0'+t.getDate()).slice(-2)}
+/** 2026-12-02 -> "Dec 2" (this year) or "Dec 2, 2025"; full=1 always adds the year. */
+function rcDate(s,full){if(!s||!/^\d{4}-\d\d-\d\d/.test(s))return s||'';var y=+s.slice(0,4),m=+s.slice(5,7),d=+s.slice(8,10);
+  return ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][m-1]+' '+d+(full||y!==new Date().getFullYear()?', '+y:'')}
+function rcPaidKey(r){return r.pay==='check'?'Check':r.paid||''}
+function rcRow(id){var d=S.rcData;return d?d.rows.filter(function(x){return x.noteId===id})[0]:null}
+/** The Billed status as a pill with a real checkbox in it: tick = billed to the customer (dated today). */
+function rcPill(r,id){
+  return '<label class="rcpill'+(r.billed?' on':'')+'" title="'+(r.billed?'Billed to the customer '+esc(rcDate(r.billed,1))+' — untick to mark not billed':'Not billed yet — tick when billed to the customer')+'">'+
+    '<input type="checkbox" data-bill="'+esc(r.noteId)+'"'+(id?' id="'+id+'"':'')+(r.billed?' checked':'')+' aria-label="Billed to the customer"><span'+(id?' id="'+id+'T"':'')+'>'+(r.billed?'Billed '+esc(rcDate(r.billed)):'Not billed')+'</span></label>'}
+function rcThumb(r,w){return '<span class="rcth">'+icon('receipt')+(r.fileId?'<img loading="lazy" src="'+phThumbUrl(r.fileId,w||120)+'" alt="" onerror="this.remove()">':'')+'</span>'}
+/** Billed on/off for one receipt, saved at once, with Undo. redraw() repaints whatever shows it. */
+function rcBillOne(id,on,redraw,row){var r=row||rcRow(id);if(!r)return;
+  var was=r.billed||'';r.billed=on?rcToday():'';redraw();
+  var pr=call('api_receiptBilled',[id],on).catch(function(e){r.billed=was;redraw();toast('Could not save: '+e.message)});
+  undoToast(on?'Marked billed':'Marked not billed',function(){return pr.then(function(){return call('api_receiptBilled',[id],was||false)}).then(function(){r.billed=was;redraw()})})}
 function viewReceipts(){
   $('#main').classList.add('wide');
-  $('#main').innerHTML='<div class="lhead"><h2 class="page-title">Receipts</h2><span class="grow"></span><a class="btn small" id="rcSheet" target="_blank" style="display:none" title="The Receipt report tab: one value per cell, ready for filters and pivot tables">Spreadsheet ↗</a></div><div id="rcBody"><p class="muted">Loading…</p></div>';
-  call('api_receipts').then(function(d){S.rcData=d;if(S.view==='receipts')rcDraw()}).catch(function(){$('#rcBody').innerHTML='<p class="muted">Could not load receipts.</p>'});
+  $('#main').innerHTML='<div class="rcpage"><div class="lhead rchead"><h2 class="page-title">Receipts</h2><span class="grow"></span>'+
+    '<button class="btn" id="rcPrint" data-ic="print" title="A clean report of the receipts shown, grouped like the screen" aria-label="Print / PDF"><span>Print / PDF</span></button>'+
+    '<button class="btn ghost icon" id="rcMore" data-ic="more" title="More" aria-label="More"></button></div>'+
+    '<div id="rcBody"><div class="rcskel"><div class="skel line" style="width:40%"></div><div class="skel block"></div><div class="skel block"></div><div class="skel block"></div></div></div></div>';
+  call('api_receipts').then(function(d){S.rcData=d;if(S.view==='receipts')rcDraw()}).catch(function(){$('#rcBody').innerHTML='<div class="empty"><p>Could not load receipts.</p></div>'});
 }
 function rcDraw(){
-  var d=S.rcData, cols=d.cols, el=$('#rcBody'); if(!el) return;
-  $('#rcSheet').href=d.url; $('#rcSheet').style.display='';
-  var rg=rcRange(), q=(RC.q||'').toLowerCase(), drilled=cols.some(function(c){return RC.f[c.name]}), nbOn=drilled&&RC.nb!==false;
-  S.rcSel=S.rcSel||{};
-  var rows=d.rows.filter(function(r){
+  var d=S.rcData, el=$('#rcBody'); if(!el||!d) return;
+  var cols=d.cols, rg=rcRange(), q=(RC.q||'').toLowerCase().trim(), bf=RC.bf||'', narrow=window.matchMedia('(max-width:700px)').matches;
+  S.rcSel=S.rcSel||{}; RC.f=RC.f||{};
+  var inBase=function(r,skipCols){
     if(rg[0]&&(!r.date||r.date<rg[0]))return false; if(rg[1]&&(!r.date||r.date>rg[1]))return false;
-    for(var i=0;i<cols.length;i++){var f=RC.f[cols[i].name];if(!f)continue;if(f==='__none'?r.cols[i].length:r.cols[i].indexOf(f)<0)return false}
-    if(q&&(r.vendor+' '+r.title).toLowerCase().indexOf(q)<0)return false;
-    if(nbOn&&r.billed)return false; return true});
-  rows.sort(function(a,b){return String(b.date).localeCompare(String(a.date))});
+    if(!skipCols) for(var i=0;i<cols.length;i++){var f=RC.f[cols[i].name];if(!f)continue;if(f==='__none'?r.cols[i].length:r.cols[i].indexOf(f)<0)return false}
+    if(RC.pw&&rcPaidKey(r)!==(RC.pw==='__none'?'':RC.pw))return false;
+    if(q&&(r.vendor+' '+r.title).toLowerCase().indexOf(q)<0)return false; return true};
+  var base=d.rows.filter(function(r){return inBase(r)}), nbRows=base.filter(function(r){return !r.billed}), bRows=base.filter(function(r){return r.billed});
+  var rows=(bf==='nb'?nbRows:bf==='b'?bRows:base).slice().sort(function(a,b){return String(b.date).localeCompare(String(a.date))});
   var sum=function(a,k){return a.reduce(function(s,r){return s+(+r[k]||0)},0)};
-  // the controls
-  var opts=function(list,cur){return list.map(function(o){return '<option value="'+esc(o[0])+'"'+(o[0]===cur?' selected':'')+'>'+esc(o[1])+'</option>'}).join('')};
+  // ---- controls
+  var opts=function(list,cur){return list.map(function(o){return '<option value="'+esc(o[0])+'"'+(o[0]===(cur||'')?' selected':'')+'>'+esc(o[1])+'</option>'}).join('')};
   var per=[['year','This year'],['last','Last year'],['month','This month'],['lastmonth','Last month'],['all','All dates'],['custom','Dates…']];
-  var grp=[['','No grouping']].concat(cols.map(function(c,i){return ['c'+i,'By '+c.name]}),[['vendor','By vendor'],['paid','By paid with'],['month','By month']]);
-  var h='<div class="rcf"><select id="rcPer">'+opts(per,RC.per)+'</select>'+
-    (RC.per==='custom'?'<input type="date" id="rcFrom" value="'+esc(RC.from)+'"><span class="muted">to</span><input type="date" id="rcTo" value="'+esc(RC.to)+'">':'')+
-    '<select id="rcGrp">'+opts(grp,RC.grp)+'</select>'+
+  var grp=[['','No grouping']].concat(cols.map(function(c,i){return ['c'+i,'Group by '+c.name]}),[['vendor','Group by merchant'],['paid','Group by paid with'],['month','Group by month']]);
+  var pays={};d.rows.forEach(function(r){pays[rcPaidKey(r)]=1});
+  var payOpts=[['','Paid with: any']].concat(Object.keys(pays).filter(Boolean).sort().map(function(p){return [p,p]}),pays['']!==undefined?[['__none','Paid with: not set']]:[]);
+  var tabs='<div class="tabs rcst" role="tablist" aria-label="Billed">'+[['','All',base],['nb','Not billed',nbRows],['b','Billed',bRows]].map(function(t){
+      return '<button type="button" role="tab" data-bf="'+t[0]+'"'+(bf===t[0]?' class="on" aria-selected="true"':' aria-selected="false"')+'>'+t[1]+'<span class="rcstn">'+t[2].length+'</span></button>'}).join('')+'</div>';
+  var grpSel='<select id="rcGrp" class="rcsel'+(RC.grp?' set':'')+'" aria-label="Group by">'+opts(grp,RC.grp)+'</select>';
+  var h='<div class="rctop">'+tabs+'<span class="grow"></span>'+(narrow?'':grpSel)+'</div>';
+  h+='<div class="rcf">'+(narrow?grpSel:'')+'<select id="rcPer" class="rcsel'+(RC.per&&RC.per!=='all'?' set':'')+'" aria-label="Dates">'+opts(per,RC.per)+'</select>'+
+    (RC.per==='custom'?'<input type="date" id="rcFrom" value="'+esc(RC.from)+'" aria-label="From"><span class="muted">to</span><input type="date" id="rcTo" value="'+esc(RC.to)+'" aria-label="To">':'')+
     cols.map(function(c,i){var vals={};d.rows.forEach(function(r){r.cols[i].forEach(function(t){vals[t]=1})});
-      return '<select data-rcf="'+esc(c.name)+'">'+opts([['',c.name+': all']].concat(Object.keys(vals).sort().map(function(t){return [t,t]}),[['__none',c.name+': none']]),RC.f[c.name]||'')+'</select>'}).join('')+
-    '<input id="rcQ" placeholder="Vendor…" value="'+esc(RC.q||'')+'" autocomplete="off"></div>';
+      return '<select data-rcf="'+esc(c.name)+'" class="rcsel'+(RC.f[c.name]?' set':'')+'" aria-label="'+esc(c.name)+'">'+opts([['',c.name+': all']].concat(Object.keys(vals).sort().map(function(t){return [t,t]}),[['__none',c.name+': none']]),RC.f[c.name]||'')+'</select>'}).join('')+
+    '<select id="rcPw" class="rcsel'+(RC.pw?' set':'')+'" aria-label="Paid with">'+opts(payOpts,RC.pw||'')+'</select>'+
+    '<span class="rcqw">'+icon('search','sm')+'<input id="rcQ" type="search" placeholder="Merchant…" value="'+esc(RC.q||'')+'" autocomplete="off" aria-label="Search merchant"></span></div>';
   var path=RC.lv&&RC.lv.length===cols.length?RC.lv:cols.map(function(c,i){return i}), crumb=[];
   path.forEach(function(i){var v=RC.f[cols[i].name];if(v)crumb.push([i,v])});
-  if(crumb.length) h+='<div class="rccr"><button data-cr="-1">All receipts</button>'+crumb.map(function(c,k){var lab=c[1]==='__none'?'No '+cols[c[0]].name:c[1];
-      return ' <span class="muted">›</span> '+(k<crumb.length-1?'<button data-cr="'+k+'">'+esc(lab)+'</button>':'<b>'+esc(lab)+'</b>')}).join('')+
-    ' <label class="muted" style="font-size:13px;margin-left:10px;white-space:nowrap"><input type="checkbox" id="rcNb"'+(nbOn?' checked':'')+'> Only not billed yet</label></div>';
-  var nSel=Object.keys(S.rcSel).length;
-  if(nSel){var selRows=d.rows.filter(function(r){return S.rcSel[r.noteId]});
-    h+='<div class="rcselbar"><b>'+nSel+' selected</b><span class="muted">'+money(sum(selRows,'total'))+'</span><button class="btn small primary" id="rcBill" data-ic="check">Mark billed</button><button class="btn small" id="rcUnbill">Mark not billed</button><button class="btn small" id="rcSelX">Clear</button></div>'}
-  h+='<div class="rcsum"><b>'+rows.length+'</b> receipt'+(rows.length===1?'':'s')+' · Total <b>'+money(sum(rows,'total'))+'</b> · Tax <b>'+money(sum(rows,'tax'))+'</b> <span class="muted" style="font-size:12px;margin-left:8px">Tap a receipt to fix anything on it</span></div>';
-  if(!cols.length) h+='<p class="muted" style="font-size:13px;margin:0 0 8px">Tip: add report columns like Job and Category in <a href="#" id="rcSet">Settings → Receipts & photos → Receipts</a> — they come from your tags.</p>';
-  // the table
-  var ncol=5+cols.length;
-  var row=function(r){var warn=r.check?'<span class="rcw" title="Vendor, date or total missing">'+icon('warning','sm')+'</span>':'';
-    return '<tr data-n="'+esc(r.noteId)+'"><td class="ck"><input type="checkbox" class="rck"'+(S.rcSel[r.noteId]?' checked':'')+'></td><td>'+esc(r.date||'—')+'</td><td>'+warn+esc(r.vendor||'(no vendor)')+(r.kind==='invoice'?' <span class="rcinv">Invoice</span>':'')+'</td>'+
-      cols.map(function(c,i){return '<td>'+esc(r.cols[i].join(', '))+(i===0&&r.cols[0].length>1?' <span class="rcw" title="Tagged with more than one">'+icon('warning','sm')+' '+r.cols[0].length+'</span>':'')+'</td>'}).join('')+
-      '<td>'+esc(r.paid)+'</td><td class="bl"><label class="rcbl" title="'+(r.billed?'Billed '+esc(r.billed)+' — untick to mark not billed':'Tick when billed to the customer')+'"><input type="checkbox" data-bill="'+esc(r.noteId)+'"'+(r.billed?' checked':'')+'><span>'+(r.billed?esc(r.billed):'')+'</span></label></td><td class="n">'+money(r.tax)+'</td><td class="n">'+money(r.total)+'</td></tr>'};
-  var body='';
-  if(RC.grp){var key=function(r){if(RC.grp==='vendor')return r.vendor||'(no vendor)';if(RC.grp==='paid')return r.paid||'(not set)';if(RC.grp==='month')return r.date?r.date.slice(0,7):'(no date)';
+  if(crumb.length) h+='<div class="rccr"><button type="button" data-cr="-1">All receipts</button>'+crumb.map(function(c,k){var lab=c[1]==='__none'?'No '+cols[c[0]].name:c[1];
+      return '<span class="rccs" aria-hidden="true">›</span>'+(k<crumb.length-1?'<button type="button" data-cr="'+k+'">'+esc(lab)+'</button>':'<b>'+esc(lab)+'</b>')}).join('')+'</div>';
+  if(!cols.length) h+='<p class="rctip">'+icon('tag','sm')+'Add report columns like Job and Category in <a href="#" id="rcSet">Settings → Receipts & photos → Receipts</a> — they come from your tags.</p>';
+  // ---- groups
+  var groups=null;
+  if(RC.grp){var key=function(r){if(RC.grp==='vendor')return r.vendor||'(no merchant)';if(RC.grp==='paid')return r.paid||'(not set)';if(RC.grp==='month')return r.date?r.date.slice(0,7):'(no date)';
       var i=+RC.grp.slice(1);return r.cols[i]&&r.cols[i][0]||'(none)'};
     var g={},order=[];rows.forEach(function(r){var k=key(r);if(!g[k]){g[k]=[];order.push(k)}g[k].push(r)});
     if(RC.grp==='month')order.sort().reverse();else order.sort(function(a,b){return (a.charAt(0)==='('?1:0)-(b.charAt(0)==='('?1:0)||a.localeCompare(b)});
-    order.forEach(function(k){var lab=RC.grp==='month'&&/^\d{4}-\d\d$/.test(k)?monthLabel(k):k;
-      body+='<tr class="rcg"><td colspan="'+ncol+'">'+esc(lab)+' <span class="muted">'+g[k].length+'</span></td><td class="n">'+money(sum(g[k],'tax'))+'</td><td class="n">'+money(sum(g[k],'total'))+'</td></tr>'+g[k].map(row).join('')});
-  } else body=rows.map(row).join('');
-  h+=rows.length?'<div class="rcwrap"><table class="rct"><thead><tr><th class="ck"><input type="checkbox" id="rckAll" title="Select all shown"></th><th>Date</th><th>Vendor</th>'+cols.map(function(c){return '<th>'+esc(c.name)+'</th>'}).join('')+'<th>Paid with</th><th>Billed</th><th class="n">Tax</th><th class="n">Total</th></tr></thead><tbody>'+body+
-    '</tbody><tfoot><tr><td colspan="'+ncol+'">Total</td><td class="n">'+money(sum(rows,'tax'))+'</td><td class="n">'+money(sum(rows,'total'))+'</td></tr></tfoot></table></div>'
-    :'<p class="muted">'+(d.rows.length?'No receipts match.':'No receipts yet. Photos of receipts are read automatically; for older ones select them in Photos and press <b>Scan</b>.')+'</p>';
-  h+='<div class="bar" style="margin-top:10px"><button class="btn" id="rcCsv">Export (CSV)</button><button class="btn" id="rcPrint" data-ic="print">Print / PDF</button>'+
-    '<label class="muted" style="font-size:13px"><input type="checkbox" id="rcPics"'+(RC.pics!==false?' checked':'')+'> include receipt pictures</label></div>';
-  el.innerHTML=cols.length?'<div class="rclay"><div class="rcnav" id="rcNav"></div><div>'+h+'</div></div>':h;
-  if(cols.length) rcNav(d,path,rg,q);
-  $$('#rcBody [data-cr]').forEach(function(b){b.onclick=function(){var k=+b.dataset.cr;crumb.forEach(function(c,j){if(j>k)delete RC.f[cols[c[0]].name]});S.rcSel={};rcSave();rcDraw()}});
-  if($('#rcNb')) $('#rcNb').onchange=function(){RC.nb=this.checked;rcSave();rcDraw()};
-  $('#rcPics').onchange=function(){RC.pics=this.checked;rcSave()};
-  $$('#rcBody .rck').forEach(function(c){c.onclick=function(e){e.stopPropagation();var id=c.closest('tr').dataset.n;if(c.checked)S.rcSel[id]=1;else delete S.rcSel[id];rcDraw()}});
-  if($('#rckAll')){$('#rckAll').checked=rows.length>0&&rows.every(function(r){return S.rcSel[r.noteId]});
-    $('#rckAll').onclick=function(){var on=this.checked;rows.forEach(function(r){if(on)S.rcSel[r.noteId]=1;else delete S.rcSel[r.noteId]});rcDraw()}}
+    groups=order.map(function(k){var lab=RC.grp==='month'&&/^\d{4}-\d\d$/.test(k)?monthLabel(k):k;
+      if(k==='(none)'&&RC.grp.charAt(0)==='c')lab='No '+cols[+RC.grp.slice(1)].name;return {k:k,lab:lab,rows:g[k]}})}
+  var allSel=function(rs){return rs.length>0&&rs.every(function(r){return S.rcSel[r.noteId]})};
+  var ubHtml=function(rs){var ub=sum(rs.filter(function(r){return !r.billed}),'total');return ub>0.004?'<span class="rcub">'+money(ub)+' not billed</span>':'<span class="rcok">'+icon('check','sm')+'All billed</span>'};
+  // ---- desktop table
+  var colHtml=function(r,i){var v=r.cols[i];return '<td class="rcc'+i+'">'+(v.length?esc(v.join(', ')):'<span class="rcnone">—</span>')+(i===0&&v.length>1?' <span class="rcw" title="Tagged with more than one">'+icon('warning','sm')+v.length+'</span>':'')+'</td>'};
+  var vend=function(r){return '<span class="rcvn">'+(r.check?'<span class="rcw" title="Merchant, date or total missing — tap to fix">'+icon('warning','sm')+'</span>':'')+'<span class="truncate">'+esc(r.vendor||'(no merchant)')+'</span>'+(r.kind==='invoice'?'<span class="rcinv">Invoice</span>':'')+'</span>'};
+  var trow=function(r){return '<tr data-n="'+esc(r.noteId)+'" tabindex="0"'+(S.rcSel[r.noteId]?' class="sel"':'')+'><td class="ck"><label><input type="checkbox" class="rck"'+(S.rcSel[r.noteId]?' checked':'')+' aria-label="Select"></label></td>'+
+      '<td class="dt">'+esc(rcDate(r.date)||'—')+'</td><td class="vn"><div class="rcvw">'+rcThumb(r)+vend(r)+'</div></td>'+cols.map(function(c,i){return colHtml(r,i)}).join('')+
+      '<td class="pw">'+(r.paid?esc(r.paid):'<span class="rcnone">—</span>')+'</td><td class="bl">'+rcPill(r)+'</td><td class="n tx">'+(money(r.tax)||'<span class="rcnone">—</span>')+'</td><td class="n am">'+money(r.total)+'</td></tr>'};
+  var ncol=5+cols.length, tb='';
+  if(groups) groups.forEach(function(gr,gi){tb+='<tr class="rcg"><td class="ck"><label><input type="checkbox" class="rcgk" data-g="'+gi+'"'+(allSel(gr.rows)?' checked':'')+' aria-label="Select all in '+esc(gr.lab)+'"></label></td><td colspan="'+(ncol-1)+'"><span class="rcgn">'+esc(gr.lab)+'</span><span class="badge">'+gr.rows.length+'</span>'+ubHtml(gr.rows)+'</td><td class="n tx">'+money(sum(gr.rows,'tax'))+'</td><td class="n am">'+money(sum(gr.rows,'total'))+'</td></tr>'+gr.rows.map(trow).join('')});
+  else tb=rows.map(trow).join('');
+  var table='<div class="rcwrap"><table class="rct"><thead><tr><th class="ck"><label><input type="checkbox" id="rckAll" title="Select all shown" aria-label="Select all shown"'+(allSel(rows)?' checked':'')+'></label></th><th class="dt">Date</th><th>Merchant</th>'+
+    cols.map(function(c){return '<th>'+esc(c.name)+'</th>'}).join('')+'<th>Paid with</th><th>Billed</th><th class="n">Tax</th><th class="n">Amount</th></tr></thead><tbody>'+tb+
+    '</tbody></table></div>';
+  // ---- phone cards
+  var card=function(r){var meta=[rcDate(r.date)||'No date'].concat(r.cols.map(function(v){return v.join(', ')}).filter(Boolean));
+    return '<div class="rccd'+(S.rcSel[r.noteId]?' sel':'')+'" data-n="'+esc(r.noteId)+'" tabindex="0"><label class="ck"><input type="checkbox" class="rck"'+(S.rcSel[r.noteId]?' checked':'')+' aria-label="Select"></label>'+rcThumb(r)+
+      '<div class="rccm"><div class="rcl1">'+vend(r)+'<span class="am">'+(money(r.total)||'—')+'</span></div>'+
+      '<div class="rcl2"><span class="truncate">'+esc(meta.join(' · '))+'</span>'+rcPill(r)+'</div>'+
+      (r.paid?'<div class="rcl3 truncate">'+esc(r.paid)+(r.tax?' · tax '+money(r.tax):'')+'</div>':'')+'</div></div>'};
+  var cards='<div class="rccards">'+(groups?groups.map(function(gr,gi){return '<div class="rccg"><label class="ck"><input type="checkbox" class="rcgk" data-g="'+gi+'"'+(allSel(gr.rows)?' checked':'')+' aria-label="Select all in '+esc(gr.lab)+'"></label><span class="rcgn truncate">'+esc(gr.lab)+'</span><span class="badge">'+gr.rows.length+'</span><span class="grow"></span><b>'+money(sum(gr.rows,'total'))+'</b></div>'+gr.rows.map(card).join('')}).join(''):rows.map(card).join(''))+'</div>';
+  h+=rows.length?table+cards:'<div class="empty rcempty">'+icon('receipt','xl')+'<p>'+(d.rows.length?(bf==='nb'&&base.length?'Everything here is billed.':bf==='b'&&base.length?'Nothing here is billed yet.':'No receipts match these filters.'):'No receipts yet. Photos and emails of receipts are read automatically; for older photos select them in Photos and press <b>Scan</b>.')+'</p>'+
+    (d.rows.length&&(crumb.length||RC.q||RC.pw||bf||(RC.per&&RC.per!=='all'))?'<button class="btn small" id="rcReset">Show all receipts</button>':'')+'</div>';
+  // ---- sticky totals / selection bar
+  var nSel=Object.keys(S.rcSel).length;
+  if(nSel){var selRows=d.rows.filter(function(r){return S.rcSel[r.noteId]});
+    h+='<div class="rcbar sel" role="region" aria-label="Selection"><b>'+nSel+' selected</b><span class="rcbt">'+money(sum(selRows,'total'))+'</span><span class="grow"></span><button class="btn small primary" id="rcBill" data-ic="check">Mark billed</button><button class="btn small" id="rcUnbill">Mark not billed</button><button class="btn small ghost icon" id="rcSelX" data-ic="x" title="Clear selection" aria-label="Clear selection"></button></div>'}
+  else if(rows.length){var ub=sum(rows.filter(function(r){return !r.billed}),'total');
+    h+='<div class="rcbar" role="region" aria-label="Totals"><span class="rcbk"><b>'+rows.length+'</b> receipt'+(rows.length===1?'':'s')+'</span>'+(ub>0.004&&bf!=='nb'?'<span class="rcbk rcbub">Not billed <b>'+money(ub)+'</b></span>':'')+'<span class="rcbk rcbtx">Tax <b>'+money(sum(rows,'tax'))+'</b></span><span class="grow"></span><span class="rcbk rcbtot">Total <b>'+money(sum(rows,'total'))+'</b></span></div>'}
+  el.innerHTML=cols.length?'<div class="rclay"><aside class="rcnav" id="rcNav" aria-label="Drill down"></aside><div class="rcmain"><div class="rcchips" id="rcChips"></div>'+h+'</div></div>':'<div class="rcmain">'+h+'</div>';
+  if(cols.length) rcNav(d,path,d.rows.filter(function(r){return inBase(r,true)}));
+  // ---- wiring
+  var redo=function(){rcSave();rcDraw()}, rerc=function(){if(S.view==='receipts')rcDraw()};
+  $$('#rcBody [data-cr]').forEach(function(b){b.onclick=function(){var k=+b.dataset.cr;crumb.forEach(function(c,j){if(j>k)delete RC.f[cols[c[0]].name]});S.rcSel={};redo()}});
+  $$('#rcBody [data-bf]').forEach(function(b){b.onclick=function(){RC.bf=b.dataset.bf;S.rcSel={};redo()}});
+  $$('#rcBody .rck').forEach(function(c){c.onclick=function(e){e.stopPropagation();var id=c.closest('[data-n]').dataset.n;if(c.checked)S.rcSel[id]=1;else delete S.rcSel[id];rcDraw()}});
+  $$('#rcBody .ck').forEach(function(l){l.onclick=function(e){e.stopPropagation()}});
+  if($('#rckAll')) $('#rckAll').onclick=function(){var on=this.checked;rows.forEach(function(r){if(on)S.rcSel[r.noteId]=1;else delete S.rcSel[r.noteId]});rcDraw()};
+  $$('#rcBody .rcgk').forEach(function(c){c.onclick=function(e){e.stopPropagation();var on=c.checked;groups[+c.dataset.g].rows.forEach(function(r){if(on)S.rcSel[r.noteId]=1;else delete S.rcSel[r.noteId]});rcDraw()}});
   function bill(on){var ids=Object.keys(S.rcSel),before={};d.rows.forEach(function(r){if(S.rcSel[r.noteId])before[r.noteId]=r.billed});
-    var today=new Date(),td=today.getFullYear()+'-'+('0'+(today.getMonth()+1)).slice(-2)+'-'+('0'+today.getDate()).slice(-2);
+    var td=rcToday();
     d.rows.forEach(function(r){if(S.rcSel[r.noteId])r.billed=on?(r.billed||td):''});S.rcSel={};rcDraw();
     var pr=call('api_receiptBilled',ids.filter(function(id){return on?!before[id]:true}),on);
     undoToast((on?'Marked billed':'Marked not billed')+' ('+ids.length+')',function(){return pr.then(function(){
-      var groups={};ids.forEach(function(id){var k=before[id]||'';(groups[k]=groups[k]||[]).push(id)});
-      return Promise.all(Object.keys(groups).map(function(k){return call('api_receiptBilled',groups[k],k||false)}))}).then(function(){
-      d.rows.forEach(function(r){if(r.noteId in before)r.billed=before[r.noteId]||''});if(S.view==='receipts')rcDraw()})})}
+      var gs={};ids.forEach(function(id){var k=before[id]||'';(gs[k]=gs[k]||[]).push(id)});
+      return Promise.all(Object.keys(gs).map(function(k){return call('api_receiptBilled',gs[k],k||false)}))}).then(function(){
+      d.rows.forEach(function(r){if(r.noteId in before)r.billed=before[r.noteId]||''});rerc()})})}
   if($('#rcBill')) $('#rcBill').onclick=function(){bill(true)};
   if($('#rcUnbill')) $('#rcUnbill').onclick=function(){bill(false)};
   if($('#rcSelX')) $('#rcSelX').onclick=function(){S.rcSel={};rcDraw()};
-  var redo=function(){rcSave();rcDraw()};
+  if($('#rcReset')) $('#rcReset').onclick=function(){RC.f={};RC.q='';RC.pw='';RC.bf='';RC.per='all';S.rcSel={};redo()};
   $('#rcPer').onchange=function(){RC.per=this.value;redo()};
   if($('#rcFrom')){$('#rcFrom').onchange=function(){RC.from=this.value;redo()};$('#rcTo').onchange=function(){RC.to=this.value;redo()}}
   $('#rcGrp').onchange=function(){RC.grp=this.value;redo()};
-  $$('#rcBody [data-rcf]').forEach(function(s){s.onchange=function(){RC.f[s.dataset.rcf]=s.value;redo()}});
+  $('#rcPw').onchange=function(){RC.pw=this.value;S.rcSel={};redo()};
+  $$('#rcBody [data-rcf]').forEach(function(s){s.onchange=function(){RC.f[s.dataset.rcf]=s.value;S.rcSel={};redo()}});
   var qt;$('#rcQ').oninput=function(){var v=this.value;clearTimeout(qt);qt=setTimeout(function(){RC.q=v;rcSave();rcDraw();var x=$('#rcQ');if(x){x.focus();x.setSelectionRange(v.length,v.length)}},300)};
   if($('#rcSet'))$('#rcSet').onclick=function(e){e.preventDefault();S.setOpen='rp';go('settings')};
-  $$('#rcBody tr[data-n]').forEach(function(tr){tr.onclick=function(){rcDetails(tr.dataset.n)}});
-  $$('#rcBody .rcbl').forEach(function(l){l.onclick=function(e){e.stopPropagation()}});   // the Billed tick works right in the table
-  $$('#rcBody [data-bill]').forEach(function(cb){cb.onchange=function(){var id=cb.dataset.bill,on=cb.checked,r=d.rows.filter(function(x){return x.noteId===id})[0];if(!r)return;
-    var was=r.billed||'',t=new Date(),td=t.getFullYear()+'-'+('0'+(t.getMonth()+1)).slice(-2)+'-'+('0'+t.getDate()).slice(-2);
-    r.billed=on?td:'';rcDraw();
-    var pr=call('api_receiptBilled',[id],on).catch(function(e){r.billed=was;if(S.view==='receipts')rcDraw();toast('Could not save: '+e.message)});
-    undoToast(on?'Marked billed':'Marked not billed',function(){return pr.then(function(){return call('api_receiptBilled',[id],was||false)}).then(function(){r.billed=was;if(S.view==='receipts')rcDraw()})})}});
+  $$('#rcBody [data-n]').forEach(function(tr){tr.onclick=function(){rcDetails(tr.dataset.n)};
+    tr.onkeydown=function(e){if(e.target===tr&&(e.key==='Enter'||e.key===' ')){e.preventDefault();rcDetails(tr.dataset.n)}}});
+  $$('#rcBody .rcpill').forEach(function(l){l.onclick=function(e){e.stopPropagation()}});   // the Billed tick works right in the row
+  $$('#rcBody [data-bill]').forEach(function(cb){cb.onchange=function(){rcBillOne(cb.dataset.bill,cb.checked,rerc)}});
+  rcHoverThumbs();
+  // ---- report title, CSV, print, more
   var title=(crumb.length?crumb.map(function(c){return c[1]==='__none'?'No '+cols[c[0]].name:c[1]}).join(' › ')+' — ':'')+'Receipts '+(rg[0]||'')+(rg[1]?' to '+rg[1]:'');
-  $('#rcCsv').onclick=function(){
+  var csv=function(){
     var qv=function(v){v=String(v===null||v===undefined?'':v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
     var lines=[['Date','Vendor'].concat(cols.map(function(c){return c.name}),['Paid with','Tax','Total','Billed?','Billed on','Other tags','Check','Note']).map(qv).join(',')].concat(rows.map(function(r){
       var chk=[];if(!r.vendor)chk.push('no vendor');if(!r.date)chk.push('no date');if(r.total===null)chk.push('no total');
       cols.forEach(function(c,i){if(r.cols[i].length>1)chk.push(r.cols[i].length+' '+c.name+' tags: '+r.cols[i].join(', '))});
       return [r.date,r.vendor].concat(r.cols.map(function(x){return x[0]||''}),[r.paid,r.tax,r.total,r.billed?'Yes':'No',r.billed||'',r.other.join(', '),chk.join('; '),r.title]).map(qv).join(',')}));
     var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([lines.join('\r\n')],{type:'text/csv'}));a.download=title.replace(/[^\w -]/g,'').trim()+'.csv';document.body.appendChild(a);a.click();a.remove()};
-  $('#rcPrint').onclick=function(){var w=window.open('','_blank');if(!w){toast('Allow pop-ups to print');return}
-    w.document.write('<!doctype html><title>'+esc(title)+'</title><style>body{font:12px system-ui,sans-serif;margin:24px;color:#111}h1{font-size:16px;margin:0 0 4px}p{margin:0 0 12px;color:#555}table{border-collapse:collapse;width:100%}th,td{padding:4px 6px;border-bottom:1px solid #ddd;text-align:left}th{border-bottom:2px solid #333}.n{text-align:right;white-space:nowrap}.rcg td{font-weight:700;background:#f2f2f2}tfoot td{font-weight:700;border-top:2px solid #333}.rcw,.muted{color:#888;font-weight:400}</style>'+
-      '.ck{display:none}.pics{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px;page-break-before:always}.pic{page-break-inside:avoid;break-inside:avoid;border:1px solid #ccc;padding:6px}.pic b{display:block;margin-bottom:4px}.pic img{display:block;width:100%;height:105mm;object-fit:contain;background:#f4f4f4}</style>'+
-      '<h1>'+esc(title)+'</h1><p>'+$('.rcsum').innerHTML+'</p>'+($('.rct')?$('.rct').outerHTML:'')+
-      (RC.pics!==false&&rows.length?'<div class="pics">'+rows.map(function(r){return '<div class="pic"><b>'+esc((r.date||'')+' · '+(r.vendor||'')+' · '+money(r.total))+'</b><img src="'+phThumbUrl(r.fileId,1600)+'"></div>'}).join('')+'</div>':''));
-    w.document.close();w.focus();
-    var imgs=[].slice.call(w.document.images),left=imgs.length,go2=function(){if(go2.done)return;go2.done=1;setTimeout(function(){w.print()},300)};
-    if(!left)go2();imgs.forEach(function(im){if(im.complete){if(!--left)go2()}else im.onload=im.onerror=function(){if(!--left)go2()}});setTimeout(go2,20000)};
+  var filt=[{year:'This year',last:'Last year',month:'This month',lastmonth:'Last month',all:'All dates',custom:(RC.from?rcDate(RC.from,1):'…')+' – '+(RC.to?rcDate(RC.to,1):'…')}[RC.per]||''];
+  cols.forEach(function(c){var f=RC.f[c.name];if(f)filt.push(c.name+': '+(f==='__none'?'none':f))});
+  if(RC.pw)filt.push('Paid with: '+(RC.pw==='__none'?'not set':RC.pw));if(RC.q)filt.push('Merchant: “'+RC.q+'”');if(bf)filt.push(bf==='nb'?'Not billed only':'Billed only');
+  $('#rcPrint').onclick=function(){rcPrint({title:title,head:crumb.length?crumb.map(function(c){return c[1]==='__none'?'No '+cols[c[0]].name:c[1]}).join(' › '):'Receipts',filters:filt.join(' · '),rows:rows,groups:groups,cols:cols,pics:RC.pics!==false})};
+  $('#rcMore').onclick=function(){moreMenu(this,[
+    {label:'Export CSV',icon:'download',title:'The receipts shown, as a spreadsheet file',onClick:csv},
+    {label:'Open the receipts spreadsheet',icon:'external',title:'The Receipt report tab: one value per cell, ready for filters and pivot tables',onClick:function(){window.open(d.url,'_blank')}},
+    '-',
+    {label:'Include receipt pictures when printing',icon:RC.pics!==false?'check':'image',checked:RC.pics!==false,onClick:function(){RC.pics=RC.pics===false;rcSave();toast(RC.pics?'Printing includes the receipt pictures':'Printing without pictures')}},
+    {label:'Report columns & card names…',icon:'settings',onClick:function(){S.setOpen='rp';go('settings')}}],{align:'right'})};
 }
+/** Hovering a receipt's thumbnail (desktop) shows the picture bigger, like a quick look. */
+function rcHoverThumbs(){
+  if(!window.matchMedia('(hover:hover) and (pointer:fine)').matches) return;
+  var pop=$('#rcPop'); if(!pop){pop=document.createElement('div');pop.id='rcPop';pop.className='rcpop';pop.setAttribute('aria-hidden','true');document.body.appendChild(pop)}
+  var hide=function(){pop.classList.remove('on')};
+  $$('#rcBody .rct .rcth').forEach(function(t){var tr=t.closest('[data-n]'),r=rcRow(tr&&tr.dataset.n);if(!r||!r.fileId)return;
+    t.onmouseenter=function(){var b=t.getBoundingClientRect();pop.innerHTML='<img src="'+phThumbUrl(r.fileId,600)+'" alt="">';
+      var top=Math.max(8,Math.min(window.innerHeight-388,b.top+b.height/2-190));pop.style.top=top+'px';pop.style.left=(b.right+12)+'px';pop.classList.add('on')};
+    t.onmouseleave=hide});
+  window.addEventListener('scroll',hide,{once:true,passive:true});
+}
+/** The printable report: a clean table (grouped with subtotals like the screen), then optionally the pictures. */
+function rcPrint(o){var w=window.open('','_blank');if(!w){toast('Allow pop-ups to print');return}
+  var sum=function(a,k){return a.reduce(function(s,r){return s+(+r[k]||0)},0)}, cols=o.cols, rows=o.rows, ncol=4+cols.length;
+  var tr=function(r){return '<tr><td class="d">'+esc(rcDate(r.date,1)||'—')+'</td><td>'+esc(r.vendor||'(no merchant)')+(r.kind==='invoice'?' <span class="inv">Invoice</span>':'')+'</td>'+cols.map(function(c,i){return '<td>'+esc(r.cols[i].join(', '))+'</td>'}).join('')+
+    '<td>'+esc(r.paid||'')+'</td><td class="b">'+(r.billed?'Billed '+esc(rcDate(r.billed,1)):'<span class="nb">Not billed</span>')+'</td><td class="n">'+money(r.tax)+'</td><td class="n">'+money(r.total)+'</td></tr>'};
+  var body=o.groups?o.groups.map(function(g){return '<tr class="g"><td colspan="'+ncol+'">'+esc(g.lab)+' <span class="c">· '+g.rows.length+'</span></td><td class="n">'+money(sum(g.rows,'tax'))+'</td><td class="n">'+money(sum(g.rows,'total'))+'</td></tr>'+g.rows.map(tr).join('')}).join(''):rows.map(tr).join('');
+  var ub=sum(rows.filter(function(r){return !r.billed}),'total');
+  w.document.write('<!doctype html><html><head><meta charset="utf-8"><title>'+esc(o.title)+'</title><style>'+
+    '@page{margin:14mm}*{box-sizing:border-box}body{font:11.5px/1.4 -apple-system,"Segoe UI",Roboto,Inter,Arial,sans-serif;margin:24px;color:#1b1a18}'+
+    'header{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;border-bottom:2px solid #1b1a18;padding-bottom:10px;margin-bottom:14px}'+
+    'h1{font-size:20px;margin:0 0 2px;letter-spacing:-.01em}.sub{color:#605d58;margin:0}.k{display:flex;gap:22px;text-align:right}.k div{font-size:10px;text-transform:uppercase;letter-spacing:.05em;color:#605d58}.k b{display:block;font-size:16px;color:#1b1a18;letter-spacing:0;text-transform:none;font-variant-numeric:tabular-nums}'+
+    'table{border-collapse:collapse;width:100%}th,td{padding:5px 7px;border-bottom:1px solid #e3e1dc;text-align:left;vertical-align:top}th{font-size:9.5px;text-transform:uppercase;letter-spacing:.05em;color:#605d58;border-bottom:1.5px solid #1b1a18}'+
+    '.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}.d{white-space:nowrap}.b{white-space:nowrap;color:#1c6342}.nb{color:#9a5b00}.inv{font-size:8.5px;text-transform:uppercase;letter-spacing:.05em;border:1px solid #bbb;border-radius:3px;padding:0 3px;color:#605d58}'+
+    'tr.g td{font-weight:700;background:#f2f1ee;border-top:10px solid #fff;border-bottom:1px solid #c9c6c0}tr.g .c{font-weight:400;color:#605d58}tfoot td{font-weight:700;border-top:1.5px solid #1b1a18;border-bottom:0;font-size:12.5px}tr{page-break-inside:avoid}'+
+    'footer{margin-top:14px;color:#7d7a74;font-size:10px}'+
+    '.pics{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px;page-break-before:always}.pic{page-break-inside:avoid;break-inside:avoid;border:1px solid #ccc;padding:6px}.pic b{display:block;margin-bottom:4px}.pic img{display:block;width:100%;height:105mm;object-fit:contain;background:#f4f4f4}'+
+    '</style></head><body><header><div><h1>'+esc(o.head)+'</h1><p class="sub">'+esc(o.filters)+'</p></div><div class="k"><div>Receipts<b>'+rows.length+'</b></div>'+(ub>0.004?'<div>Not billed<b>'+money(ub)+'</b></div>':'')+'<div>Tax<b>'+money(sum(rows,'tax'))+'</b></div><div>Total<b>'+money(sum(rows,'total'))+'</b></div></div></header>'+
+    '<table><thead><tr><th>Date</th><th>Merchant</th>'+cols.map(function(c){return '<th>'+esc(c.name)+'</th>'}).join('')+'<th>Paid with</th><th>Billed</th><th class="n">Tax</th><th class="n">Amount</th></tr></thead><tbody>'+body+
+    '</tbody><tfoot><tr><td colspan="'+ncol+'">Total</td><td class="n">'+money(sum(rows,'tax'))+'</td><td class="n">'+money(sum(rows,'total'))+'</td></tr></tfoot></table>'+
+    '<footer>Printed '+esc(rcDate(rcToday(),1))+' from ArNotes</footer>'+
+    (o.pics&&rows.length?'<div class="pics">'+rows.map(function(r){return '<div class="pic"><b>'+esc(rcDate(r.date,1)+' · '+(r.vendor||'')+' · '+money(r.total))+'</b><img src="'+phThumbUrl(r.fileId,1600)+'"></div>'}).join('')+'</div>':'')+'</body></html>');
+  w.document.close();w.focus();
+  var imgs=[].slice.call(w.document.images),left=imgs.length,go2=function(){if(go2.done)return;go2.done=1;setTimeout(function(){w.print()},300)};
+  if(!left)go2();imgs.forEach(function(im){if(im.complete){if(!--left)go2()}else im.onload=im.onerror=function(){if(!--left)go2()}});setTimeout(go2,20000)}
 /** An email note that wasn't recognised: read it as a receipt anyway, then open the Receipt window to check it. */
 function markReceipt(id,btn){if(btn){btn.disabled=true;btn.textContent='Reading…'}
   call('api_mailReceiptFor',[id],true).then(function(r){var x=r[0]||{};if(x.error)throw new Error(x.error);
     var n=S.byId[id];if(n&&n.tags.indexOf('Receipt')<0)n.tags.push('Receipt');
     toast(x.fields&&x.fields.total!==null?'Receipt — '+(x.fields.vendor||'')+' '+money(x.fields.total):'Marked as a receipt — add the amount');
     S.rcData=null;rerender();rcDetails(id)}).catch(function(e){toast(e.message);if(btn){btn.disabled=false;btn.textContent='It\'s a receipt'}})}
-/** Left panel: drill down by the report columns (e.g. Job › Category), with counts, totals and what's not billed yet. */
-function rcNav(d,path,rg,q){
-  var cols=d.cols, el=$('#rcNav'); if(!el) return;
-  var base=d.rows.filter(function(r){if(rg[0]&&(!r.date||r.date<rg[0]))return false;if(rg[1]&&(!r.date||r.date>rg[1]))return false;
-    return !q||(r.vendor+' '+r.title).toLowerCase().indexOf(q)>=0});
+/** Drill down by the report columns (e.g. Job › Category), with counts, totals and what's not billed yet.
+    Desktop: a panel on the left. Phone: two rows of chips above the list. */
+function rcNav(d,path,base){
+  var cols=d.cols, el=$('#rcNav'), ch=$('#rcChips'); if(!el) return;
   var key=function(r,i){return r.cols[i].length?r.cols[i]:['__none']};
-  function level(rows,i,cls){var g={};rows.forEach(function(r){key(r,i).forEach(function(v){(g[v]=g[v]||[]).push(r)})});
-    var names=Object.keys(g).sort(function(a,b){return (a==='__none')-(b==='__none')||a.localeCompare(b)});
-    return names.map(function(v){var rs=g[v],tot=0,ub=0;rs.forEach(function(r){tot+=+r.total||0;if(!r.billed)ub+=+r.total||0});
-      return {v:v,rs:rs,html:'<div class="rcn '+cls+(RC.f[cols[i].name]===v?' on':'')+'" data-i="'+i+'" data-v="'+esc(v)+'"><span class="nm">'+esc(v==='__none'?'No '+cols[i].name:v)+
-        ' <span class="muted">'+rs.length+'</span>'+(ub>0.004&&ub<tot-0.004?'<span class="ub2">'+money(ub)+' not billed</span>':ub>0.004?'<span class="ub2">not billed</span>':'')+'</span><span class="am">'+money(tot)+'</span></div>'}})}
-  var i0=path[0], i1=path[1], h='<h4>Drill down</h4>';
-  if(cols.length>1) h+='<select id="rcStart">'+cols.map(function(c,i){var o=[i].concat(cols.map(function(x,j){return j}).filter(function(j){return j!==i}));
-    return '<option value="'+o.join(',')+'"'+(i===i0?' selected':'')+'>Start with '+esc(c.name)+'</option>'}).join('')+'</select>';
-  level(base,i0,'').forEach(function(a){h+=a.html;
-    if(i1!==undefined&&RC.f[cols[i0].name]===a.v) level(a.rs,i1,'l2').forEach(function(b){h+=b.html})});
+  function level(rows,i){var g={};rows.forEach(function(r){key(r,i).forEach(function(v){(g[v]=g[v]||[]).push(r)})});
+    return Object.keys(g).sort(function(a,b){return (a==='__none')-(b==='__none')||a.localeCompare(b)}).map(function(v){var rs=g[v],tot=0,ub=0;
+      rs.forEach(function(r){tot+=+r.total||0;if(!r.billed)ub+=+r.total||0});return {v:v,i:i,rs:rs,tot:tot,ub:ub,lab:v==='__none'?'No '+cols[i].name:v,on:RC.f[cols[i].name]===v}})}
+  var item=function(a,l2){return '<button type="button" class="rcn'+(l2?' l2':'')+(a.on?' on':'')+'" data-i="'+a.i+'" data-v="'+esc(a.v)+'"'+(a.on?' aria-current="true"':'')+'><span class="nm"><span class="truncate">'+esc(a.lab)+'</span><span class="ct">'+a.rs.length+'</span></span><span class="am">'+money(a.tot)+'</span>'+
+    (a.ub>0.004?'<span class="ub2">'+(a.ub<a.tot-0.004?money(a.ub)+' not billed':'Not billed')+'</span>':'')+'</button>'};
+  var i0=path[0], i1=path[1], tot=base.reduce(function(s,r){return s+(+r.total||0)},0), any=!!RC.f[cols[i0].name];
+  var L1=level(base,i0), h='<div class="rcnh"><span>'+esc(cols[i0].name)+'</span>'+(cols.length>1?'<select id="rcStart" aria-label="Drill down order">'+cols.map(function(c,i){var o=[i].concat(cols.map(function(x,j){return j}).filter(function(j){return j!==i}));
+    return '<option value="'+o.join(',')+'"'+(i===i0?' selected':'')+'>Start with '+esc(c.name)+'</option>'}).join('')+'</select>':'')+'</div>'+
+    '<button type="button" class="rcn rcall'+(any?'':' on')+'" data-all="1"><span class="nm"><span class="truncate">All receipts</span><span class="ct">'+base.length+'</span></span><span class="am">'+money(tot)+'</span></button>';
+  var sub=null;
+  L1.forEach(function(a){h+=item(a);if(i1!==undefined&&a.on){sub={a:a,L2:level(a.rs,i1)};h+='<div class="rcsub">'+sub.L2.map(function(b){return item(b,1)}).join('')+'</div>'}});
   el.innerHTML=h;
+  // phone chips
+  var chip=function(a){return '<button type="button" class="rcchip'+(a.on?' on':'')+'" data-i="'+a.i+'" data-v="'+esc(a.v)+'">'+(a.ub>0.004?'<i class="dot" title="Not billed"></i>':'')+esc(a.lab)+'<span>'+money(a.tot)+'</span></button>'};
+  if(ch) ch.innerHTML='<div class="rcchr hscroll"><button type="button" class="rcchip'+(any?'':' on')+'" data-all="1">All '+esc(cols[i0].name.toLowerCase())+'s<span>'+money(tot)+'</span></button>'+L1.map(chip).join('')+'</div>'+
+    (sub?'<div class="rcchr hscroll l2"><span class="rcchl">'+esc(cols[i1].name)+'</span>'+sub.L2.map(chip).join('')+'</div>':'');
   if($('#rcStart')) $('#rcStart').onchange=function(){RC.lv=this.value.split(',').map(Number);cols.forEach(function(c){delete RC.f[c.name]});S.rcSel={};rcSave();rcDraw()};
-  $$('#rcNav .rcn').forEach(function(n){n.onclick=function(){var i=+n.dataset.i,v=n.dataset.v,c=cols[i].name;
+  $$('#rcBody [data-all]').forEach(function(b){b.onclick=function(){cols.forEach(function(c){delete RC.f[c.name]});S.rcSel={};rcSave();rcDraw()}});
+  $$('#rcBody .rcn[data-i],#rcBody .rcchip[data-i]').forEach(function(n){n.onclick=function(){var i=+n.dataset.i,v=n.dataset.v,c=cols[i].name;
     if(RC.f[c]===v){delete RC.f[c];if(i===i0&&i1!==undefined)delete RC.f[cols[i1].name]}
     else{RC.f[c]=v;if(i===i0){path.slice(1).forEach(function(j){delete RC.f[cols[j].name]})}}
-    S.rcSel={};rcSave();rcDraw();window.scrollTo(0,0)}});
+    S.rcSel={};rcSave();rcDraw();if(n.classList.contains('rcn'))window.scrollTo(0,0)}});
+  var on=ch&&ch.querySelector('.rcchip.on:not([data-all])');if(on)on.scrollIntoView({block:'nearest',inline:'center'});
 }
 /** One receipt: the photo plus its details, fixable. */
 function rcDetails(noteId){
   var get=S.rcData?Promise.resolve(S.rcData):call('api_receipts').then(function(d){S.rcData=d;return d});
   get.then(function(d){var r=d.rows.filter(function(x){return x.noteId===noteId})[0];if(!r){toast('No receipt details for this note');return}
     var cardOpts=d.seenCards.concat(Object.keys(d.cards)).filter(function(c,i,a){return a.indexOf(c)===i});
-    modal('Receipt',esc(r.title),
-      '<div class="rcd"><a href="https://drive.google.com/file/d/'+esc(r.fileId)+'/view'+(S.user?'?authuser='+encodeURIComponent(S.user):'')+'" target="_blank"><img src="'+phThumbUrl(r.fileId,800)+'" alt=""></a><div class="rcdf">'+
+    var orig='https://drive.google.com/file/d/'+esc(r.fileId)+'/view'+(S.user?'?authuser='+encodeURIComponent(S.user):'');
+    var sh=modal(esc(r.vendor||'Receipt'),[money(r.total),rcDate(r.date,1),r.kind==='invoice'?'Invoice':''].filter(Boolean).join(' · ')||esc(r.title),
+      '<div class="rcd"><div class="rcdimg"><a href="'+orig+'" target="_blank" title="Open the full picture / PDF in Drive">'+icon('receipt','xl')+'<img src="'+phThumbUrl(r.fileId,800)+'" alt="Receipt picture" onerror="this.remove()"></a>'+
+        '<a class="rcdorig" href="'+orig+'" target="_blank" data-ic="external">Open original</a></div><div class="rcdf">'+
+      '<div class="rdst'+(r.billed?' on':'')+'" id="rdSt"><label class="rdstl"><input type="checkbox" id="rdBill"'+(r.billed?' checked':'')+'><span id="rdBillT">'+(r.billed?'Billed to the customer':'Not billed yet')+'</span></label><input class="field" type="date" id="rdBillD" value="'+esc(r.billed||'')+'" aria-label="Billed on"'+(r.billed?'':' style="display:none"')+'></div>'+
+      (r.check?'<p class="rdwarn">'+icon('warning','sm')+'Merchant, date or total is missing — fill it in below.</p>':'')+
+      '<div class="rdg">'+
+      '<label class="s2">Merchant<input class="field" id="rdVen" value="'+esc(r.vendor)+'"></label>'+
+      '<label>Total<input class="field" id="rdTot" inputmode="decimal" value="'+(r.total===null?'':r.total.toFixed(2))+'"></label><label>Tax<input class="field" id="rdTax" inputmode="decimal" value="'+(r.tax===null?'':r.tax.toFixed(2))+'"></label>'+
       '<label>Date<input class="field" type="date" id="rdDate" value="'+esc(r.date)+'"></label>'+
-      '<label>Vendor<input class="field" id="rdVen" value="'+esc(r.vendor)+'"></label>'+
-      '<div style="display:flex;gap:8px"><label>Total<input class="field" id="rdTot" inputmode="decimal" value="'+(r.total===null?'':r.total.toFixed(2))+'"></label><label>Tax<input class="field" id="rdTax" inputmode="decimal" value="'+(r.tax===null?'':r.tax.toFixed(2))+'"></label></div>'+
       '<label>Paid with<select class="field" id="rdPay">'+[['','—'],['card','Card'],['cash','Cash'],['check','Check']].map(function(o){return '<option value="'+o[0]+'"'+(r.pay===o[0]?' selected':'')+'>'+o[1]+'</option>'}).join('')+'</select></label>'+
-      '<label id="rdCardL">Card (last 4)<input class="field" id="rdCard" inputmode="numeric" maxlength="4" list="rdCards" value="'+esc(r.card)+'"><datalist id="rdCards">'+cardOpts.map(function(c){return '<option value="'+c+'">'+esc(d.cards[c]||'')+'</option>'}).join('')+'</datalist></label>'+
-      '<label id="rdChkL">Check #<input class="field" id="rdChk" value="'+esc(r.checkNo)+'"></label>'+
+      '<label id="rdCardL" class="s2">Card (last 4)<input class="field" id="rdCard" inputmode="numeric" maxlength="4" list="rdCards" value="'+esc(r.card)+'"'+(d.cards[r.card]?' title="'+esc(d.cards[r.card])+'"':'')+'><datalist id="rdCards">'+cardOpts.map(function(c){return '<option value="'+c+'">'+esc(d.cards[c]||'')+'</option>'}).join('')+'</datalist></label>'+
+      '<label id="rdChkL" class="s2">Check #<input class="field" id="rdChk" value="'+esc(r.checkNo)+'"></label>'+
       d.cols.map(function(c,i){var opts=descendants(c.parent).filter(function(t){return t!==c.parent}).sort(function(a,b){return a.localeCompare(b)}),cur=r.cols[i][0]||'';
-        return '<label>'+esc(c.name)+(r.cols[i].length>1?' <span class="rcw">'+icon('warning','sm')+' has '+r.cols[i].length+': '+esc(r.cols[i].join(', '))+' — saving keeps one</span>':'')+'<select class="field" data-rcol="'+i+'"><option value="">—</option>'+
+        return '<label'+(r.cols[i].length>1?' class="s2"':'')+'>'+esc(c.name)+(r.cols[i].length>1?' <span class="rcw">'+icon('warning','sm')+' has '+r.cols[i].length+': '+esc(r.cols[i].join(', '))+' — saving keeps one</span>':'')+'<select class="field" data-rcol="'+i+'"><option value="">—</option>'+
           opts.map(function(t){return '<option'+(t===cur?' selected':'')+'>'+esc(t)+'</option>'}).join('')+'</select></label>'}).join('')+
-      '<div style="display:flex;gap:8px;align-items:center;margin-top:8px;min-height:38px"><input type="checkbox" id="rdBill"'+(r.billed?' checked':'')+' style="width:18px;height:18px;margin:0;flex:none"><span style="cursor:pointer" onclick="var c=document.getElementById(\'rdBill\');c.checked=!c.checked;c.onchange()">Billed to the customer</span><input class="field" type="date" id="rdBillD" value="'+esc(r.billed||'')+'" style="width:auto;margin:0;'+(r.billed?'':'display:none')+'"></div>'+
-      (r.other.length?'<p class="muted" style="margin:6px 0 0;font-size:12px"><b>Other tags:</b> '+esc(r.other.join(', '))+'</p>':'')+
+      '</div>'+(r.other.length?'<p class="rdother">'+icon('tag','sm')+'<span>'+esc(r.other.join(', '))+'</span></p>':'')+
       '</div></div>',
-      '<button class="btn" id="rdNote">Open note</button><button class="btn" id="rdNo" title="Take it out of Receipts; it stays as a regular note">Not a receipt</button><span class="grow"></span><button class="btn" id="rdX">Cancel</button><button class="btn primary" id="rdSave">Save</button>');
+      '<button class="btn ghost" id="rdNote" data-ic="note">Open note</button><button class="btn ghost" id="rdNo" title="Take it out of Receipts; it stays as a regular note">Not a receipt</button><span class="grow"></span><button class="btn" id="rdX">Cancel</button><button class="btn primary" id="rdSave">Save</button>');
+    var m=sh&&sh.querySelector('.modal');if(m)m.classList.add('rcdm');
     var show=function(){var p=$('#rdPay').value;$('#rdCardL').style.display=p==='card'?'':'none';$('#rdChkL').style.display=p==='check'?'':'none'};show();$('#rdPay').onchange=show;
     $('#rdX').onclick=closeModal;
     $('#rdNo').onclick=function(){notReceipt(noteId)};
     $('#rdNote').onclick=function(){closeModal();go('note',noteId)};
-    $('#rdBill').onchange=function(){var x=$('#rdBillD');x.style.display=this.checked?'':'none';if(this.checked&&!x.value){var t=new Date();x.value=t.getFullYear()+'-'+('0'+(t.getMonth()+1)).slice(-2)+'-'+('0'+t.getDate()).slice(-2)}};
+    $('#rdBill').onchange=function(){var x=$('#rdBillD');x.style.display=this.checked?'':'none';$('#rdSt').classList.toggle('on',this.checked);$('#rdBillT').textContent=this.checked?'Billed to the customer':'Not billed yet';
+      if(this.checked&&!x.value)x.value=rcToday()};
     $('#rdSave').onclick=function(){var b=this;b.disabled=true;
       var f={date:$('#rdDate').value,vendor:$('#rdVen').value.trim(),total:$('#rdTot').value,tax:$('#rdTax').value,pay:$('#rdPay').value,card:$('#rdCard').value,checkNo:$('#rdChk').value};
       var add=[],rem=[];$$('[data-rcol]').forEach(function(s){var i=+s.dataset.rcol,v=s.value;r.cols[i].forEach(function(t){if(t!==v)rem.push(t)});if(v&&r.cols[i].indexOf(v)<0)add.push(v)});
       var bill=$('#rdBill').checked?($('#rdBillD').value||true):false, billCh=(bill||'')!==(r.billed||'');
       var n=S.byId[noteId];if(n){n.tags=n.tags.filter(function(t){return rem.indexOf(t)<0}).concat(add.filter(function(t){return n.tags.indexOf(t)<0}))}
       var tagP=add.length||rem.length?call('api_batchUpdate',[noteId],{addTags:add,removeTags:rem}):Promise.resolve();
-      tagP.then(function(){return billCh?call('api_receiptBilled',[noteId],bill):0}).then(function(){return call('api_receiptUpdate',noteId,f)}).then(function(){closeModal();toast('Receipt saved');return call('api_receipts')}).then(function(d2){S.rcData=d2;if(S.view==='receipts')rcDraw()}).catch(function(){b.disabled=false})};
+      tagP.then(function(){return billCh?call('api_receiptBilled',[noteId],bill):0}).then(function(){return call('api_receiptUpdate',noteId,f)}).then(function(){closeModal();toast('Receipt saved');return call('api_receipts')}).then(function(d2){S.rcData=d2;if(S.view==='receipts')rcDraw();rcRefreshNote(noteId)}).catch(function(){b.disabled=false})};
   }).catch(function(){});
 }
+/** A receipt's summary card (Inbox preview and the note view): merchant, amount, date, paid with, job/category, the Billed pill. */
+function rcCardHtml(r,cols,n,pv){
+  var orig='https://drive.google.com/file/d/'+esc(r.fileId)+'/view'+(S.user?'?authuser='+encodeURIComponent(S.user):'');
+  var row=function(k,v){return '<div class="rcrow"><span>'+k+'</span><b>'+v+'</b></div>'};
+  return '<div class="rcpv'+(pv?'':' rcnv')+'">'+(pv?'<a class="rcpvimg" href="'+orig+'" target="_blank" title="Open the full picture / PDF"><img src="'+phThumbUrl(r.fileId,800)+'" alt="" onerror="this.parentNode.classList.add(\'rcnoimg\');this.remove()"><span class="rcph">'+icon('file')+'<span>Open the original</span></span></a>':'')+
+    '<div class="rcpvf"><div class="rcpvh"><span class="rcpvi">'+icon('receipt')+'</span><div class="rcpvt"><div class="rcpvv truncate">'+esc(r.vendor||'(no merchant)')+(r.kind==='invoice'?' <span class="rcinv">Invoice</span>':'')+'</div>'+
+      '<div class="rcpvd">'+esc([rcDate(r.date,1)||'No date',r.paid].filter(Boolean).join(' · '))+'</div></div><div class="rcpva">'+(money(r.total)||'—')+(r.tax?'<small>Tax '+money(r.tax)+'</small>':'')+'</div></div>'+
+    '<div class="rcpvs">'+rcPill(r,pv?'pvRcBill':'nvRcBill')+cols.map(function(c,i){return r.cols[i].length?'<span class="chip neutral" title="'+esc(c.name)+'">'+esc(r.cols[i].join(', '))+'</span>':'<span class="chip ghost rcnotag" title="'+esc(c.name)+' not tagged">No '+esc(c.name.toLowerCase())+'</span>'}).join('')+'</div>'+
+    (r.check?'<p class="rdwarn">'+icon('warning','sm')+'Something is missing — check the details</p>':'')+
+    (pv?'<div class="bar rcpvb"><button class="btn small primary" id="pvRcEd" data-ic="edit">Fix details</button><button class="btn small" id="pvRcFull">Show full '+(/mail\.google\.com/.test(n.sourceUrl||'')?'email':'note')+'</button><button class="btn small ghost" id="pvRcNo" title="Take it out of Receipts; it stays as a regular note">Not a receipt</button></div>'
+      :'<button class="btn small" id="nvRcEd" data-ic="edit">Details</button>')+'</div></div>'}
+/** Inbox preview of a receipt: just the details and the picture; the full email/note is one tap away. */
+function pvReceipt(n){
+  var get=S.rcData?Promise.resolve(S.rcData):call('api_receipts').then(function(d){S.rcData=d;return d});
+  get.then(function(d){var el=$('#pvRcCard');if(!el||S.pv!==n.id)return;
+    var r=d.rows.filter(function(x){return x.noteId===n.id})[0];
+    if(!r&&!n._rcRetry){n._rcRetry=1;S.rcData=null;return pvReceipt(n)}
+    if(!r){el.innerHTML='<p class="muted">No receipt details yet.</p>';$('#pvFull').style.display='';fillReader($('#pv .reader'),n.id);return}
+    var paint=function(){if(S.pv!==n.id||!$('#pvRcCard'))return;var full=$('#pvRcFull'),lab=full&&full.textContent;$('#pvRcCard').innerHTML=rcCardHtml(r,d.cols,n,1);bind();if(lab&&/Hide/.test(lab))$('#pvRcFull').textContent='Hide'};
+    function bind(){
+      $('#pvRcEd').onclick=function(){rcDetails(n.id)};
+      $('#pvRcBill').closest('label').onclick=function(e){e.stopPropagation()};
+      $('#pvRcBill').onchange=function(){rcBillOne(n.id,this.checked,function(){paint();if(S.view==='receipts')rcDraw()},r)};   // billed straight from the preview
+      $('#pvRcFull').onclick=function(){var f=$('#pvFull');if(f.style.display==='none'){f.style.display='';if(!f.dataset.on){f.dataset.on=1;fillReader($('#pv .reader'),n.id)}this.textContent='Hide'}else{f.style.display='none';this.textContent='Show full'}};
+      $('#pvRcNo').onclick=function(){notReceipt(n.id)}}
+    el.innerHTML=rcCardHtml(r,d.cols,n,1);bind();
+  }).catch(function(){var el=$('#pvRcCard');if(el)el.innerHTML='<p class="muted">Could not load the receipt.</p>'});
+}
+/** Note view of a receipt: a slim summary card above the picture (billed tick + Details). */
+function rcNoteStrip(n){
+  var get=S.rcData?Promise.resolve(S.rcData):call('api_receipts').then(function(d){S.rcData=d;return d});
+  get.then(function(d){var el=$('#nvRc'),t=$('#title');if(!el||!t||t.dataset.id!==n.id)return;
+    var r=d.rows.filter(function(x){return x.noteId===n.id})[0];if(!r){el.remove();return}
+    var paint=function(){var e=$('#nvRc'),t=$('#title');if(!e||!t||t.dataset.id!==n.id)return;e.innerHTML=rcCardHtml(r,d.cols,n,0);
+      $('#nvRcEd').onclick=function(){rcDetails(n.id)};
+      $('#nvRcBill').closest('label').onclick=function(e){e.stopPropagation()};
+      $('#nvRcBill').onchange=function(){rcBillOne(n.id,this.checked,paint,r)}};
+    paint();
+  }).catch(function(){var el=$('#nvRc');if(el)el.remove()});
+}
+function rcRefreshNote(id){if(S.view==='note'&&$('#nvRc')&&S.byId[id])rcNoteStrip(S.byId[id]);if(S.pv===id&&$('#pvRcCard')&&S.byId[id])pvReceipt(S.byId[id])}
 /** Settings → Receipts & photos → Receipts: report columns (any parent tags) and card names. */
 function drawRcSet(){
   call('api_receipts').then(function(d){var el=$('#rcpt');if(!el)return;S.rcData=d;
