@@ -3269,6 +3269,50 @@ body.pvon .menu{z-index:calc(var(--z-overlay) + 4)}
   .pv .pv-tin input{height:44px;font-size:16px}
   .pv .tagsug .sg{min-height:40px;box-sizing:border-box}
 }
+/* round 2: labelled Tag / Info, Delete set apart */
+.pv-pill{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px 0 11px;margin:0 2px;border-radius:var(--r-full);border:1px solid var(--media-glass-2);background:var(--media-glass);color:var(--on-media);font:inherit;font-size:var(--fs-md);font-weight:var(--fw-medium);cursor:pointer;position:relative;--ic-size:18px;flex:none;transition:background-color var(--dur-fast) var(--ease)}
+.pv-pill::before{margin:0!important}
+.pv-pill:hover{background:var(--media-glass-2)}
+.pv-pill.on{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.pv-pill:focus-visible{outline:2px solid var(--on-media);outline-offset:2px}
+.pv-pill .pv-n{position:static;margin-left:2px;background:var(--on-media);color:var(--media-bg)}
+.pv-sep{width:1px;height:24px;background:var(--media-glass-2);margin:0 8px;flex:none}
+.pv-ic.pv-del:hover{background:color-mix(in srgb,var(--danger) 30%,transparent)}
+/* the viewer is a dark room on a computer: the info panel is dark whatever the app theme */
+@media (min-width:900px){
+  .pv .pv-info{color-scheme:dark;--surface:#1c1d1c;--surface-2:#242524;--surface-raised:#292a28;--hover:rgba(255,255,255,.06);
+    --text:#ecebe8;--text-2:#aeaca6;--text-3:#87857f;--border:#2e302e;--border-strong:#41433f;
+    --accent:#4fbf86;--accent-hover:#6ccc9a;--accent-soft:rgba(79,191,134,.14);--accent-soft-2:rgba(79,191,134,.22);--accent-ink:#8ad9ae;--on-accent:#0b1d13;
+    --sh-md:0 0 0 1px rgba(255,255,255,.09),0 10px 30px rgba(0,0,0,.55);border-left-color:#000}
+  .pv .pv-map .t{filter:invert(.92) hue-rotate(180deg) brightness(.95) contrast(.9)}
+}
+/* map: the photo's spot is the exact centre */
+.pv-pin{margin:-20px 0 0 -20px;border:2px solid var(--surface);padding:0;background:var(--surface)}
+.pv-pin::after{display:none}
+.pv-map::after{content:"";position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:color-mix(in srgb,var(--accent) 22%,transparent);pointer-events:none}
+.pv-pin{z-index:1}
+/* share sheet */
+.pv-shp{display:block;padding:0 0 4px}
+.pv-shp>img{width:100%;height:220px;border-radius:var(--r-lg);object-fit:contain;display:block;background:var(--media-bg)}
+.pv-shp .pv-shm{display:flex;flex-direction:row;align-items:center;gap:8px;margin-top:10px;text-align:left}.pv-shm>div{flex:1;min-width:0;display:flex;flex-direction:column}
+.pv-shm b{font-weight:var(--fw-semibold)}.pv-shm span{color:var(--text-2);font-size:var(--fs-sm)}
+.pv-shm .btn.on{color:var(--accent-ink);background:var(--accent-soft)}
+.pv-shn{margin:8px 0 0;padding:10px 12px;border-radius:var(--r-md);background:var(--surface-2)}
+.pv-shn[hidden]{display:none}
+.pv-send{width:100%;justify-content:center;margin-top:14px}
+.pv-send.wait{opacity:.6;pointer-events:none}
+.pv-scs{display:flex;gap:8px;margin-top:12px;padding-bottom:2px;overflow-x:auto}
+.pv-sc{display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 14px;flex:none;border-radius:var(--r-full);border:1px solid var(--border-strong);background:var(--surface);color:var(--text);font:inherit;font-size:var(--fs-md);font-weight:var(--fw-medium);cursor:pointer;--ic-size:17px}
+.pv-sc::before{margin:0!important;color:var(--accent-ink)}
+.pv-sc:hover{background:var(--hover)}
+@media (max-width:899px){
+  .pv.pv-info-on .pv-stage{top:var(--pv-bar)}
+  .pv.pv-info-on .pv-top{background:var(--media-bg)}
+  body.pvon #toast{bottom:calc(84px + env(safe-area-inset-bottom))!important}
+  body.pvon.pvsheet #toast{bottom:calc(min(62vh,560px) + 12px)!important}
+  .pv-top .pv-pill,.pv-top .pv-sep{display:none}
+  .pv-shp>img{height:min(38vh,300px)}
+}
 /* ===== /P16 ===== */
 /* ===== P17 Receipts ===== */
 .rchead{gap:var(--sp-2)}
@@ -9755,7 +9799,9 @@ function phViewer(id){
   v.innerHTML='<div class="pv-stage" id="pvStage"><div class="pv-track" id="pvTrack"><div class="pv-slide"></div><div class="pv-slide"></div><div class="pv-slide"></div></div>'+
       '<button type="button" class="pv-nav l" id="pvL" data-ic="chevron-left" aria-label="Previous photo (←)"></button><button type="button" class="pv-nav r" id="pvR" data-ic="chevron-right" aria-label="Next photo (→)"></button></div>'+
     '<div class="pv-top pv-chrome">'+ib('pvX','arrow-left','Back (Esc)')+'<div class="pv-when"><b id="pvDate"></b><span id="pvSub"></span></div><span class="grow"></span>'+
-      ib('pvShare','share','Share','pv-wide')+ib('pvTagB','tag','Tag (T)','pv-wide')+ib('pvInfoB','info','Info (I)','pv-wide')+ib('pvDlB','download','Download','pv-wide')+ib('pvDelB','trash','Delete (Del)','pv-wide')+ib('pvMore','more-v','More')+'</div>'+
+      ib('pvShare','share','Share','pv-wide')+ib('pvDlB','download','Download','pv-wide')+
+      '<button type="button" class="pv-pill pv-wide" id="pvTagB" data-ic="tag" data-tip="Add tags (T)">Tag<i class="pv-n" id="pvTagN2"></i></button><button type="button" class="pv-pill pv-wide" id="pvInfoB" data-ic="info" data-tip="Info (I)" aria-pressed="false">Info</button>'+
+      '<span class="pv-sep pv-wide"></span>'+ib('pvDelB','trash','Delete (Del)','pv-wide pv-del')+ib('pvMore','more-v','More')+'</div>'+
     '<div class="pv-bot pv-chrome">'+bb('pvShare2','share','Share')+bb('pvTag2','tag','Tag<i class="pv-n" id="pvTagN"></i>')+bb('pvInfo2','info','Info')+bb('pvDel2','trash','Delete')+'</div>'+
     '<aside class="pv-info" id="pvPanel" aria-label="Info"><div class="pv-grab" id="pvGrab"><span></span></div>'+
       '<div class="pv-ih"><b>Info</b><span class="grow"></span><button type="button" class="btn ghost icon" id="pvIX" data-ic="x" title="Close info (I)"></button></div>'+
@@ -9872,7 +9918,7 @@ function phViewer(id){
     idle=setTimeout(function(){if($('#menu')||$('#shade')||(document.activeElement&&v.contains(document.activeElement)&&document.activeElement.tagName==='INPUT'))return;chrome(false)},2800)});
 
   /* ----- Info: side panel / bottom sheet ----- */
-  function setInfo(on){V.info=!!on;if(wide())P.pvInfo=V.info;v.classList.toggle('pv-info-on',V.info);$('#pvInfoB').classList.toggle('on',V.info);$('#pvInfoB').setAttribute('aria-pressed',V.info);if(V.info)chrome(true);
+  function setInfo(on){V.info=!!on;if(wide())P.pvInfo=V.info;v.classList.toggle('pv-info-on',V.info);document.body.classList.toggle('pvsheet',V.info&&!wide());$('#pvInfoB').classList.toggle('on',V.info);$('#pvInfoB').setAttribute('aria-pressed',V.info);if(V.info)chrome(true);
     setTimeout(function(){if(V.z.s>1.01)clampZ(false)},260)}
   setInfo(V.info);
   function focusTag(){setInfo(true);setTimeout(function(){var x=$('#pvIn');if(x)x.focus()},wide()?30:260)}
@@ -9899,7 +9945,7 @@ function phViewer(id){
       rec=rec.concat(Object.keys(st).filter(function(t){return S.parent.hasOwnProperty(t)&&q.tags.indexOf(t)<0&&rec.indexOf(t)<0}).sort(function(a,b){return st[b]-st[a]||a.localeCompare(b)}).slice(0,6-rec.length))}
     $('#pvRec').innerHTML=rec.length?'<span class="pv-rl">'+lbl+'</span>'+rec.map(function(t){return '<button type="button" class="chip ghost" data-r="'+esc(t)+'" title="Add “'+esc(tagPath(t))+'”" data-ic="plus">'+esc(t)+'</button>'}).join(''):'';
     $$('#pvRec [data-r]').forEach(function(b){b.onclick=function(){rememberTags([b.dataset.r]);phUpdate([V.id],{addTags:[b.dataset.r]},'Tagged “'+b.dataset.r+'”',tags)}});
-    var n=$('#pvTagN');if(n)n.textContent=q.tags.length||'';}
+    [$('#pvTagN'),$('#pvTagN2')].forEach(function(n){if(n)n.textContent=q.tags.length||''});}
   function row(ic,main,sub,attrs){return '<'+(attrs?'button type="button" '+attrs:'div')+' class="pv-row'+(attrs?' act':'')+'">'+icon(ic)+'<span class="pv-rt"><b>'+main+'</b>'+(sub?'<span>'+sub+'</span>':'')+'</span>'+(attrs?icon('chevron-right','sm pv-chev'):'')+'</'+(attrs?'button':'div')+'>'}
   function details(){var p=V.p,el=$('#pvDet');if(!el)return;var d=taken(p),m=V.meta[p.id]||{};
     var mp=p.w&&p.h?(p.w*p.h/1e6):0, size=[p.w&&p.h?p.w+' × '+p.h:'',mp>=.1?mp.toFixed(1)+' MP':'',m.camera||''].filter(Boolean).join(' · ');
@@ -9910,7 +9956,7 @@ function phViewer(id){
   /** Where it was taken: a little map (OpenStreetMap tiles, no library), town, your named place, Save as a place. */
   function place(){var p=V.p,el=$('#pvPlace');if(!el)return;
     if(!hasLoc(p)){el.innerHTML='<div class="pv-sh"><span class="section-label">Place</span></div>'+row('location','No location','This photo has no GPS position');return}
-    var lat=+p.lat,lng=+p.lng,Z=13,n=Math.pow(2,Z),X=(lng+180)/360*n*256,rl=lat*Math.PI/180,Y=(1-Math.log(Math.tan(rl)+1/Math.cos(rl))/Math.PI)/2*n*256,tl='';
+    var lat=+p.lat,lng=+p.lng,Z=15,n=Math.pow(2,Z),X=(lng+180)/360*n*256,rl=lat*Math.PI/180,Y=(1-Math.log(Math.tan(rl)+1/Math.cos(rl))/Math.PI)/2*n*256,tl='';
     for(var tx=Math.floor((X-320)/256);tx<=Math.floor((X+320)/256);tx++)for(var ty=Math.floor((Y-110)/256);ty<=Math.floor((Y+110)/256);ty++)
       tl+='<img class="t" alt="" draggable="false" src="https://a.tile.openstreetmap.org/'+Z+'/'+((tx%n+n)%n)+'/'+ty+'.png" style="left:'+Math.round(tx*256-X)+'px;top:'+Math.round(ty*256-Y)+'px">';
     el.innerHTML='<div class="pv-sh"><span class="section-label">Place</span></div>'+
@@ -9945,21 +9991,28 @@ function phViewer(id){
       {label:'Delete',icon:'trash',danger:true,title:'Move to Drive trash (Undo for a few seconds)',onClick:del}
     ],{align:'right'})}
   /** Share sheet: send the photo itself to another app (phone), copy the Drive link, download, open in Drive. */
-  function share(){var p=V.p,pid=p.id,url=driveUrl(pid),file=null,canFiles=!!(navigator.canShare&&navigator.share),d=taken(p);
-    var tile=function(i,ic,lb){return '<button type="button" class="pv-st" id="'+i+'"><span>'+icon(ic)+'</span>'+lb+'</button>'};
-    modal('Share','',
-      '<div class="pv-shp"><img alt="" src="'+esc(P.big[pid]||P.thumbs[pid]||phThumbUrl(pid,400))+'"><div><b class="truncate">'+esc(p.name)+'</b><span>'+esc([d?d.toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'}):'',p.town||''].filter(Boolean).join(' · '))+'</span></div></div>'+
-      '<div class="pv-sht">'+(navigator.share?tile('pvSS','send',canFiles?'Send photo':'Send link'):'')+tile('pvSL','link','Copy link')+tile('pvSD','download','Download')+tile('pvSO','external','Open in Drive')+'</div>'+
-      '<p class="pv-shn">'+icon('lock','sm')+'<span>The link opens the photo in your Google Drive. Only people it\'s shared with in Drive can see it.</span></p>','');
-    if(canFiles&&!isVid(p)){var b=$('#pvSS');b.classList.add('wait');   // get the file ready now: sharing must happen right on the tap
+  /** Share sheet (like Google Photos): big preview, one big Send action (the phone's own share menu, with the photo itself),
+   *  then quick chips. ArNotes has no way to send a photo straight to a friend, so there is no fake people row. */
+  function share(){var p=V.p,pid=p.id,url=driveUrl(pid),file=null,canSend=!!navigator.share,canFiles=!!(navigator.canShare&&navigator.share)&&!isVid(p),d=taken(p);
+    var chip=function(i,ic,lb){return '<button type="button" class="pv-sc" id="'+i+'" data-ic="'+ic+'">'+lb+'</button>'};
+    modal('Share this '+(isVid(p)?'video':'photo'),'',
+      '<div class="pv-shp"><img alt="" src="'+esc(P.big[pid]||P.thumbs[pid]||phThumbUrl(pid,800))+'">'+
+        '<div class="pv-shm"><div><b class="truncate">'+esc(p.name)+'</b><span>'+esc([d?d.toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'}):'',p.town||''].filter(Boolean).join(' · '))+'</span></div>'+
+        '<button type="button" class="btn ghost icon small" id="pvSI" data-ic="info" title="Who can open the link?" aria-expanded="false"></button></div>'+
+        '<p class="pv-shn" id="pvSN" hidden>'+icon('lock','sm')+'<span>Copy link and Open in Drive use the photo\'s Google Drive link. Only people it\'s shared with in Drive can open it. <b>Send</b> sends a copy of the photo itself.</span></p></div>'+
+      (canSend?'<button type="button" class="btn primary lg pv-send" id="pvSS" data-ic="send">'+(canFiles?'Send photo…':'Send link…')+'</button>':'<button type="button" class="btn primary lg pv-send" id="pvSL" data-ic="link">Copy link</button>')+
+      '<div class="pv-scs hscroll">'+(canSend?chip('pvSL','link','Copy link'):'')+chip('pvSD','download','Download')+chip('pvSO','external','Open in Drive')+chip('pvSNt','note-plus','Note with this photo')+'</div>','');
+    $('#pvSI').onclick=function(){var n=$('#pvSN');n.hidden=!n.hidden;this.setAttribute('aria-expanded',!n.hidden);this.classList.toggle('on',!n.hidden)};
+    if(canFiles){var b=$('#pvSS');b.classList.add('wait');b.dataset.l=b.textContent;b.textContent='Getting the photo ready…';   // the file must be ready before the tap: sharing has to happen right on it
       call('api_dlMeta',[pid]).then(function(m){var x=m[0]||{};if(x.error||x.google)throw new Error('no file');var parts=[];
         function step(off){return call('api_dlChunk',pid,off).then(function(r){parts.push(b64Bytes(r.b64));return r.next!=null?step(r.next):null})}
         return step(0).then(function(){var f=new File(parts,safeName(x.name||p.name),{type:x.mime||p.mime||'image/jpeg'});try{if(navigator.canShare({files:[f]}))file=f}catch(e){}})})
-      .catch(function(){}).then(function(){if(b)b.classList.remove('wait')})}
+      .catch(function(){}).then(function(){if(b){b.classList.remove('wait');b.textContent=file?b.dataset.l:'Send link…'}})}
     if($('#pvSS'))$('#pvSS').onclick=function(){(file?navigator.share({files:[file],title:p.name}):navigator.share({title:p.name,url:url})).then(closeModal).catch(function(e){if(e&&e.name!=='AbortError')toast('Couldn\'t share: '+e.message)})};
     $('#pvSL').onclick=function(){(navigator.clipboard?navigator.clipboard.writeText(url):Promise.reject()).then(function(){closeModal();toast('Link copied')}).catch(function(){toast(url,8000)})};
     $('#pvSD').onclick=function(){closeModal();downloadPhotos([pid])};
-    $('#pvSO').onclick=function(){closeModal();window.open(url,'_blank')}}
+    $('#pvSO').onclick=function(){closeModal();window.open(url,'_blank')};
+    $('#pvSNt').onclick=function(){closeModal();mkNote()}}
   $('#pvX').onclick=function(){close()};
   $('#pvL').onclick=function(){go2(V.i-1)}; $('#pvR').onclick=function(){go2(V.i+1)};
   $('#pvShare').onclick=$('#pvShare2').onclick=share;
@@ -9967,7 +10020,7 @@ function phViewer(id){
   $('#pvInfoB').onclick=function(){setInfo(!V.info)}; $('#pvInfo2').onclick=function(){setInfo(true)}; $('#pvIX').onclick=function(){setInfo(false)};
   $('#pvDlB').onclick=function(){downloadPhotos([V.id])};
   $('#pvDelB').onclick=$('#pvDel2').onclick=del;
-  $('#pvMore').onclick=function(e){e.stopPropagation();if($('#menu')){closeMenu();return}moreMenuOpen()};
+  $('#pvMore').onclick=function(e){e.stopPropagation();if($('#menu')){closeMenu();return}if(V.info&&!wide())setInfo(false);moreMenuOpen()};
   (function(){var gy=null,grab=$('#pvGrab');            // drag the sheet's handle down to close it
     grab.addEventListener('pointerdown',function(e){gy=e.clientY;try{grab.setPointerCapture(e.pointerId)}catch(_){}});
     grab.addEventListener('pointermove',function(e){if(gy==null)return;var dy=Math.max(0,e.clientY-gy);$('#pvPanel').style.transition='none';$('#pvPanel').style.transform='translateY('+dy+'px)'});
@@ -9975,19 +10028,19 @@ function phViewer(id){
     grab.addEventListener('pointercancel',function(){gy=null;$('#pvPanel').style.transition='';$('#pvPanel').style.transform=''})})();
 
   /* ----- keys ----- */
-  function key(e){if($('#shade')||e.defaultPrevented)return;var tg=(e.target.tagName||'').toLowerCase();if(tg==='input'||tg==='textarea'||e.target.isContentEditable)return;
+  function key(e){if($('#menu')){if(e.key==='Escape'){e.preventDefault();e.stopPropagation();closeMenu();var m=$('#pvMore');if(m)m.focus()}return}
+    if($('#shade')||e.defaultPrevented)return;var tg=(e.target.tagName||'').toLowerCase();if(tg==='input'||tg==='textarea'||e.target.isContentEditable)return;
     if(e.ctrlKey||e.metaKey||e.altKey)return;
-    if($('#menu')){if(e.key==='Escape')closeMenu();return}
     var k=e.key;
-    if(k==='Escape'){if(V.z.s>1.01){V.z={s:1,x:0,y:0};applyZ(true)}else if(V.info&&!wide())setInfo(false);else close()}
+    if(k==='Escape'){e.stopPropagation();if(V.z.s>1.01){V.z={s:1,x:0,y:0};applyZ(true)}else if(V.info)setInfo(false);else close()}
     else if(k==='ArrowLeft'){e.preventDefault();go2(V.i-1)}else if(k==='ArrowRight'){e.preventDefault();go2(V.i+1)}
     else if(k==='t'||k==='T'){e.preventDefault();focusTag()}
     else if(k==='i'||k==='I'){e.preventDefault();setInfo(!V.info)}
     else if(k==='Delete'||k==='Backspace'){e.preventDefault();del()}
     else if(k==='+'||k==='='){e.preventDefault();zoomCenter(V.z.s*1.5)}else if(k==='-'){e.preventDefault();zoomCenter(V.z.s/1.5)}else if(k==='0'){V.z={s:1,x:0,y:0};applyZ(true)}
     chrome(true)}
-  document.addEventListener('keydown',key);
-  function close(fromBack){if(!v.isConnected)return;document.removeEventListener('keydown',key);clearTimeout(idle);clearTimeout(V.tt);v.remove();document.body.classList.remove('pvon');
+  document.addEventListener('keydown',key,true);
+  function close(fromBack){if(!v.isConnected)return;document.removeEventListener('keydown',key,true);clearTimeout(idle);clearTimeout(V.tt);v.remove();document.body.classList.remove('pvon','pvsheet');
     var c=$('.pc[data-id="'+V.id+'"]');if(c&&c.scrollIntoView)c.scrollIntoView({block:'nearest'});      // back in the grid where you are
     if(!fromBack&&history.state&&history.state.phv){P.popSkip=1;history.back()}}
   v._close=close; v._show=show;
