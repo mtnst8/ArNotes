@@ -3685,6 +3685,35 @@ mark.sx-hl{background:var(--hl);color:var(--hl-text);border-radius:2px;padding:0
   .pr-trust,.pr-foot{order:2}
   .pr-trust{margin-top:var(--sp-1)}
 }
+/* round 4 */
+/* dark theme: primary buttons in deep green with white text (white on #22784f = 5.43:1; hover #1c6342 = 7.21:1). --accent stays bright for links. */
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .btn.primary{--accent:var(--green-600);--accent-hover:var(--green-700);--on-accent:#ffffff}}
+:root[data-theme=dark] .btn.primary{--accent:var(--green-600);--accent-hover:var(--green-700);--on-accent:#ffffff}
+@media (min-width:900px){
+  body[data-view=settings]{--content-max:1280px}
+  .sx-panes{max-width:960px}
+}
+/* search: no empty group labels or stray dividers */
+.sset.searching .sx-lh{display:none}
+.sset.searching .sx-pane+.sx-pane{border-top:0;padding-top:0}
+.sset.searching .sx-pane:not([hidden])~.sx-pane:not([hidden]){border-top:1px solid var(--border);padding-top:var(--sp-6)}
+/* people: two-line rows; the rest is in the details sheet */
+.sx-person{align-items:center!important;padding-top:10px!important;padding-bottom:10px!important}
+.sx-person .sl>span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sx-person .sl{padding-right:0!important}
+.sx-sheet .srow{min-height:44px!important}
+.sx-sheet .sl>b{color:var(--text-2);font-size:var(--fs-md)!important}
+.sx-dv{font-size:var(--fs-md);color:var(--text);text-align:right}
+/* receipts: report column name and its tag on one line */
+.sx-pickb{border-radius:var(--r-full);background:var(--accent-soft);border-color:transparent;color:var(--accent-ink)}
+.sx-pickb:not([data-has]){}
+@media (max-width:899px){
+  .sx-col{flex-wrap:nowrap!important}
+  .sx-col .field{flex:1 1 0!important;min-width:0}
+  .sx-col .sx-pickb{flex:0 1 auto;max-width:52%;margin-left:0!important;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:inline-block;line-height:32px}
+}
+/* pairing: room between an error and Connect */
+.pr-card .err:not(:empty){display:block;margin:10px 0 12px!important;min-height:0}
 /* ===== /P13 ===== */
 /* ===== P11 Cabinet & browse ===== */
 /* page header: title + count on the left, view switch on the right (below the title on a phone) */
@@ -8591,7 +8620,7 @@ function openTagPanel(ids,onDone,why,prefill,ext){
       var hits=S.tags.filter(function(t){return t.name.toLowerCase().indexOf(f)>=0}).sort(function(a,b){
         var ai=a.name.toLowerCase().indexOf(f),bi=b.name.toLowerCase().indexOf(f);return (ai?1:0)-(bi?1:0)||ai-bi||a.name.localeCompare(b.name)}).slice(0,60);
       var raw=q.value.trim(), sp=tagSplitPath(raw), exact=S.tags.some(function(t){return t.name.toLowerCase()===(sp?sp.name.toLowerCase():f)});
-      var mk=!exact?'<div class="trow pcreate" data-new="1"><span class="tgi">'+icon('plus','sm')+'</span><span class="nm">'+(sp?'Create <b>“'+esc(sp.name)+'”</b> nested under '+esc(tagPath(sp.parent)):'Create tag <b>“'+esc(raw)+'”</b>')+'</span><button class="btn small ghost" id="pnew" tabindex="-1">'+(sp?'Create':'Choose parent tag…')+'</button></div>':'';
+      var mk=!exact?'<div class="trow pcreate" data-new="1"><span class="tgi">'+icon('plus','sm')+'</span><span class="nm">'+(sp?'Create <b>“'+esc(sp.name)+'”</b> nested under '+esc(tagPath(sp.parent)):'Create tag <b>“'+esc(raw)+'”</b>')+'</span><button class="btn small ghost" id="pnew" tabindex="-1">'+(sp?'Create':'Pick a tag…')+'</button></div>':'';
       if(!hits.length) html+=mk+(sp?'':'<div class="pnone pnomatch">No tag matches “'+esc(raw)+'”. Tip: type <b>Parent/Child</b> to nest it right away.</div>');
       hits.forEach(function(t){html+='<div class="trow" data-tag="'+esc(t.name)+'">'+cb(t.name)+'<span class="nm">'+hlMatch(t.name,f)+(t.parent?'<span class="path">'+esc(tagPath(t.parent))+'</span>':'')+'</span>'+cn(t.name)+'</div>'});
       if(hits.length) html+=mk;
@@ -10082,13 +10111,16 @@ function viewSettings(){
   $('#reload').onclick=function(){load().then(function(){toast('Notes reloaded');go('home')})};
   $('#unpair').onclick=function(){var b=this;if(!b.dataset.arm){b.dataset.arm=1;b.textContent='Tap again to unpair';return}saveCfg(null);try{Object.keys(localStorage).forEach(function(k){if(/^arnote\.nv/.test(k))localStorage.removeItem(k)})}catch(e){}location.hash='';location.reload()};
       }},
-    {k:'in',t:'Getting things in',ic:'inbox',tone:'blue',sub:'Email, the Save button, Drive folders and accounts',
-      html:sec('mail','Email to ArNotes',LD('mset'))+
-        sec('bm','Save to ArNotes button <span class="sx-tag">Computer</span>',sxCard('<div class="srow sx-bm"><a class="btn primary" id="bmBtn" href="'+esc(bookmarklet())+'" title="Drag me to your bookmarks bar" onclick="toast(\'Drag this button up to your bookmarks bar\');return false" data-ic="pin">Save to ArNotes</a>'+
+    {k:'in',t:'Email to ArNotes',ic:'mail',tone:'blue',sub:'Forward email and it becomes a note',
+      html:sec('mail','Your address',LD('mset')),load:function(){drawMailSet()}},
+    {k:'bm',t:'Save button',ic:'pin',tone:'blue',sub:'Save web pages from your computer\'s browser',
+      html:sec('bm','Save to ArNotes button <span class="sx-tag">Computer</span>',sxCard('<div class="srow sx-bm"><a class="btn" id="bmBtn" href="'+esc(bookmarklet())+'" title="Drag me to your bookmarks bar" onclick="toast(\'Drag this button up to your bookmarks bar\');return false" data-ic="pin">Save to ArNotes</a>'+
             '<span class="sx-drag">'+icon('arrow-left','sm')+' Drag this to your bookmarks bar</span></div>')+
           sxFoot('One click saves the page you\'re on as a note.','It keeps the page\'s title, description and picture. Select some text first and it\'s saved too. No bookmarks bar? Press <b>Ctrl+Shift+B</b> (Mac: <b>⌘+Shift+B</b>). Do this once in each Chrome profile you use.'))+
-        sec('lf','Linked Drive folders',LD('lfold'))+sec('ga','Google accounts',LD('acct')),
-      load:function(){drawMailSet();lkDrawFolders();lkDrawAccounts();
+        '',load:function(){}},
+    {k:'lf',t:'Drive folders',ic:'folder',tone:'blue',sub:'Linked folders and the Google accounts they come from',
+      html:sec('lf','Linked Drive folders',LD('lfold'))+sec('ga','Google accounts',LD('acct')),
+      load:function(){lkDrawFolders();lkDrawAccounts();
       }},
     {k:'rp',t:'Receipts & photos',ic:'receipt',tone:'orange',sub:'Report columns, card names and photo places',
       html:sec('rc','Receipts',LD('rcpt'))+sec('pl','Photo places',LD('plset')),load:function(){drawRcSet();drawPlaceSet()}},
@@ -10120,7 +10152,8 @@ function viewSettings(){
       '<label class="sx-q">'+icon('search','sm')+'<input id="setQ" class="field" placeholder="Find a setting" autocomplete="off" aria-label="Find a setting"></label>'+
       '<button type="button" class="sx-mecard" data-k="dev">'+sxAv(u)+'<span class="sx-cn"><b>'+esc(u||'Your account')+'</b><small>Google account · this device</small></span><span class="sx-chev">'+icon('chevron-right','sm')+'</span></button>'+
       '<div class="sx-list">'+navBtn(C[0])+'<button type="button" class="sx-cat sx-only-phone" data-k="dev" data-sx-to="look"><span class="sx-ic lg t-gray">'+icon('eye')+'</span><span class="sx-cn"><b>Appearance</b><small>Light or dark</small></span><span class="sx-val" id="sxThemeV">'+thName+'</span><span class="sx-chev">'+icon('chevron-right','sm')+'</span></button></div>'+
-      '<div class="sx-list">'+navBtn(byK['in'])+navBtn(byK.rp)+'</div>'+
+      '<h4 class="sx-lh">Getting things in</h4><div class="sx-list">'+navBtn(byK['in'])+navBtn(byK.bm)+navBtn(byK.lf)+'</div>'+
+      '<div class="sx-list">'+navBtn(byK.rp)+'</div>'+
       '<h4 class="sx-lh">Sharing</h4><div class="sx-list">'+['sh','fr','sl','rel'].filter(function(k){return byK[k]}).map(function(k){return navBtn(byK[k])}).join('')+'</div>'+
       '<div class="sx-list">'+navBtn(byK.help)+'</div>'+
       '<p class="sx-about">'+icon('lock','sm')+'<span>ArNotes'+(S.rel?' · release '+esc(S.rel):'')+'<br>Your notes stay in your own Google Drive.</span></p></aside>'+
@@ -10479,11 +10512,11 @@ function drawRcSet(){
     d.cols.forEach(function(c){if(parents.indexOf(c.parent)<0)parents.push(c.parent)});             // keep a chosen parent even if it has no sub-tags yet
     parents.sort(function(a,b){return a.localeCompare(b)});
     var cols=d.cols.slice(); while(cols.length<3) cols.push({name:'',parent:''});
-    var sel=function(i,cur){return '<input type="hidden" data-rcp="'+i+'" value="'+esc(cur||'')+'"><button class="btn small sx-pickb" data-rcpb="'+i+'" title="Pick from your tag tree" data-ic="tag">'+(cur?esc(tagPath(cur)):'Choose parent tag…')+'</button>'};
+    var sel=function(i,cur){return '<input type="hidden" data-rcp="'+i+'" value="'+esc(cur||'')+'"><button class="btn small sx-pickb" data-rcpb="'+i+'" title="Pick from your tag tree" data-ic="tag">'+(cur?esc(tagPath(cur)):'Pick a tag…')+'</button>'};
     var cards=d.seenCards.concat(Object.keys(d.cards)).filter(function(c,i,a){return a.indexOf(c)===i}).sort();
     el.innerHTML=sxCard(sxRow({ic:'receipt',tone:'orange',t:ty.length+' receipt'+(ty.length===1?'':'s')+' this year',s:money(ty.reduce(function(s,r){return s+(+r.total||0)},0))+' in total',
         r:'<button class="btn small" id="rcGo" data-ic="arrow-right">Open Receipts</button>'}))+
-      sxHead('Report columns <span class="sx-saved" id="rcSaved" aria-live="polite"></span>')+sxCard(cols.map(function(c,i){return '<div class="srow sx-col"><span class="sx-num">'+(i+1)+'</span><input class="field" data-rcn="'+i+'" placeholder="Column name" value="'+esc(c.name)+'">'+sel(i,c.parent)+'</div>'}).join(''))+
+      sxHead('Report columns <span class="sx-saved" id="rcSaved" aria-live="polite"></span>')+sxCard(cols.map(function(c,i){return '<div class="srow sx-col"><span class="sx-num">'+(i+1)+'</span><input class="field" data-rcn="'+i+'" placeholder="Name" value="'+esc(c.name)+'">'+sel(i,c.parent)+'</div>'}).join(''))+
       sxFoot('Each column lists the tags under the parent tag you pick.','For example <i>Job</i> → your “Jobs” tag, <i>Category</i> → “Expense Categories”.')+
       sxHead('Card names')+sxCard(cards.map(function(c){return '<div class="srow sx-cardn"><span class="sx-ic t-gray">'+icon('card','sm')+'</span><div class="sl"><b>Card …'+c+'</b></div><input class="field" data-rcc="'+c+'" placeholder="e.g. MSBC Visa" value="'+esc(d.cards[c]||'')+'"></div>'}).join('')+
         '<div class="srow sx-add"><input class="field sx-l4" id="rcNewC" placeholder="Last 4" maxlength="4" inputmode="numeric"><input class="field" id="rcNewN" placeholder="Name"><button class="btn small" id="rcAddC" data-ic="plus">Add card</button></div>')+
@@ -10494,7 +10527,7 @@ function drawRcSet(){
         '<button class="btn" id="ppClr">Clear</button><span class="grow"></span><button class="btn" id="ppX">Cancel</button><button class="btn primary" id="ppOk">Use this tag</button>');
       shd.classList.add('rcpick'); bindParentPicker(null,h.value); if(!h.value) $('#ppCur').textContent='(none yet)';
       $('#ppX').onclick=closeModal;
-      $('#ppClr').onclick=function(){h.value='';b.textContent='Choose parent tag…';closeModal();auto()};
+      $('#ppClr').onclick=function(){h.value='';b.textContent='Pick a tag…';closeModal();auto()};
       $('#ppOk').onclick=function(){var v=$('#dp').value;if(!v){toast('Pick a tag first');return}h.value=v;b.textContent=tagPath(v);closeModal();
         var n=$('[data-rcn="'+i+'"]');if(!n.value.trim())n.value=v.replace(/^[^A-Za-z0-9]+/,'');auto()};
     }});
@@ -10520,28 +10553,40 @@ function drawPeople(list){
       if(u.lastCheckin||u.lastUsed) meta.push('<span title="'+esc(u.lastUsed||'')+'">Used '+ago(u.lastUsed)+'</span>','<span title="'+esc(u.lastCheckin||'')+'">checked in '+ago(u.lastCheckin)+'</span>');
       meta.push(u.build?'release '+esc(u.build)+(S.build&&+u.build<+S.build?' <span class="rcw" title="Behind your version '+S.build+'">'+icon('warning','sm')+'</span>':''):'not set up yet');
       if(devs) meta.push(esc(devs));
-      var pending=!off&&!u.lastCheckin, vis=off?'<button class="btn small" data-pon="'+esc(u.email)+'" data-ic="restore" title="Restore">Restore</button>':pending?'<button class="btn small" data-pres="'+esc(u.email)+'" title="Email the invite again" data-ic="mail">Resend</button>':'';
-      return '<div class="srow sx-person'+(off?' off':'')+'">'+sxAv(u.name||u.email)+'<div class="sl"><b>'+esc(u.name||'—')+' <span class="sx-st st-'+st[1]+'">'+esc(st[0])+'</span></b>'+
-        '<span title="Google account">'+esc(u.email)+'</span>'+(u.contact&&u.contact!==u.email?'<span>Email: '+esc(u.contact)+'</span>':'')+(u.note?'<span>'+esc(u.note)+'</span>':'')+
-        '<span class="sx-meta">'+meta.join(' · ')+'</span></div><div class="sv">'+vis+sxDots(' data-pm="'+esc(u.email)+'"')+'</div></div>'};
+      var warn=u.build&&S.build&&+u.build<+S.build;
+      return '<div class="srow sx-person nav'+(off?' off':'')+'" data-pv="'+esc(u.email)+'" role="button" tabindex="0">'+sxAv(u.name||u.email)+'<div class="sl"><b>'+esc(u.name||u.email)+' <span class="sx-st st-'+st[1]+'">'+esc(st[0].replace(/ \d{4}-\d\d-\d\d$/,''))+'</span>'+(warn?' <span class="rcw" title="Behind your version '+S.build+'">'+icon('warning','sm')+'</span>':'')+'</b>'+
+        '<span>'+esc(u.email)+'</span></div><div class="sv">'+sxDots(' data-pm="'+esc(u.email)+'"')+'</div></div>'};
+    var detail=function(u){var off=u.status==='removed',pending=!off&&!u.lastCheckin,m=u.email,nm=esc(u.name||u.email),st=person;
+      var line=function(k,v){return v?sxRow({t:k,r:'<span class="sx-dv">'+v+'</span>'}):''};
+      modal(nm,esc(u.email),sxCard(line('Status',off?'Removed':u.status==='invited'?'Invited'+(u.invited?' '+esc(u.invited):''):pending?'Accepted'+(u.accepted?' '+esc(u.accepted):''):/iPhone|Android/.test(u.devices||'')?'On phone':'Set up')+
+          line('Last used',u.lastUsed?esc(u.lastUsed)+' ('+ago(u.lastUsed)+')':'never')+line('Last check-in',u.lastCheckin?esc(u.lastCheckin)+' ('+ago(u.lastCheckin)+')':'never')+
+          line('Release',u.build?esc(u.build)+(S.build&&+u.build<+S.build?' · behind your '+S.build:''):'not set up yet')+line('Devices',esc(u.devices||''))+
+          line('Contact email',u.contact&&u.contact!==u.email?esc(u.contact):'')+line('Note',esc(u.note||'')),'sx-sheet'),
+        (off?'':'<button class="btn danger" id="pvRm">Remove…</button>')+(!u.lastCheckin||off?'<button class="btn danger" id="pvDel">Delete…</button>':'')+'<span class="grow"></span>'+
+        (pending?'<button class="btn" id="pvTx" data-ic="phone">Text invite</button><button class="btn" id="pvRs" data-ic="mail">Resend</button>':'')+(off?'<button class="btn" id="pvOn" data-ic="restore">Restore</button>':'')+'<button class="btn primary" id="pvX">Done</button>');
+      $('#pvX').onclick=closeModal;
+      if($('#pvTx'))$('#pvTx').onclick=function(){closeModal();textInvite(m)};
+      if($('#pvRs'))$('#pvRs').onclick=function(){closeModal();act(call('api_userResend',m).then(function(l){toast('Invite sent again');return l}))};
+      if($('#pvOn'))$('#pvOn').onclick=function(){closeModal();act(call('api_userSet',m,{status:'active'}))};
+      if($('#pvRm'))$('#pvRm').onclick=function(){sxConfirm('Remove '+nm+'?','Their ArNotes stops working within a day. Their own notes and photos stay in their Drive.','Remove',function(){return call('api_userSet',m,{status:'removed'}).then(function(l){drawPeople(l)})})};
+      if($('#pvDel'))$('#pvDel').onclick=function(){sxConfirm('Delete '+nm+' from the list?','For typos and test entries. This can\'t be undone.','Delete',function(){return call('api_userDelete',m).then(function(l){drawPeople(l)})})}};
     el.innerHTML=sxCard((us.length?us.map(person).join(''):sxRow({ic:'users',tone:'gray',t:'Nobody yet'}))+
         '<div class="srow sx-add"><input class="field" id="pName" placeholder="Name"><input class="field" id="pMail" placeholder="Their email" autocomplete="off"><span class="sx-btns"><button class="btn small" id="pAdd" title="Email them the invite" data-ic="mail">Email invite</button><button class="btn small" id="pAddT" title="Text them the invite instead (no email sent)" data-ic="phone">Text</button></span></div>')+
       sxFoot('Only people on this list can use ArNotes.','<b>Email invite</b> emails them from your Gmail with a personal link; <b>Text</b> gives you the same link in a text message instead. If an email doesn\'t arrive, have them check Spam, or choose <b>Text the invite</b> from their ⋯ menu. They confirm the Google account they\'ll use, pick their phone, and get step-by-step setup. Status goes Invited → Accepted → Set up → On phone. Each copy checks in once a day and reports only the last day it was used, its version and the kinds of device it\'s opened on, never notes, tags or photos. Removing someone stops their ArNotes within a day; their own notes and photos stay in their Drive.');
     sxBindNav('#ppl');
     var act=function(p){p.then(function(l){drawPeople(l)}).catch(function(e){toast(e.message)})};
+    $$('#ppl [data-pv]').forEach(function(r){r.onclick=function(e){if(e.target.closest('.sx-dots'))return;var u=us.filter(function(x){return x.email===r.dataset.pv})[0];if(u)detail(u)}});
     $('#pAdd').onclick=function(){var m=$('#pMail').value.trim();if(!m){toast('Enter their email');return}var b=this;b.disabled=true;b.textContent='Sending…';act(call('api_userInvite',m,$('#pName').value.trim()).then(function(l){toast('Invite sent to '+m);return l}).finally(function(){b.disabled=false;b.textContent='Email invite'}))};
     $('#pMail').onkeydown=function(e){if(e.key==='Enter')$('#pAdd').click()};
     $('#pAddT').onclick=function(){var m=$('#pMail').value.trim().toLowerCase();if(!m){toast('Enter their email (it\'s how ArNotes keeps track of them)');return}var b=this;b.disabled=true;
       call('api_userInvite',m,$('#pName').value.trim(),true).then(function(l){drawPeople(l);textInvite(m)}).catch(function(e){toast(e.message)}).finally(function(){b.disabled=false})};
     $$('#ppl [data-pm]').forEach(function(b){b.onclick=function(){var m=b.dataset.pm,u=us.filter(function(x){return x.email===m})[0];if(!u)return;var off=u.status==='removed',nm=esc(u.name||u.email);
-      moreMenu(b,[!off&&!u.lastCheckin?{label:'Text the invite',icon:'phone',onClick:function(){textInvite(m)}}:null,
+      moreMenu(b,[{label:'Details',icon:'info',onClick:function(){detail(u)}},!off&&!u.lastCheckin?{label:'Text the invite',icon:'phone',onClick:function(){textInvite(m)}}:null,
         !off&&!u.lastCheckin?{label:'Email the invite again',icon:'mail',onClick:function(){act(call('api_userResend',m).then(function(l){toast('Invite sent again');return l}))}}:null,
         off?{label:'Restore',icon:'restore',onClick:function(){act(call('api_userSet',m,{status:'active'}))}}:null,
         '-',
         !off?{label:'Remove from ArNotes',icon:'x',danger:true,onClick:function(){sxConfirm('Remove '+nm+'?','Their ArNotes stops working within a day. Their own notes and photos stay in their Drive.','Remove',function(){return call('api_userSet',m,{status:'removed'}).then(function(l){drawPeople(l)})})}}:null,
         !u.lastCheckin||off?{label:'Delete from the list',icon:'trash',danger:true,onClick:function(){sxConfirm('Delete '+nm+' from the list?','For typos and test entries. This can\'t be undone.','Delete',function(){return call('api_userDelete',m).then(function(l){drawPeople(l)})})}}:null].filter(function(x,i,a){return x&&!(x==='-'&&(i===0||!a.slice(i+1).some(Boolean)))}))}});
-    $$('#ppl [data-pres]').forEach(function(b){b.onclick=function(){b.disabled=true;act(call('api_userResend',b.dataset.pres).then(function(l){toast('Invite sent again');return l}))}});
-    $$('#ppl [data-pon]').forEach(function(b){b.onclick=function(){act(call('api_userSet',b.dataset.pon,{status:'active'}))}});
   }).catch(function(e){var el=$('#ppl');if(el)el.innerHTML=sxCard(sxRow({t:'Not available',s:esc(e.message)}))});
 }
 /** Everyone else: which release this ArNotes runs; it updates itself daily, or now. */
