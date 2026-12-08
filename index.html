@@ -972,6 +972,24 @@ body.selmode .lscol .row.nr.act:not(.sel),body.txsel .lscol .row.nr.act:not(.sel
   .row.nr.sel,.row.nr.sel:hover{background:color-mix(in srgb,var(--accent) 8%,transparent)}
 }
 @media (pointer:coarse){.row.nr .cb:not(:checked){border-color:color-mix(in srgb,var(--border-strong) 55%,transparent)}}
+/* r6: flat preview pane, one left edge, centred reading width */
+.lpv{background:var(--paper);border:0;border-left:1px solid var(--border);border-radius:0;box-shadow:none;top:0;height:100vh;margin:0 -14px 0 0}
+.lpvh,.lpvb{width:100%;max-width:728px;margin:0 auto}
+.lpvh{padding:var(--sp-8) 26px var(--sp-3);border-bottom:0}   /* matches where the note text starts inside the reader frame */
+.lpvh::after{content:"";display:block;border-bottom:1px solid var(--border);margin-top:var(--sp-4)}
+.lpvb .reader{background:transparent}
+.lsplit{gap:0}
+.lscol{padding-right:var(--sp-5)}
+.row.nr .tl .rk{order:2}
+/* the selection bar sits over the page header: hide the title under it instead of letting letters poke out */
+@media (min-width:900px){body.selmode #main .page-title,body.selmode #main .lhead .pgn,body.selmode #main .ibn,body.txsel #main .page-title,body.txsel #main .pgn{visibility:hidden}}
+/* thumbnails: light, top-anchored, a neutral tile until the picture loads */
+.row.nr .rth,.ibth{background:var(--surface-2)!important;border:1px solid var(--border)!important;overflow:hidden}
+.row.nr .rth img,.ibth img{object-fit:cover;object-position:top;background:var(--surface-2)}
+@media (max-width:600px){.row.nr .rth,:is(#lcol,.ibphone) .ibth{width:32px!important;height:32px!important;margin-left:var(--sp-2)!important;border-radius:var(--r-xs)!important}}
+/* Trash hover actions: on the title line at the right, not a new line */
+.txlist .row.nr .txra{position:absolute;right:var(--sp-2);top:50%;transform:translateY(-50%);margin:0;background:inherit;padding-left:var(--sp-2)}
+.txlist .row.nr:hover .txra{background:color-mix(in srgb,var(--text) 7%,var(--bg))}
 /* ===== /P2 ===== */
 /* ===== P3 Note view ===== */
 .nv{max-width:860px;margin:0 auto}
@@ -5632,7 +5650,7 @@ function rowHtml(n,o){
   return '<div class="row nr'+(on?' sel':'')+(th?' hasth':'')+(sn?' hs':'')+(o.meta?' rmeta':'')+'" data-id="'+n.id+'">'+
     '<span class="cbw" title="Select (Shift-click for a range)"><input type="checkbox" class="cb"'+(on?' checked':'')+' aria-label="Select '+esc(n.title)+'" tabindex="-1"></span>'+
     '<div class="rb">'+
-      '<div class="tl t">'+(k?'<span class="rk" title="'+k[1]+'">'+icon(k[0],'sm')+'</span>':'')+'<span class="tt">'+esc(n.title||'Untitled')+'</span>'+
+      '<div class="tl t"><span class="tt">'+esc(n.title||'Untitled')+'</span>'+(k?'<span class="rk" title="'+k[1]+'">'+icon(k[0],'sm')+'</span>':'')+
         (n.starred?'<span class="s" title="Bookmarked (in Shortcuts)">'+icon('star-fill','sm')+'</span>':'')+'</div>'+
       (o.meta?'<span class="rmt">'+o.meta+'</span>':'<span class="sn">'+esc(sn)+'</span>')+
       (o.meta||here?'':'<span class="rtg">'+(tag?'<button class="rtag" data-tag="'+esc(tag)+'" title="'+esc(tags.length>1?tags.map(function(t){return '#'+t}).join('  '):tagPath(tag))+'" tabindex="-1">#'+esc(tag)+(tags.length>1?'<span class="rmore">+'+(tags.length-1)+'</span>':'')+'</button>':'')+'</span>')+
@@ -5736,9 +5754,7 @@ function lsShow(id){
   var sel=lsSelIds();
   if(sel.length){
     var key='sum:'+sel.length; if(LS.mode===key) return; LS.mode=key;
-    var names=sel.slice(0,6).map(function(x){var n=lsNote(x);return n?'<li>'+esc(n.title||'Untitled')+'</li>':''}).join('')+(sel.length>6?'<li class="muted">and '+(sel.length-6)+' more</li>':'');
-    el.innerHTML='<div class="lpvsum"><div class="em-ic">'+icon('check-circle')+'</div><h4>'+sel.length+' note'+(sel.length>1?'s':'')+' selected</h4><ul>'+names+'</ul><p>'+
-      (LS.o.trash?'Restore or delete them with the bar above.':'Tag, file or delete them with the bar above.')+'</p></div>';
+    lsSelSummary(el,sel,LS.o.trash?lsNote:null,LS.o.trash);
     return;
   }
   var n=lsNote(id);
@@ -5750,7 +5766,7 @@ function lsShow(id){
     ?'<button class="btn small primary" id="lpvRes" data-ic="restore">Restore</button><button class="btn small ghost danger" id="lpvDel" data-ic="trash">Delete forever</button>'
     :(ro?'':'<button class="btn small" id="lpvEd" data-ic="edit" title="Edit this note">Edit</button>')+'<button class="btn small" id="lpvOpen" data-ic="external" title="Open the full note (Enter or double-click)">Open</button>';
   el.innerHTML='<div class="lpvh"><div class="lpvt">'+(k?'<span class="rk" title="'+k[1]+'">'+icon(k[0])+'</span>':'')+'<h2>'+esc(n.title||'Untitled')+'</h2>'+(n.starred?'<span class="s" title="Bookmarked">'+icon('star-fill','sm')+'</span>':'')+'</div>'+
-      '<div class="lpvm"><span>'+(LS.o.trash?'In Trash':(d?'Updated '+esc(new Date(d).toLocaleString(undefined,{month:'short',day:'numeric',year:'numeric',hour:'numeric',minute:'2-digit'})):''))+'</span>'+
+      '<div class="lpvm"><span>'+(LS.o.trash?esc((LS.o.desc&&LS.o.desc(n))||'In Trash'):(d?'Updated '+esc(new Date(d).toLocaleString(undefined,{month:'short',day:'numeric',year:'numeric',hour:'numeric',minute:'2-digit'})):''))+'</span>'+
       (n.notebook&&!LS.o.trash?'<span>'+esc(n.notebook)+'</span>':'')+(n.att?'<span>'+icon('paperclip','sm')+n.att+'</span>':'')+'</div>'+
       (tags?'<div class="lpvtags">'+tags+'</div>':'')+'<div class="lpva">'+acts+'</div></div>'+
     (n.shared?'<div class="empty"><div class="em-ic">'+icon('users')+'</div><p>A friend\'s note opens in Google\'s viewer.</p><button class="btn small" id="lpvOpen2" data-ic="external">Open it</button></div>':'<div class="lpvb">'+readerHtml()+'</div>');
@@ -5761,6 +5777,14 @@ function lsShow(id){
   if($('#lpvRes'))$('#lpvRes').onclick=function(){LS.o.restore([n.id])};
   if($('#lpvDel'))$('#lpvDel').onclick=function(){LS.o.purge([n.id])};
   $$('#lpv .lpvtag').forEach(function(b){b.onclick=function(){if(!LS.o.trash)showTag(b.dataset.tag)}});
+}
+/** The one "N notes selected" summary for any preview pane (P6's Inbox preview can call it too):
+    lsSelSummary(el) fills el for the current selection; ids/find/trash are optional. */
+function lsSelSummary(el,ids,find,trash){
+  if(!el) return; ids=ids||Object.keys(S.sel); find=find||function(id){return S.byId[id]};
+  var names=ids.slice(0,6).map(function(x){var n=find(x);return n?'<li>'+esc(n.title||'Untitled')+'</li>':''}).join('')+(ids.length>6?'<li class="muted">and '+(ids.length-6)+' more</li>':'');
+  el.innerHTML='<div class="lpvsum"><div class="em-ic">'+icon('check-circle')+'</div><h4>'+ids.length+' note'+(ids.length===1?'':'s')+' selected</h4><ul>'+names+'</ul><p>'+
+    (trash?'Restore or delete them with the bar above.':'Tag, file or delete them with the bar above.')+'</p></div>';
 }
 /** After the selection changes: refresh the preview (summary while ticked, the focused note otherwise). */
 function lsSel(){if(lsOn()){LS.mode='';lsShow(LS.id)}}
@@ -6610,7 +6634,7 @@ function viewTrash(){
         if(lsOn()&&!e.target.closest('.cbw')){lsShow(id);return}   // P2: wide screens show the note beside the list; the box ticks
         if(sel[id])delete sel[id];else sel[id]=1;draw()};
       r.ondblclick=function(e){if(lsOn()&&!e.target.closest('.cbw,[data-txr],[data-txd]'))lsShow(id)}});
-    lsMount({trash:true,sel:sel,find:function(id){return list.filter(function(x){return x.id===id})[0]},restore:restore,purge:purge});
+    lsMount({trash:true,sel:sel,desc:function(n){var x=info[n.id],l=left(n.id);return x?'Deleted '+rowDate(x.at)+' from '+(x.from||'Inbox')+' · '+(l?pl(l,'day')+' left':'last day'):'In Trash'},find:function(id){return list.filter(function(x){return x.id===id})[0]},restore:restore,purge:purge});
     if($('#trAll')){$('#trAll').indeterminate=k>0&&!all;$('#trAll').onchange=function(){sel={};if(this.checked)list.forEach(function(n){sel[n.id]=1});draw()}}
     if($('#trAll2')) $('#trAll2').onclick=function(){var was=all;sel={};if(!was)list.forEach(function(n){sel[n.id]=1});draw()};
     if($('#trClr')) $('#trClr').onclick=function(){sel={};draw()};
