@@ -3635,16 +3635,16 @@ body.pvon .menu{z-index:calc(var(--z-overlay) + 4)}
 .lkrows{display:flex;flex-direction:column}
 .lkrow{display:grid;grid-template-columns:36px minmax(0,1fr) 150px 112px 96px 34px;align-items:center;min-height:48px;border-radius:var(--r-md);position:relative}
 .lkrow+.lkrow::before{content:"";position:absolute;left:44px;right:8px;top:0;border-top:1px solid var(--border)}
-.lkrow:not(.lkhdr):not(.skelrow):hover{background:var(--hover)}
+@media (hover:hover){.lkrow:not(.lkhdr):not(.skelrow):not(.on):hover{background:var(--hover)}}
 .lkrow:not(.lkhdr):hover::before,.lkrow:not(.lkhdr):hover+.lkrow::before,.lkrow.on::before,.lkrow.on+.lkrow::before{border-color:transparent}
-.lkrow.on{background:var(--accent-soft)}
-.lkrow.on:hover{background:var(--accent-soft-2)}
+.lkrow.on,.lkrow.on:focus-within{background:var(--accent-soft)}
+@media (hover:hover){.lkrow.on:hover{background:var(--accent-soft-2)}}
+.lkrow.on .lkname:focus-visible{box-shadow:inset 0 0 0 2px var(--accent)}
 .lkhdr{min-height:34px;font-size:var(--fs-xs);font-weight:var(--fw-semibold);color:var(--text-2);position:sticky;top:0;z-index:1;background:var(--surface-overlay);box-shadow:0 1px 0 var(--border);border-radius:0}
 .lkhdr+.lkrow::before{display:none}
 .lkhdr .lkname{padding-left:8px;cursor:default}
 .lkcbw{display:flex;align-items:center;justify-content:center;align-self:stretch;cursor:pointer}
 .lkrow.dis .lkcbw{cursor:default}
-.lkrow.dis input[type=checkbox]:disabled{background:var(--surface-2);border-color:var(--border-strong);color:var(--text-3);opacity:1}
 .lkname{display:flex;align-items:center;gap:12px;min-width:0;height:100%;padding:6px 8px;border:0;background:none;font:inherit;color:var(--text);text-align:left;cursor:pointer;border-radius:var(--r-md)}
 .lkname:focus-visible,.lkgo:focus-visible{outline:none;box-shadow:inset 0 0 0 2px var(--focus)}
 .lkfi{flex:none;width:32px;height:32px;border-radius:var(--r-md);display:inline-flex;align-items:center;justify-content:center;background:color-mix(in srgb,var(--ft,var(--text-3)) 12%,transparent);color:var(--ft,var(--text-3));--ic-size:18px}
@@ -3669,11 +3669,11 @@ body.pvon .menu{z-index:calc(var(--z-overlay) + 4)}
 button.lkgo:hover{background:var(--active);color:var(--text)}
 .skelrow{grid-template-columns:36px 44px 1fr;pointer-events:none}
 .skelrow .skel.line{height:12px}
-.lkfold{display:flex;align-items:center;gap:12px;margin:6px 4px 10px;padding:10px 12px;border:1px dashed var(--border-strong);border-radius:var(--r-lg);background:var(--surface)}
-.lkfold.on{border-style:solid;background:color-mix(in srgb,var(--accent) 5%,var(--surface))}
-.lkfold .lkfi{width:36px;height:36px;background:var(--accent-soft);color:var(--accent);--ic-size:20px}
-.lkfold .lkfn b{font-weight:var(--fw-semibold);white-space:normal}
-.lkfold .lkfn small{display:block;white-space:normal}
+.lkfold{display:flex;align-items:center;gap:12px;margin:4px 0 6px;padding:7px 8px 7px 44px;border-radius:var(--r-md);background:color-mix(in srgb,var(--accent) 6%,transparent)}
+.lkfold.on{background:var(--accent-soft)}
+.lkfold .lkfi{width:32px;height:32px;background:var(--accent-soft);color:var(--accent);--ic-size:18px}
+.lkfold .lkfn b{font-weight:var(--fw-semibold)}
+.lkfold .lkfn small{display:block}
 .lksec{display:flex;align-items:baseline;gap:8px;margin:14px 8px 6px;font-size:var(--fs-sm);font-weight:var(--fw-semibold);color:var(--text)}
 .lksec:first-child{margin-top:8px}
 .lkman{margin-left:auto;font-size:var(--fs-sm);font-weight:var(--fw-medium);color:var(--accent);text-decoration:none}
@@ -3716,7 +3716,7 @@ button.lkgo:hover{background:var(--active);color:var(--text)}
 .lkx li>div b+span b{font-weight:var(--fw-semibold)}
 .lkx-foot{margin:16px 0 0;font-size:var(--fs-sm);color:var(--text-2)}
 .lkx-foot a{color:var(--accent)}
-.lkx-no{display:inline-flex;align-items:center;gap:8px;font-size:var(--fs-sm);color:var(--text-2);cursor:pointer}
+.lkx-no{display:inline-flex;align-items:center;gap:6px;flex:1;min-width:0;font-size:var(--fs-xs);color:var(--text-3);--ic-size:14px}
 /* Settings: watched folders, accounts */
 .lkset .sl>span{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .lkset .sv{display:flex;gap:4px;align-items:center}
@@ -3753,14 +3753,29 @@ button.lkgo:hover{background:var(--active);color:var(--text)}
   .lkname{padding:8px 6px 8px 2px}
   .lkfi{width:36px;height:36px;--ic-size:20px}
   .lkfn b{font-size:var(--fs-base)}
-  .lkfold{margin:4px 4px 8px;flex-wrap:wrap}
-  .lkfold .lkfn{flex-basis:calc(100% - 52px)}
-  .lkfold .btn{margin-left:48px}
+  .lkfold{margin:2px 0 4px;padding:6px 6px 6px 8px;gap:10px}
+  .lkfold .btn{flex:none}
   .lkfrow{grid-template-columns:1fr 1fr}
   .modal.lkm .mf{position:sticky;bottom:0;background:var(--surface-overlay);padding:10px 16px calc(12px + env(safe-area-inset-bottom));flex-wrap:nowrap}
   .modal.lkm .mf #lnkC{display:none}
   .modal.lkm .mf .btn.primary{height:44px;padding:0 18px}
   .lkpaste{padding:12px 16px}
+}
+.modal.lkm .lkshort{display:none}
+.lkchips{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);padding-right:28px}
+@media (max-width:600px){
+  .modal.lkm .lklong{display:none}
+  .modal.lkm .lkshort{display:inline}
+  .modal.lkm .mh{padding-bottom:6px}
+  .lkrow{min-height:50px;grid-template-columns:40px minmax(0,1fr) auto 32px}
+  .lkrow+.lkrow::before{left:48px}
+  .lkname{padding:5px 6px 5px 2px;gap:10px}
+  .lkfi{width:32px;height:32px;--ic-size:18px}
+  .lkfn{gap:0}
+  .lkfn small{font-size:var(--fs-xs)}
+  .lkchip{height:32px}
+  .lkchips{padding-top:8px}
+  .lkbar{min-height:38px;padding-top:2px}
 }
 /* ===== /P19 ===== */
 /* ===== P15 Photo gallery ===== */
@@ -6175,8 +6190,9 @@ function lkWho(o){if(!o) return 'Shared drive'; if(o===S.user) return 'me'; retu
 function lkAv(o){var c=(o||S.user||'?').charAt(0).toUpperCase();return '<span class="lkav'+(o===S.user?' me':'')+'" aria-hidden="true">'+esc(c)+'</span>'}
 
 /** The first time someone links something, say plainly what happened (with a "don't show this again" box). */
-function linkExplain(r){
-  var k='arnote.tip.link'; try{if(localStorage.getItem(k))return}catch(e){}
+function linkExplain(r,force){
+  var k='arnote.tip.link'; if(!force){try{if(localStorage.getItem(k))return false}catch(e){}}
+  try{localStorage.setItem(k,'1')}catch(e){}
   var f=(r.folders||[])[0], files=(r.notes||[]).length;
   function pt(ic,tone,h,p){return '<li><span class="sx-ic t-'+tone+'">'+icon(ic,'sm')+'</span><div><b>'+h+'</b><span>'+p+'</span></div></li>'}
   var lead=f?'You linked the folder “'+esc(f.name)+'”':'You linked '+plural(files,'file');
@@ -6188,16 +6204,17 @@ function linkExplain(r){
   modal(lead,'Here’s what linking does','<div class="lkx-hero" aria-hidden="true"><span class="lkx-t ft-fold">'+icon('folder','lg')+'</span><span class="lkx-ln"></span>'+icon('link','sm')+'<span class="lkx-ln"></span><span class="lkx-t ft-doc">'+icon('note','lg')+'</span></div>'+
     '<ul class="lkx">'+pts.join('')+'</ul>'+
     '<p class="lkx-foot">Manage watched folders and account tags in <a href="#" id="lxSet">Settings → Getting things in</a>.</p>',
-    '<label class="lkx-no"><input type="checkbox" id="lxNo"> Don’t show this again</label><span class="grow"></span><button class="btn primary" id="lxOk">Got it</button>');
+    '<span class="lkx-no">'+icon('info','sm')+'Shown once. Tap “What happens now?” after a link to see it again.</span><span class="grow"></span><button class="btn primary" id="lxOk">Got it</button>');
   var m=$('#shade .modal'); if(m) m.classList.add('lkxm');
-  function done(){if($('#lxNo')&&$('#lxNo').checked){try{localStorage.setItem(k,'1')}catch(e){}}closeModal()}
+  function done(){closeModal()}
   $('#lxOk').onclick=done;
   $('#lxSet').onclick=function(e){e.preventDefault();done();S.setOpen='in';go('settings')};
+  return true;
 }
 function linkDialog(){
   var st={tab:'root',where:'root',q:'',sel:{},data:null,type:'',owner:'',cache:{},seq:0,watched:null};
   var tabs=[['root','My Drive','cabinet'],['shared','Shared<span class="lkl"> with me</span>','users'],['recent','Recent','clock'],['paste','Paste<span class="lkl"> links</span>','link']];
-  modal('Link Drive files','Pick Drive files to wrangle here. They stay put in Drive: ArNotes never renames, edits or deletes them.',
+  modal('Link Drive files','<span class="lklong">Pick Drive files to wrangle here. They stay put in Drive: ArNotes never renames, edits or deletes them.</span><span class="lkshort">Files stay in Drive. ArNotes never changes them.</span>',
     '<div class="lkhead">'+
       '<div class="lksearch">'+icon('search','sm')+'<input id="lkQ" type="search" placeholder="Search Drive by name" autocomplete="off" aria-label="Search Drive by name"><button type="button" class="lkqx" id="lkQx" aria-label="Clear search" title="Clear search" data-ic="x" hidden></button></div>'+
       '<div class="lktabs" role="tablist" id="lkTabs">'+tabs.map(function(t){return '<button type="button" role="tab" data-t="'+t[0]+'" data-ic="'+t[2]+'" aria-selected="'+(t[0]==='root')+'"'+(t[0]==='root'?' class="on"':'')+'>'+t[1]+'</button>'}).join('')+'</div>'+
@@ -6282,7 +6299,7 @@ function linkDialog(){
   function rowHtml(it){var ft=lkType(it), dis=it.linked||it.synced, on=!!st.sel[it.id], who=lkWho(it.owner), dt=lkDate(it.modified);
     var badge=it.linked?'<span class="lkbadge">'+icon('check','sm')+'Linked</span>':it.synced?'<span class="lkbadge watch">'+icon('refresh','sm')+'Watching</span>':'';
     return '<div class="lkrow'+(on?' on':'')+(dis?' dis':'')+(it.folder?' fold':'')+'" data-id="'+esc(it.id)+'" role="row">'+
-      '<label class="lkcbw" role="gridcell" title="'+(dis?(it.linked?'Already linked':'Already watched'):it.folder?'Link this whole folder':'Select')+'"><input type="checkbox" class="lkcb" data-id="'+esc(it.id)+'"'+(on||dis?' checked':'')+(dis?' disabled':'')+' aria-label="'+(it.folder?'Link folder ':'Select ')+esc(it.name)+'"></label>'+
+      (dis?'<span class="lkcbw" role="gridcell"></span>':'<label class="lkcbw" role="gridcell" title="'+(it.folder?'Link this whole folder':'Select')+'"><input type="checkbox" class="lkcb" data-id="'+esc(it.id)+'"'+(on?' checked':'')+' aria-label="'+(it.folder?'Link folder ':'Select ')+esc(it.name)+'"></label>')+
       '<button type="button" class="lkname" role="gridcell" '+(it.folder?'data-open="1" title="Open '+esc(it.name)+'"':'title="'+esc(it.name)+'"')+'>'+
         '<span class="lkfi ft-'+ft[0]+'" title="'+ft[1]+'">'+icon(ft[2])+'</span>'+
         '<span class="lkfn"><b>'+esc(it.name)+'</b><small>'+(it.owner&&it.owner!==S.user?'<span>'+esc(who.replace(/@.*$/,''))+'</span>':'')+(dt?'<span>'+(it.folder?'':'Modified ')+esc(dt)+'</span>':'')+'</small></span></button>'+
@@ -6296,8 +6313,8 @@ function linkDialog(){
     var inFolder=!st.q&&!recent&&st.where!=='root'&&st.where!=='shared';
     var folderName=inFolder&&d.path&&d.path.length?d.path[d.path.length-1].name:'';
     var h='';
-    if(inFolder) h+='<div class="lkfold'+(d.synced?' on':'')+'"><span class="lkfi ft-fold">'+icon('folder')+'</span><div class="lkfn"><b>'+(d.synced?'ArNotes is watching “'+esc(folderName)+'”':'Link the whole “'+esc(folderName)+'” folder')+'</b>'+
-        '<small>'+(d.synced?'New files in it come into your Inbox by themselves.':'Every file in it, now and later. ArNotes keeps watching it for new files.')+'</small></div>'+
+    if(inFolder) h+='<div class="lkfold'+(d.synced?' on':'')+'"><span class="lkfi ft-fold">'+icon(d.synced?'refresh':'folder')+'</span><div class="lkfn"><b>'+(d.synced?'Watching this folder':'Whole folder')+'</b>'+
+        '<small>'+(d.synced?'New files come into your Inbox by themselves':'Every file in “'+esc(folderName)+'”, and new ones later')+'</small></div>'+
         (d.synced?'<span class="lkbadge watch">'+icon('refresh','sm')+'Watching</span>':'<button type="button" class="btn small" id="lkFolder" data-ic="link">Link folder</button>')+'</div>';
     if(recent){var w=(st.watched||[]), rf=(store('lkRecentF')||[]);
       if(w.length||rf.length) h+='<div class="lksec"><span>Folders</span><a href="#" class="lkman" id="lkMan">Manage watched folders</a></div><div class="lkfrow">'+
@@ -6356,7 +6373,12 @@ function linkDialog(){
       var msg=[]; if(r.notes.length) msg.push('Linked '+plural(r.notes.length,'file'));
       (r.folders||[]).forEach(function(f){msg.push('Folder “'+f.name+'”: '+plural(f.count,'file')+' → '+(f.notebook||'Inbox'))});
       if(r.already) msg.push(r.already+' already linked'); if(r.failed) msg.push(r.failed+' not found');
-      toast(msg.join(' · ')||'Nothing to link',3200); rerender(); linkExplain(r);
+      rerender(); lkPvPos();
+      var txt=msg.join(' · ')||'Nothing to link';
+      if(!linkExplain(r)&&(r.notes.length||(r.folders||[]).length)){toast(txt,6500);var t=$('#toast');
+        if(t&&t.classList.contains('on')&&!S.undo){t.classList.add('undo');t.innerHTML='<span>'+esc(txt)+'</span><button class="ub" id="lkWhy">What happens now?</button>';
+          $('#lkWhy').onclick=function(){t.classList.remove('on','undo');linkExplain(r,true)}}}
+      else if(!r.notes.length&&!(r.folders||[]).length) toast(txt,3200);
     }).catch(function(e){if(!$('#lnkGo'))return;b.classList.remove('busy');b.textContent=old;if(btn)btn.disabled=false;toast('Could not link: '+e.message);info()});}
   $('#lnkGo').onclick=function(){if(st.tab==='paste'){var t=$('#lnkTxt').value.trim();if(t)doLink(t);return}
     var ids=Object.keys(st.sel); if(ids.length) doLink(ids.join('\n'))};
@@ -6364,6 +6386,8 @@ function linkDialog(){
   if(!matchMedia('(pointer:coarse)').matches) setTimeout(function(){var q=$('#lkQ');if(q)q.focus()},40);
 }
 function load_all(){return load()}
+/** Inbox reader's "N of M" after the Inbox grew (linking adds notes). */
+function lkPvPos(){var el=$('#pv .pvpos');if(!el)return;var po=S.pvOrder||[],i=po.indexOf(S.pv);if(i>=0)el.textContent=(i+1)+' of '+po.length}
 
 /* Settings → Getting things in → Linked Drive folders */
 function lkDrawFolders(){
