@@ -1867,6 +1867,49 @@ body[data-view=tags]:has(.tgpage.tgsplit){--content-max:1640px}
   .tghdr .tgtitle,.tghdr .tgsub{grid-column:1/-1}
 }
 .tpanel .pon{min-height:40px}
+/* --- P7 round 5 --- */
+/* tag tree: coloured group icons; sub-tags inherit a fainter tint */
+.trow.tg.tinted .tgi{color:color-mix(in srgb,var(--tc) 62%,var(--text-3))}
+.trow.tg.top.tinted .tgi{color:var(--tc);width:28px;height:28px;border-radius:8px;background:color-mix(in srgb,var(--tc) 14%,transparent);align-items:center;justify-content:center}
+.trow.tg.top.tinted .tgi .ic{--ic-size:16px}
+.trow.tg.top:not(.tinted) .tgi{width:28px}
+.trow.tg:hover .tgi,.trow.tg.sel .tgi{filter:saturate(1.15)}
+.trow.tg .c,.trow.tg:hover .c{color:var(--text-3)}
+.tpanel .pbody .trow .tgi[style]{color:var(--tc)}
+.tghdr .tgti[style]{color:var(--tc)}
+/* phone rows: no ⋯ (long-press opens the menu; the tag page has ⋯) */
+@media (hover:none){.trow.tg .more{display:none!important}.trow.tg.sel .more{display:inline-flex!important;opacity:.5}}
+#tgCount{text-decoration:none;cursor:default;color:var(--text-3)}
+/* phone tag page: no global search box between the title and the tag; path is a kicker above our own title */
+@media (max-width:899px){
+  body[data-view=list]:has(#main .tghdr:not(.cbtghdr)):not(.qopen) #side header #q{display:none}
+  body[data-view=list]:has(#main .tghdr:not(.cbtghdr)):not(.qopen) #side header .sideq{visibility:visible}
+  body[data-view=list]:has(#main .tghdr:not(.cbtghdr)) #side .ptitle{display:none}
+  body[data-view=list]:has(#main .tghdr:not(.cbtghdr)) #side header{padding-bottom:0;min-height:0}
+  body:not([data-view=note]) #main .tghdr:not(.cbtghdr) .page-title.tgtitle{display:flex!important;font-size:30px;line-height:1.15;margin:0}
+  .tghdr:not(.cbtghdr) .tghl{display:block}
+  .tghdr:not(.cbtghdr) .tgtrow{display:flex;align-items:center}
+  .tghdr:not(.cbtghdr) .tgtrow .tgtitle{order:1;flex:1;min-width:0}
+  .tghdr:not(.cbtghdr) .tgtrow .tgact{order:2;margin-left:auto}
+  .tghdr:not(.cbtghdr) .tgpath{font-size:var(--fs-sm);margin:0 0 2px -6px}
+  .tghdr:not(.cbtghdr) .tgtitle .tgti .ic{--ic-size:22px}
+  .crumbs.tghdr:not(.cbtghdr){margin-top:0}
+}
+/* tag picker: top-anchored, sized to its content, no jumping between states */
+.shade:has(.modal.tpanel){align-items:flex-start;padding-top:10vh}
+.modal.tpanel{max-height:80vh}
+@media (max-width:700px){
+  .shade:has(.modal.tpanel){padding:calc(6vh + env(safe-area-inset-top)) 0 0}
+  .modal.tpanel{height:auto!important;max-height:90vh!important;border-radius:16px}
+  .modal.tpanel .mf{border-radius:0 0 16px 16px}
+}
+/* dark: readable secondary text, chips that stand off the sheet, a disabled Apply that still reads as the button */
+:root[data-theme=dark] .tpanel :is(.sect,.ponl,.pnone,.path,.c,.pgs,.phint,.mh small),:root[data-theme=dark] .tdlg :is(.fhint,.ppcur,.path,.mh small){color:var(--text-2)}
+:root[data-theme=dark] .tpanel .recent .chip.neutral{background:rgba(255,255,255,.09);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);color:var(--text)}
+:root[data-theme=dark] .tpanel .pgrp{border-color:rgba(255,255,255,.12)}
+.modal.tpanel #pa:disabled,.modal.tdlg #dok:disabled{opacity:1;background:color-mix(in srgb,var(--accent) 30%,var(--surface-overlay));border-color:transparent;color:color-mix(in srgb,var(--text) 55%,transparent)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .tpanel :is(.sect,.ponl,.pnone,.path,.c,.pgs,.phint,.mh small){color:var(--text-2)}
+  :root:not([data-theme=light]) .tpanel .recent .chip.neutral{background:rgba(255,255,255,.09);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);color:var(--text)}}
 /* ===== /P7 ===== */
 /* ===== P8 Search ===== */
 #qdrop{position:fixed;left:8px;right:8px;top:60px;z-index:var(--z-popover);padding:6px 0 0;border-radius:var(--r-lg);overscroll-behavior:contain;max-height:70vh}
@@ -6719,6 +6762,9 @@ function triageDock(){
 /* ---------- Tags page: collapsible tree with manage menu ---------- */
 var TAG_DESC_={Who:'people',What:'things & projects',When:'timing',Where:'places'};
 var TAG_IC_={Who:'user',What:'folder',When:'clock',Where:'location',Receipt:'receipt','Business Card':'card',Document:'file',Photos:'image','ArNotes Friends':'users','Expense Categories':'receipt','Google Drive Accounts':'cabinet'};
+/* Each main group and ArNotes tag has a colour; sub-tags inherit their group's (fainter). Your own top-level tags stay neutral. */
+var TAG_TINT_={Who:'var(--info)',What:'var(--warning)',When:'var(--accent)',Where:'var(--danger)',Receipt:'var(--accent)','Business Card':'var(--info)',Document:'var(--text-2)',Photos:'var(--warning)','ArNotes Friends':'var(--info)','Expense Categories':'var(--accent)','Google Drive Accounts':'var(--warning)'};
+function tagTint(t){var r=t,g=0;while(S.parent[r]&&g++<12)r=S.parent[r];return TAG_TINT_[r]||''}
 /** Icon for a tag: ArNotes' own top-level tags have their own, everything else is a tag. */
 function tagIcon(t){return icon((!S.parent[t]&&TAG_IC_[t])||'tag','sm')}
 function hlMatch(txt,f){var i=f?txt.toLowerCase().indexOf(f):-1;return '<span class="tn">'+(i<0?esc(txt):esc(txt.slice(0,i))+'<mark>'+esc(txt.slice(i,i+f.length))+'</mark>'+esc(txt.slice(i+f.length)))+'</span>'}
@@ -6771,6 +6817,9 @@ function drawTagTree(focusTag){
       else if(k==='Enter'){e.preventDefault();showTag(t)}
       else if(k==='ContextMenu'||(k==='F10'&&e.shiftKey)){e.preventDefault();tagMenu(t,r.querySelector('.more'))}};
     r.oncontextmenu=function(e){e.preventDefault();tagMenu(t,r.querySelector('.more'))};
+    var lp=null; r.addEventListener('touchstart',function(){clearTimeout(lp);lp=setTimeout(function(){lp='done';if(navigator.vibrate)navigator.vibrate(10);tagMenu(t,r.querySelector('.more')||r)},520)},{passive:true});
+    r.addEventListener('touchmove',function(){clearTimeout(lp)},{passive:true});
+    r.addEventListener('touchend',function(e){if(lp==='done'){e.preventDefault();lp=null}else clearTimeout(lp)});
   });
   if(rows[0]) rows[0].tabIndex=0;
   $$('#ttree .tw').forEach(function(b){b.onclick=function(e){e.stopPropagation();var t=b.closest('.trow').dataset.tag;if(S.open[t])delete S.open[t];else S.open[t]=1;drawTagTree(t)}});
@@ -6797,7 +6846,8 @@ var TCM_=null;
 function tagRow(t,d,state,extra,f){
   var n=TCM_?(TCM_[t]||0):tagCount(t), par=f?S.parent[t]:'', mine=!S.parent[t]&&!isSysTag(t)&&(S.tagOrd||{})[t];
   var ind=''; for(var i=0;i<d;i++) ind+='<i class="ind"></i>';
-  return '<div class="trow tg'+(d?'':' top')+'" role="treeitem" tabindex="-1" aria-level="'+(d+1)+'"'+(state?' aria-expanded="'+(state==='open')+'"':'')+' data-tag="'+esc(t)+'">'+ind+
+  var tc=tagTint(t);
+  return '<div class="trow tg'+(d?'':' top')+(tc?' tinted':'')+'" role="treeitem" tabindex="-1" aria-level="'+(d+1)+'"'+(state?' aria-expanded="'+(state==='open')+'"':'')+' data-tag="'+esc(t)+'"'+(tc?' style="--tc:'+tc+'"':'')+'>'+ind+
     '<button class="tw'+(state?'':' leaf')+'" tabindex="-1" aria-label="'+(state==='open'?'Close':'Open')+' '+esc(t)+'">'+icon(state==='open'?'chevron-down':'chevron-right','sm')+'</button>'+
     '<span class="tgi">'+tagIcon(t)+'</span>'+
     '<span class="nm">'+(par?'<span class="tpath">'+esc(tagPath(par))+' › </span>':'')+hlMatch(t,f||'')+(!d&&!f&&TAG_DESC_[t]?'<span class="desc">'+TAG_DESC_[t]+'</span>':'')+
@@ -6814,7 +6864,7 @@ function tagCrumbs(t){
   var kids=(S.children[t]||[]), n=tagNotes(t).length;
   return '<div class="crumbs tghdr"><div class="tghl">'+
     '<div class="tgpath"><button class="cr" data-crumb="">'+icon('tag','sm')+'Tags</button>'+chain.map(function(c){return '<span class="sep">'+icon('chevron-right','sm')+'</span><button class="cr" data-crumb="'+esc(c)+'">'+esc(c)+'</button>'}).join('')+'</div>'+
-    '<div class="tgtrow"><h2 class="page-title tgtitle"><span class="tgti">'+tagIcon(t)+'</span><b>'+esc(t)+'</b></h2>'+
+    '<div class="tgtrow"><h2 class="page-title tgtitle"><span class="tgti"'+(tagTint(t)?' style="--tc:'+tagTint(t)+'"':'')+'>'+tagIcon(t)+'</span><b>'+esc(t)+'</b></h2>'+
       '<div class="tgact"><button class="btn ghost icon" id="tShareM" aria-haspopup="menu" aria-label="Share" title="Share every note with this tag" data-ic="users"></button>'+
       '<button class="btn ghost icon tmore" id="tMore" aria-label="Tag actions" title="New sub-tag, rename, nest under, delete…" data-ic="more"></button></div></div>'+
     '<div class="tgsub">'+n+' note'+(n===1?'':'s')+(kids.length?' · '+kids.length+' sub-tag'+(kids.length===1?'':'s'):'')+'</div></div>'+
@@ -6859,7 +6909,7 @@ function bindNewTag(after){
 function tagMenu(t,anchor){
   closeMenu();
   var m=document.createElement('div');m.className='menu';m.id='menu';
-  m.innerHTML='<div class="mlabel tmhead">'+esc(tagPath(t))+'<span>'+tagCount(t)+' notes</span></div><button data-a="open" data-ic="note">Show notes</button><button data-a="fshare" data-ic="users">Share with friends…</button><button data-a="share" data-ic="link">Share a link…</button><hr><button data-a="sub" data-ic="plus">New sub-tag…</button><button data-a="rename" data-ic="edit">Rename / merge…</button><button data-a="move" data-ic="tag">Nest under… (parent tag)</button>'+tagOrderItems(t)+'<hr><button data-a="delete" data-ic="trash" style="color:var(--danger)">Delete tag…</button>';
+  m.innerHTML='<div class="mlabel tmhead">'+esc(tagPath(t))+'<span>'+tagCount(t)+' notes</span></div><button data-a="open" data-ic="note">Show notes</button><button data-a="fshare" data-ic="users">Share with friends…</button><button data-a="share" data-ic="link">Share a link…</button><hr><button data-a="sub" data-ic="plus">New sub-tag…</button>'+(isSysTag(t)?'':'<button data-a="rename" data-ic="edit">Rename / merge…</button><button data-a="move" data-ic="tag">Nest under…</button>')+tagOrderItems(t)+'<hr><button data-a="delete" data-ic="trash" style="color:var(--danger)">Delete tag…</button>';
   document.body.appendChild(m);
   var r=anchor.getBoundingClientRect();m.style.top=Math.min(r.bottom+4,window.innerHeight-200)+'px';m.style.left=Math.max(8,Math.min(r.right-170,window.innerWidth-180))+'px';fitMenu(m);
   m.onclick=function(e){var bt=e.target.closest('button');var a=bt&&bt.dataset.a;if(!a)return;closeMenu();
@@ -6985,7 +7035,7 @@ function tagDialog(kind,t,name){
     modal('Delete tag',esc(tagPath(t)),body,foot);
   }
   $('#dc').onclick=closeModal; var md=$('#shade .modal'); if(md) md.classList.add('tdlg');
-  if($('#ppt')) pk=bindParentPicker(kind==='move'?t:'',kind==='move'?(S.parent[t]||''):(t||''),kind==='new'?prev:null);
+  if($('#ppt')) pk=bindParentPicker(kind==='move'?t:'',kind==='move'?(S.parent[t]||''):(t||''),kind==='new'?prev:kind==='move'?function(v){var o=$('#dok');if(o){o.disabled=v===(S.parent[t]||'');$('#dprev').innerHTML=o.disabled?'<span>Already nested here</span>':icon('tag','sm')+'<span>'+(v?esc(tagPath(v))+' › ':'')+'<b>'+esc(t)+'</b></span>'}}:null);
   var dn=$('#dn'), ok=$('#dok');
   function exists(nm){nm=nm.toLowerCase();return S.tags.filter(function(x){return x.name.toLowerCase()===nm})[0]}
   /* live check + preview: where the tag will go, or that it already exists / will merge */
@@ -7045,7 +7095,7 @@ function openTagPanel(ids,onDone,why,prefill,ext){
     var on=Object.keys(state).filter(function(t){return state[t]}).sort(function(a,b){return a.localeCompare(b)});
     $('#pon').classList.remove('empty');
     $('#pon').innerHTML=on.length?'<span class="ponl">'+(N===1?'On this note':'On these notes')+'</span>'+on.map(function(t){return '<button class="chip'+(state[t]===0.5?' mixed':'')+'" data-on="'+esc(t)+'" title="'+esc(tagPath(t))+(state[t]===0.5?' — on some of these':'')+' — click to remove">'+esc(t)+icon('x','sm')+'</button>'}).join(''):
-      '<span class="pnone">'+(N===1?'Nothing yet — tap a tag below':'No tag is on all of them yet')+'</span>';
+      '<span class="pnone">'+(N===1?'Nothing yet — '+(matchMedia('(hover:hover)').matches?'click':'tap')+' a tag below':'No tag is on all of them yet')+'</span>';
     $$('#pon [data-on]').forEach(function(b){b.onclick=function(){state[b.dataset.on]=0;draw()}});
   }
   function draw(){
@@ -7071,7 +7121,7 @@ function openTagPanel(ids,onDone,why,prefill,ext){
         html+='<button class="pgrp'+(gopen?' open':'')+'" data-g="'+esc(g[0])+'" aria-expanded="'+!!gopen+'">'+icon(gopen?'chevron-down':'chevron-right','sm')+'<span class="pgn">'+g[0]+'</span><span class="pgs">'+(gopen?'':esc(g[1].join(', ')))+'</span>'+(nOn?'<span class="pgc">'+nOn+' on</span>':'')+'</button>';
         if(!gopen) return;
       (function walk(list,d){list.forEach(function(t){var kids=(S.children[t]||[]).length,open=po[t]||S.popen&&S.popen[t],ind='',st=state[t]||0;for(var i=0;i<d;i++)ind+='<i class="ind"></i>';
-        html+='<div class="trow'+(d?'':' top')+(st===1?' on':st?' mixed':'')+'" data-tag="'+esc(t)+'">'+ind+'<button class="tw'+(kids?'':' leaf')+'" tabindex="-1" aria-label="'+(open?'Close':'Open')+' '+esc(t)+'">'+icon(open?'chevron-down':'chevron-right','sm')+'</button>'+cb(t)+(d?'':'<span class="tgi">'+tagIcon(t)+'</span>')+'<span class="nm">'+esc(t)+'</span>'+cn(t)+'<button class="tadd" tabindex="-1" title="New tag nested under '+esc(t)+'" aria-label="New tag nested under '+esc(t)+'" data-ic="plus"></button></div>';
+        html+='<div class="trow'+(d?'':' top')+(st===1?' on':st?' mixed':'')+'" data-tag="'+esc(t)+'">'+ind+'<button class="tw'+(kids?'':' leaf')+'" tabindex="-1" aria-label="'+(open?'Close':'Open')+' '+esc(t)+'">'+icon(open?'chevron-down':'chevron-right','sm')+'</button>'+cb(t)+(d?'':'<span class="tgi"'+(tagTint(t)?' style="--tc:'+tagTint(t)+'"':'')+'>'+tagIcon(t)+'</span>')+'<span class="nm">'+esc(t)+'</span>'+cn(t)+'<button class="tadd" tabindex="-1" title="New tag nested under '+esc(t)+'" aria-label="New tag nested under '+esc(t)+'" data-ic="plus"></button></div>';
         if(addUnder===t) html+=newRow(t,d+1);
         if(kids&&open)walk(S.children[t],d+1)})})(g[1],0)});
       html+=addUnder===''?newRow('',0):'<button class="ptop" id="ptop" data-ic="plus">New top-level tag</button><div class="phint">To nest a new tag, type <b>Parent/Child</b> in the search box'+(matchMedia('(hover:hover)').matches?', or use + on a row':'')+'.</div>';
