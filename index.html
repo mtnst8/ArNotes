@@ -3401,7 +3401,7 @@ mark.sx-hl{background:var(--hl);color:var(--hl-text);border-radius:2px;padding:0
 .ttbody .trow.tg:focus-visible{outline:none;box-shadow:inset 0 0 0 2px var(--accent)}
 .ttbody .tph{flex:none;display:inline-flex;align-items:center;gap:3px;margin-right:2px;font-size:var(--fs-xs);color:var(--text-3);font-variant-numeric:tabular-nums;--ic-size:13px}
 .ttbody .trow.tg .c{height:20px;min-width:24px;font-variant-numeric:tabular-nums}
-.ttbody .trow.tg.sel .tph{color:var(--on-accent)}
+.ttbody .trow.tg.sel .tph{color:var(--accent-ink)}
 .ttbody .ttall{margin-bottom:2px}
 .ttbody .ttall .tw{width:6px}
 .ttnone{margin:0;padding:12px 10px;color:var(--text-2);font-size:var(--fs-md)}
@@ -3448,23 +3448,24 @@ mark.sx-hl{background:var(--hl);color:var(--hl-text);border-radius:2px;padding:0
 .acct .dvfi{border-radius:var(--r-full);background:var(--surface-2);color:var(--text-2)}
 .acct .dvfi.dvav{background:var(--accent);color:var(--on-accent);font-weight:var(--fw-semibold);font-size:var(--fs-md)}
 .dvfn{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
-.dvfn b{font-weight:var(--fw-semibold);font-size:var(--fs-base);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;letter-spacing:-.008em}
+.dvfn b{font-weight:var(--fw-medium);font-size:var(--fs-base);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;letter-spacing:-.008em}
 .dvfn small{font-size:var(--fs-sm);color:var(--text-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .dvd{flex:none;font-size:var(--fs-sm);color:var(--text-2);font-variant-numeric:tabular-nums}
 .dvrow .dvch{flex:none;color:var(--text-3)}
 .dvfgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:var(--sp-2)}
 .dvftile{display:flex;align-items:center;gap:12px;min-width:0;padding:10px 12px;background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);font:inherit;color:var(--text);text-align:left;cursor:pointer;transition:background-color var(--dur-fast) var(--ease),box-shadow var(--dur-fast) var(--ease)}
 .dvftile:hover{background:color-mix(in srgb,var(--text) 4%,var(--surface));box-shadow:var(--sh-xs)}
-.dvgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:var(--sp-3)}
+.dvgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:var(--sp-3)}
 .dvtile{display:flex;flex-direction:column;min-width:0;padding:0;background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);overflow:hidden;font:inherit;color:var(--text);text-align:left;cursor:pointer;transition:box-shadow var(--dur-fast) var(--ease),border-color var(--dur-fast) var(--ease)}
 .dvtile:hover{box-shadow:var(--sh-sm);border-color:var(--border-strong)}
 .dvth{height:128px;display:flex;align-items:center;justify-content:center;background:color-mix(in srgb,var(--ft,var(--text-3)) 9%,var(--surface-2));color:var(--ft,var(--text-3));border-bottom:1px solid var(--border);overflow:hidden}
 .dvth .ic{--ic-size:40px;stroke-width:1.4}
 .dvth.img{background:var(--paper)}
 .dvth img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block}
-.dvtn{display:flex;align-items:center;gap:8px;min-width:0;padding:10px 12px 2px;font-weight:var(--fw-semibold);font-size:var(--fs-md);letter-spacing:-.006em}
+.dvtn{display:flex;align-items:flex-start;gap:8px;min-width:0;padding:10px 12px 2px;font-weight:var(--fw-medium);font-size:var(--fs-md);line-height:1.35;letter-spacing:-.006em}
+.dvtt{min-width:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere;min-height:2.7em}
 .dvtn .truncate{min-width:0}
-.dvfti{flex:none;display:inline-flex;color:var(--ft,var(--text-3));--ic-size:16px}
+.dvfti{flex:none;display:inline-flex;color:var(--ft,var(--text-3));--ic-size:16px;margin-top:1px}
 .dvtm{padding:0 12px 10px 36px;font-size:var(--fs-xs);color:var(--text-2);font-variant-numeric:tabular-nums}
 .ft-pdf{--ft:var(--ft-pdf)}.ft-img{--ft:var(--ft-img)}.ft-sheet{--ft:var(--ft-sheet)}.ft-doc{--ft:var(--ft-doc)}.ft-vid{--ft:var(--ft-vid)}
 .dv .tgnone{margin-top:var(--sp-3)}
@@ -3497,6 +3498,95 @@ mark.sx-hl{background:var(--hl);color:var(--hl-text);border-radius:2px;padding:0
   .cbseg button{height:36px;justify-content:center;font-size:var(--fs-md)}
   .cbhint{display:none}
 }
+/* --- round 2 --- */
+/* phone: the shell header hides page titles, but a picked tag's own title stays */
+body:not([data-view=note]) #main .cbtghdr .page-title.tgtitle{display:flex}
+/* By tag header: title with its actions on one line (right-aligned), filter folded into one menu */
+.cbtghdr .tgtrow{display:flex;align-items:center;gap:var(--sp-3);min-width:0}
+.cbtghdr .tgtrow .tgtitle{flex:1;min-width:0;margin:2px 0 0}
+.cbtghdr .tgact{display:flex;align-items:center;gap:6px;margin:0;flex:none}
+.cbtghdr .tgact .btn.small{height:var(--ctl-h-sm);gap:6px;--ic-size:14px}
+.cbtghdr .tgact .chip.ghost{height:var(--ctl-h-sm);margin:0}
+.cbflt.on{background:var(--accent-soft);border-color:transparent;color:var(--accent-ink)}
+.cbflt.on::before{opacity:1}
+.cbfmenu{min-width:220px}
+.cbfmenu button .ic,.cbfmenu .cbfx{flex:none;width:16px;height:16px;color:var(--accent)}
+.cbfmenu button[aria-checked=true]{font-weight:var(--fw-medium)}
+.cbtghdr .tgsub{font-variant-numeric:tabular-nums}
+.cbtghdr .tgpath .cbbk{color:var(--accent);gap:2px;padding-left:2px}
+.cbtghdr .tgpath .cbbk .ic{--ic-size:16px}
+.cbtt .ttres>.list:first-child,.cbtghdr+.lgrp{margin-top:var(--sp-2)}
+@media (max-width:700px){
+  .cbtt .crumbs.tghdr{margin:0 0 var(--sp-2)}
+  .cbtghdr .tghl{display:flex;flex-wrap:wrap;align-items:center;column-gap:4px;row-gap:2px}
+  .cbtghdr .tgpath{order:1;flex:0 1 auto;min-width:0;flex-wrap:nowrap;overflow:hidden;margin:0 0 0 -6px;font-size:var(--fs-md)}
+  .cbtghdr .tgpath .cr{flex:none;max-width:9em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-height:36px}
+  .cbtghdr .tgsub{order:2;flex:1 1 0;min-width:0;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:var(--fs-md);color:var(--text-2)}
+  .cbtghdr .tgsub::before{content:"·";margin:0 6px 0 2px;color:var(--text-3)}
+  .cbtghdr .tgtrow{order:3;flex:1 0 100%;display:flex;gap:var(--sp-2)}
+  .cbtghdr .tgtrow .tgtitle{font-size:var(--fs-2xl);order:1;flex:1;grid-column:auto}
+  .cbtghdr .tgtrow .tgact{order:2;grid-column:auto;grid-row:auto}
+  .cbtghdr .tgact{gap:4px}
+  .cbtghdr .tgact .btn.small,.cbtghdr .tgact .chip.ghost{width:40px;height:40px;padding:0;justify-content:center;gap:0;font-size:0;--ic-size:18px;border-radius:var(--r-md)}
+  .cbtghdr .tgact .btn.small>span{display:none}
+  .cbflt.on{position:relative}
+  .cbflt.on::after{content:"";position:absolute;top:7px;right:7px;width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 2px var(--surface)}
+  .cbtghdr .subtags{margin-top:var(--sp-2)}
+}
+/* By Drive: file rows look like the Link Drive dialog (coloured type tile, name over one muted line) */
+.dvfiles .row.nr.dvfr{align-items:center;gap:12px;min-height:56px;padding:0 var(--sp-3) 0 0}
+.dvfiles .row.nr.dvfr+.row.nr.dvfr::before{left:86px}
+.dvfiles .row.nr.dvfr .cbw{align-self:stretch;align-items:center;padding-top:0;padding-bottom:0}
+.dvfr .dvmd{display:none}
+.dvfr .dvfn{gap:2px}
+.dvfr .dvft{font-size:var(--fs-base);font-weight:var(--fw-regular);color:var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dvfr .dvft .s{color:var(--star);--ic-size:13px;vertical-align:-1px}
+.dvfr .dvfn small{font-size:var(--fs-sm);color:var(--text-2)}
+.dvfr .lkfi{width:32px;height:32px;--ic-size:18px}
+.dvlist .dvrow .dvfn b{font-size:var(--fs-base)}
+.dvmb,.dvcur2{display:none}
+@media (max-width:700px){
+  .dvbar{flex-wrap:wrap;margin-bottom:0}
+  .dvcrumbs,#cabUp{display:none}
+  .dvmb{display:flex;flex:1;min-width:0;align-items:center}
+  .dvmb .dvback{display:inline-flex;align-items:center;gap:2px;max-width:100%;min-height:40px;margin-left:-10px;padding:0 8px 0 4px;border:0;background:none;border-radius:var(--r-md);font:inherit;font-size:var(--fs-md);font-weight:var(--fw-medium);color:var(--accent);cursor:pointer;--ic-size:18px}
+  .dvmb .dvback span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .dvmb .dvback:active{background:var(--hover)}
+  .dvcur{display:flex;align-items:center;gap:8px;min-width:0;font-size:var(--fs-xl);font-weight:var(--fw-semibold);color:var(--text);--ic-size:20px}
+  .dvcur .ic{color:var(--accent);flex:none}
+  .dvcur span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .dvcur2{display:flex;order:3;flex:1 0 100%;margin:2px 0 var(--sp-1)}
+  .dvfiles .row.nr.dvfr{min-height:64px;padding-right:var(--sp-2)}
+  .dvfiles .row.nr.dvfr+.row.nr.dvfr::before{left:104px}
+  .dvfr .lkfi{width:36px;height:36px;--ic-size:20px}
+  .dvfiles .row.nr.dvfr{gap:10px}
+  .dvfiles .row.nr.dvfr .cbw{width:40px}
+  .dvfr .dvd{display:none}.dvfr .dvmd{display:inline}
+  .dvgrid .dvtile .dvtt{-webkit-line-clamp:2}
+}
+/* Shortcuts: "Jump back in" cards above the ordered list */
+.sctiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:var(--sp-3);margin:0 0 var(--sp-5)}
+@media (min-width:1300px){.sctiles{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.sctiles:empty{display:none}
+.sct{display:flex;flex-direction:column;gap:6px;min-width:0;height:148px;padding:var(--sp-3) var(--sp-4);background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);box-shadow:var(--sh-xs);cursor:pointer;overflow:hidden;transition:border-color var(--dur-fast) var(--ease),box-shadow var(--dur) var(--ease),transform var(--dur) var(--ease)}
+.sct:hover{border-color:var(--border-strong);box-shadow:var(--sh-sm);transform:translateY(-1px)}
+.sct:focus-visible{outline:none;box-shadow:var(--focus-ring)}
+.sctt{flex:none;font-size:var(--fs-md);font-weight:var(--fw-semibold);line-height:var(--lh-snug);color:var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sck{display:inline-flex;vertical-align:-2px;margin-right:6px;color:var(--text-3);--ic-size:14px}
+.scpv{flex:none;max-height:calc(3 * 1.45em);font-size:var(--fs-sm);line-height:1.45;color:var(--text-2);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.scpv .skel{display:block;height:10px;margin:5px 0}
+.scpv .subtle{color:var(--text-3)}
+.scf{flex:none;margin-top:auto;display:flex;gap:8px;align-items:center;font-size:var(--fs-xs);color:var(--text-3);font-variant-numeric:tabular-nums;min-width:0}
+.sctg{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--text-2)}
+.lgrp.scall{margin-top:0}
+@media (max-width:700px){
+  .sctiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--sp-2);margin-bottom:var(--sp-4)}
+  .sctiles>.sct:nth-child(n+5){display:none}
+  .sct{height:132px;padding:var(--sp-3)}
+}
+/* dark: list meta and hairlines a step brighter in Cabinet / Shortcuts */
+:root[data-theme=dark] .cbpage{--text-2:var(--gray-300);--text-3:var(--gray-400);--border:#3b3d3a}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .cbpage{--text-2:var(--gray-300);--text-3:var(--gray-400);--border:#3b3d3a}}
 /* ===== /P11 ===== */
 /* ===== P14 Trash, downloads, print, export, merge ===== */
 /* Trash page */
@@ -5964,17 +6054,32 @@ function cbHead(title,sub,right){return '<div class="cbhead"><div class="cbht"><
 function plural(n,w){return n+' '+w+(n===1?'':'s')}
 function viewShortcuts(){
   var arr=bookmarks();
-  $('#main').innerHTML=cbHead('Shortcuts',arr.length?plural(arr.length,'bookmarked note')+(arr.length>1?'<span class="cbhint"> · drag '+icon('grip','sm')+' to put them in your order</span>':''):'')+
-    (arr.length?'<div class="list scl" id="scList">'+arr.map(function(n){return rowHtml(n)}).join('')+'</div>'
-      :'<div class="empty cbempty"><div class="em-ic">'+icon('star')+'</div><h4>No shortcuts yet</h4><p>Bookmark the notes you open most (the '+icon('star','sm')+' on a note, or tick notes in a list → Bookmark) and they line up here, in the order you choose.</p></div>');
+  $('#main').innerHTML='<div class="cbpage cb-sc">'+cbHead('Shortcuts',arr.length?plural(arr.length,'bookmarked note')+(arr.length>1?'<span class="cbhint"> · drag '+icon('grip','sm')+' to put them in your order</span>':''):'')+
+    (arr.length?'<div class="sctiles" id="scTiles" aria-label="Jump back in"></div>'+(arr.length>1?'<div class="lgrp scall"><span>All shortcuts</span><span class="lgn">'+arr.length+'</span></div>':'')+'<div class="list scl" id="scList">'+arr.map(function(n){return rowHtml(n)}).join('')+'</div>'
+      :'<div class="empty cbempty"><div class="em-ic">'+icon('star')+'</div><h4>No shortcuts yet</h4><p>Bookmark the notes you open most (the '+icon('star','sm')+' on a note, or tick notes in a list → Bookmark) and they line up here, in the order you choose.</p></div>')+'</div>';
   if(arr.length>1) $$('#scList .row[data-id]').forEach(function(r){var n=S.byId[r.dataset.id],g=document.createElement('button');
     g.type='button';g.className='scgrip';g.title='Drag to reorder (or focus and press ↑ / ↓)';g.setAttribute('aria-label','Move '+((n&&n.title)||'note')+' up or down');g.innerHTML=icon('grip','sm');r.insertBefore(g,r.firstChild)});
-  bindRows(); scDrag();
+  bindRows(); scDrag(); scTiles();
+}
+/** "Jump back in": the first shortcuts as cards (title + a few lines of the note), in your order. */
+function scTiles(){
+  var el=$('#scTiles'); if(!el) return;
+  var ids=$$('#scList .row[data-id]').map(function(r){return r.dataset.id}), arr=ids.map(function(id){return S.byId[id]}).filter(Boolean).slice(0,8);
+  function tile(n){var k=rowKind(n), sn=rowSnip(n), v=nvGet(n.id), tg=n.tags[0];
+    var pv=sn?esc(sn):n.link?esc(cbFileType(n)[1])+' in Google Drive':(v&&v.html!=null)?'<span class="subtle">Empty note</span>':'<span class="skel line"></span><span class="skel line" style="width:70%"></span>';
+    return '<article class="sct" data-open="'+n.id+'" tabindex="0" title="'+esc(n.title||'Untitled')+'"><div class="sctt">'+(k?'<span class="sck">'+icon(k[0],'sm')+'</span>':'')+esc(n.title||'Untitled')+'</div>'+
+      '<div class="scpv">'+pv+'</div><div class="scf"><span>'+rowDate(n.updated||n.created)+'</span>'+(tg?'<span class="sctg">#'+esc(tg)+'</span>':'')+'</div></article>'}
+  el.innerHTML=arr.map(tile).join('');
+  $$('#scTiles .sct').forEach(function(t){t.onclick=function(){go('note',t.dataset.open)};t.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();go('note',t.dataset.open)}}});
+  var seq=scTiles.seq=(scTiles.seq||0)+1;
+  arr.filter(function(n){return !n.link&&!nvGet(n.id)}).reduce(function(p,n){return p.then(function(){
+    if(seq!==scTiles.seq||!el.isConnected) return; return nvFetch(n.id).then(function(){var c=el.querySelector('.sct[data-open="'+n.id+'"]');if(c&&c.isConnected)c.outerHTML=tile(n);
+      var t=el.querySelector('.sct[data-open="'+n.id+'"]');if(t){t.onclick=function(){go('note',n.id)};t.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();go('note',n.id)}}}},function(){})})},Promise.resolve());
 }
 function scDrag(){
   var list=$('#scList'); if(!list) return;
   function rows(){return [].slice.call(list.querySelectorAll('.row[data-id]'))}
-  function save(){var ids=rows().map(function(r){return r.dataset.id}); S.order=ids; S.listIds=ids;
+  function save(){var ids=rows().map(function(r){return r.dataset.id}); S.order=ids; S.listIds=ids; scTiles();
     call('api_setBookmarkOrder',ids).catch(function(e){toast('Could not save the order: '+e.message)})}
   [].slice.call(list.querySelectorAll('.scgrip')).forEach(function(g){var row=g.parentNode;
     g.onclick=function(e){e.stopPropagation()};
@@ -6086,23 +6191,40 @@ function drawCabTag(cab){
   var kids=C.tag?(S.children[C.tag]||[]).filter(function(k){var c=count(k);return T.empty||c[0]||c[1]||S.newTags[k]}):[], hasKids=C.tag&&(S.children[C.tag]||[]).length;
   var showN=T.what!=='photos'||!nPh, showP=nPh&&T.what!=='notes';
   var sub=[plural(notes.length,'note')].concat(nPh?[plural(nPh,'photo')]:[]).concat(kids.length?[plural(kids.length,'sub-tag')]:[]).join(' · ');
+  // header: path (on a phone: ‹ Tags back + parents, with the counts beside it) · title with its actions · sub-tag chips
+  var narrow=isNarrow(), canEx=!!hasKids, canW=!!(notes.length&&nPh), fOn=(canEx&&T.exact)||(canW&&T.what!=='both');
+  var fLbl=canW&&T.what!=='both'?(T.what==='notes'?'Notes only':'Photos only'):canEx&&T.exact?'This tag only':'Filter';
+  var fBtn=(canEx||canW)?'<button class="btn small cbflt'+(fOn?' on':'')+'" id="cabFlt" aria-haspopup="menu" aria-expanded="false" title="Show notes, photos or both; include sub-tags or not" aria-label="Filter: '+fLbl+'" data-ic="filter"><span class="cbfl">'+fLbl+'</span></button>':'';
+  var pgBtn='<button class="btn small" id="cabTagPg" title="Open this tag on the Tags page (share, rename, nest…)" aria-label="Open on the Tags page" data-ic="tag"><span class="cbpgl">Tag page</span></button>';
+  var par=[],px=S.parent[C.tag],pg=0; while(px&&pg++<12){par.unshift(px);px=S.parent[px]}
+  var sepH='<span class="sep">'+icon('chevron-right','sm')+'</span>';
+  var path=narrow?'<button class="cr cbbk" id="ttBk" aria-label="Back to all tags">'+icon('chevron-left','sm')+'Tags</button>'+par.map(function(c){return sepH+'<button class="cr" data-ct="'+esc(c)+'">'+esc(c)+'</button>'}).join('')
+      :ttCrumbs(C.tag,'Cabinet','data-ct',true);
   var head=C.tag?
-    '<div class="crumbs tghdr cbtghdr"><div class="tghl"><div class="tgpath">'+ttCrumbs(C.tag,'Cabinet','data-ct',true)+'</div>'+
-      '<h2 class="page-title tgtitle"><span class="tgti">'+tagIcon(C.tag)+'</span><b>'+esc(C.tag)+'</b></h2><div class="tgsub">'+sub+'</div></div>'+
-      '<div class="tgact">'+(kids.length?'':newTagChip(C.tag))+'<button class="btn small" id="cabTagPg" title="Open this tag on the Tags page (share, rename, nest…)" data-ic="tag">Tag page</button></div>'+
-      (kids.length?'<div class="subtags">'+kids.map(function(k){var c=count(k);return '<button class="chip neutral" data-ct="'+esc(k)+'">'+tagIcon(k)+esc(k)+'<span class="cn">'+(c[0]||0)+(c[1]?' · '+c[1]+' '+icon('image','sm'):'')+'</span></button>'}).join('')+newTagChip(C.tag)+'</div>':'')+'</div>'
-    :'<div class="crumbs tghdr cbtghdr"><div class="tghl"><h2 class="page-title tgtitle"><span class="tgti">'+icon('cabinet','sm')+'</span><b>All Cabinet notes</b></h2><div class="tgsub">'+plural(notes.length,'note')+' · pick a tag to narrow down</div></div><div class="tgact">'+newTagChip('')+'</div></div>';
-  var opts=(hasKids?'<label class="cbex"><input type="checkbox" id="ttEx"'+(T.exact?' checked':'')+'>Only “'+esc(C.tag)+'” itself, not its sub-tags</label>':'')+
-      (notes.length&&nPh?'<span class="tabs cbwhat">'+[['both','Both'],['notes','Notes'],['photos','Photos']].map(function(w){return '<button data-w="'+w[0]+'"'+(T.what===w[0]?' class="on"':'')+'>'+w[1]+'</button>'}).join('')+'</span>':'');
-  $('#cabRes').innerHTML=(isNarrow()&&C.tag?'<button class="btn ghost small cbback" id="ttBk" data-ic="chevron-left">All tags</button>':'')+head+
-    (opts?'<div class="ttopts">'+opts+'</div>':'')+
+    '<div class="crumbs tghdr cbtghdr"><div class="tghl"><div class="tgpath">'+path+'</div>'+
+      '<div class="tgtrow"><h2 class="page-title tgtitle"><span class="tgti">'+tagIcon(C.tag)+'</span><b>'+esc(C.tag)+'</b></h2>'+
+      '<div class="tgact">'+(kids.length?'':newTagChip(C.tag))+fBtn+pgBtn+'</div></div><div class="tgsub">'+sub+'</div></div>'+
+      (kids.length?'<div class="subtags">'+kids.map(function(k){var c=count(k);return '<button class="chip neutral" data-ct="'+esc(k)+'" title="'+esc(k)+': '+plural(c[0]||0,'note')+(c[1]?' · '+plural(c[1],'photo'):'')+'">'+tagIcon(k)+esc(k)+'<span class="cn">'+((c[0]||0)+(c[0]?0:c[1]||0))+'</span></button>'}).join('')+newTagChip(C.tag)+'</div>':'')+'</div>'
+    :'<div class="crumbs tghdr cbtghdr"><div class="tghl"><div class="tgtrow"><h2 class="page-title tgtitle"><span class="tgti">'+icon('cabinet','sm')+'</span><b>All Cabinet notes</b></h2><div class="tgact">'+newTagChip('')+'</div></div><div class="tgsub">'+plural(notes.length,'note')+' · pick a tag to narrow down</div></div></div>';
+  $('#cabRes').innerHTML=head+
     (showN?(notes.length?listHtml(notes):(nPh?'':'<div class="tgnone">'+icon('tag')+'<b>Nothing in the Cabinet tagged “'+esc(C.tag)+'”</b><span>Tag a filed note with it and it shows up here.</span></div>')):'')+
     (showP?'<div class="lgrp cbphh"><span>Photos</span><span class="lgn">'+nPh+'</span></div><div class="phgrid" id="cabPh"><p class="muted">Loading…</p></div>':'');
   if($('#ttBk')) $('#ttBk').onclick=function(){if(history.state&&history.state.tt)history.back();else{C.tag='';viewCabinet()}};
   if($('#cabTagPg')) $('#cabTagPg').onclick=function(){showTag(C.tag)};
   $$('#cabRes [data-ct]').forEach(function(b){b.onclick=function(){pick(b.dataset.ct)}});
-  if($('#ttEx')) $('#ttEx').onchange=function(){T.exact=this.checked;ttSave();drawCabTag(cab)};
-  $$('#cabRes [data-w]').forEach(function(b){b.onclick=function(){T.what=b.dataset.w;ttSave();drawCabTag(cab)}});
+  // one Filter menu: what to show (both / notes / photos) and whether sub-tags count
+  if($('#cabFlt')) $('#cabFlt').onclick=function(e){e.stopPropagation(); if($('#menu')){closeMenu();return}
+    var b=this,m=document.createElement('div');m.className='menu cbfmenu';m.id='menu';m.setAttribute('role','menu');
+    var ck=function(on){return on?icon('check','sm'):'<span class="cbfx"></span>'};
+    m.innerHTML=(canW?'<div class="mlabel">Show</div>'+[['both','Notes and photos'],['notes','Notes only'],['photos','Photos only']].map(function(w){return '<button role="menuitemradio" aria-checked="'+(T.what===w[0])+'" data-w="'+w[0]+'">'+ck(T.what===w[0])+'<span>'+w[1]+'</span></button>'}).join(''):'')+
+      (canW&&canEx?'<hr>':'')+
+      (canEx?'<div class="mlabel">Sub-tags</div><button role="menuitemradio" aria-checked="'+!T.exact+'" data-ex="0">'+ck(!T.exact)+'<span>Include its sub-tags</span></button><button role="menuitemradio" aria-checked="'+T.exact+'" data-ex="1">'+ck(T.exact)+'<span>Only “'+esc(C.tag)+'” itself</span></button>':'');
+    document.body.appendChild(m); b.setAttribute('aria-expanded','true');
+    var r=b.getBoundingClientRect(); m.style.top=(r.bottom+4)+'px'; m.style.left=Math.max(8,Math.min(r.left,innerWidth-m.offsetWidth-8))+'px'; fitMenu(m);
+    [].forEach.call(m.querySelectorAll('[data-w]'),function(x){x.onclick=function(){closeMenu();T.what=x.dataset.w;ttSave();drawCabTag(cab)}});
+    [].forEach.call(m.querySelectorAll('[data-ex]'),function(x){x.onclick=function(){closeMenu();T.exact=x.dataset.ex==='1';ttSave();drawCabTag(cab)}});
+    var f=m.querySelector('[aria-checked=true]')||m.querySelector('button'); if(f) f.focus();
+  };
   bindNewTag(viewCabinet); bindRows();
   if($('#cabPh')) call('api_photos',{tag:C.tag,exact:T.exact,limit:1500}).then(function(r){var g=$('#cabPh');if(!g)return;
     r.items.forEach(function(p){P.byId[p.id]=p}); P.secs=[{k:'',n:r.items.length,items:r.items}]; P.sel={};
@@ -6129,6 +6251,15 @@ function cbThumbs(arr){
       var c=document.querySelector('.dvtile[data-open="'+n.id+'"] .dvth');if(c){c.innerHTML='<img alt="" src="'+u+'">';c.classList.add('img')}}):null}))
   }).then(function(){try{localStorage.setItem('arnote.thumbs',JSON.stringify(THUMBS))}catch(e){}}).catch(function(){});
 }
+/** By Drive file row (Link Drive dialog look): ☐ · coloured 32px file-type tile · name over one muted line · date. Still a note row (tick, open, keys). */
+function dvIc(n,ft){var k=rowKind(n);return k&&/^(receipt|card)$/.test(k[0])?k[0]:ft[2]}
+function dvFileRow(n){var ft=cbFileType(n), on=!!S.sel[n.id], tg=n.tags.filter(function(t){return TAG_OWN_.indexOf(t)<0}), d=n.updated||n.created;
+  var meta=[ft[1]].concat(tg.length?['#'+tg[0]+(tg.length>1?' +'+(tg.length-1):'')]:[]).join(' · ');
+  return '<div class="row nr dvfr'+(on?' sel':'')+'" data-id="'+n.id+'">'+
+    '<span class="cbw" title="Select (Shift-click for a range)"><input type="checkbox" class="cb"'+(on?' checked':'')+' aria-label="Select '+esc(n.title)+'" tabindex="-1"></span>'+
+    '<span class="lkfi ft-'+ft[0]+'" title="'+ft[1]+'">'+icon(dvIc(n,ft))+'</span>'+
+    '<span class="dvfn"><span class="dvft">'+esc(n.title||'Untitled')+(n.starred?' <span class="s" title="Bookmarked (in Shortcuts)">'+icon('star-fill','sm')+'</span>':'')+'</span><small><span class="dvmd">'+rowDate(d)+' · </span>'+esc(meta)+'</small></span>'+
+    '<span class="dvd" title="Updated '+esc(new Date(d).toLocaleString())+'">'+rowDate(d)+'</span></div>'}
 function drawCabDrive(cab){
   var C=S.cab; C.dv=C.dv||store('cabDriveView')||'list';
   linkTree().then(function(T){ if(S.view!=='cabinet'||C.mode!=='drive'||!$('#cabDrive')) return;
@@ -6155,13 +6286,15 @@ function drawCabDrive(cab){
     var fl=files.length?'<div class="dvsec"><span>'+(depth?'Files':'All linked files')+'</span><span class="lgn">'+files.length+'</span></div>'+
       (grid?'<div class="dvgrid">'+files.map(function(n){var ft=cbFileType(n),th=thumbUrl(n);
           return '<button class="dvtile" data-open="'+n.id+'" title="'+esc(n.title)+'"><span class="dvth ft-'+ft[0]+(th?' img':'')+'">'+(th?'<img alt="" src="'+th+'">':icon(ft[2],'xl'))+'</span>'+
-            '<span class="dvtn"><span class="dvfti ft-'+ft[0]+'" title="'+ft[1]+'">'+icon(ft[2],'sm')+'</span><span class="truncate">'+esc(n.title||'Untitled')+'</span></span><span class="dvtm">'+rowDate(n.updated||n.created)+'</span></button>'}).join('')+'</div>'
-        :'<div class="list">'+files.map(function(n){return rowHtml(n)}).join('')+'</div>'):'';
+            '<span class="dvtn"><span class="dvfti ft-'+ft[0]+'" title="'+ft[1]+'">'+icon(dvIc(n,ft),'sm')+'</span><span class="dvtt">'+esc(n.title||'Untitled')+'</span></span><span class="dvtm">'+ft[1]+' · '+rowDate(n.updated||n.created)+'</span></button>'}).join('')+'</div>'
+        :'<div class="list dvlist dvfiles">'+files.map(dvFileRow).join('')+'</div>'):'';
     var crumbs='<div class="dvcrumbs" role="navigation" aria-label="Folder path"><button class="cr" data-cp="-1">'+icon('folder','sm')+'Drive</button>'+names.map(function(nm,i){return '<span class="sep">'+icon('chevron-right','sm')+'</span>'+(i<names.length-1?'<button class="cr" data-cp="'+i+'">'+esc(nm)+'</button>':'<b>'+esc(nm)+'</b>')}).join('')+'</div>';
+    var mob='<div class="dvmb">'+(depth?'<button class="cr dvback" data-cp="'+(depth-2)+'" title="Back to '+esc(depth>1?names[depth-2]:'Drive')+'">'+icon('chevron-left','sm')+'<span>'+esc(depth>1?names[depth-2]:'Drive')+'</span></button>':'<b class="dvcur">'+icon('folder','sm')+'Drive</b>')+'</div>'+
+      (depth?'<div class="dvcur dvcur2">'+icon(depth===1?'user':'folder','sm')+'<span>'+esc(names[depth-1])+'</span></div>':'');
     var tools='<div class="dvtools">'+(depth?'<button class="btn ghost small icon" id="cabUp" title="Up one folder" aria-label="Up one folder" data-ic="arrow-up"></button>':'')+
       '<span class="tabs dvview" role="group" aria-label="View"><button data-dv="list" class="'+(grid?'':'on')+'" title="List" aria-label="List view" aria-pressed="'+!grid+'">'+icon('list','sm')+'</button><button data-dv="grid" class="'+(grid?'on':'')+'" title="Grid" aria-label="Grid view" aria-pressed="'+grid+'">'+icon('grid','sm')+'</button></span>'+
       '<button class="btn ghost small icon" id="cabRef" title="Re-read folders from Drive" aria-label="Refresh" data-ic="refresh"></button></div>';
-    $('#cabDrive').innerHTML=rows.length?'<div class="dvbar">'+crumbs+tools+'</div>'+folders+fl+(!order.length&&!files.length?'<div class="tgnone">'+icon('folder')+'<b>This folder is empty</b></div>':'')
+    $('#cabDrive').innerHTML=rows.length?'<div class="dvbar">'+crumbs+mob+tools+'</div>'+folders+fl+(!order.length&&!files.length?'<div class="tgnone">'+icon('folder')+'<b>This folder is empty</b></div>':'')
       :'<div class="empty cbempty"><div class="em-ic">'+icon('folder')+'</div><h4>No linked Drive files yet</h4><p>Link a Google Drive folder and its files are filed here, sorted by account and folder just like in Drive.</p><button class="btn primary" id="cabLink" data-ic="link">Link Drive files</button></div>';
     $$('#cabDrive [data-cp]').forEach(function(b){b.onclick=function(){C.path=C.path.slice(0,+b.dataset.cp+1);drawCabDrive(cab)}});
     $$('#cabDrive [data-cd]').forEach(function(b){b.onclick=function(){C.path=C.path.concat([b.dataset.cd]);drawCabDrive(cab);window.scrollTo(0,0)}});
