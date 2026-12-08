@@ -3320,6 +3320,67 @@ label.p12opt:hover{background:none}
 :root[data-theme=dark] .shade:has(.modal.p12m){background:rgba(0,0,0,.5)}
 :root[data-theme=dark] .modal.p12m{--surface-overlay:color-mix(in srgb,var(--gray-800) 74%,var(--gray-500));--surface:color-mix(in srgb,var(--gray-800) 88%,var(--gray-500));--surface-2:color-mix(in srgb,var(--gray-800) 62%,var(--gray-500));--border:rgba(255,255,255,.12);--border-strong:rgba(255,255,255,.2)}
 :root[data-theme=dark] .ivpage .pair.invite{background:var(--surface-2);border-color:var(--border-strong)}
+/* --- round 4 --- */
+body.guest.selmode main{padding-top:0!important}
+/* guest: cover header, fixed thumbnail slot, tick over the slot, 2-pane on wide screens */
+.ghead.gcover{margin:28px 0 24px;padding:32px 36px;border-radius:var(--r-xl);background:linear-gradient(135deg,var(--accent-soft),var(--surface-2) 70%);border:1px solid var(--border)}
+.ghead.gcover h1{margin:14px 0 8px}.gcover .gtagbig{background:var(--surface);border:1px solid var(--border)}
+.glist2{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);overflow:hidden}
+.glist2 .row.grow2{position:relative;display:flex;align-items:center;gap:14px;padding:12px 16px;min-height:76px;box-sizing:border-box;cursor:pointer;border:0;border-radius:0;background:none;transition:background-color var(--dur-fast) var(--ease)}
+.glist2 .row.grow2+.row.grow2{border-top:1px solid var(--border)}
+.glist2 .row.grow2:hover{background:var(--hover)}
+.glist2 .row.grow2.cur{background:var(--accent-soft)}
+.glist2 .row.grow2.sel{background:var(--accent-soft)}
+.gslot{position:relative;flex:none;width:52px;height:52px;border-radius:var(--r-md);background:var(--surface-2);color:var(--text-3);display:inline-flex;align-items:center;justify-content:center;overflow:hidden}
+.gslot>img{width:100%;height:100%;object-fit:cover}
+.gslot .cbw{position:absolute!important;inset:0!important;width:auto!important;height:auto!important;margin:0!important;padding:0!important;display:flex;align-items:center;justify-content:center;background:color-mix(in srgb,var(--surface) 82%,transparent);opacity:0;transition:opacity var(--dur-fast) var(--ease)}
+.glist2 .row:hover .gslot .cbw,.glist2.anysel .gslot .cbw,.glist2 .row.sel .gslot .cbw{opacity:1}
+@media (hover:none){.glist2 .row:hover .gslot .cbw{opacity:0}.glist2.anysel .row .gslot .cbw{opacity:1}}
+.gtx{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.gt1{display:flex;align-items:baseline;gap:12px;min-width:0}
+.gt1 b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:var(--fs-lg);font-weight:var(--fw-semibold);color:var(--text)}
+.gd{flex:none;font-size:var(--fs-sm);color:var(--text-2);font-variant-numeric:tabular-nums}
+.gsn{display:flex;align-items:center;gap:4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:var(--fs-base);color:var(--text-2)}
+.gsn{display:block}
+.gpage.gsplit{max-width:1280px}
+.gcols{display:grid;grid-template-columns:380px minmax(0,1fr);gap:32px;align-items:start}
+.gsplit .gtools{flex-wrap:wrap;gap:var(--sp-2)}.gsplit .gsearch{flex:1 1 100%}.gsplit .gacts{flex:1;justify-content:space-between}
+.gsplit .glist2 .row.grow2{padding:12px 14px;min-height:72px}
+.gsplit .gt1 b{font-size:var(--fs-base)}.gsplit .gsn{font-size:var(--fs-md)}.gsplit .gslot{width:48px;height:48px}
+.gright{position:sticky;top:72px;max-height:calc(100vh - 88px);overflow:auto;background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);padding:28px 36px 36px;box-sizing:border-box}
+.gnhead{display:flex;align-items:flex-start;gap:var(--sp-3)}.gnhead .gtitle{flex:1;min-width:0;margin:0 0 8px}
+.gright .gtitle{font-size:30px}
+.gright .gmeta{margin-bottom:20px}
+.gright .gpaper{border-top:1px solid var(--border);padding-top:16px}
+.gnote .gnhead .gtitle{margin:10px 0 10px}
+@media (max-width:600px){
+  .ghead.gcover{margin:16px 0 18px;padding:22px 20px}
+  .glist2 .row.grow2{padding:12px;gap:12px;min-height:72px}
+  .gslot{width:46px;height:46px}
+  .gt1 b{font-size:var(--fs-base)}.gsn{font-size:var(--fs-md)}
+}
+/* link rows: one-line address + Copy link beside it */
+.p12lh .btn.icon{flex:none;color:var(--text-2)}
+.p12lh .p12sw{margin-left:4px}
+.p12url2{display:flex;align-items:center;gap:var(--sp-2);margin-top:12px}
+.p12u{flex:1;min-width:0;display:flex;align-items:center;gap:8px;height:36px;padding:0 12px;border:1px solid var(--border);border-radius:var(--r-md);background:var(--surface-2);color:var(--text-2);font-size:var(--fs-md);white-space:nowrap;overflow:hidden}
+.p12u>svg{flex:none;color:var(--text-3)}.p12u>span{overflow:hidden;text-overflow:ellipsis}
+.p12url2 .btn{flex:none;height:36px;padding:0 var(--sp-4);font-size:var(--fs-md)}
+.p12offt{margin-top:10px}
+@media (min-width:900px){.modal.p12m .p12url2 .btn,.modal.p12m .p12u{height:40px;font-size:var(--fs-base)}}
+/* send: inline error under To */
+.p12err{font-size:var(--fs-sm);color:var(--danger);margin:6px 2px 0}.p12err:empty{display:none}
+.sdto.bad{border-color:var(--danger)}.sdto.bad:focus-within{box-shadow:0 0 0 3px var(--danger-soft)}
+/* invite: selected = check mark, not a focus-looking ring; focus ring only for keyboard */
+.ivpho.on{box-shadow:none}
+.ivck{display:none;margin-left:auto;color:var(--accent)}.ivpho.on .ivck{display:inline-flex}
+.ivpho:focus:not(:focus-visible),.ivpage .field:focus:not(:focus-visible){box-shadow:none;outline:0}
+/* dark: near-black elevated sheet, subtle border, readable text, firmer scrim */
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme=light]) .shade:has(.modal.p12m){background:rgba(0,0,0,.6)}
+  :root:not([data-theme=light]) .modal.p12m{--surface-overlay:var(--surface-raised);--border:rgba(255,255,255,.1);--border-strong:rgba(255,255,255,.18);--text-2:var(--gray-300);--text-3:var(--gray-400);background:var(--surface-raised);box-shadow:0 0 0 1px rgba(255,255,255,.12),0 24px 64px rgba(0,0,0,.8)}}
+:root[data-theme=dark] .shade:has(.modal.p12m){background:rgba(0,0,0,.6)}
+:root[data-theme=dark] .modal.p12m{--surface-overlay:var(--surface-raised);--border:rgba(255,255,255,.1);--border-strong:rgba(255,255,255,.18);--text-2:var(--gray-300);--text-3:var(--gray-400);background:var(--surface-raised);box-shadow:0 0 0 1px rgba(255,255,255,.12),0 24px 64px rgba(0,0,0,.8)}
 /* ===== /P12 ===== */
 /* ===== P13 Settings & onboarding ===== */
 /* icon tiles (Apple-settings style): fixed, saturated colours that read the same in light and dark. New tokens, P13. */
@@ -7955,16 +8016,16 @@ function sendNotes(ids){
   if(ids.length>25){toast('Up to 25 notes at a time');return}
   var names=ids.slice(0,3).map(function(id){return esc(S.byId[id].title)}).join(', ')+(ids.length>3?' and '+(ids.length-3)+' more':'');
   modal('Send '+(ids.length>1?ids.length+' notes':'this note')+' by email',names,
-    '<div id="sdTo" class="sdto"><span class="p12tol">To</span><input id="sdIn" placeholder="Name or email address" autocomplete="off" spellcheck="false" aria-label="To"></div><div id="sdSug" class="sdsug"></div>'+
+    '<div id="sdTo" class="sdto"><span class="p12tol">To</span><input id="sdIn" placeholder="Name or email address" autocomplete="off" spellcheck="false" aria-label="To" aria-describedby="sdErr"></div><div class="p12err" id="sdErr" role="alert"></div><div id="sdSug" class="sdsug"></div>'+
     '<textarea id="sdMsg" rows="4" class="p12msg" placeholder="Message (optional)" aria-label="Message"></textarea>'+
     '<label class="p12opt" title="The note is in the email itself either way, pictures included"><input type="checkbox" id="sdPdf" checked class="p12tg"><span>Attach a PDF'+(ids.length>1?' of each note':'')+'</span></label>'+
     (isPhone()?'<p class="p12txt">To text it instead, <a href="#" id="sdTxt">share as PDF</a>.</p>':''),
-    '<span class="grow p12fromf" title="Sent from your own Gmail">'+p12Av(S.user||'You',S.user,'xs')+'<span>From '+esc(S.user||'your Gmail')+'</span></span><button class="btn primary" id="sdGo" data-ic="send">Send</button>');
+    '<span class="grow"></span><button class="btn primary" id="sdGo" data-ic="send">Send</button>');
   var sh=$('#shade'); if(sh) sh.querySelector('.modal').classList.add('p12m');
   var to=[],inp=$('#sdIn'),sug=$('#sdSug'),hi=0;
   function draw(){$('#sdTo').querySelectorAll('.chip').forEach(function(c){c.remove()});
     to.forEach(function(e,i){var c=document.createElement('span');c.className='chip';c.innerHTML=p12Av('',e,'xs')+esc(e)+' <b title="Remove">'+icon('x','sm')+'</b>';c.querySelector('b').onclick=function(){to.splice(i,1);draw()};$('#sdTo').insertBefore(c,inp)})}
-  function add(e){e=String(e||'').trim().replace(/[,;]+$/,'');if(!e)return;if(to.indexOf(e)<0)to.push(e);inp.value='';sug.innerHTML='';draw()}
+  function add(e){e=String(e||'').trim().replace(/[,;]+$/,'');if(!e)return;if($('#sdErr')){$('#sdErr').textContent='';$('#sdTo').classList.remove('bad')}if(to.indexOf(e)<0)to.push(e);inp.value='';sug.innerHTML='';draw()}
   function matches(){var q=inp.value.trim().toLowerCase();if(!q||!CONTACTS)return[];
     return CONTACTS.filter(function(c){return c.email.indexOf(q)>=0||(c.name||'').toLowerCase().indexOf(q)>=0}).filter(function(c){return to.indexOf(c.email)<0}).slice(0,6)}
   function showSug(){var m=matches();hi=Math.min(hi,Math.max(0,m.length-1));
@@ -7982,7 +8043,7 @@ function sendNotes(ids){
   if($('#sdX'))$('#sdX').onclick=closeModal;
   if($('#sdTxt'))$('#sdTxt').onclick=function(e){e.preventDefault();closeModal();downloadNotes(ids)};
   $('#sdGo').onclick=function(){if(inp.value.trim())add(inp.value);
-    if(!to.length){toast('Add who it goes to');inp.focus();return}
+    if(!to.length){$('#sdErr').textContent='Add who it goes to';$('#sdTo').classList.add('bad');inp.focus();return}
     var b=this;b.disabled=true;b.textContent='Sending…';
     call('api_sendNotes',ids,to.join(','),$('#sdMsg').value,{pdf:$('#sdPdf').checked}).then(function(r){closeModal();
       toast('Sent to '+r.to.join(', ')+(r.tooBig&&r.tooBig.length?' · too big to attach: '+r.tooBig.join(', '):''));
@@ -9154,7 +9215,7 @@ function friendShare(o){
       c.querySelector('b').onclick=function(){pick.splice(i,1);chips();inp.focus()};$('#fsPick').insertBefore(c,inp)});
     var on=pick.length||/@.+\./.test(inp.value),g=$('#fsGo');g.disabled=false;inp.placeholder=pick.length?'Add more':'Add friends by name or email';g.classList.toggle('primary',!!on);g.textContent=pick.length>1?'Share with '+pick.length:'Share'}
   function parse(){var v=inp.value.trim(),m=v.match(/[^\s<>,;]+@[^\s<>,;]+\.[^\s<>,;]+/);return m?{email:m[0].toLowerCase(),name:v.replace(m[0],'').replace(/[<>,;"]/g,'').trim()}:null}
-  function matches(){var q=inp.value.trim().toLowerCase(),out=friends.filter(function(f){return pick.indexOf(f.email)<0&&(!q||String(f.email).toLowerCase().indexOf(q)>=0||String(f.name||'').toLowerCase().indexOf(q)>=0)}).map(function(f){return {f:f}});
+  function matches(){var q=inp.value.trim().toLowerCase(),has={};current.forEach(function(c){has[String(c.email).toLowerCase()]=1});var out=friends.filter(function(f){return pick.indexOf(f.email)<0&&!has[String(f.email).toLowerCase()]&&(!q||String(f.email).toLowerCase().indexOf(q)>=0||String(f.name||'').toLowerCase().indexOf(q)>=0)}).map(function(f){return {f:f}});
     var p=parse();if(p&&!byMail(p.email))out.push({add:p});return out.slice(0,6)}
   function showSug(){if(document.activeElement!==inp){sug.innerHTML='';return}var m=matches();hi=Math.min(hi,Math.max(0,m.length-1));
     sug.innerHTML=m.map(function(x,i){return x.add?'<div class="sdi'+(i===hi?' on':'')+'" data-i="'+i+'"><span class="p12av sm p12c4">'+icon('plus','sm')+'</span><span class="p12pn"><b>Add '+esc(x.add.name||x.add.email)+' as a friend</b>'+(x.add.name?'<span>'+esc(x.add.email)+'</span>':'')+'</span></div>'
@@ -9163,7 +9224,7 @@ function friendShare(o){
   function choose(x){if(!x)return Promise.resolve();
     if(x.f){pick.push(x.f.email);inp.value='';chips();showSug();return Promise.resolve()}
     return call('api_friendAdd',x.add.email,x.add.name).then(function(l){friends=l;var f=byMail(x.add.email);pick.push(f?f.email:x.add.email);inp.value='';chips();showSug()}).catch(function(e){toast(e.message)})}
-  inp.oninput=function(){hi=0;chips();showSug()};inp.onfocus=showSug;inp.onblur=function(){setTimeout(function(){sug.innerHTML=''},120)};
+  inp.oninput=function(){hi=0;chips();showSug()};inp.onclick=showSug;inp.onblur=function(){setTimeout(function(){sug.innerHTML=''},120)};
   inp.onkeydown=function(e){var m=matches();
     if(e.key==='ArrowDown'){hi=Math.min(hi+1,m.length-1);showSug();e.preventDefault()}
     else if(e.key==='ArrowUp'){hi=Math.max(hi-1,0);showSug();e.preventDefault()}
@@ -10569,15 +10630,15 @@ function shareUrl(token){return location.origin+location.pathname+'#share='+b64u
 function copyText(t,msg){(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){toast(msg||'Copied')}).catch(function(){prompt('Copy this link:',t)})}
 function shareRows(list,showTag){
   if(!list.length) return '<div class="p12none p12nol">'+icon('link','sm')+'No links yet</div>';
-  return list.map(function(s){var u=shareUrl(s.token);
+  return list.map(function(s){var u=shareUrl(s.token),short=location.host+location.pathname.replace(/index\.html$/,'').replace(/\/$/,'')+'/#share=…'+String(s.token).slice(-4);
     return '<div class="shrow p12link'+(s.active?'':' off')+'" data-sid="'+esc(s.id)+'">'+
       '<div class="p12lh"><span class="p12lic">'+icon(s.active?'link':'lock','sm')+'</span><div class="shl"><b>'+esc(s.label)+'</b>'+
-      '<span class="muted">'+(s.active?'Link ready':'Link off')+(showTag?' · #'+esc(s.tag):'')+(s.count!=null?' · '+s.count+' note'+(s.count===1?'':'s'):'')+' · Created '+fmtShort(s.created)+'</span></div>'+
+      '<span class="muted">'+(s.active?'':'Off · ')+(showTag?'#'+esc(s.tag)+' · ':'')+(s.count!=null?s.count+' note'+(s.count===1?'':'s')+' · ':'')+'Created '+fmtShort(s.created)+'</span></div>'+
+      (s.active&&navigator.share?'<button class="btn ghost icon small" data-sa="send" data-ic="send" title="Send…" aria-label="Send"></button>':'')+
+      '<button class="btn ghost icon small p12del" data-sa="del" data-ic="trash" title="Delete link" aria-label="Delete link"></button>'+
       '<button type="button" class="p12sw'+(s.active?' on':'')+'" data-sa="toggle" role="switch" aria-checked="'+(!!s.active)+'" aria-label="Link on" title="'+(s.active?'On. Switch off to stop the link working':'Off. Anyone opening it sees nothing; switch on to make it work again')+'"><span class="p12swt"></span></button></div>'+
-      '<div class="p12lact">'+(s.active?'<button class="btn primary" data-sa="copy" data-ic="copy">Copy link</button><button class="btn ghost" data-sa="show">Show link</button>':'<span class="p12offt">Anyone opening it sees nothing</span>')+
-      '<span class="grow"></span>'+(s.active&&navigator.share?'<button class="btn ghost icon" data-sa="send" data-ic="send" title="Send…" aria-label="Send"></button>':'')+
-      '<button class="btn ghost icon p12del" data-sa="del" data-ic="trash" title="Delete link" aria-label="Delete link"></button></div>'+
-      (s.active?'<div class="p12urlbox" hidden>'+esc(u)+'</div>':'')+'</div>';
+      (s.active?'<div class="p12url2"><span class="p12u" title="'+esc(u)+'">'+icon('link','sm')+'<span>'+esc(short)+'</span></span><button class="btn primary small" data-sa="copy" data-ic="copy">Copy link</button></div>'
+        :'<div class="p12offt">Anyone opening this link sees nothing</div>')+'</div>';
   }).join('');
 }
 function fmtShort(d){if(!d)return'';var x=new Date(d),y=x.getFullYear()===new Date().getFullYear();return x.toLocaleDateString(undefined,y?{month:'short',day:'numeric'}:{year:'numeric',month:'short',day:'numeric'})}
@@ -10595,7 +10656,7 @@ function bindShareRows(root,list,after){
 function shareDialog(tag){
   var n=tagNotes(tag).length;
   modal('Share “'+esc(tag)+'” with a link','<span class="p12subi" title="They can search, print and download attachments, but can\'t change anything, and need no Google account. Notes you tag #'+esc(tag)+' later show up too. Give each person their own link so you can switch one off.">'+icon('eye','sm')+'Anyone with the link can view '+n+' note'+(n===1?'':'s')+icon('info','sm')+'</span>',
-    '<div class="p12new"><input class="field" id="shWho" placeholder="Who is this link for?" autocomplete="off" aria-label="Who is the link for"><button class="btn primary" id="shNew">Create link</button></div>'+
+    '<div class="p12new"><input class="field" id="shWho" placeholder="Who is this link for?" autocomplete="off" aria-label="Who is the link for"><button class="btn" id="shNew" data-ic="plus">Create link</button></div>'+
     '<div id="shl"><div class="skel block" style="height:96px"></div></div>',
     '');
   var sh=$('#shade'); if(sh) sh.querySelector('.modal').classList.add('p12m');
@@ -10634,50 +10695,69 @@ function guestExit(){G=null;document.body.classList.remove('guest','unpaired');d
 function guestTop(){return '<header class="gtop"><span class="gbrand"><img src="icons/icon-192.png" alt="" width="26" height="26">ArNotes</span><span class="grow"></span><span class="gro" title="You can read and print these notes, not change them">'+icon('eye','sm')+'Read-only</span></header>'}
 function guestBanner(){return G.owner?'<div class="gban">'+icon('info','sm')+'<span>'+(G.owner==='self'?'Preview: this is what people with this share link see.':'Someone shared these notes with you.')+'</span><span class="grow"></span><button class="btn small" id="gBack" data-ic="arrow-left">Back to my notes</button></div>':''}
 function guestFoot(){return '<footer class="gfoot"><span>Shared with <b>ArNotes</b>. You can read, search and print these notes; nothing you do here changes them.</span></footer>'}
+function guestWide(){return matchMedia('(min-width:1100px)').matches}
+/** One guest row: thumbnail slot (photo, or a note tile), title + date, one-line preview. The tick sits over the slot on hover / when selecting. */
+function guestRow(n){var v=nvGet(n.id),im=v?guestImg(v):'',sn=v?rowSnip(n):'',on=!!S.sel[n.id];
+  return '<div class="row grow2'+(on?' sel':'')+(G.cur===n.id&&guestWide()?' cur':'')+'" data-id="'+n.id+'">'+
+    '<span class="gslot">'+(im?'<img src="'+esc(im)+'" alt="" loading="lazy">':icon(n.link?'link':'note'))+'<span class="cbw" title="Select"><input type="checkbox" class="cb"'+(on?' checked':'')+' aria-label="Select '+esc(n.title)+'" tabindex="-1"></span></span>'+
+    '<span class="gtx"><span class="gt1"><b>'+esc(n.title||'Untitled')+'</b><span class="gd">'+rowDate(n.updated||n.created)+'</span></span>'+
+    '<span class="gsn">'+(sn?esc(sn):(n.att?icon('paperclip','sm')+n.att+' attachment'+(n.att>1?'s':''):'&nbsp;'))+'</span></span></div>'}
 function guestList(){
-  S.view='guest'; S.sel=S.sel||{}; G.th=G.th||{};
+  S.view='guest'; S.sel=S.sel||{};
   var q=G.q.trim().toLowerCase(), arr=G.notes.filter(function(n){return !q||n.title.toLowerCase().indexOf(q)>=0||n.tags.join(' ').toLowerCase().indexOf(q)>=0});
-  var last=G.notes.reduce(function(m,n){var d=n.updated||n.created||'';return d>m?d:m},'');
-  var row=function(n){var v=nvGet(n.id),im=v?guestImg(v):'';return rowHtml(n).replace('<div class="rb">','<div class="rb">').replace(/(<div class="row nr[^"]*)"/,'$1'+(im?' gph':'')+'"').replace('</div></div>',(im?'<span class="gth"><img src="'+esc(im)+'" alt="" loading="lazy"></span>':'')+'</div></div>')};
-  $('#main').innerHTML='<div class="gpage">'+guestTop()+guestBanner()+'<div class="ghead"><span class="gtagbig">'+icon('tag')+esc(G.info.tag)+'</span><h1>'+esc(G.info.label)+'</h1>'+
-    '<div class="gmeta"><span>'+G.notes.length+' note'+(G.notes.length===1?'':'s')+'</span>'+(last?'<span>Updated '+fmt(last)+'</span>':'')+'<span>Shared with you</span></div></div>'+
-    '<div class="gtools"><div class="gsearch"><input class="field" id="gq" type="search" placeholder="Search these notes" value="'+esc(G.q)+'" autocomplete="off" aria-label="Search these notes"></div>'+
-    '<div class="gacts"><button class="btn ghost" id="gAll">Select all</button><button class="btn primary" id="gPrint" data-ic="print">Print all</button></div></div>'+
-    (arr.length?'<div class="list glist'+(arr.some(function(n){var v=nvGet(n.id);return v&&guestImg(v)})?' hasph':'')+'">'+arr.map(row).join('')+'</div>':'<div class="empty"><div class="em-ic">'+icon('search','lg')+'</div><p>No notes match “'+esc(G.q)+'”.</p></div>')+guestFoot()+'</div>';
+  var last=G.notes.reduce(function(m,n){var d=n.updated||n.created||'';return d>m?d:m},''), wide=guestWide();
+  if(wide&&(!G.cur||!S.byId[G.cur])&&arr.length) G.cur=arr[0].id;
+  var head='<div class="ghead gcover"><span class="gtagbig">'+icon('tag')+esc(G.info.tag)+'</span><h1>'+esc(G.info.label)+'</h1>'+
+    '<div class="gmeta"><span>Shared with you</span><span>'+G.notes.length+' note'+(G.notes.length===1?'':'s')+'</span>'+(last?'<span>Updated '+fmt(last)+'</span>':'')+'</div></div>';
+  var tools='<div class="gtools"><div class="gsearch"><input class="field" id="gq" type="search" placeholder="Search these notes" value="'+esc(G.q)+'" autocomplete="off" aria-label="Search these notes"></div>'+
+    '<div class="gacts"><button class="btn ghost" id="gAll">Select all</button><button class="btn primary" id="gPrint" data-ic="print">Print all</button></div></div>';
+  var list=arr.length?'<div class="glist2'+(Object.keys(S.sel).length?' anysel':'')+'">'+arr.map(guestRow).join('')+'</div>':'<div class="empty"><div class="em-ic">'+icon('search','lg')+'</div><p>No notes match “'+esc(G.q)+'”.</p></div>';
+  $('#main').innerHTML='<div class="gpage'+(wide?' gsplit':'')+'">'+guestTop()+guestBanner()+head+
+    (wide?'<div class="gcols"><div class="gleft">'+tools+list+'</div><div class="gright" id="gRead"></div></div>':tools+list)+guestFoot()+'</div>';
   if($('#gBack')) $('#gBack').onclick=guestExit;
   $('#gq').oninput=function(){G.q=this.value;var p=this.selectionStart;guestList();var f=$('#gq');f.focus();try{f.setSelectionRange(p,p)}catch(e){}};
   $('#gAll').onclick=function(){var all=arr.every(function(n){return S.sel[n.id]});arr.forEach(function(n){if(all)delete S.sel[n.id];else S.sel[n.id]=1});guestList()};
   $('#gPrint').onclick=function(){var k=Object.keys(S.sel);printNotes(k.length?k:arr.map(function(n){return n.id}))};
-  bindRows(null,guestNote); guestPaint();
-  guestPreviews(arr);
+  bindRows(null,function(id){if(guestWide()){G.cur=id;$$('#main .glist2 .row').forEach(function(r){r.classList.toggle('cur',r.dataset.id===id)});guestPane(id)}else guestNote(id)});
+  guestPaint(); guestPreviews(arr);
+  if(wide&&G.cur) guestPane(G.cur);
+  if(!G.rz){G.rz=1;var w0=guestWide();addEventListener('resize',function(){if(!G||(S.view!=='guest'))return;var w=guestWide();if(w!==w0){w0=w;guestList()}})}
 }
-/** P12: the guest list loads each note's text (3 at a time, visible ones first) for a one-line preview and, when it has a photo, a thumbnail.
- *  The text lands in the note cache, so opening a note afterwards is instant. */
+/** P12: the guest list loads each note's text (3 at a time) for the preview line and a photo in the thumbnail slot; the text lands in the note cache. */
 function guestImg(v){var m=String(v.html||'').match(/<img[^>]+src="([^"]+)"/i);return m?m[1].replace(/&amp;/g,'&'):''}
 function guestPreviews(arr){G.pv=G.pv||{q:[],run:0,tried:{}};var P=G.pv;
   arr.slice(0,40).forEach(function(n){if(!P.tried[n.id]&&!nvGet(n.id))P.q.push(n.id)});
   (function pump(){while(P.run<3&&P.q.length){(function(id){if(P.tried[id])return;P.tried[id]=1;P.run++;
-    gCall('share_view',id).then(function(v){nvPut(id,v);var n=S.byId[id],r=$('#main .glist .row[data-id="'+id+'"]');if(!n||!r)return;
-      rowSnipPut(r,rowSnip(n));var im=guestImg(v);if(im&&!r.querySelector('.gth')){r.classList.add('gph');r.parentNode.classList.add('hasph');r.querySelector('.rb').insertAdjacentHTML('afterend','<span class="gth"><img src="'+esc(im)+'" alt=""></span>')}},function(){})
+    gCall('share_view',id).then(function(v){nvPut(id,v);var n=S.byId[id],r=$('#main .glist2 .row[data-id="'+id+'"]');if(!n||!r)return;
+      var t=document.createElement('div');t.innerHTML=guestRow(n);var nr=t.firstChild;r.replaceWith(nr);bindRows(null,S.rowOpen)},function(){})
       .then(function(){P.run--;pump()})})(P.q.shift())}})();
 }
-function guestPaint(){var k=Object.keys(S.sel).length,b=$('#gPrint');if(!b)return;b.disabled=false;b.textContent=k?'Print '+k+' selected':'Print all';
+function guestPaint(){var k=Object.keys(S.sel).length,b=$('#gPrint');var l=$('#main .glist2');if(l)l.classList.toggle('anysel',k>0);if(!b)return;b.disabled=false;b.textContent=k?'Print '+k+' selected':'Print all';
   if($('#gAll'))$('#gAll').textContent=G&&G.notes.length&&G.notes.every(function(n){return S.sel[n.id]})?'Clear':'Select all'}
+/** The note itself: title, meta, attachments, body flowing in the page. Used full-page (phone) and in the right pane (desktop). */
+function guestNoteBody(n,pane){return '<div class="gnhead"><h1 class="gtitle">'+(n.link?icon('link')+' ':'')+esc(n.title)+'</h1>'+(pane?'<button class="btn" id="gP" data-ic="print">Print</button>':'')+'</div>'+
+  '<div class="gmeta"><span>Updated '+fmt(n.updated||n.created)+'</span>'+((n.tags||[]).length?'<span class="gtag">#'+n.tags.map(esc).join('</span><span class="gtag">#')+'</span>':'')+'</div>'+
+  '<div class="atts" id="atts"></div><div class="gpaper">'+readerHtml()+'</div>'}
+function guestPane(id){var n=S.byId[id],el=$('#gRead');if(!n||!el)return;el.innerHTML=guestNoteBody(n,true);el.scrollTop=0;
+  $('#gP').onclick=function(){printNotes([id])};guestFill(id,el)}
 function guestNote(id){
   var n=S.byId[id]; if(!n) return; S.view='guestnote'; window.scrollTo(0,0);
   $('#main').innerHTML='<div class="gpage gnote">'+guestTop()+guestBanner()+'<div class="gcrumb"><button class="btn small ghost" id="gB" data-ic="chevron-left">'+esc(G.info.label)+'</button><span class="grow"></span><button class="btn small" id="gP" data-ic="print">Print</button></div>'+
-    '<h1 class="gtitle">'+(n.link?icon('link')+' ':'')+esc(n.title)+'</h1><div class="gmeta"><span>Updated '+fmt(n.updated||n.created)+'</span>'+((n.tags||[]).length?'<span class="gtag">#'+n.tags.map(esc).join('</span><span class="gtag">#')+'</span>':'')+'</div>'+
-    '<div class="atts" id="atts"></div><div class="gpaper">'+readerHtml()+'</div>'+guestFoot()+'</div>';
+    guestNoteBody(n,false)+guestFoot()+'</div>';
   if($('#gBack')) $('#gBack').onclick=guestExit;
   $('#gB').onclick=guestList; $('#gP').onclick=function(){printNotes([id])};
-  var frame=$('#main .reader');
-  (nvGet(id)?Promise.resolve(nvGet(id)):gCall('share_view',id)).then(function(v){nvPut(id,v);
+  guestFill(id,$('#main'));
+}
+function guestFill(id,root){
+  var frame=root.querySelector('.reader');
+  (nvGet(id)?Promise.resolve(nvGet(id)):gCall('share_view',id)).then(function(v){nvPut(id,v);if(!frame.isConnected)return;
     var h=String(v.html||''),extra='<base target="_blank"><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{max-width:none!important;padding:14px 16px!important;margin:0!important;word-wrap:break-word}img{max-width:100%!important;height:auto!important}</style>';
     h=/<head[^>]*>/i.test(h)?h.replace(/<head[^>]*>/i,function(m){return m+extra}):extra+h;h=readerAuto(noteDoc(h));   // P12: the note flows in the page, like a published page
-    var nf=frame.cloneNode(false);nf.removeAttribute('srcdoc');nf.classList.add('autoh');nf.setAttribute('sandbox','allow-popups allow-popups-to-escape-sandbox allow-top-navigation-by-user-activation allow-scripts');nf.dataset.k=RDK;nf.srcdoc=h;if(frame.isConnected)frame.replaceWith(nf);
-    if((v.atts||[]).length&&$('#atts')){$('#atts').innerHTML=v.atts.map(function(a,i){var ext=(String(a.filename).match(/\.([a-z0-9]{1,5})$/i)||['',''])[1].toUpperCase();
+    var nf=frame.cloneNode(false);nf.removeAttribute('srcdoc');nf.classList.add('autoh');nf.setAttribute('sandbox','allow-popups allow-popups-to-escape-sandbox allow-top-navigation-by-user-activation allow-scripts');nf.dataset.k=RDK;nf.srcdoc=h;frame.replaceWith(nf);
+    var at=root.querySelector('#atts');
+    if((v.atts||[]).length&&at){at.innerHTML=v.atts.map(function(a,i){var ext=(String(a.filename).match(/\.([a-z0-9]{1,5})$/i)||['',''])[1].toUpperCase();
         return '<a href="#" class="att" data-ga="'+i+'"><span class="atic">'+icon('paperclip')+'</span><span class="atn">'+esc(a.filename)+'</span>'+(ext?'<span class="atx">'+esc(ext)+'</span>':'')+'</a>'}).join('');
-      $$('#atts [data-ga]').forEach(function(el){el.onclick=function(e){e.preventDefault();var a=v.atts[+el.dataset.ga];toast('Opening '+a.filename+'…');
+      at.querySelectorAll('[data-ga]').forEach(function(el){el.onclick=function(e){e.preventDefault();var a=v.atts[+el.dataset.ga];toast('Opening '+a.filename+'…');
         gCall('share_att',id,a.fileId).then(function(f){openB64(f.b64,f.mime,f.name)}).catch(function(e){toast(e.message)})}})}
   }).catch(function(e){toast(e.message)});
 }
@@ -11686,7 +11766,7 @@ function showInvite(tok){
     '<div class="pair invite">'+h+'</div><p class="ivfoot">'+icon('lock','sm')+'<span>ArNotes keeps your notes, photos and receipts in <b>your own</b> Google Drive. Nobody else can see them.</span></p></div>'};
   box('<div class="ivhero"><div class="skel circle" style="width:48px;height:48px"></div><div class="skel title" style="margin-top:16px"></div><div class="skel line" style="width:80%"></div></div>');
   var PH=[['ios','iPhone','phone'],['android','Android','phone','Pixel, Samsung…'],['none','No smartphone','settings','Computer or tablet']];
-  var phSel=function(){return '<div class="ivph" role="radiogroup" aria-label="What phone do you have?">'+PH.map(function(o){return '<button type="button" class="ivpho'+(phone===o[0]?' on':'')+'" data-ph="'+o[0]+'" role="radio" aria-checked="'+(phone===o[0])+'"'+(o[3]?' title="'+o[3]+'"':'')+'>'+icon(o[0]==='none'?'note':'phone')+'<b>'+o[1]+'</b></button>'}).join('')+'</div>'};
+  var phSel=function(){return '<div class="ivph" role="radiogroup" aria-label="What phone do you have?">'+PH.map(function(o){return '<button type="button" class="ivpho'+(phone===o[0]?' on':'')+'" data-ph="'+o[0]+'" role="radio" aria-checked="'+(phone===o[0])+'"'+(o[3]?' title="'+o[3]+'"':'')+'>'+icon(o[0]==='none'?'note':'phone')+'<b>'+o[1]+'</b><span class="ivck">'+icon('check','sm')+'</span></button>'}).join('')+'</div>'};
   var draw=function(v){
     if(!v){box('<div class="ivhero"><span class="ivbig ivwarn">'+icon('warning','lg')+'</span><h1>This invite link isn\'t valid anymore</h1><p class="ivlead">Ask the person who invited you to send a new one.</p></div>');return}
     var ph=phSel();
