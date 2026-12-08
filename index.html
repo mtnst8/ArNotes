@@ -4430,6 +4430,20 @@ button.lkgo:hover{background:var(--active);color:var(--text)}
   .lkchips{padding-top:8px}
   .lkbar{min-height:38px;padding-top:2px}
 }
+.lkrows.c-none .lkrow:not(.skelrow){grid-template-columns:36px minmax(0,1fr) 112px 96px 34px}
+.lkloc{gap:6px;--ic-size:14px}.lkloc .ic{flex:none;color:var(--text-3)}
+.modal.lkm .mf .btn.primary:disabled{--b-bg:var(--accent);--b-fg:var(--on-accent);--b-bd:var(--accent);opacity:.45}
+.ibmenu a[data-ic]::before{margin-right:0}
+.lktabs button>span{white-space:nowrap}
+@media (max-width:760px){.lkrows.c-none .lkrow:not(.skelrow){grid-template-columns:36px minmax(0,1fr) 104px 34px}}
+@media (max-width:600px){
+  .lkrows.c-none .lkrow:not(.skelrow){grid-template-columns:40px minmax(0,1fr) auto 32px}
+  .modal.lkm{height:auto;max-height:92vh}
+  .modal.lkm .mb{flex:0 1 auto;min-height:0}
+  #lkBrowse{flex:0 1 auto;min-height:0}
+  .lklist{flex:0 1 auto;min-height:180px}
+  .lkchips{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 56px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 56px),transparent);padding-right:40px}
+}
 /* ===== /P19 ===== */
 /* ===== P15 Photo gallery ===== */
 /* header: title, last check, Check for new, Add photos */
@@ -7272,8 +7286,8 @@ function linkExplain(r,force){
   return true;
 }
 function linkDialog(){
-  var st={tab:'root',where:'root',q:'',sel:{},data:null,type:'',owner:'',cache:{},seq:0,watched:null};
-  var tabs=[['root','My Drive','cabinet'],['shared','Shared<span class="lkl"> with me</span>','users'],['recent','Recent','clock'],['paste','Paste<span class="lkl"> links</span>','link']];
+  var st={tab:'root',where:'root',q:'',sel:{},data:null,type:'',owner:'',cache:{},seq:0,watched:null,loc:{},col:'own'};
+  var tabs=[['root','<span>My Drive</span>','cabinet'],['shared','<span>Shared<span class="lkl"> with me</span></span>','users'],['recent','<span>Recent</span>','clock'],['paste','<span>Paste<span class="lkl"> links</span></span>','link']];
   modal('Link Drive files','<span class="lklong">Pick Drive files to wrangle here. They stay put in Drive: ArNotes never renames, edits or deletes them.</span><span class="lkshort">Files stay in Drive. ArNotes never changes them.</span>',
     '<div class="lkhead">'+
       '<div class="lksearch">'+icon('search','sm')+'<input id="lkQ" type="search" placeholder="Search Drive by name" autocomplete="off" aria-label="Search Drive by name"><button type="button" class="lkqx" id="lkQx" aria-label="Clear search" title="Clear search" data-ic="x" hidden></button></div>'+
@@ -7305,7 +7319,9 @@ function linkDialog(){
   function skel(){LIST.innerHTML='<div class="lkrows">'+[62,48,70,40,56,44].map(function(w){return '<div class="lkrow skelrow"><span class="lkcbw"></span><span class="lkfi skel"></span><span class="skel line" style="width:'+w+'%"></span></div>'}).join('')+'</div>'}
   function fetchList(where,q){var key=where+'\u0001'+(q||'');
     if(st.cache[key]&&Date.now()-st.cache[key].t<120000) return Promise.resolve(st.cache[key].d);
-    return call('api_driveList',where,q||'').then(function(d){st.cache[key]={t:Date.now(),d:d};return d})}
+    return call('api_driveList',where,q||'').then(function(d){st.cache[key]={t:Date.now(),d:d};
+      if(!q){var ln=where==='root'?'My Drive':where==='shared'?'Shared with me':d.path&&d.path.length?d.path[d.path.length-1].name:'';if(ln)(d.items||[]).forEach(function(it){if(!st.loc[it.id])st.loc[it.id]=ln})}
+      return d})}
   function load(where,q){var my=++st.seq; st.where=where; st.q=q||''; if(!st.q) st.owner=''; skel(); drawChips(null); drawBar(null);
     fetchList(where,st.q).then(function(d){if(my!==st.seq||!$('#lkList'))return; st.data=d;
       if(!st.q&&where!=='root'&&where!=='shared'&&d.path&&d.path.length){var last=d.path[d.path.length-1],rf=(store('lkRecentF')||[]).filter(function(x){return x.id!==last.id});rf.unshift({id:last.id,name:last.name});store('lkRecentF',rf.slice(0,6))}
@@ -7363,13 +7379,15 @@ function linkDialog(){
       '<button type="button" class="lkname" role="gridcell" '+(it.folder?'data-open="1" title="Open '+esc(it.name)+'"':'title="'+esc(it.name)+'"')+'>'+
         '<span class="lkfi ft-'+ft[0]+'" title="'+ft[1]+'">'+icon(ft[2])+'</span>'+
         '<span class="lkfn"><b>'+esc(it.name)+'</b><small>'+(it.owner&&it.owner!==S.user?'<span>'+esc(who.replace(/@.*$/,''))+'</span>':'')+(dt?'<span>'+(it.folder?'':'Modified ')+esc(dt)+'</span>':'')+'</small></span></button>'+
-      '<span class="lkown" role="gridcell" title="'+esc(it.owner||'')+'">'+lkAv(it.owner)+'<span class="truncate">'+esc(who)+'</span></span>'+
+      (st.col==='loc'?'<span class="lkown lkloc" role="gridcell" title="'+esc(st.loc[it.id]||'')+'">'+(st.loc[it.id]?icon(st.loc[it.id]==='Shared with me'?'users':'folder','sm')+'<span class="truncate">'+esc(st.loc[it.id])+'</span>':'')+'</span>'
+        :st.col==='own'?'<span class="lkown" role="gridcell" title="'+esc(it.owner||'')+'">'+(it.owner!==S.user?lkAv(it.owner)+'<span class="truncate">'+esc(who)+'</span>':'')+'</span>':'')+
       '<span class="lkmod tnum" role="gridcell">'+esc(dt)+'</span>'+
       '<span class="lkst" role="gridcell">'+badge+'</span>'+
       (it.folder?'<button type="button" class="lkgo" data-go="1" aria-label="Open '+esc(it.name)+'" title="Open folder">'+icon('chevron-right','sm')+'</button>':'<span class="lkgo"></span>')+'</div>'}
   function draw(){var d=st.data; if(!d) return;
     drawChips(d); drawBar(d);
     var items=visible(), recent=st.where==='recent';
+    st.col=recent?'loc':items.some(function(it){return it.owner!==S.user})?'own':'';
     var inFolder=!st.q&&!recent&&st.where!=='root'&&st.where!=='shared';
     var folderName=inFolder&&d.path&&d.path.length?d.path[d.path.length-1].name:'';
     var h='';
@@ -7383,7 +7401,7 @@ function linkDialog(){
       h+='<div class="lksec"><span>Recently changed files</span><span class="lgn">'+items.length+'</span></div>'}
     if(items.length){var allSel=items.filter(function(it){return !(it.linked||it.synced)});
       var nOn=allSel.filter(function(it){return st.sel[it.id]}).length;
-      h+='<div class="lkrows">'+(recent?'':'<div class="lkrow lkhdr" role="row"><label class="lkcbw" title="Select all"><input type="checkbox" id="lkAll" aria-label="Select all"'+(allSel.length&&nOn===allSel.length?' checked':'')+(allSel.length?'':' disabled')+'></label><span class="lkname">Name</span><span class="lkown">Owner</span><span class="lkmod">Last modified</span><span class="lkst"></span><span class="lkgo"></span></div>')+
+      h+='<div class="lkrows'+(st.col?'':' c-none')+'">'+(recent?'':'<div class="lkrow lkhdr" role="row"><label class="lkcbw" title="Select all"><input type="checkbox" id="lkAll" aria-label="Select all"'+(allSel.length&&nOn===allSel.length?' checked':'')+(allSel.length?'':' disabled')+'></label><span class="lkname">Name</span>'+(st.col?'<span class="lkown">'+(st.col==='loc'?'Location':'Owner')+'</span>':'')+'<span class="lkmod">Last modified</span><span class="lkst"></span><span class="lkgo"></span></div>')+
         items.map(rowHtml).join('')+'</div>';
       setTimeout(function(){var a=$('#lkAll');if(a)a.indeterminate=nOn>0&&nOn<allSel.length},0)}
     else h+='<div class="tgnone lkempty0">'+icon(st.q?'search':st.type||st.owner?'filter':'folder')+'<b>'+(st.q?'No files named like “'+esc(st.q)+'”':st.type||st.owner?'Nothing here matches those filters':'This folder is empty')+'</b>'+(st.q?'<span>Check the spelling, or try part of the name.</span>':'')+'</div>';
@@ -7408,7 +7426,10 @@ function linkDialog(){
   function what(nf,nd){return [nd?plural(nd,'folder'):'',nf?plural(nf,'file'):''].filter(Boolean).join(' and ')}
   function info(){var gb=$('#lnkGo'),inf=$('#lkInfo');
     if(st.tab==='paste'){var p=pasted(),nd=p.filter(function(x){return x.folder}).length;
-      gb.textContent=p.length?'Link '+what(p.length-nd,nd):'Link';gb.disabled=!p.length;inf.textContent='';
+      var sid=Object.keys(st.sel).filter(function(i){return !p.some(function(x){return x.id===i})}),snd=sid.filter(function(i){return st.sel[i].folder}).length,tot=p.length+sid.length;
+      gb.textContent=tot?'Link '+what(tot-nd-snd,nd+snd):'Link';gb.disabled=!tot;
+      inf.innerHTML=sid.length?'<b>'+sid.length+' selected</b><button type="button" class="lkclr" id="lkSelX">Clear</button>':'';
+      if($('#lkSelX')) $('#lkSelX').onclick=function(){st.sel={};if(st.data)draw();info()};
       $('#lkFound').innerHTML=p.length?'<div class="lksec"><span>Found</span><span class="lgn">'+p.length+'</span></div><div class="lkfound">'+p.map(function(x){var ft=x.folder?['fold','folder']:[x.kind==='other'?'doc':x.kind,x.kind==='sheet'?'sheet':'note'];
         return '<div class="lkfl"><span class="lkfi ft-'+ft[0]+'">'+icon(ft[1],'sm')+'</span><span class="truncate mono">'+esc(x.id)+'</span><span class="lkfk">'+(x.folder?'Folder · ArNotes will watch it':({sheet:'Spreadsheet',slide:'Presentation',doc:'Document'}[x.kind]||'File'))+'</span></div>'}).join('')+'</div>':'';return}
     var ids=Object.keys(st.sel), nd=ids.filter(function(i){return st.sel[i].folder}).length, n=ids.length;
@@ -7440,7 +7461,7 @@ function linkDialog(){
           $('#lkWhy').onclick=function(){t.classList.remove('on','undo');linkExplain(r,true)}}}
       else if(!r.notes.length&&!(r.folders||[]).length) toast(txt,3200);
     }).catch(function(e){if(!$('#lnkGo'))return;b.classList.remove('busy');b.textContent=old;if(btn)btn.disabled=false;toast('Could not link: '+e.message);info()});}
-  $('#lnkGo').onclick=function(){if(st.tab==='paste'){var t=$('#lnkTxt').value.trim();if(t)doLink(t);return}
+  $('#lnkGo').onclick=function(){if(st.tab==='paste'){var t=[$('#lnkTxt').value.trim()].concat(Object.keys(st.sel)).filter(Boolean).join('\n');if(t)doLink(t);return}
     var ids=Object.keys(st.sel); if(ids.length) doLink(ids.join('\n'))};
   load('root');
   if(!matchMedia('(pointer:coarse)').matches) setTimeout(function(){var q=$('#lkQ');if(q)q.focus()},40);
