@@ -2573,6 +2573,39 @@ body.hdragging,body.hdragging *{cursor:grabbing!important;user-select:none!impor
 .hczn{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}
 .hcz .btn.small{border-radius:var(--r-sm)}
 @media (max-width:899px){.home{padding-bottom:calc(var(--tabbar-h,60px) + 16px)}}
+
+/* round 3: calmer cards, cleaner customize, compact phone header */
+.hhead{align-items:center}
+.hc{height:152px}
+.hce2{color:var(--text-3);font-style:italic}
+.hct{overflow-wrap:anywhere}
+.hcb{gap:6px;-webkit-mask-image:linear-gradient(#000 calc(100% - 14px),transparent);mask-image:linear-gradient(#000 calc(100% - 14px),transparent)}
+.hcs{-webkit-line-clamp:2!important;overflow-wrap:anywhere;word-break:break-word}
+.hc.hasimg .hcs{-webkit-line-clamp:1!important}
+.hc .th{height:72px}
+.hck{gap:4px}
+.hpg{margin-top:0;padding-top:2px}
+.hmtw{min-height:0;overflow:hidden;-webkit-mask-image:linear-gradient(#000 55%,transparent);mask-image:linear-gradient(#000 55%,transparent)}
+.hmt td{padding:2px 5px}
+.hctags{flex-wrap:nowrap;overflow:hidden}
+.hcfoot{display:none}
+.hsd{display:none}
+.hpmore{position:absolute;z-index:2;left:50%;bottom:10px;transform:translateX(-50%);border:1px solid var(--border);background:var(--surface-raised);color:var(--text-2);font:inherit;font-size:var(--fs-xs);font-weight:var(--fw-medium);height:26px;padding:0 12px;border-radius:var(--r-full);box-shadow:var(--sh-sm);cursor:pointer}
+.hpmore:hover{color:var(--text);border-color:var(--border-strong)}
+.hpbody::after{height:64px}
+.hcust .hw>.wg{opacity:1;filter:none}
+.hcust .hw>.wg>.wh{display:none}
+.hcust .hw>.wg.hero>.hcards{pointer-events:none}
+@media (max-width:899px){
+  .hdate,#hCust{display:none}
+  .hsd{display:inline;color:var(--text-2)}
+  .hlg{display:none}
+  .hhead{margin:var(--sp-1) 0 var(--sp-4)}
+  .hsum{margin-top:0;font-size:var(--fs-md)}
+  .hcfoot{display:flex;justify-content:center;margin-top:var(--sp-5)}
+  .hcfoot .btn{color:var(--text-2)}
+}
+@media (max-width:600px){.hc{height:164px}.hcs{-webkit-line-clamp:3!important}}
 /* ===== /P9 ===== */
 /* ===== P10 Tasks ===== */
 /* quick add: a + in the check column, so it reads as the next row */
@@ -5795,17 +5828,18 @@ function cardPrev(n,small){
   var tx=function(e){return (e.textContent||'').replace(/\s+/g,' ').trim()};
   var ck=[].slice.call(d.querySelectorAll('li')).map(function(li){var t=tx(li),m=t.match(/^([☐☑☒])\s*/);return m?{on:m[1]!=='☐',t:t.slice(m[0].length)}:null}).filter(Boolean);
   var out='';
-  if(ck.length>=2){var done=ck.filter(function(c){return c.on}).length, sh=ck.filter(function(c){return !c.on}).concat(ck.filter(function(c){return c.on})).slice(0,small?2:4);
+  if(ck.length>=2){var done=ck.filter(function(c){return c.on}).length, sh=ck.filter(function(c){return !c.on}).concat(ck.filter(function(c){return c.on})).slice(0,small?1:2);
     out='<div class="hck">'+sh.map(function(c){return '<div class="hci'+(c.on?' on':'')+'"><span class="hcb2">'+(c.on?icon('check','sm'):'')+'</span><span>'+esc(c.t)+'</span></div>'}).join('')+'</div>'+
       '<div class="hpg" title="'+done+' of '+ck.length+' done"><span class="hpgb"><i style="width:'+Math.round(100*done/ck.length)+'%"></i></span><span>'+done+'/'+ck.length+' done</span></div>'}
   else{var tb=d.querySelector('table'), sn=n.sheet?'':rowSnip(n);
     if(tb&&(!sn||sn.length<70)){var all=[].slice.call(tb.querySelectorAll('tr')).filter(function(r){return tx(r)}).map(function(r){return [].slice.call(r.children).map(tx)});
       if(all.length&&all[0].every(function(c){return !c||/^[A-Z]{1,2}$/.test(c)}))all.shift();   // a sheet's A B C header row
       if(all.length&&all.every(function(r){return /^\d*$/.test(r[0]||'')}))all=all.map(function(r){return r.slice(1)});   // and its 1 2 3 row numbers
-      var rows=all.slice(0,small?2:4);
-      out=(sn&&!small?'<div class="hcs hcs1">'+esc(sn)+'</div>':'')+'<table class="hmt">'+rows.map(function(r){return '<tr>'+r.slice(0,3).map(function(c){return '<td>'+esc(c)+'</td>'}).join('')+'</tr>'}).join('')+'</table>'}
+      var rows=all.slice(0,small?2:3);
+      out='<div class="hmtw"><table class="hmt">'+rows.map(function(r){return '<tr>'+r.slice(0,3).map(function(c){return '<td>'+esc(c)+'</td>'}).join('')+'</tr>'}).join('')+'</table></div>'}
     else if(sn) out='<div class="hcs">'+esc(sn)+'</div>';
-    else{var tg=n.tags.slice(0,3);out=tg.length?'<div class="hctags">'+tg.map(function(t){return '<span class="chip tchip tstat"><span class="ntn">'+icon('tag','sm')+'<span>'+esc(t)+'</span></span></span>'}).join('')+'</div>':'<div class="hcs subtle">Empty note</div>'}}
+    else{var w=typeof whenTags==='function'?n.tags.filter(function(t){return whenTags().indexOf(t)>=0&&t!==TASK_TAG}):[];
+      out=n.tags.indexOf(TASK_TAG)>=0?'<div class="hci"><span class="hcb2"></span><span>Open task'+(w.length?' · '+esc(w[0]):'')+'</span></div>':'<div class="hcs hce2">No text yet</div>'}}
   return HPREV_[key]=out;
 }
 function cardHtml(n){
@@ -5862,23 +5896,24 @@ function viewHome(){
   };
   var order=homeOrder(), vis=order.filter(function(k){return hid.indexOf(k)<0});
   var date=new Date().toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'});
-  var sum=[]; sum.push(inbox.length?'<button class="lnk" data-go="inbox"><b>'+inbox.length+'</b> note'+(inbox.length>1?'s':'')+' to file</button>':'<span>Inbox is clear</span>');
-  if(S.parent.hasOwnProperty(TASK_TAG)) sum.push('<button class="lnk" id="hSumTk"><b>'+tasksN+'</b><span> open task'+(tasksN===1?'':'s')+'</span></button>');
+  var sum=[];   sum.push(inbox.length?'<button class="lnk" data-go="inbox"><b>'+inbox.length+'</b><span class="hlg"> note'+(inbox.length>1?'s':'')+'</span> to file</button>':'<span>Inbox is clear</span>');
+  if(S.parent.hasOwnProperty(TASK_TAG)) sum.push('<button class="lnk" id="hSumTk"><b>'+tasksN+'</b><span><span class="hlg"> open</span> task'+(tasksN===1?'':'s')+'</span></button>');
   $('#main').classList.add('wide');
   $('#main').innerHTML='<div class="home'+(S.hcust?' hcust':'')+'">'+
     (S.hcust?'<div class="hcbar" role="region" aria-label="Customize Home"><div class="hcbt"><b>Customize Home</b><span>Drag boxes or use the arrows to move them. Hide the ones you don\'t use.</span></div>'+
         '<span class="grow"></span><button class="btn ghost small" id="hReset" data-ic="refresh" title="Show every box in the original order">Reset layout</button><button class="btn primary small" id="hDone">Done</button></div>'+
         (hid.length?'<div class="hshelf"><span class="section-label">Hidden boxes</span>'+hid.map(function(k){return '<button class="chip" data-hshow="'+k+'" data-ic="plus" title="Show on Home">'+esc(HOME_NAMES[k])+'</button>'}).join('')+'</div>':'')
       :'')+
-    '<div class="hhead"><div class="hhl"><div class="hdate">'+esc(date)+'</div><h1>'+hi+'</h1><div class="hsum">'+sum.join('<span class="dot">·</span>')+'</div></div>'+
+    '<div class="hhead"><div class="hhl"><div class="hdate">'+esc(date)+'</div><h1>'+hi+'</h1><div class="hsum"><span class="hsd">'+esc(new Date().toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'}))+'<span class="dot">·</span></span>'+sum.join('<span class="dot">·</span>')+'</div></div>'+
       (S.hcust?'':'<button class="btn ghost small" id="hCust" data-ic="edit" title="Show, hide and reorder the boxes on Home">Customize</button>')+'</div>'+
     '<div class="hgrid" id="hgrid">'+vis.map(function(k){return box[k]}).join('')+'</div>'+
+    (S.hcust?'':'<div class="hcfoot"><button class="btn ghost small" id="hCust2" data-ic="edit">Customize Home</button></div>')+
     (!vis.length?'<div class="empty"><div class="em-ic">'+icon('home')+'</div>Every box is hidden.<button class="btn" id="hShowAll">Show all boxes</button></div>':'')+
    '</div>';
   if($('#hcards')) drawCards(); drawPin(); drawTasks(); bindHome(); homeDrag();
   var tw=$('#htasks'); if(tw&&tw.style.display==='none') tw.parentNode.style.display='none';
   if(tw&&window.MutationObserver){var mo=new MutationObserver(function(){var b=$('#hSumTk b');if(!b)return;var c=(typeof tkOpen==='function'?tkOpen():S.notes.filter(function(n){return n.tags.indexOf(TASK_TAG)>=0})).length;
-    b.textContent=c;b.parentNode.lastChild.textContent=' open task'+(c===1?'':'s')});mo.observe(tw,{childList:true})}
+    b.textContent=c;b.parentNode.lastChild.innerHTML='<span class="hlg"> open</span> task'+(c===1?'':'s')});mo.observe(tw,{childList:true})}
   homeMasonry();
   call('api_homeExtras').then(function(x){S.pinned=x.pinned||'';drawPin();var sc=$('#scratch');if(sc&&!sc.dataset.dirty){sc.value=x.scratch||'';}}).catch(function(){});
 }
@@ -5947,7 +5982,7 @@ function viewTrash(){
     if(S.view==='trash')draw()}).catch(function(){});
 }
 /* ---------- Home boxes: Customize shows, hides and moves boxes (arrows, or drag by the grip); kept on this device ---------- */
-var HOME_BOXES=['notes','tasks','scratch','pin','inbox','shortcuts','shared','tags'];
+var HOME_BOXES=['notes','tasks','pin','scratch','inbox','shortcuts','shared','tags'];
 function homeOrder(){var o=(store('homeOrder')||[]).filter(function(k){return HOME_BOXES.indexOf(k)>=0});HOME_BOXES.forEach(function(k){if(o.indexOf(k)<0)o.push(k)});return o}
 function homeSetOrder(vis){var hid=homeHidden(),o=vis.slice();homeOrder().forEach(function(k){if(o.indexOf(k)<0)o.push(k)});store('homeOrder',o)}
 function homeMove(k,d){var hid=homeHidden(),vis=homeOrder().filter(function(x){return hid.indexOf(x)<0}),i=vis.indexOf(k),j=i+d;if(i<0||j<0||j>=vis.length)return;
@@ -6209,7 +6244,7 @@ function drawPin(){
   if(!n){ el.innerHTML=hHead('Pinned note')+'<div class="empty"><div class="em-ic">'+icon('pin')+'</div>Pin a note you use often to keep it handy.<button class="btn small" id="pinPick">Choose a note</button></div>'; }
   else el.innerHTML=hHead('Pinned note',null,'<button class="btn ghost icon small" id="pinMore" title="Pinned note options" data-ic="more"></button>')+
     '<button class="hpt" data-open="'+n.id+'" title="Open the note">'+icon('pin','sm')+'<span>'+esc(n.title||'Untitled')+'</span>'+icon('chevron-right','sm')+'</button>'+
-    '<div class="hpbody"><iframe class="reader hpr" sandbox="allow-popups allow-popups-to-escape-sandbox allow-top-navigation-by-user-activation" title="'+esc(n.title)+'" srcdoc="'+esc('<p style="font:13px sans-serif;color:#888;padding:8px">Loading…</p>')+'"></iframe></div>';
+    '<div class="hpbody"><button class="hpmore" data-open="'+n.id+'">Show all</button><iframe class="reader hpr" sandbox="allow-popups allow-popups-to-escape-sandbox allow-top-navigation-by-user-activation" title="'+esc(n.title)+'" srcdoc="'+esc('<p style="font:13px sans-serif;color:#888;padding:8px">Loading…</p>')+'"></iframe></div>';
   if($('#pinPick')) $('#pinPick').onclick=pickPin;
   if(n) pinFill($('#hpin .hpr'),n.id);
   if($('#pinMore')) $('#pinMore').onclick=function(e){e.stopPropagation();moreMenu(this,[
@@ -6237,6 +6272,7 @@ function bindHome(){
   if($('#hSumTk'))$('#hSumTk').onclick=function(){showTag(TASK_TAG)};
   $$('.home [data-tagq]').forEach(function(c){c.onclick=function(){$('#q').value=qTagTok(c.dataset.tagq);runSearch()}});
   // Customize
+  if($('#hCust2')) $('#hCust2').onclick=function(){$('#hCust').onclick()};
   if($('#hCust')) $('#hCust').onclick=function(){S.hcust=true;viewHome();window.scrollTo(0,0);var m=$('#main');if(m)m.scrollTop=0};
   if($('#hDone')) $('#hDone').onclick=function(){S.hcust=false;viewHome()};
   if($('#hReset')) $('#hReset').onclick=function(){try{localStorage.removeItem('arenote.homeOrder');localStorage.removeItem('arenote.homeHide')}catch(e){}viewHome();toast('Home layout reset')};
