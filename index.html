@@ -1386,7 +1386,43 @@ textarea.atc-txt{flex:1;min-width:0;border:0!important;outline:0;box-shadow:none
 .atc-a .btn.primary{padding:0 var(--sp-3)}
 .atc-k{text-align:left;margin-left:26px;margin-top:var(--sp-1)}
 @media (max-width:600px){.atc-in{flex-wrap:nowrap}.atc-a{width:auto}.atc-k{display:none}}
-.nv.qe-editing #ehere{visibility:hidden}   /* already editing: the toolbar below is the way out */
+/* -- round 5 -- */
+.qecan[hidden],#qeNo[hidden]{display:none!important}
+/* Done takes Edit's place in the note header; no gap, no jump */
+.nv.qe-editing #ehere{display:none!important;visibility:visible}
+.nvbar .btn.qeok{min-width:72px}
+.nvbar .btn.qeok .spinner,.qetools .btn.qeok .spinner{width:12px;height:12px;border-width:1.5px;border-color:color-mix(in srgb,var(--on-accent) 35%,transparent);border-top-color:var(--on-accent);margin-right:var(--sp-1)}
+.qest.is-saved{color:var(--text-3)}
+.qest.is-saved .ic{color:var(--accent)}
+.qe-pg .qest{display:inline-flex!important;margin-right:var(--sp-1)}
+.qe-pg .qest:empty{display:none!important}
+.qe.qein.qe-pg{margin-top:0}
+.qe-pg .qetin{padding:var(--sp-1) var(--sp-2);min-height:40px}
+.qe-pg .qebody{padding-top:var(--sp-1)}
+/* Insert menu: a deliberate "more in Google Docs" row */
+.qe-menu .qe-mdoc{min-height:48px;align-items:center;gap:10px}
+.qe-menu .qe-mdoc .qe-m2{display:flex;flex-direction:column;line-height:var(--lh-snug);flex:1}
+.qe-menu .qe-mdoc .qe-m2 b{font-weight:var(--fw-medium)}
+.qe-menu .qe-mdoc .qe-m2 small{font-size:var(--fs-xs);color:var(--text-3)}
+.qe-menu .qe-mdoc>.ic:last-child{width:13px;height:13px;color:var(--text-3)}
+.qe-menu .qe-mlow{font-size:var(--fs-sm);color:var(--text-2);min-height:30px;padding-left:36px}
+/* phone sheets: grab handle + title */
+.qe-shh{display:flex;flex-direction:column;align-items:center;gap:var(--sp-2);padding:2px 0 var(--sp-2)}
+.qe-grab{width:36px;height:4px;border-radius:var(--r-full);background:var(--border-strong)}
+.qe-shh b{align-self:flex-start;padding:0 var(--sp-3);font-size:var(--fs-sm);font-weight:var(--fw-semibold);color:var(--text-2);text-transform:uppercase;letter-spacing:var(--tracking-caps)}
+.menu.qe-sheet .qe-mdoc{min-height:56px}
+/* Add text: a real (calm) field under the note */
+.atc{border-top:0;padding-top:0;margin:var(--sp-5) 0 var(--sp-3)}
+.atc-in,.atc-in:focus-within{flex-direction:column;align-items:stretch;gap:var(--sp-2);padding:var(--sp-2) var(--sp-2) var(--sp-2) var(--sp-3);border:1px solid var(--border-strong);border-radius:var(--r-md);background:var(--surface);box-shadow:none}
+.atc-in:focus-within{border-color:color-mix(in srgb,var(--text-3) 70%,var(--border-strong))}
+.atc-ic{display:none}
+textarea.atc-txt{min-height:40px;height:40px;padding:8px 2px 2px;font-size:var(--fs-base)}
+.atc-a{align-self:stretch;display:flex;align-items:center;justify-content:flex-end;gap:var(--sp-2);margin:0}
+.atc-a .btn{height:var(--ctl-h);padding:0 var(--sp-3);font-size:var(--fs-md)}
+.atc-a .btn.primary{padding:0 var(--sp-4)}
+.atc-k{display:none}
+.atc-a .atc-k2{margin-right:auto;font-size:var(--fs-xs);color:var(--text-3)}
+@media (max-width:600px){.atc-in{flex-wrap:nowrap}.atc-a{width:auto}.atc-a .atc-k2{display:none}}
 /* ===== /P4 ===== */
 /* ===== P5 New note / quick capture ===== */
 .nn{max-width:1040px;margin:0 auto}
@@ -7747,7 +7783,8 @@ function quickEdit(n,after,host){
   function tb(c,ic,lbl,key){return '<button type="button" class="qeb" data-c="'+c+'" title="'+lbl+(key?' ('+key+')':'')+'" aria-label="'+lbl+'"'+(/^(bold|italic|underline|insertUnorderedList|insertOrderedList|link)$/.test(c)?' aria-pressed="false"':'')+'>'+icon(ic)+'</button>'}
   var sep='<span class="qesep" aria-hidden="true"></span>';
   var okB=mob?'<button class="btn small qeok qedone" id="qeOk" title="Save and close">Done</button>'
-    :'<button class="btn small qeok is-clean" id="qeOk" disabled title="Save ('+kbd+'S)">'+icon('check','sm')+'<span>Saved</span></button>';
+    :'<button class="btn small primary qeok" id="qeOk" title="Finish editing ('+kbd+'S saves)">Done</button>';
+  var stay=!mob;   // desktop: Save keeps you editing ("Saved 10:31"); Done closes
   var STY={p:'Normal text',h1:'Heading',h2:'Subheading',h3:'Small heading'};
   var gd=!isPhone()&&store('qeAlways')!==false;   // "use Google Docs editor instead" lives in the Insert menu
   var pg=inl&&host.id==='nbody';   // the note view's own body: edit in place, keeping the page around it
@@ -7764,9 +7801,9 @@ function quickEdit(n,after,host){
       tb('bold',I('nn-bold','fmt-bold'),'Bold',kbd+'B')+tb('italic',I('nn-italic','fmt-italic'),'Italic',kbd+'I')+tb('underline','fmt-underline','Underline',kbd+'U')+sep+
       tb('insertUnorderedList',I('nn-ul','fmt-ul'),'Bulleted list')+tb('insertOrderedList',I('nn-ol','fmt-ol'),'Numbered list')+sep+
       tb('link','link','Link',kbd+'K')+(dsk?'':tb('removeFormat','fmt-clear','Clear formatting'))+
-      (dsk?'<span class="grow"></span><span class="qest" id="qeSt" aria-live="polite"></span><button class="btn small ghost qecan" id="qeNo" title="Close without saving (Esc)">Cancel</button>'+okB:'');
+      (dsk?'<span class="grow"></span><span class="qest" id="qeSt" aria-live="polite"></span><button class="btn small ghost qecan" id="qeNo" hidden title="Throw away the changes since the last save">Discard changes</button>'+okB:'');
   var ov=document.createElement('div');ov.className='qe'+(inl?' qein':'')+(mob?' qe-m':'')+(dsk?' qe-d':'')+(pg?' qe-pg':'');ov.id='qe';
-  ov.innerHTML=(dsk?'':'<div class="qehead"><button class="btn small'+(mob?' ghost':'')+'" id="qeNo" title="Close without saving (Esc)">Cancel</button>'+
+  ov.innerHTML=(dsk?'':'<div class="qehead"><button class="btn small'+(mob?' ghost':' ghost qecan')+'" id="qeNo"'+(mob?'':' hidden')+' title="'+(mob?'Close without saving (Esc)':'Throw away the changes since the last save')+'">'+(mob?'Cancel':'Discard changes')+'</button>'+
       '<div class="qettl grow">'+(inl?'<b>Editing</b>':'')+'<span class="qest" id="qeSt" aria-live="polite">Opening…</span></div>'+
       okB+'</div>')+
     '<div class="qetools" role="toolbar" aria-label="Formatting"><div class="qetin">'+tools+'</div></div>'+
@@ -7776,13 +7813,14 @@ function quickEdit(n,after,host){
   var nvEl=pg?host.closest('.nv'):null;if(nvEl)nvEl.classList.add('qe-editing');
   if(inl){host.replaceWith(ov);S.qeIn={id:n.id,dirty:dirty};   // keep showing the note (dimmed) while it opens for editing
     var hs=host.getAttribute('style')||'';$('#qeSegs').innerHTML='';host.style.cssText=hs+';height:calc(100% - 40px);min-height:0;opacity:.55;pointer-events:none;border:0';$('#qeSegs').appendChild(host)}else{document.body.appendChild(ov);document.body.classList.add('qeon')}
-  var data=null,orig=[],saving=false;
+  var slot=pg&&$('.nv #ehere');if(slot){var okEl=$('#qeOk');okEl.classList.remove('small');slot.insertAdjacentElement('afterend',okEl)}   // Done sits where Edit was
+  var data=null,orig=[],saving=false,didSave=false;
   var st=$('#qeSt'),tEl=$('#qeTitle');
   function setSt(kind,txt){if(!st)return;st.className='qest'+(kind?' is-'+kind:'');st.innerHTML=(kind==='saving'?'<span class="spinner"></span>':kind==='saved'?icon('check','sm'):'')+esc(txt)}
-  function okState(k){var b=$('#qeOk');if(!b)return;if(mob){b.disabled=false;b.textContent='Done';return}b.classList.toggle('primary',k!=='clean');b.classList.toggle('is-clean',k==='clean');
-    if(k==='clean'){b.disabled=true;b.innerHTML=icon('check','sm')+'<span>Saved</span>'}else if(k==='dirty'){b.disabled=false;b.textContent='Save'}}
+  function okState(k){var b=$('#qeOk');if(!b)return;b.disabled=false;if(mob){b.textContent='Done';return}
+    b.textContent=k==='dirty'?'Save':'Done';b.title=k==='dirty'?'Save ('+kbd+'S)':'Finish editing';var d=$('#qeNo');if(d)d.hidden=k!=='dirty'}
   function idle(){setSt('',dsk||isPhone()?'':kbd+'S saves · Esc cancels')}
-  function changed(){okState('dirty');if(!saving)setSt('dirty',dsk?'':'Unsaved changes');ph()}
+  function changed(){okState('dirty');if(!saving)setSt('dirty',mob?'Unsaved changes':'');ph()}
   function ph(){$$('#qeBody .qeseg').forEach(function(e){e.classList.toggle('is-empty',!e.textContent.trim()&&!e.querySelector('li,img'))})}
   function tTxt(){return tEl?tEl.value.replace(/\s+/g,' ').trim():''}
   function tFit(){if(!tEl)return;tEl.style.height='auto';tEl.style.height=tEl.scrollHeight+'px'}
@@ -7791,14 +7829,15 @@ function quickEdit(n,after,host){
   // the phone keyboard covers the bottom of the screen: keep the editor (and its bar) inside what is visible
   var vv=mob&&window.visualViewport;function fit(){if(!vv)return;ov.style.height=vv.height+'px';ov.style.top=vv.offsetTop+'px'}
   if(vv){vv.addEventListener('resize',fit);vv.addEventListener('scroll',fit);fit()}
-  function close(){closeMenu();if(nvEl)nvEl.classList.remove('qe-editing');if(inl){if(S.qeIn&&S.qeIn.id===n.id)S.qeIn=null;host.setAttribute('style',hs);if(ov.isConnected)ov.replaceWith(host)}else ov.remove();document.body.classList.remove('qeon');
+  function close(){closeMenu();if(slot){var o=$('#qeOk');if(o)o.remove()}if(nvEl)nvEl.classList.remove('qe-editing');if(inl){if(S.qeIn&&S.qeIn.id===n.id)S.qeIn=null;host.setAttribute('style',hs);if(ov.isConnected)ov.replaceWith(host)}else ov.remove();document.body.classList.remove('qeon');
     document.removeEventListener('selectionchange',paint);if(vv){vv.removeEventListener('resize',fit);vv.removeEventListener('scroll',fit)}}
   ov.addEventListener('keydown',function(e){
     if((e.ctrlKey||e.metaKey)&&(e.key==='s'||e.key==='S')){e.preventDefault();var ok=$('#qeOk');if(ok&&!ok.disabled)ok.click();else if(!saving)close()}
     else if((e.ctrlKey||e.metaKey)&&(e.key==='k'||e.key==='K')&&e.target.closest&&e.target.closest('.qeseg')){e.preventDefault();linkUi()}
-    else if(e.key==='Escape'){e.preventDefault();if($('#menu')){closeMenu();return}if($('#qeLink')){closeLink(true);return}if(saving)return;if(dirty()&&!confirmLeave())return;close()}});
+    else if(e.key==='Escape'){e.preventDefault();if($('#menu')){closeMenu();return}if($('#qeLink')){closeLink(true);return}if(saving)return;if(dirty()&&!confirmLeave())return;finish()}});
+  function finish(){close();if(didSave)nvFetch(n.id).catch(function(){}).then(function(){if(after)after()})}   // leaving after a save: show the saved note
   function dirty(){if(!data)return false;if(tEl&&tTxt()&&tTxt()!==n.title)return true;return [].some.call($$('#qeBody .qeseg'),function(e){return JSON.stringify(qeItems(e))!==orig[+e.dataset.k]})}
-  $('#qeNo').onclick=function(){if(dirty()&&!confirmLeave())return;close()};
+  $('#qeNo').onclick=function(){if(dirty()&&!confirmLeave())return;finish()};
   function confirmLeave(){return window.confirm('Throw away your changes?')}
   /* the note's pictures and tables, from the preview copy, in order: shown as they are (they can't be changed here) */
   function tblHtml(t){var h='<table>';[].forEach.call(t.rows||[],function(r,ri){h+='<tr>';[].forEach.call(r.cells,function(c){var tg=ri===0?'th':'td',ps=c.querySelectorAll('p'),tx=ps.length?[].map.call(ps,function(p){return esc(p.textContent.trim())}).filter(Boolean).join('<br>'):esc(c.textContent.trim());
@@ -7833,25 +7872,26 @@ function quickEdit(n,after,host){
   function curLink(){var s=getSelection();if(!s.rangeCount)return null;var x=s.anchorNode;x=x&&(x.nodeType===1?x:x.parentNode);var a=x&&x.closest?x.closest('a'):null;return a&&a.closest('#qe .qeseg')?a:null}
   function ensureIn(){if(!inEd()){var f=$('#qeBody .qeseg');if(!f)return false;f.focus()}return true}
   /* menus (text style, insert): the app's .menu, lifted above the editor */
-  function menuAt(btn,html,wide){closeMenu();var m=document.createElement('div');m.className='menu qe-menu'+(wide?' qe-menu-w':'');m.id='menu';m.setAttribute('role','menu');m.innerHTML=html;
+  function menuAt(btn,html,wide,ttl){closeMenu();var m=document.createElement('div');m.className='menu qe-menu'+(wide?' qe-menu-w':'');m.id='menu';m.setAttribute('role','menu');
+    m.innerHTML=(mob&&ttl?'<div class="qe-shh"><span class="qe-grab" aria-hidden="true"></span><b>'+ttl+'</b></div>':'')+html;
     document.body.appendChild(m);
     if(mob){var bar=$('#qe .qetools').getBoundingClientRect();m.classList.add('qe-sheet');m.style.left='0px';m.style.top=(bar.top-m.offsetHeight)+'px'}   // phone: a sheet rising from the formatting bar
     else{var r=btn.getBoundingClientRect();m.style.left=r.left+'px';m.style.top=(r.bottom+6)+'px';fitMenu(m)}
     m.onmousedown=function(ev){ev.preventDefault()};return m}
   function styleMenu(btn){if($('#menu')){closeMenu();return}var cur=inEd()?block():'p';
     var m=menuAt(btn,['p','h1','h2','h3'].map(function(k){return '<button type="button" role="menuitemradio" aria-checked="'+(cur===k)+'" class="qe-sty-'+k+(cur===k?' on':'')+'" data-s="'+k+'"><span>'+STY[k]+'</span>'+(cur===k?icon('check','sm'):'')+'</button>'}).join('')+
-      '<hr><button type="button" data-s="clear">'+icon('fmt-clear')+'Clear formatting</button>');
+      '<hr><button type="button" data-s="clear">'+icon('fmt-clear')+'Clear formatting</button>',false,'Text style');
     $$('#menu [data-s]').forEach(function(b){b.onclick=function(){closeMenu();if(!ensureIn())return;var s=b.dataset.s;
       if(s==='clear')document.execCommand('removeFormat');else document.execCommand('formatBlock',false,s);changed();paint()}})}
   function insMenu(btn){if($('#menu')){closeMenu();return}
     var m=menuAt(btn,'<button type="button" data-i="link">'+icon('link')+'Link'+(isPhone()?'':'<span class="qe-mk">'+kbd+'K</span>')+'</button>'+
-      '<button type="button" data-i="date">'+icon('calendar')+'Today\'s date</button><button type="button" data-i="time">'+icon('clock')+'Date and time</button>'+
-      '<hr><div class="qe-mq"><button type="button" data-i="gdoc" title="Tables and pictures are changed in Google Docs">'+icon('external','sm')+'Open in Google Docs<span class="qe-mk">tables, pictures</span></button>'+
-      (gd?'<button type="button" data-i="gdmode" title="Go back to editing in Google Docs on this computer">'+icon('file','sm')+'Always use Google Docs editor</button>':'')+'</div>',true);
+      '<button type="button" data-i="date">'+icon('calendar')+'Today\'s date</button><button type="button" data-i="time">'+icon('clock')+'Date &amp; time</button>'+
+      '<hr><button type="button" class="qe-mdoc" data-i="gdoc" title="Opens this note in Google Docs">'+icon('note')+'<span class="qe-m2"><b>More in Google Docs</b><small>Tables, pictures, checklists</small></span>'+icon('external','sm')+'</button>'+
+      (gd?'<button type="button" class="qe-mlow" data-i="gdmode" title="Go back to editing in Google Docs on this computer">Always edit in Google Docs</button>':''),true,'Insert');
     $$('#menu [data-i]').forEach(function(b){b.onclick=function(){closeMenu();var x=b.dataset.i;if(x==='link'){linkUi();return}
       if(x==='gdoc'){window.open(editUrl(n),'_blank');return}
       if(x==='gdmode'){if(dirty()&&!confirmLeave())return;store('qeAlways',false);close();toast('Google Docs editor from now on: press Edit again',3500);return}if(!ensureIn())return;
-      var now=new Date(),dt=now.toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});
+      var now=new Date(),dt=now.toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});   // Date & time
       if(x==='date')document.execCommand('insertText',false,dt);else if(x==='time')document.execCommand('insertText',false,dt+', '+now.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'}));
       else document.execCommand(x==='ul'?'insertUnorderedList':'insertOrderedList');changed();paint()}})}
   /* link: a small strip under the toolbar (above it on a phone) instead of a browser prompt */
@@ -7882,13 +7922,17 @@ function quickEdit(n,after,host){
   $('#qeOk').onclick=function(){var ok=this,ch={},nCh=0;
     $$('#qeBody .qeseg').forEach(function(e){var k=+e.dataset.k,j=JSON.stringify(qeItems(e));if(j!==orig[k]){ch[k]=JSON.parse(j);nCh++}});
     var tv=tTxt(),tCh=!!(tEl&&tv&&tv!==n.title);
-    if(!nCh&&!tCh){close();return}
+    if(!nCh&&!tCh){finish();return}
     ok.disabled=true;ok.innerHTML='<span class="spinner"></span>Saving…';saving=true;setSt('saving','Saving…');msg(null);
     (nCh?call('api_quickEditSave',n.id,data.ver,ch):Promise.resolve())
-    .then(function(){if(!tCh)return;   // a new title goes the way every rename does
+    .then(function(r){if(r&&r.ver)data.ver=r.ver;if(!tCh)return;   // a new title goes the way every rename does
       return call('api_updateNote',n.id,{title:tv}).then(function(){n.title=tv;var t=$('#title');if(t)t.value=tv},function(e){toast('Text saved, but the title couldn\'t be changed: '+e.message,4000)})})
-    .then(function(){saving=false;setSt('saved','Saved');close();toast('Saved');n.updated=new Date().toISOString();
-      nvFetch(n.id).catch(function(){}).then(function(){if(after)after()})})
+    .then(function(){n.updated=new Date().toISOString();
+      if(!stay){saving=false;setSt('saved','Saved');close();toast('Saved');nvFetch(n.id).catch(function(){}).then(function(){if(after)after()});return}
+      didSave=true;   // keep editing: what's on screen is now the saved version
+      $$('#qeBody .qeseg').forEach(function(e){orig[+e.dataset.k]=JSON.stringify(qeItems(e))});
+      return (tCh?call('api_quickEditLoad',n.id).then(function(d){if(d&&d.ver)data.ver=d.ver},function(){}):Promise.resolve()).then(function(){   // a rename touches the Doc: pick up its new version
+        saving=false;okState('clean');setSt('saved','Saved '+new Date().toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'}))})})
     .catch(function(e){saving=false;ok.disabled=false;okState('dirty');setSt('error','Not saved');msg(e)})};
   /* a save that didn't go through: say so in the editor, and for "changed somewhere else" keep the user's words safe */
   function msg(e){var m=$('#qeMsg');if(!m)return;if(!e){m.hidden=true;m.innerHTML='';return}
@@ -7933,7 +7977,7 @@ function addText(id,after){
     var box=document.createElement('div');box.className='atc';box.id='atBox';
     box.innerHTML='<div class="atc-in"><span class="atc-ic">'+icon('text-plus')+'</span>'+
       '<textarea id="atxt" class="atc-txt" rows="1" placeholder="Add to the end of this note…" aria-label="Text to add to the end of the note"></textarea>'+
-      '<div class="atc-a"><button type="button" class="btn small ghost" id="atCancel">Cancel</button><button type="button" class="btn small primary" id="atSave" disabled title="Add ('+kbd+'Enter)">Add</button></div></div>'+
+      '<div class="atc-a">'+(isPhone()?'':'<span class="atc-k2">'+kbd+'Enter adds · Esc cancels</span>')+'<button type="button" class="btn ghost" id="atCancel">Cancel</button><button type="button" class="btn primary" id="atSave" disabled title="Add ('+kbd+'Enter)">Add</button></div></div>'+
       (isPhone()?'':'<div class="atc-k">'+kbd+'Enter adds · Esc cancels</div>');
     anchor.insertAdjacentElement('afterend',box);
     var nvA=box.closest('.nv');if(nvA)nvA.classList.add('at-open');
