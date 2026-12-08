@@ -2080,7 +2080,7 @@ body.selmode .split .pcol{height:calc(100vh - 76px)}
 #main:has(.trdock){padding-bottom:88px}
 body:has(.trdock) .toast{bottom:calc(72px + env(safe-area-inset-bottom))}
 @media (min-width:900px){.trdock{left:236px}}
-body:has(#pv .pvkeys) .toast{bottom:64px}
+body:has(#pv .pvkeys) .toast{bottom:64px;left:var(--pvx,50%)}
 .trend .empty.ibzero{margin-top:var(--sp-4)}
 .trendb{justify-content:center;gap:var(--sp-2);margin-top:var(--sp-2)}
 /* r3: shared-note preview, receipt placeholder, selection summary */
@@ -2119,6 +2119,59 @@ body.selmode #pv .pvselc{display:block}
 .trtags .tagsug.on{position:fixed;left:12px;right:12px;top:auto;bottom:calc(76px + env(safe-area-inset-bottom));min-width:0;max-height:min(45vh,340px);z-index:var(--z-popover);box-shadow:var(--sh-lg)}
 .nvtri #nbody{min-height:calc(100dvh - 380px);display:flex;flex-direction:column}
 .nvtri #nbody .reader{flex:1 1 auto;min-height:calc(100dvh - 380px)}
+/* r4: row thumbnails */
+.row.hasth{align-items:center}
+.ibth{flex:none;width:48px;height:48px;margin:6px 10px 6px 4px;border-radius:var(--r-md);overflow:hidden;background:var(--surface-2);border:1px solid var(--border);order:9}
+.ibth img{width:100%;height:100%;object-fit:cover;display:block}
+/* r4: desktop preview — one row: tags, + tag, quiet icons, File → Cabinet */
+#pv .pvacts{gap:var(--sp-1);padding:var(--sp-2) var(--sp-6) var(--sp-3);flex-wrap:nowrap;align-items:center;border-bottom:1px solid var(--border)}
+#pv .pvacts #tagbar{flex:1 1 auto;min-width:0;display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0}
+#pv .pvacts .pvtools{display:flex;align-items:center;gap:2px;flex:none;margin-left:auto}
+#pv .pvacts .pvtools .btn{color:var(--text-2)}
+#pv .pvacts .pvtools #pvTask[aria-pressed=true]{color:var(--accent);background:var(--accent-soft)}
+#pv .pvacts #pvFile{flex:none;margin-left:var(--sp-2)}
+#pv #etags{font-size:0;width:var(--ctl-h-sm);padding:0;gap:0;color:var(--text-3)}
+#pv #tagIn{width:120px;height:28px;border-style:solid;border-radius:var(--r-full);background:var(--surface-2);border-color:transparent;font-size:var(--fs-sm)}
+#pv #tagIn:focus{width:200px;background:var(--surface)}
+#pv #tagbar .chip.ghost,.trtags #tagbar .chip.ghost{border-style:solid;border-color:transparent;background:var(--surface-2)}
+#pv .pvsug{padding-top:var(--sp-2)}
+/* r4: selection = a quiet stack, no buttons */
+#pv.pvlock>:not(.pvstack){display:none!important}
+body.selmode #pv .pvstack{display:flex}
+.pvstack{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--sp-2);padding:var(--sp-10) var(--sp-6);text-align:center}
+.pvst{position:relative;width:300px;height:150px;margin-bottom:var(--sp-4)}
+.pvsc{position:absolute;left:0;right:0;top:calc(var(--i) * 14px);margin:0 calc(var(--i) * 10px);height:96px;padding:12px 14px;text-align:left;background:var(--surface);border:1px solid var(--border);border-radius:var(--r-md);box-shadow:var(--sh-sm);z-index:calc(10 - var(--i));display:flex;flex-direction:column;gap:4px;overflow:hidden}
+.pvsc b{font-size:var(--fs-md);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pvsc span{font-size:var(--fs-xs);color:var(--text-3);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.pvstn{font-size:var(--fs-xl);font-weight:var(--fw-bold);color:var(--text)}
+.pvstm{font-size:var(--fs-sm);color:var(--text-3)}
+/* r4: phone one-by-one */
+.ibgow{display:flex;align-items:center;gap:var(--sp-3);margin:var(--sp-1) 0 var(--sp-3)}
+.ibphone .ibgow .ibgo{width:auto;margin:0;font-weight:var(--fw-semibold)}
+.ibgow .muted{font-size:var(--fs-sm)}
+.trmid span{font-variant-numeric:tabular-nums;font-weight:var(--fw-semibold);color:var(--text)}
+.nvtri textarea.nv-title,.nvtri textarea.nv-title:hover,.nvtri textarea.nv-title:focus{background:transparent!important;box-shadow:none!important}
+.trtags #tagbar{flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none;padding:2px 0}
+.trtags #tagbar::-webkit-scrollbar{display:none}
+.trtags #tagbar>*{flex:none}
+#main:has(.trdock) .trtags #tagIn{width:124px;height:34px;border-style:solid;border-color:transparent;background:var(--accent-soft);color:var(--accent-ink);font-weight:var(--fw-medium)}
+#main:has(.trdock) .trtags #tagIn::placeholder{color:var(--accent-ink)}
+#main:has(.trdock) .trtags #tagIn:focus{width:200px;background:var(--surface);border-color:var(--accent)}
+.trtags #etags{font-size:0!important;width:34px!important;padding:0!important;gap:0!important;flex:none}
+.trtags .tagadd{flex:none!important}
+.nvtri #nbody:not(.trfirst){padding:6px 16px}
+.trtags .ntn,.trtags .chip{text-decoration:none!important}
+.trpic{margin:var(--sp-2) 0 var(--sp-3);border-radius:var(--r-lg);overflow:hidden;background:var(--surface-2);max-height:42vh;display:flex;justify-content:center}
+.trpic img{max-width:100%;max-height:42vh;object-fit:contain;display:block}
+.nvtri #nbody.trfirst{min-height:0;margin:var(--sp-2) 0 var(--sp-3);position:relative}
+.nvtri #nbody.trfirst.trcap{max-height:50vh;overflow:hidden;border-radius:var(--r-lg)}
+.nvtri #nbody.trfirst.trcap::after{content:"";position:absolute;left:0;right:0;bottom:0;height:56px;background:linear-gradient(transparent,var(--bg));pointer-events:none}
+.nvtri #nbody.trfirst .reader{min-height:30vh}
+.nvtri .trmore{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);z-index:2;box-shadow:var(--sh-sm)}
+.nvtri .trmore::before{order:2}
+.nvtri #nbody:not(.trfirst){background:var(--paper);border:1px solid var(--border);border-radius:var(--r-lg);box-shadow:var(--sh-xs);overflow:hidden}
+.ibhead .ibgo{margin:0;flex:none!important;width:auto!important}
+.ibphone .ibhead{flex-wrap:nowrap}
 /* ===== /P6 ===== */
 /* ===== C1 Coherence (cross-piece integration) ===== */
 /* One stacking order, low → high:
@@ -4064,13 +4117,11 @@ function endSelect(){S.sel={};lastClicked=null;paintSel()}
 /** While notes are ticked, the preview's own tag box and buttons step aside so tags go to the selection, not the one note shown. */
 function pvLock(){var pv=$('#pv');if(!pv)return;var n=G?0:Object.keys(S.sel).length;pv.classList.toggle('pvlock',n>0);
   var b=$('#pvSelNote');if(!n){if(b)b.remove();return}
-  if(!b){b=document.createElement('div');b.id='pvSelNote';b.className='pvsel';pv.insertBefore(b,pv.firstChild)}
-  var ids=Object.keys(S.sel), names=ids.slice(0,4).map(function(id){var x=S.byId[id];return x?'<li>'+esc(x.title)+'</li>':''}).join('')+(ids.length>4?'<li class="muted">and '+(ids.length-4)+' more</li>':'');
-  b.className='pvselc'; var hd=$('#pv .pvhead'); if(hd&&b.previousSibling!==hd) hd.after(b);
-  b.innerHTML='<div class="pvselh"><b>'+n+' note'+(n>1?'s':'')+' selected</b><span class="muted">Batch actions apply to all of them</span></div><ul>'+names+'</ul>'+
-    '<div class="bar"><button class="btn primary" id="pvSelT" data-ic="tag">Tags…<kbd aria-hidden="true">T</kbd></button><button class="btn" id="pvSelF" data-ic="cabinet">File → Cabinet<kbd aria-hidden="true">F</kbd></button><span class="grow"></span><button class="btn ghost" id="pvSelX">Clear selection</button></div>';
-  $('#pvSelT').onclick=function(){var a=$('#aTags');if(a)a.click()};$('#pvSelF').onclick=function(){var a=$('#aFile');if(a)a.click()};
-  $('#pvSelX').onclick=endSelect}
+  if(!b){b=document.createElement('div');b.id='pvSelNote';pv.insertBefore(b,pv.firstChild)}
+  b.className='pvstack';   // P6: a quiet stack of the ticked notes; the selection bar is the only place to act on them
+  var ids=Object.keys(S.sel), show=ids.slice(0,5);
+  b.innerHTML='<div class="pvst">'+show.map(function(id,i){var x=S.byId[id];return x?'<div class="pvsc" style="--i:'+i+'"><b>'+esc(x.title||'Untitled')+'</b><span>'+esc(rowSnip(x)||(x.tags.length?'#'+x.tags.join('  #'):''))+'</span></div>':''}).join('')+'</div>'+
+    '<div class="pvstn">'+n+' note'+(n>1?'s':'')+'</div>'+(ids.length>5?'<div class="pvstm">and '+(ids.length-5)+' more</div>':'')+'<div class="pvstm">Use the bar at the top to tag, file or delete them.</div>'}
 /** Notes ArNotes made from scanning a photo (they can go back to being just a photo). */
 function isScanNote(n){return !!(n&&n.link&&(['Document','Receipt','Business Card'].some(function(t){return n.tags.indexOf(t)>=0})||/^(Document|Receipt|Business card) —/i.test(n.title)))}
 /** A scanned-photo note → a real note with the picture in it (keeps its tags, minus Document); the scan note goes away. */
@@ -5002,6 +5053,23 @@ function isSplit(){return window.innerWidth>=900}
 function inboxList(){return S.notes.filter(function(n){return n.notebook==='Inbox'}).sort(function(a,b){return String(b.created).localeCompare(String(a.created))})}   // P6: by arrival, so tagging doesn't reorder it
 /** P6: the Inbox list shows when each note arrived: row views whose date is the created time (tagging changes 'updated'). */
 function ibRows(arr){return arr.map(function(n){var c=Object.create(n);c.updated=n.created;return c})}
+/** P6: a small picture at the right of each Inbox row that has one: a linked photo / receipt / card / PDF page, or the first picture in the note.
+    Added after the rows are drawn (the rows themselves are P2's); linked files' thumbnails are fetched in one batch, notes' pictures appear once the note is loaded. */
+function ibThumbs(){
+  var rows=$$('#main .row[data-id]'), need=[];
+  rows.forEach(function(r){var n=S.byId[r.dataset.id];if(!n||n.sheet||n.shared)return;var u=cardImg(n);
+    if(!u){if(n.link&&!r.dataset.thq){r.dataset.thq=1;need.push(n)}return}
+    var t=r.querySelector('.ibth'); if(t) return; r.classList.add('hasth');
+    r.insertAdjacentHTML('beforeend','<span class="ibth" aria-hidden="true"><img alt="" loading="lazy" src="'+esc(u)+'" onerror="this.parentNode.remove()"></span>')});
+  if(!need.length) return;
+  call('api_thumbs',need.slice(0,16).map(function(n){return n.id})).then(function(big){
+    return Promise.all(need.slice(0,16).map(function(n){return big&&big[n.id]?shrink(big[n.id]).then(function(u){THUMBS[thumbKey(n)]=u}):null}))
+  }).then(function(){try{localStorage.setItem('arnote.thumbs',JSON.stringify(THUMBS))}catch(e){}if(S.view==='inbox')ibThumbs()}).catch(function(){});
+}
+/** P6: toasts on the Inbox sit centred in the preview pane, clear of the list. */
+function ibToastX(){var p=$('#pv');if(!p)return;var r=p.getBoundingClientRect();if(r.width)document.body.style.setProperty('--pvx',Math.round(r.left+r.width/2)+'px')}
+window.addEventListener('resize',function(){if(S.view==='inbox')ibToastX()});
+function ibThumbsSoon(){ibThumbs();[1500,3500,7000].forEach(function(t){setTimeout(function(){if(S.view==='inbox')ibThumbs()},t)})}
 function viewInboxSplit(){
   $('#main').classList.add('wide');
   $('#main').innerHTML='<div class="split"><div class="lcol" id="lcol"></div><div class="pcol" id="pv"></div></div>';
@@ -5038,6 +5106,7 @@ function drawInboxList(){
   $('#lcol').innerHTML=ibHead(inbox.length)+(inbox.length?section('Inbox',ibRows(inbox)):ibZero());
   var lh=$('#lcol .lhead'); if(lh&&inbox.length) lh.classList.add('ibhide');
   bindIbHead(); ibZeroBind();
+  setTimeout(ibThumbsSoon,0);
   bindRows(null,function(id){if(id===S.pv&&$('#qe.qein'))return;if(!pvLeaveOk())return;S.pv=id;markAct();renderPv()});
   markAct();
 }
@@ -5065,22 +5134,23 @@ function renderPv(){
     (scan?'<button class="btn small" id="pvNp" title="A new note with this picture in it, ready for you to write" data-ic="note-plus">Note with this photo</button><button class="btn small" id="pvJp" title="Not a document, receipt or card: remove this note and put the photo back in Photos" data-ic="image">Just a photo</button>':'');
   el.innerHTML='<div class="pvhead"><input id="pvTitle" class="pvtitle" value="'+esc(n.title)+'" title="Click to rename" spellcheck="false">'+
     '<div class="pvmeta"><span>Created '+fmt(n.created)+'</span>'+(src?'<span>'+esc(src)+'</span>':'')+(n.att?'<span>'+icon('paperclip','sm')+n.att+'</span>':'')+(pi>=0?'<span class="grow"></span><span class="pvpos">'+(pi+1)+' of '+po.length+'</span>':'')+'</div></div>'+
-    '<div class="pvtags"><span class="pvlab" title="Every note needs at least one tag before it goes to the Cabinet">'+icon('tag','sm')+'Tags</span><div class="bar" id="tagbar"></div></div>'+
-    '<div class="bar pvacts"><button class="btn primary" id="pvFile" title="Tag it, then file it in the Cabinet (F)" aria-keyshortcuts="F">File → Cabinet<kbd aria-hidden="true">F</kbd></button>'+
-      '<button class="btn" id="pvTask" title="Put this on your to-do list (Tasks on Home)" data-ic="task">'+(n.tags.indexOf(TASK_TAG)>=0?'In Tasks':'Add to Tasks')+'</button>'+
-      (n.link||n.shared?'':'<button class="btn" id="pvEd" title="Edit this note (inside ArNotes) — E" data-ic="edit">Edit</button>')+
-      '<button class="btn" id="pvOpen" title="Open the full note (Enter)" data-ic="note">Open</button><span class="grow"></span>'+
+    '<div class="bar pvacts"><div class="bar" id="tagbar"></div>'+
+      '<span class="pvtools"><button class="btn ghost icon" id="pvTask" aria-pressed="'+(n.tags.indexOf(TASK_TAG)>=0)+'" aria-label="Add to Tasks" title="'+((n.tags.indexOf(TASK_TAG)>=0)?'In Tasks: click to take it off':'Add to Tasks (your to-do list on Home)')+'" data-ic="task"></button>'+
+      (n.link||n.shared?'':'<button class="btn ghost icon" id="pvEd" aria-label="Edit" title="Edit this note right here (E)" data-ic="edit"></button>')+
+      '<button class="btn ghost icon" id="pvOpen" aria-label="Open" title="Open the full note (Enter)" data-ic="external"></button>'+
       '<button class="btn ghost" id="pvMore" data-ic="more" aria-label="More actions" aria-haspopup="menu" title="More: '+(n.link||n.sheet?'':'add text, ')+'send, print, download"></button>'+
-      '<button class="btn ghost danger" id="pvDel" data-ic="trash" aria-label="Delete" title="Delete (moves to Trash; you can undo)"></button>'+
+      '<button class="btn ghost danger" id="pvDel" data-ic="trash" aria-label="Delete" title="Delete (moves to Trash; you can undo)"></button></span>'+
+      '<button class="btn primary" id="pvFile" title="Tag it, then file it in the Cabinet (F)" aria-keyshortcuts="F">File → Cabinet<kbd aria-hidden="true">F</kbd></button>'+
       '<div class="menu pvmenu" id="pvMenu" role="menu" hidden>'+(n.link||n.sheet||n.shared?'':'<button id="pvAdd" title="Type some text and it goes at the end of this note" data-ic="plus">Add text</button>')+
         (card&&!n.link?'<button id="pvBc" title="Read this note\'s picture (or its words) as a business card: named for the person and business, tagged Business Card" data-ic="card">It\'s a business card</button><hr>':'')+'<button id="pvSend" title="Email this note to someone" data-ic="mail">Send by email</button><button id="pvPr" data-ic="print">Print</button><button id="pvDn" title="Download as PDF" data-ic="download">Download PDF</button></div></div>'+
     (sug?'<div class="bar pvsug"><span class="pvlab">'+icon('sparkle','sm')+(isRc?'Receipt':scan?'Scan':isMail?'Email':'Picture')+'</span>'+sug+'</div>':'')+
     '<div id="pvloc"></div>'+
     (isRc?'<div id="pvRcCard"><p class="muted">Loading receipt…</p></div><div id="pvFull" style="display:none">'+readerHtml()+'</div>':n.shared?'<div id="pvShared" class="pvshared"><div class="pvshl">'+icon('users','sm')+'Shared with you by <b>'+esc(friendName(n))+'</b> · <span id="pvShRole">opening…</span></div><div class="pvshb"><div class="empty"><p>Opening…</p></div></div></div>':readerHtml())+
-    '<div class="pvkeys" aria-hidden="true"><span><kbd>↑</kbd><kbd>↓</kbd> next</span><span><kbd>T</kbd> tag</span><span><kbd>F</kbd> file</span>'+(n.link?'':'<span><kbd>E</kbd> edit</span>')+'<span><kbd>Enter</kbd> open</span></div>';
+    '<div class="pvkeys" aria-hidden="true"><span><kbd>↑</kbd><kbd>↓</kbd> next</span><span><kbd>T</kbd> tag</span><span><kbd>F</kbd> file</span>'+(n.link?'':'<span><kbd>E</kbd> edit</span>')+'<span><kbd>Enter</kbd> open</span><span>Enter in an empty tag box files it</span></div>';
   renderTags(n);
   var pf=isRc||n.shared?null:fillReader($('#pv .reader'),n.id);
   if(n.shared) pvShared(n);
+  ibToastX();
   el.onmouseover=(!isRc&&!n.link&&!n.sheet&&!isPhone()&&store('qeAlways')!==false)?function(e){var t=e.target;if(t&&t.tagName==='IFRAME'&&t.classList.contains('reader')&&!t.classList.contains('editor')&&S.pv===n.id&&!$('#qe'))qeLoad(n)}:null;   // the reader frame gets swapped as it loads, so listen on the preview
   if(isRc) pvReceipt(n);
   if(pi>=0) setTimeout(function(){prefetchNotes([po[pi+1],po[pi-1],po[pi+2]])},300);
@@ -5099,7 +5169,7 @@ function renderPv(){
   if($('#pvNp'))$('#pvNp').onclick=function(){noteFromScan(n.id,this)};
   pvLock();
   $('#pvDn').onclick=function(){downloadNotes([n.id])};
-  $('#pvTask').onclick=function(){var on=n.tags.indexOf(TASK_TAG)>=0;addToTasks([n.id],on);this.textContent=on?'Add to Tasks':'In Tasks'};
+  $('#pvTask').onclick=function(){var on=n.tags.indexOf(TASK_TAG)>=0;addToTasks([n.id],on);this.setAttribute('aria-pressed',on?'false':'true');this.title=on?'Add to Tasks (your to-do list on Home)':'In Tasks: click to take it off'};
   $('#pvOpen').onclick=function(){go('note',n.id)};
   if($('#pvEd')) $('#pvEd').onclick=function(){var b=this;
     if($('#pv .qein')){var q=$('#qeBody .qeseg');if(q)q.focus();return}
@@ -5580,9 +5650,10 @@ function viewInbox(){
   if(isSplit()) return viewInboxSplit();
   var inbox=inboxList();
   $('#main').innerHTML='<div class="ibphone">'+ibHead(inbox.length)+
-    (inbox.length?'<button class="btn primary lg ibgo" id="triage" data-ic="arrow-right">Process one by one</button>'+section('Inbox',ibRows(inbox)):ibZero())+'</div>';
+    (inbox.length?'<button class="btn soft ibgo" id="triage" data-ic="arrow-right" title="Tag and file each note in turn">Process one by one</button>'+section('Inbox',ibRows(inbox)):ibZero())+'</div>';
   var lh=$('#main .lhead'); if(lh) lh.classList.add('ibhide');
-  bindRows(); bindIbHead(); ibZeroBind();
+  var tg=$('#triage'),ih=$('#main .ibhead .grow'); if(tg&&ih) ih.before(tg);   // one row: Process one by one · refresh · Add
+  bindRows(); bindIbHead(); ibZeroBind(); ibThumbsSoon();
   setTimeout(function(){prefetchNotes(inbox.map(function(n){return n.id}),40)},1200);
   if($('#triage')) $('#triage').onclick=function(){triageStart(inbox.map(function(n){return n.id}))};
 }
@@ -5593,8 +5664,8 @@ function trState(){var sk=Object.keys(S.trSkip||{}).filter(function(id){return S
   left=S.triage.length, tot=Math.max((S.trDone||0)+left,1), seen=(S.trDone||0)+sk;return {sk:sk,left:left,tot:tot,seen:seen}}
 function triageHead(end){
   var t=trState(), pos=Math.min(t.seen+1,t.tot);
-  return '<div class="trhead"><button class="btn ghost small" id="trX" data-ic="x" aria-label="Stop processing">Done</button><div class="trmid"><b>'+(S.trPass>1?'Skipped notes':'Inbox')+'</b><span>'+(end?'end of the pass':pos+' of '+t.tot)+'</span></div><span class="trleft">'+t.left+' left'+(t.sk?' · '+t.sk+' skipped':'')+'</span>'+
-    '<span class="ibbar trbar"><i style="width:'+Math.round(t.seen/t.tot*100)+'%"></i></span></div>';
+  return '<div class="trhead"><button class="btn ghost small" id="trX" data-ic="x" aria-label="Stop processing">Done</button><div class="trmid" title="'+t.left+' left in the Inbox'+(t.sk?', '+t.sk+' skipped':'')+'"><span>'+(end?'Pass done':pos+' of '+t.tot)+'</span></div>'+
+    '<span class="ibbar trbar" title="'+(S.trDone||0)+' filed"><i style="width:'+Math.round((S.trDone||0)/t.tot*100)+'%"></i></span></div>';
 }
 /** Skip: the note goes to the back of the line; when everything left has been skipped, the pass is over. */
 function triageSkip(id){if(S.triage[0]!==id)return;S.trSkip=S.trSkip||{};S.trSkip[id]=1;S.triage.push(S.triage.shift());triageGo()}
@@ -5617,6 +5688,11 @@ function triageDock(){
   f.classList.add('lg'); d.appendChild(f);
   var bar=$('#main .nvbar'), hd=$('#main .trhead'); if(bar&&hd){bar.classList.add('trbarx');hd.insertBefore(bar,hd.querySelector('.trbar'))}   // ⋯ sits next to "12 left"
   var tb=$('#tagbar'), meta=$('#main .nv-meta'); if(tb&&meta){var row=document.createElement('div');row.className='trtags';meta.after(row);row.appendChild(tb)}   // tags get a full-width row under the meta line
+  var n=S.byId[S.triage[0]], nb=$('#nbody'), hd=$('#main .nvhead');
+  function picFirst(){var v=n&&!n.link&&nvGet(n.id), h=v&&v.html?String(v.html).replace(/^[\s\S]*?<body[^>]*>/i,'').replace(/<style[\s\S]*?<\/style>/gi,''):'', ii=h.search(/<img\b/i), lead=ii<0?'':h.slice(0,ii).replace(/<[^>]*>/g,'').replace(/&[a-z#0-9]+;/gi,' ').trim();
+    if(n&&nb&&hd&&nb.isConnected&&(n.link||(ii>=0&&lead.length<60))){nb.classList.add('trfirst','trcap');hd.before(nb);var sb=document.createElement('button');sb.className='btn small trmore';sb.dataset.ic='chevron-down';sb.textContent='Show all';sb.onclick=function(){nb.classList.remove('trcap');sb.remove()};nb.appendChild(sb);return true}return !!(v&&v.html)}
+  // a photo / receipt / card / PDF, or a note that starts with a picture: the picture comes first (checked again once the note has loaded)
+  if(n&&!picFirst()){var tries=0,iv=setInterval(function(){if(++tries>12||!nb.isConnected||picFirst())clearInterval(iv)},250)}
   if($('#trX')) $('#trX').onclick=function(){S.triage=[];go('inbox')};
 }
 /* ---------- Tags page: collapsible tree with manage menu ---------- */
@@ -6848,7 +6924,7 @@ function renderTags(n){
   var recent=noteTagSugg(n);   // P6: suggestions come from this note (its title), not from the last note tagged
   bar.classList.add('ntags');
   bar.innerHTML=n.tags.map(function(t,i){return '<span class="chip ntag" data-i="'+i+'"><button class="ntn" title="'+esc(tagPath(t))+' — show notes with this tag">'+esc(t)+'</button><button class="ntx" title="Remove “'+esc(t)+'” from this note" aria-label="Remove '+esc(t)+'">'+icon('x','sm')+'</button></span>'}).join('')+
-    '<span class="tagadd">'+icon('plus','sm')+'<input id="tagIn" placeholder="'+(n.tags.length&&triageCtx()?'Add tag · Enter files it':'Add tag')+'" autocomplete="off" aria-label="Add a tag"><div id="tagSug" class="tagsug"></div></span>'+
+    '<span class="tagadd">'+icon('plus','sm')+'<input id="tagIn" placeholder="Add tag" title="'+(triageCtx()?'Type a tag and press Enter; Enter on an empty box files the note':'Type a tag and press Enter')+'" autocomplete="off" aria-label="Add a tag"><div id="tagSug" class="tagsug"></div></span>'+
     recent.map(function(t){return '<button class="chip ghost" data-r="'+esc(t)+'" title="Add “'+esc(tagPath(t))+'” (suggested from the title)" data-ic="plus">'+esc(t)+'</button>'}).join('')+
     '<button class="btn small ghost" id="etags" title="Pick tags from the whole tag tree" data-ic="tag">All tags…</button>';
   bar.querySelectorAll('.ntag').forEach(function(c){var t=n.tags[+c.dataset.i];
