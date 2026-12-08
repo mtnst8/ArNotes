@@ -5832,6 +5832,67 @@ body.phsel .toast{bottom:calc(var(--phBarH,60px) + 16px)}
   main{padding-bottom:calc(var(--tabbar-h) + 96px + env(safe-area-inset-bottom))}
 }
 /* ===== /P1 r4 ===== */
+/* ===== P10 Tasks (r7): wider desktop list with sublines, full-height note pane, in-flow ⋯, growing quick add, quiet bucket icons ===== */
+/* bucket icons: one muted colour; accent for Now only */
+.tkbi,.tkbi[data-b]{color:var(--text-3);fill:none}
+.tkbi[data-b=Now]{color:var(--accent);fill:var(--accent)}
+.tkpbk.on .tkbi{color:var(--accent-ink)}
+/* dates read as text in the subline; red only when overdue */
+.tkdt,.tkdt.soon{height:auto;padding:0;background:none;border-radius:0;color:var(--text-3);font-weight:var(--fw-regular);gap:3px}
+.tkdt.soon{color:var(--text-2)}
+.tkdt.past{background:none;color:var(--danger);font-weight:var(--fw-medium)}
+.tkx{gap:5px}
+.tks+.tkdt::before{content:"·";margin-right:3px;color:var(--text-3);font-weight:var(--fw-regular)}
+/* hover ⋯ takes its own space at the end of the row, so it never sits over text */
+@media (hover:hover){
+  .tkm{position:static;transform:none;box-shadow:none;background:none;align-self:center;margin:0 0 0 2px}
+  .tkm:hover{background:var(--active)}
+  .tk{padding-right:4px}
+}
+/* quick add: a textarea that grows to 3 lines */
+.tkin{resize:none;display:block;box-sizing:border-box;height:auto;min-height:36px;padding:8px 0;line-height:20px;overflow-y:hidden;white-space:pre-wrap;overflow-wrap:anywhere}
+.tkpage .tkin{min-height:42px;padding:11px 0}
+.tkadd.ml{align-items:flex-end}
+.tkadd.ml .tkplus{align-self:flex-start;margin-top:9px}
+.tkadd.ml .tkto,.tkadd.ml .tkgo{margin-bottom:8px}
+@media (pointer:coarse){.tkin{line-height:22px;padding:10px 0;min-height:42px}.tkadd.ml .tkplus{margin-top:10px}}
+/* desktop Tasks page: list ~560px, 14px title over a muted 12px subline (tag · due) */
+@media (min-width:701px){
+  .tkpage .tkb{flex-direction:column;align-items:stretch;gap:1px}
+  .tkpage .tkb .tkt{flex:none;width:fit-content;font-size:var(--fs-md);line-height:20px}
+  .tkpage .tkx{max-width:none;min-width:0;margin-left:0;justify-content:flex-start}
+  .tkpage .tks{font-size:var(--fs-xs);line-height:16px}
+  .tkpage .tkdt{font-size:var(--fs-xs);line-height:16px}
+  .tkpage .tk{padding:7px 4px 7px 8px}
+}
+.tksplit{grid-template-columns:minmax(400px,560px) minmax(360px,1fr);gap:var(--sp-6);align-items:start}
+/* the note pane: full height, header / scrolling note + dates / Move to pinned at the bottom */
+.tkpane{position:sticky;top:12px;height:calc(100vh - 24px);max-height:none;min-height:420px;overflow:hidden;display:block;box-shadow:var(--sh-xs)}
+.tkpl{position:absolute;inset:0;display:flex;flex-direction:column;background:var(--surface)}
+.tkpl.next{visibility:hidden;pointer-events:none}
+.tkph{flex:none;padding:var(--sp-4) var(--sp-6) var(--sp-3)}
+.tkpm{gap:var(--sp-2)}
+.tkpb .tkbi{width:12px;height:12px}
+.tkpb .tkbi:not([data-b=Now]){color:currentColor}
+.tkpb.dn{background:var(--surface-2);color:var(--text-2)}
+.tkpctx{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.tkpt{margin:var(--sp-2) 0 0;font-size:var(--fs-2xl);line-height:var(--lh-tight,1.25);letter-spacing:-.018em}
+.tkpbody{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;border-top:1px solid var(--border);padding:var(--sp-3) var(--sp-6) var(--sp-5)}
+.tkpane .tkprd .reader.autoh{display:block;width:100%;height:120px;margin:0;border:0;background:transparent}
+.tkpd{display:grid;grid-template-columns:max-content 1fr;gap:var(--sp-2) var(--sp-5);margin:var(--sp-4) 0 0;padding-top:var(--sp-4);border-top:1px solid var(--border);font-size:var(--fs-sm)}
+.tkpd dt{color:var(--text-3)}
+.tkpd dd{margin:0;color:var(--text-2);display:flex;flex-wrap:wrap;align-items:center;gap:4px var(--sp-3);min-width:0}
+.tkpd .tkdt{font-size:var(--fs-sm)}
+.tkptag{border:0;background:none;padding:0;font:inherit;color:var(--text-2);cursor:pointer}
+.tkptag::before{content:"#";color:var(--text-3)}
+.tkptag:hover{color:var(--accent-ink);text-decoration:underline;text-underline-offset:2px}
+.tkpf{flex:none;padding:var(--sp-3) var(--sp-6) var(--sp-4);background:var(--surface)}
+.tkpadd{display:none;align-items:center;gap:var(--sp-2);margin:var(--sp-1) 0 0 -8px;height:32px;padding:0 10px;border:0;border-radius:var(--r-sm);background:none;color:var(--text-3);font:inherit;font-size:var(--fs-md);cursor:pointer}
+.tkpadd:hover{background:var(--hover);color:var(--text)}
+.tkpl.bare .tkprd{display:none}
+.tkpl.bare .tkpadd{display:inline-flex}
+.tkpl.bare .tkpd{margin-top:var(--sp-3)}
+/* ===== /P10 r7 ===== */
 </style>
 </head>
 <body>
@@ -7788,7 +7849,7 @@ function tkIc(b){var p=TK_BIC_[b]||'<circle cx="12" cy="12" r="3"/>';return '<sv
 var TK_CHECK='<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5.6 10.4l2.9 2.9 5.9-6.4"/></svg>';
 /** One task row: round check, full title (wraps), optional context line, a ⋯ for When / open / delete. */
 function tkRow(n,o){o=o||{};var done=!!o.done,sub=o.sub?tkSub(n):'',pend=!!n.pending,dt=done?null:tkDate(n.title);
-  return '<div class="tk'+(done?' done':'')+(pend?' pend':'')+(S.tkCur===n.id&&o.pane?' cur':'')+(S.tkFlash===n.id?' flash':'')+'" data-id="'+esc(n.id)+'"'+(o.drag&&!pend?' draggable="true"':'')+'>'+
+  return '<div class="tk'+(done?' done':'')+(pend?' pend':'')+(S.tkCur===n.id&&o.pane?' cur':'')+'" data-id="'+esc(n.id)+'"'+(o.drag&&!pend?' draggable="true"':'')+'>'+
     '<button class="tkck" type="button" role="checkbox" aria-checked="'+done+'" aria-label="'+(done?'Not done: ':'Done: ')+esc(n.title||'Untitled')+'" title="'+(done?'Mark as not done':'Mark as done')+'"'+(pend?' disabled':'')+'>'+TK_CHECK+'</button>'+
     '<div class="tkb"><span class="tkt"'+(pend?'':' data-open="'+esc(n.id)+'"')+'>'+esc(n.title||'Untitled')+'</span>'+
       (sub||dt?'<span class="tkx'+(dt?' hasdt':'')+'">'+(sub?'<span class="tks">'+esc(sub)+'</span>':'')+(dt?'<span class="tkdt '+dt.cls+'" title="Date written in the task">'+icon('calendar','sm')+esc(dt.label)+'</span>':'')+'</span>':'')+'</div>'+
@@ -7807,14 +7868,16 @@ function tkGroups(list,o){o=o||{};
 /** Quick add (Todoist-like): type, Enter, type the next one. The chip picks which bucket new tasks go into. */
 function tkAddHtml(){var to=S.tkTo&&tkBuckets().indexOf(S.tkTo)>=0?S.tkTo:'Now';
   return '<div class="tkadd"><span class="tkplus" aria-hidden="true">'+icon('plus','sm')+'</span>'+
-    '<input id="tkNew" class="tkin" placeholder="Add a task" maxlength="200" autocomplete="off" enterkeyhint="done" aria-label="New task — press Enter to add">'+
+    '<textarea id="tkNew" class="tkin" rows="1" placeholder="Add a task" maxlength="200" autocomplete="off" enterkeyhint="done" aria-label="New task — press Enter to add"></textarea>'+
     '<button class="tkto" id="tkTo" type="button" aria-haspopup="menu" aria-label="New tasks go to '+esc(to)+'" title="New tasks go to '+esc(to)+'">'+tkIc(to)+'<span class="tktl">'+esc(to)+'</span>'+icon('chevron-down','sm')+'</button>'+
     '<button class="btn small primary tkgo" id="tkAdd" type="button" data-ic="arrow-up" aria-label="Add the task you typed"><span>Add</span></button></div>'}
 function bindTkAdd(root){
   var ni=root.querySelector('#tkNew'), go_=root.querySelector('#tkAdd'), wrap=ni.parentNode;
-  function sync(){wrap.classList.toggle('has',!!ni.value.trim())}
+  // a task is one line: the field wraps and grows to 3 lines while typing (so a phone keeps the text in view); Enter adds
+  function grow(){ni.style.height='';var lh=parseFloat(getComputedStyle(ni).lineHeight)||22,mx=Math.round(lh*3)+2;ni.style.height=Math.min(ni.scrollHeight,mx)+'px';ni.style.overflowY=ni.scrollHeight>mx?'auto':'hidden';wrap.classList.toggle('ml',ni.scrollHeight>lh*1.6)}
+  function sync(){if(/\n/.test(ni.value))ni.value=ni.value.replace(/\s*\n\s*/g,' ');wrap.classList.toggle('has',!!ni.value.trim());grow()}
   ni.oninput=sync; sync();
-  ni.onkeydown=function(e){if(e.key==='Enter'&&ni.value.trim()){e.preventDefault();var t=ni.value.trim();ni.value='';sync();addTask(t,false)}
+  ni.onkeydown=function(e){if(e.key==='Enter'&&!e.isComposing){e.preventDefault();if(!ni.value.trim())return;var t=ni.value.trim();ni.value='';sync();addTask(t,false)}
     else if(e.key==='Escape'){ni.value='';sync();ni.blur()}};
   go_.onclick=function(){if(ni.value.trim()){var t=ni.value.trim();ni.value='';sync();addTask(t,false)}ni.focus()};
   root.querySelector('#tkTo').onclick=function(e){e.stopPropagation();var b=this;
@@ -7857,10 +7920,11 @@ function tkHold(r,id){var tm=null,x0=0,y0=0,fired=false;
 function tkMenuIcons(m){if(!m)return m;m.classList.add('tkmenu');[].slice.call(m.querySelectorAll('button')).forEach(function(b){var t=b.textContent;if(TK_BIC_[t]&&!b.dataset.ic)b.insertAdjacentHTML('afterbegin',tkIc(t))});return m}
 function tkRedraw(focus){if(focus)S.tkFocus=true;try{refreshInboxCount()}catch(e){}var hn=$('#tkPage .tkhn');if(hn)hn.textContent=tkOpen().length+' open';if(S.view==='home')drawTasks();else if(S.view==='list'&&S.lastList&&S.lastList.tag===TASK_TAG&&S.tkMode!=='notes')viewList(S.lastList);tkShowFlash()}
 /** Bring the task that just moved or was added into view (above the toast) and let its highlight fade. */
-function tkShowFlash(){var id=S.tkFlash;if(!id)return;var r=$('.tk[data-id="'+id+'"]');if(!r)return;
+function tkShowFlash(){var id=S.tkFlash;if(!id)return;S.tkFlash=null;   // one flash, on that row only; never left set for a later redraw
+  $$('.tk.flash').forEach(function(x){x.classList.remove('flash')});var r=$('.tk[data-id="'+id+'"]');if(!r)return;r.classList.add('flash');
   var b=r.getBoundingClientRect(),bot=innerHeight-(innerWidth<900?150:90);
   if(b.top<70||b.bottom>bot){var sc=r.closest('.tklist');if(sc&&sc.scrollHeight>sc.clientHeight)r.scrollIntoView({block:'nearest'});else window.scrollBy({top:b.top-Math.max(90,(bot-b.height)/2),behavior:'smooth'})}
-  clearTimeout(S.tkFlashT);S.tkFlashT=setTimeout(function(){S.tkFlash=null;$$('.tk.flash').forEach(function(x){x.classList.remove('flash')})},1600)}
+  clearTimeout(S.tkFlashT);S.tkFlashT=setTimeout(function(){$$('.tk.flash').forEach(function(x){x.classList.remove('flash')})},1600)}
 window.tkOpenCount=function(){return tkOpen().length};   // hook for Home's header count
 /* ✓: the circle fills and the title strikes through; after a beat the row folds away. Ticks close together go as one change (one Undo). */
 S.tkQ=[];
@@ -7904,7 +7968,9 @@ function viewTasks(o){ pageActions('');
       '<div class="tkgl">'+(S.tkShowDone?done.slice(0,200).map(function(n){return tkRow(n,{done:true,sub:true,pane:pane})}).join(''):'')+'</div></section>'
       :(S.parent.hasOwnProperty(DONE_TAG)?'<section class="tkdone tkdz0" data-when="'+DONE_TAG+'"><div class="tkdz">Drop here to complete</div></section>':''))+
     (list.length&&tkTipOn()?'<p class="tktip" id="tkTip">Press and hold a task to move, complete or delete it.</p>':'');
-  $('#main').innerHTML='<div class="tkpage'+(pane?' tksplit':'')+'" id="tkPage"><div class="tkcol">'+lst+'</div>'+(pane?'<aside class="tkpane" id="tkPane"></aside>':'')+'</div>';
+  // desktop redraw (move, complete, add): only the list is rebuilt; the note pane stays put, so it never flashes empty
+  if(pane&&$('#tkPage.tksplit .tkcol')&&$('#tkPane'))$('#tkPage .tkcol').innerHTML=lst;
+  else $('#main').innerHTML='<div class="tkpage'+(pane?' tksplit':'')+'" id="tkPage"><div class="tkcol">'+lst+'</div>'+(pane?'<aside class="tkpane" id="tkPane"></aside>':'')+'</div>';
   $$('#tkPage .tkmb').forEach(function(b){b.onclick=function(e){e.stopPropagation();tkPageMenu(b,o)}});
   pageActionsMove([$('#tkPage .tkaddrow .tkmb')]);   // phone: Tasks ⋯ in the header; the add field gets the whole row
   if($('#tkDoneH')) $('#tkDoneH').onclick=function(){S.tkShowDone=!S.tkShowDone;viewTasks(o)};
@@ -7926,20 +7992,52 @@ function tkPageMenu(b,o){
 function tkToastX(){var c=$('#tkPage.tksplit .tkcol');if(!c)return;var r=c.getBoundingClientRect();document.documentElement.style.setProperty('--tk-toast-x',Math.round(r.left+r.width/2)+'px')}
 window.addEventListener('resize',function(){if($('#tkPage'))tkToastX()});
 function tkPick(id){if(S.tkCur===id)return;S.tkCur=id;$$('#tkPage .tk.cur').forEach(function(x){x.classList.remove('cur')});var r=$('#tkPage .tk[data-id="'+id+'"]');if(r)r.classList.add('cur');tkPaneFill()}
-/** Desktop: the picked task's note on the right (like Things / Evernote), read-only here; Edit opens it in the editor. */
+/** Desktop: the picked task's note on the right (like Things / Evernote), full height: bucket + title, the note itself
+    (checklists and all), its dates, and a Move to row pinned at the bottom. Edit opens it in the editor.
+    Switching tasks builds the new note out of sight and swaps it in once it has loaded, so the pane never flashes empty;
+    a redraw of the same task keeps its reader as it is. */
 function tkPaneFill(){var p=$('#tkPane');if(!p)return;var n=S.byId[S.tkCur];
-  if(!n){p.innerHTML='<div class="tkpe">'+icon('check-circle','lg')+'<span>Pick a task to see its note here.</span></div>';return}
-  var done=n.tags.indexOf(TASK_TAG)<0, ctx=tkSub(n), dt=done?null:tkDate(n.title);
-  p.innerHTML='<div class="tkph"><div class="tkpm"><span class="tkpb">'+(done?icon('check-circle','sm')+'Completed':esc(tkBucket(n)))+'</span>'+(ctx?'<span>'+esc(ctx)+'</span>':'')+(dt?'<span class="tkdt '+dt.cls+'">'+icon('calendar','sm')+esc(dt.label)+'</span>':'')+'<span class="grow"></span>'+
-      '<button class="btn small" id="tkPEdit" data-ic="edit">Edit</button><button class="btn small ghost icon" id="tkPWhen" data-ic="more" aria-label="Move, complete, delete" title="Move to Next, Soon… · complete · delete"></button></div>'+
-    '<h3 class="tkpt">'+esc(n.title||'Untitled')+'</h3></div>'+readerHtml().replace('class="reader"','class="reader autoh"')+
+  if(!n){p.dataset.id='';p.innerHTML='<div class="tkpe">'+icon('check-circle','lg')+'<span>Pick a task to see its note here.</span></div>';return}
+  var done=n.tags.indexOf(TASK_TAG)<0, dt=done?null:tkDate(n.title);
+  function fmt(d){if(!d)return '';var x=new Date(d);if(isNaN(x))return '';return x.toLocaleString(undefined,{month:'short',day:'numeric',year:x.getFullYear()===new Date().getFullYear()?undefined:'numeric',hour:'numeric',minute:'2-digit'})}
+  var tags=n.tags.filter(function(t){return t!==TASK_TAG&&whenTags().indexOf(t)<0&&t!=='When'});
+  var rows=[];
+  if(dt) rows.push(['Due','<span class="tkdt '+dt.cls+'">'+icon('calendar','sm')+esc(dt.label)+(dt.cls==='past'?' · overdue':'')+'</span>']);
+  if(tags.length) rows.push(['Tags',tags.map(function(t){return '<button type="button" class="tkptag" data-tag="'+esc(t)+'">'+esc(t)+'</button>'}).join('')]);
+  if(fmt(n.created)) rows.push(['Created',esc(fmt(n.created))]);
+  if(fmt(n.updated)) rows.push(['Updated',esc(fmt(n.updated))]);
+  var h='<div class="tkpl" data-id="'+esc(n.id)+'"><div class="tkph"><div class="tkpm"><span class="tkpb'+(done?' dn':'')+'">'+(done?icon('check-circle','sm')+'Completed':tkIc(tkBucket(n))+esc(tkBucket(n)))+'</span><span class="grow"></span>'+
+      '<button class="btn small" data-a="edit" data-ic="edit">Edit</button><button class="btn small ghost icon" data-a="when" data-ic="more" aria-label="Move, complete, delete" title="Move to Next, Soon… · complete · delete"></button></div>'+
+    '<h3 class="tkpt">'+esc(n.title||'Untitled')+'</h3></div>'+
+    '<div class="tkpbody"><div class="tkprd"></div><button type="button" class="tkpadd" data-a="add">'+icon('edit','sm')+'Add notes or a checklist</button>'+(rows.length?'<dl class="tkpd">'+rows.map(function(r){return '<dt>'+r[0]+'</dt><dd>'+r[1]+'</dd>'}).join('')+'</dl>':'')+'</div>'+
     '<div class="tkpf"><div class="tkpfl">Move to</div><div class="tkpfb">'+tkBuckets().map(function(b){var on=!done&&tkBucket(n)===b;return '<button type="button" class="tkpbk'+(on?' on':'')+'" data-w="'+esc(b)+'"'+(on?' aria-pressed="true"':'')+'>'+tkIc(b)+esc(b)+'</button>'}).join('')+
-      (done?'':'<button type="button" class="tkpbk tkpc" data-w="'+DONE_TAG+'">'+tkIc(DONE_TAG)+'Complete</button>')+'</div>'+
-      '<div class="tkpu">Updated '+esc(n.updated?new Date(n.updated).toLocaleString(undefined,{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}):'')+'</div></div>';
-  $$('#tkPane .tkpbk').forEach(function(b){b.onclick=function(){var w=b.dataset.w;if(w===DONE_TAG){tkComplete(n.id,$('#tkPage .tk[data-id="'+n.id+'"]'));return}if(b.classList.contains('on'))return;setWhen([n.id],w)}});
-  $('#tkPEdit').onclick=function(){S.editNow=n.id;go('note',n.id)};
-  $('#tkPWhen').onclick=function(e){e.stopPropagation();whenMenu(this,n.id)};
-  fillReader(p.querySelector('.reader'),n.id).catch(function(){});
+      (done?'':'<button type="button" class="tkpbk tkpc" data-w="'+DONE_TAG+'">'+tkIc(DONE_TAG)+'Complete</button>')+'</div></div></div>';
+  var old=p.querySelector('.tkpl'), same=old&&old.dataset.id===n.id&&p.dataset.id===n.id;
+  var tmp=document.createElement('div');tmp.innerHTML=h;var L=tmp.firstChild;
+  function bind(){
+    [].slice.call(L.querySelectorAll('.tkpbk')).forEach(function(b){b.onclick=function(){var w=b.dataset.w;if(w===DONE_TAG){tkComplete(n.id,$('#tkPage .tk[data-id="'+n.id+'"]'));return}if(b.classList.contains('on'))return;setWhen([n.id],w)}});
+    [].slice.call(L.querySelectorAll('.tkptag')).forEach(function(b){b.onclick=function(){showTag(b.dataset.tag)}});
+    L.querySelector('[data-a=edit]').onclick=L.querySelector('[data-a=add]').onclick=function(){S.editNow=n.id;go('note',n.id)};
+    L.querySelector('[data-a=when]').onclick=function(e){e.stopPropagation();whenMenu(this,n.id)}}
+  p.dataset.id=n.id;
+  if(same){   // same note: swap the chrome around the loaded reader (moving an iframe would reload it)
+    ['.tkph','.tkpf'].forEach(function(k){old.querySelector(k).replaceWith(L.querySelector(k))});
+    var od=old.querySelector('.tkpd'),nd=L.querySelector('.tkpd');if(od)od.remove();if(nd)old.querySelector('.tkpbody').appendChild(nd);
+    L=old;bind();return}
+  bind();
+  L.querySelector('.tkprd').innerHTML=readerHtml().replace('class="reader"','class="reader autoh"');
+  var seq=tkPaneFill.seq=(tkPaneFill.seq||0)+1;
+  [].slice.call(p.querySelectorAll('.tkpl.next')).forEach(function(x){x.remove()});
+  // a task whose note is empty (or only repeats its title) shows "Add notes or a checklist" instead of a near-blank reader
+  function bare(v){if(!v||v.photo||v.link||pdfOf(v))return false;var d=document.createElement('div');d.innerHTML=String(v.html||'').replace(/<(style|script|head)[\s\S]*?<\/\1>/gi,'');
+    if(d.querySelector('img,table,li,iframe'))return false;var t=d.textContent.replace(/\s+/g,' ').trim().replace(/[.\s]+$/,''),ti=String(n.title||'').trim().replace(/[.\s]+$/,'');return !t||t===ti}
+  function load(){return Promise.resolve(fillReader(L.querySelector('.reader'),n.id)).then(function(v){L.classList.toggle('bare',bare(v));return v})}
+  if(!old){p.innerHTML='';p.appendChild(L);load().catch(function(){});return}
+  L.classList.add('next');p.appendChild(L);   // load out of sight, then swap (or after 1.5 s at most)
+  var swapped=false;function swap(){if(swapped||seq!==tkPaneFill.seq||!L.isConnected)return;swapped=true;[].slice.call(p.querySelectorAll('.tkpl')).forEach(function(x){if(x!==L)x.remove()});L.classList.remove('next');p.scrollTop=0}
+  setTimeout(swap,1500);
+  load().then(function(){var f=L.querySelector('.reader');if(!f){swap();return}
+    var t=setTimeout(swap,600);f.addEventListener('load',function(){clearTimeout(t);setTimeout(swap,60)},{once:true})},swap);
 }
 /** A new task: a note tagged Tasks (+ the chosen bucket), filed in the Cabinet. It shows at once; the line stays ready for the next one. */
 function addTask(title,open){
