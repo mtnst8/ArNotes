@@ -718,7 +718,8 @@ main.vin{animation:p1-in var(--dur) var(--ease) both}
   body.sidemini:not(.sidefloat) #side .sideq:hover{color:var(--text)}
   body.sidemini:not(.sidefloat) #side nav{padding:6px 10px;align-items:center}
   body.sidemini:not(.sidefloat) #side nav button{width:44px;justify-content:center;padding:0}
-  body.sidemini:not(.sidefloat) #side nav button>span:first-of-type,body.sidemini:not(.sidefloat) #nav .navsec{display:none}
+  body.sidemini:not(.sidefloat) #nav .navsec{display:none}
+  body.sidemini:not(.sidefloat) #side nav button>span:first-of-type{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
   body.sidemini:not(.sidefloat) #side nav .newbtn{width:44px;height:44px;border-radius:50%;padding:0}
   body.sidemini:not(.sidefloat) #nav .nc{display:none}
   body.sidemini:not(.sidefloat) #nav .nc.hot:not(.z){display:block;position:absolute;top:2px;right:0;font-size:10px;line-height:14px;padding:0 4px;min-width:14px;text-align:center;background:var(--accent);color:var(--on-accent)}
@@ -4898,6 +4899,15 @@ body.phsel .toast{bottom:calc(var(--phBarH,60px) + 16px)}
   /* Photos: the search field takes the whole row */
   .phnavm .phsearch{flex:1 1 auto}
 }
+/* tap targets on a touch phone: at least 40px. Small inline targets (tag names, links, crumbs) get a taller hit area
+   with padding cancelled by negative margin, so nothing moves; buttons that are simply too short get 40px. */
+@media (max-width:899px) and (pointer:coarse){
+  .nv #tagbar .ntn,.nv .nvtagadd,.nv .nvmlink,.lnk,.tghdr .tgpath .cr,.sx-more{padding-top:11px!important;padding-bottom:11px!important;margin-top:-11px!important;margin-bottom:-11px!important}
+  .sx-more{width:40px;height:40px;margin-left:-8px;margin-right:-8px;padding:0!important;margin-top:-10px!important;margin-bottom:-10px!important}
+  .modal .mx{width:40px;height:40px;top:8px;right:8px}
+  .nvbar .nvback,.sx-back{height:40px}
+  .trow .tw{width:32px;height:40px;margin:-9px -5px}
+}
 /* ===== /C ===== */
 </style>
 </head>
@@ -6903,7 +6913,7 @@ function pinFill(fr,id){
 function drawPin(){
   var el=$('#hpin'); if(!el) return; var n=S.pinned&&S.byId[S.pinned];
   if(!n){ el.innerHTML=hHead('Pinned note')+'<div class="empty"><div class="em-ic">'+icon('pin')+'</div>Pin a note you use often to keep it handy.<button class="btn small" id="pinPick">Choose a note</button></div>'; }
-  else el.innerHTML=hHead('Pinned note',null,'<button class="btn ghost icon small" id="pinMore" title="Pinned note options" data-ic="more"></button>')+
+  else el.innerHTML=hHead('Pinned note',null,'<button class="btn ghost icon small" id="pinMore" aria-label="Pinned note options" title="Pinned note options" data-ic="more"></button>')+
     '<button class="hpt" data-open="'+n.id+'" title="Open the note">'+icon('pin','sm')+'<span>'+esc(n.title||'Untitled')+'</span>'+icon('chevron-right','sm')+'</button>'+
     '<div class="hpbody"><button class="hpmore" data-open="'+n.id+'">Show all</button><iframe class="reader hpr" sandbox="allow-popups allow-popups-to-escape-sandbox allow-top-navigation-by-user-activation" title="'+esc(n.title)+'" srcdoc="'+esc('<p style="font:13px sans-serif;color:#888;padding:8px">Loading…</p>')+'"></iframe></div>';
   if($('#pinPick')) $('#pinPick').onclick=pickPin;
@@ -9239,13 +9249,13 @@ function viewNew(){
       '<button class="btn primary" id="nsP">Save</button></span></div><div class="nn-paper">'+
     '<div class="nn-tb" id="nnTb"><div class="nn-fmt">'+
       '<span class="nn-grp nn-hist" role="group" aria-label="Undo">'+F('undo','undo','Undo ('+mod+'+Z)')+F('redo','redo','Redo ('+mod+'+Shift+Z)')+'</span><span class="nn-sep nn-hist"></span>'+
-      '<button class="btn small soft nn-ins" id="nnIns" aria-haspopup="menu" title="Insert a checklist, table or divider, or add photos, files, Drive files or a spreadsheet">'+icon('plus')+'<span>Insert</span></button><span class="nn-sep"></span>'+
+      '<button class="btn small soft nn-ins" id="nnIns" aria-haspopup="menu" aria-label="Insert" title="Insert a checklist, table or divider, or add photos, files, Drive files or a spreadsheet">'+icon('plus')+'<span>Insert</span></button><span class="nn-sep"></span>'+
       '<span class="nn-grp" role="group" aria-label="Headings">'+F('h1','nn-h1','Heading (type # and a space)')+F('h2','nn-h2','Subheading (type ## and a space)')+'</span><span class="nn-sep"></span>'+
       '<span class="nn-grp" role="group" aria-label="Text style">'+F('b','nn-bold','Bold ('+mod+'+B)')+F('i','nn-italic','Italic ('+mod+'+I)')+F('s','nn-strike','Strikethrough')+'</span><span class="nn-sep"></span>'+
       '<span class="nn-grp" role="group" aria-label="Lists">'+F('ul','nn-ul','Bulleted list (type - and a space)')+F('ol','nn-ol','Numbered list (type 1. and a space)')+F('chk','nn-chk','Checklist (type [] and a space)')+'</span>'+
     '</div><div class="nn-act">'+
       (restored?'<button class="lnk nn-discard" id="nnClear" title="Throw away this unsaved draft and start fresh">Discard draft</button>':'')+
-      '<button class="btn ghost nn-from" id="nnFrom" aria-haspopup="menu" title="Start other notes from photos, files, Google Drive or a spreadsheet">'+icon('camera')+'<span>New from…</span></button>'+
+      '<button class="btn ghost nn-from" id="nnFrom" aria-haspopup="menu" aria-label="New from…" title="Start other notes from photos, files, Google Drive or a spreadsheet">'+icon('camera')+'<span>New from…</span></button>'+
       '<div class="nn-save"><button class="btn primary" id="ns" data-ic="check"></button><button class="btn primary nn-caret" id="nsMore" aria-haspopup="menu" aria-label="Choose where to save" title="Choose where it goes">'+icon('chevron-down')+'</button></div></div></div>'+
     '<div class="nn-doc"><input id="nt" class="nn-title" placeholder="Title" autocomplete="off" enterkeyhint="next" aria-label="Title">'+
     '<div id="nb" class="nn-body" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Note" data-ph="Start writing…"></div>'+
@@ -10892,7 +10902,7 @@ function phViewer(id){
       '<span class="pv-sep pv-wide"></span>'+ib('pvDelB','trash','Delete (Del)','pv-wide pv-del')+ib('pvMore','more-v','More')+'</div>'+
     '<div class="pv-bot pv-chrome">'+bb('pvShare2','share','Share')+bb('pvTag2','tag','Tag<i class="pv-n" id="pvTagN"></i>')+bb('pvInfo2','info','Info')+bb('pvDel2','trash','Delete')+'</div>'+
     '<aside class="pv-info" id="pvPanel" aria-label="Info"><div class="pv-grab" id="pvGrab"><span></span></div>'+
-      '<div class="pv-ih"><b>Info</b><span class="grow"></span><button type="button" class="btn ghost icon" id="pvIX" data-ic="x" title="Close info (I)"></button></div>'+
+      '<div class="pv-ih"><b>Info</b><span class="grow"></span><button type="button" class="btn ghost icon" id="pvIX" data-ic="x" aria-label="Close info" title="Close info (I)"></button></div>'+
       '<div class="pv-ibody" id="pvBody"></div></aside>';
   document.body.appendChild(v); document.body.classList.add('pvon');
   var stage=$('#pvStage'), track=$('#pvTrack'), slides=[].slice.call(v.querySelectorAll('.pv-slide'));
