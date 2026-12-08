@@ -4096,6 +4096,18 @@ body:not([data-view=note]) #main .cbtghdr .page-title.tgtitle{display:flex}
 .mgmv .btn:disabled{visibility:hidden!important;display:inline-flex!important}
 .modal .mf .btn.primary.busy:disabled{--b-bg:var(--accent);--b-fg:var(--on-accent);--b-bd:var(--accent);opacity:.85;cursor:progress}
 .modal .mf .btn.busy::before{-webkit-mask:none;mask:none;background:none;border:2px solid currentColor;border-top-color:transparent;border-radius:50%;width:12px;height:12px;box-sizing:border-box;animation:spin .8s linear infinite}
+/* r7: empty Trash sits right under the header (Apple Notes), count reads 0 */
+.txzero{min-height:0;justify-content:flex-start;padding:var(--sp-12) var(--sp-4) var(--sp-6)}
+.txzero .em-ic{width:48px;height:48px;--ic-size:24px}
+.pgn.txn0{color:var(--text-3);background:var(--surface-2)}
+/* r7: one-line delete-forever warning */
+.jbwarn.txwarn1{align-items:center}
+.jbwarn.txwarn1>.ic{margin-top:0}
+.jbwarn.txwarn1 b{font-weight:var(--fw-semibold)}
+/* r7: Trash row boxes on a phone are as clear as Select all */
+@media (max-width:899px){.txlist .row.nr .cb:not(:checked){border-color:var(--text-3);opacity:1}}
+/* r7: action toast (Open / Download again) */
+.toast .jbtm{min-width:0}
 /* ===== /P14 ===== */
 /* ===== P16 Photo viewer ===== */
 body.pvon{overflow:hidden}
@@ -6800,12 +6812,8 @@ $('#aMerge').onclick=function(){
       var keep=S.byId[r.id]; keep.title=r.title; keep.tags=r.tags; keep.starred=r.starred; keep.att=r.att; keep.updated=r.updated;
       ids.slice(1).forEach(function(id){var n=S.byId[id];if(n){n.notebook='Trash';S.trashN=(S.trashN||[]).filter(function(x){return x.id!==id});S.trashN.unshift(n)}delete S.byId[id]}); S.notes=S.notes.filter(function(n){return S.byId[n.id]});
       S.sel={}; refreshInboxCount(); rerender(); paintSel();
-      var mb_=$('#shade .mb'), mh=$('#shade .mh'); if(!mb_){toast('Merged '+ids.length+' notes into “'+r.title+'”');return}
-      if(mh)mh.innerHTML='Merged';
-      mb_.innerHTML='<div class="jb jbok">'+jbFile('merge',r.title,ids.length+' notes in one'+(r.tags&&r.tags.length?' · '+esc(r.tags.map(function(t){return '#'+t}).join(' ')):''))+
-        '<p class="jbmsg">The other '+(ids.length-1)+' note'+(ids.length>2?'s are':' is')+' in Trash if you need '+(ids.length>2?'them':'it')+' back.</p></div>';
-      jbFoot('<span class="grow"></span><button class="btn" id="mgX">Done</button><button class="btn primary" id="mgOpen" data-ic="note">Open note</button>');
-      $('#mgX').onclick=closeModal; $('#mgOpen').onclick=function(){closeModal();go('note',r.id)}; $('#mgOpen').focus();
+      /* P14: no "Merged" dialog to dismiss: close and say so, with Open (no API reverses a merge, so no Undo) */
+      closeModal(); jbToast('Merged '+ids.length+' notes into “'+(r.title||'Untitled')+'”','Open',function(){go('note',r.id)});
     }).catch(function(e){b.disabled=false;b.classList.remove('busy');b.textContent='Merge '+ids.length+' notes';$('#mgc').disabled=false;mgErr('Could not merge: '+(e&&e.message||'try again'))});
   };
 };
@@ -7331,7 +7339,7 @@ function viewTrash(){
     order();
     var k=Object.keys(sel).length, all=!!k&&k===list.length;
     var phoneSel=k&&window.matchMedia&&matchMedia('(max-width:899px)').matches;   // Apple Notes: while ticking, the big title says how many
-    $('#main').innerHTML='<div class="lhead txhead"><h2 class="page-title">'+(phoneSel?k+' selected':'Trash')+'</h2>'+(list.length&&!phoneSel?'<span class="ibn pgn" title="Notes in the Trash">'+list.length+'</span>':'')+'</div>'+
+    $('#main').innerHTML='<div class="lhead txhead"><h2 class="page-title">'+(phoneSel?k+' selected':'Trash')+'</h2>'+(!phoneSel?'<span class="ibn pgn'+(list.length?'':' txn0')+'" title="Notes in the Trash">'+list.length+'</span>':'')+'</div>'+
       (list.length?
         '<p class="txcap">'+icon('clock','sm')+'<span>Notes are deleted for good after '+days()+' days.<span class="txcap2"> Restore puts a note back where it was, with its tags.</span></span></p>'+
         '<div class="txbar"><label class="txall"><input type="checkbox" id="trAll"'+(all?' checked':'')+'><span>'+(phoneSel?(all?'Select none':'Select all'):(k?'<b>'+k+' selected</b>':'Select all'))+'</span></label><span class="grow"></span>'+
@@ -7373,10 +7381,10 @@ function viewTrash(){
     call('api_trashRestore',ids).catch(function(e){toast('Could not restore: '+e.message);load(true).then(function(){if(S.view==='trash')viewTrash()})})}
   function purge(ids,everything){if(!ids.length)return;
     var names=ids.map(function(id){var n=list.filter(function(x){return x.id===id})[0];return n?n.title||'Untitled':''}).filter(Boolean);
-    modal(everything?'Empty the trash?':(ids.length===1?'Delete this note forever?':'Delete '+ids.length+' notes forever?'),
-      everything?'All '+pl(ids.length,'note')+' in Trash will be deleted for good.':'',
+    /* P14: one line says how many and that it can't be undone; the Drive detail is the line's tooltip */
+    modal(everything?'Empty the trash?':(ids.length===1?'Delete this note forever?':'Delete '+ids.length+' notes forever?'),'',
       '<div class="jb">'+jbList(names,6)+
-      '<div class="jbwarn">'+icon('warning','sm')+'<span>You can\'t undo this in ArNotes, and '+(ids.length===1?'its tags are':'their tags are')+' forgotten. '+(ids.length===1?'The Google Doc goes':'The Google Docs go')+' to Google Drive\'s trash, where Google keeps '+(ids.length===1?'it':'them')+' for 30 days.</span></div></div>',
+      '<div class="jbwarn txwarn1" title="'+(ids.length===1?'Its tags are':'Their tags are')+' forgotten. '+(ids.length===1?'The Google Doc goes':'The Google Docs go')+' to Google Drive\'s trash, where Google keeps '+(ids.length===1?'it':'them')+' for 30 days.">'+icon('warning','sm')+'<span><b>'+(everything?'All '+pl(ids.length,'note'):pl(ids.length,'note'))+'</b> deleted for good. This can\'t be undone.</span></div></div>',
       '<span class="grow"></span><button class="btn" id="pgNo">Cancel</button><button class="btn danger primary" id="pgYes" data-ic="trash">'+(everything?'Empty trash':'Delete forever')+'</button>');
     $('#pgNo').onclick=closeModal; setTimeout(function(){var b=$('#pgNo');if(b)b.focus()},30);
     $('#pgYes').onclick=function(){closeModal();var want={};ids.forEach(function(id){want[id]=1;delete sel[id]});S.trashN=S.trashN.filter(function(n){return !want[n.id]});list=S.trashN.slice();refreshInboxCount();draw();
@@ -8256,6 +8264,11 @@ function jbSet(label,done,total,extra){var w=$('#shade .jbprog');if(!w)return;
 function jbFile(ic,name,meta,right){return '<div class="jbfile"><span class="jbfi">'+icon(ic)+'</span><div class="jbfm"><b>'+esc(name)+'</b><span>'+meta+'</span></div>'+(right||'<span class="jbck" title="Ready">'+icon('check','sm')+'</span>')+'</div>'}
 function jbErr(msg){return '<div class="jberr">'+icon('warning','sm')+'<span>'+esc(msg)+'</span></div>'}
 function jbFoot(html){var f=$('#shade .mf');if(f)f.innerHTML=html}
+/** P14: the dialog closes when the job is done; this toast says so and offers one follow-up (Open, Download again). Never covers an Undo. */
+function jbToast(m,label,fn,ms){var t=$('#toast');if(!t||(S.undo&&Date.now()<S.undo.until))return;
+  t.classList.add('undo','on');t.innerHTML='<span class="jbtm">'+esc(m)+'</span>'+(label?'<button class="ub" id="jbTa">'+esc(label)+'</button>':'');
+  if(label)$('#jbTa').onclick=function(){clearTimeout(t._h);t.classList.remove('on','undo');fn()};
+  clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove('on','undo')},ms||8000)}
 function jbKB(n){return n<1048576?Math.max(1,Math.round(n/1024))+' KB':mb(n)}
 /** Selected notes as one Markdown file an AI assistant can read: download it or copy it. */
 function exportForAI(ids){
@@ -8279,9 +8292,9 @@ function exportForAI(ids){
       '<details class="jbpv"><summary>Preview the text</summary><textarea readonly id="aiT" spellcheck="false"></textarea></details></div>';
     $('#aiT').value=md;
     jbFoot('<span class="grow"></span><button class="btn" id="aiCp" data-ic="copy">Copy text</button><button class="btn primary" id="aiDl" data-ic="download">Download .md</button>');
-    $('#aiDl').onclick=function(){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([md],{type:'text/markdown'}));a.download=fname;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},1000);
-      this.textContent='Downloaded';this.dataset.ic='check';toast('Saved '+fname)};
-    $('#aiCp').onclick=function(){var t=$('#aiT'),b=this,ok=function(m){b.textContent='Copied';b.dataset.ic='check';toast(m||'Copied: paste it into your AI chat')};
+    function dl(){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([md],{type:'text/markdown'}));a.download=fname;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},1000)}
+    $('#aiDl').onclick=function(){dl();closeModal();jbToast('Saved to Downloads. Didn\'t see it?','Download again',dl)};
+    $('#aiCp').onclick=function(){var t=$('#aiT'),ok=function(m){closeModal();toast(m||'Copied: paste it into your AI chat',3200)};
       (navigator.clipboard?navigator.clipboard.writeText(md):Promise.reject()).then(function(){ok()}).catch(function(){t.closest('details').open=true;t.focus();t.select();try{document.execCommand('copy');ok('Copied')}catch(e){toast('Select the text and copy it')}})};
   }
 }
@@ -8307,23 +8320,28 @@ function dlRun(title,jobs,zipName,names){
     p.then(function(parts){if(stop)return;if(j.bytes)got+=j.bytes.length;files.push(new File(parts,j.path.split('/').pop(),{type:j.mime||'application/octet-stream'}));files[files.length-1]._path=j.path;next(i+1)}).catch(function(e){var w=$('#dlw');if(w)w.innerHTML=jbErr('Download stopped: '+e.message);jbFoot('<span class="grow"></span><button class="btn" id="dlC2">Close</button>');$('#dlC2').onclick=closeModal});
   })(0);
   function save(blob,name){var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},4000)}
-  function saved(b){var m=$('#dlw .jbmsg');if(m)m.innerHTML='Saved to your <b>Downloads</b>. Didn\'t see it? Press <b>Download again</b>.';if(b){b.textContent='Download again';b.classList.remove('primary');var x=$('#dlX');if(x){x.classList.add('primary');x.parentNode.appendChild(x)}}}
-  function zip(){var b=$('#dlZ');if(b){b.disabled=true;b.textContent='Zipping…'}
-    return loadZip().then(function(Z){var z=new Z(),seen={};files.forEach(function(f){var pth=f._path,k=pth.toLowerCase(),n=1;while(seen[k]){n++;pth=f._path.replace(/(\.[^./]*)?$/,' ('+n+')$1');k=pth.toLowerCase()}seen[k]=1;z.file(pth,f)});
-      return z.generateAsync({type:'blob',compression:'STORE'})}).then(function(blob){save(blob,zipName+'.zip');if(b){b.disabled=false;saved(b)}}).catch(function(e){if(b){b.disabled=false;b.textContent='Download .zip'}toast(e.message)})}
+  /* P14: once the file is saved the dialog closes; the toast keeps "Download again" for a blocked or missed download */
+  function done(blob,name){save(blob,name);closeModal();
+    jbToast((one?'Saved':'Saved a .zip')+' to Downloads. Didn\'t see it?','Download again',function(){save(blob,name)})}
+  function makeZip(){return loadZip().then(function(Z){var z=new Z(),seen={};files.forEach(function(f){var pth=f._path,k=pth.toLowerCase(),n=1;while(seen[k]){n++;pth=f._path.replace(/(\.[^./]*)?$/,' ('+n+')$1');k=pth.toLowerCase()}seen[k]=1;z.file(pth,f)});
+      return z.generateAsync({type:'blob',compression:'STORE'})})}
+  function zipErr(e){var w=$('#dlw');if(w)w.innerHTML=jbErr(e.message);jbFoot('<span class="grow"></span><button class="btn" id="dlC2">Close</button>');$('#dlC2').onclick=closeModal}
+  var one=false;
   function ready(){var w=$('#dlw');if(!w)return;
     var share=isPhone()&&navigator.canShare&&files.length<=10&&(function(){try{return navigator.canShare({files:files})}catch(e){return false}})();
-    var one=files.length===1&&files[0]._path.indexOf('/')<0;
+    one=files.length===1&&files[0]._path.indexOf('/')<0;
+    if(!share){   // straight to Downloads: no "ready" step to confirm
+      if(one){done(files[0],files[0].name);return}
+      jbSet('Making the .zip…',files.length,files.length);
+      makeZip().then(function(blob){if($('#dlw'))done(blob,zipName+'.zip')}).catch(zipErr);return}
+    /* phone share sheet needs a tap of its own, so this one keeps a ready step */
     var nm=one?files[0].name:zipName+'.zip', ic=one?(/^image\//.test(files[0].type)?'image':/^video\//.test(files[0].type)?'video':'file'):'folder';
     w.innerHTML='<div class="jbok">'+jbFile(ic,nm,(one?'':files.length+' files · ')+(got?mb(got):'')+(one?'':' · zip'))+
-      '<p class="jbmsg">'+(share?'<b>Save to phone</b> opens your phone\'s share menu: choose <b>Save Image</b> or <b>Save to Files</b>.':'Saving to your <b>Downloads</b>…')+'</p></div>';
-    jbFoot('<span class="grow"></span>'+(share?'<button class="btn" id="'+(one?'dlD':'dlZ')+'" data-ic="download">'+(one?'Download':'Download .zip')+'</button><button class="btn primary" id="dlS" data-ic="phone">Save to phone</button>'
-      :'<button class="btn" id="dlX">Done</button><button class="btn primary" id="'+(one?'dlD':'dlZ')+'" data-ic="download">'+(one?'Download':'Download .zip')+'</button>'));
-    if($('#dlX'))$('#dlX').onclick=closeModal;
-    if($('#dlS'))$('#dlS').onclick=function(){navigator.share({files:files}).catch(function(e){if(e&&e.name!=='AbortError')toast('Couldn\'t share: '+e.message)})};
-    if($('#dlD'))$('#dlD').onclick=function(){save(files[0],files[0].name);saved(this)};
-    if($('#dlZ'))$('#dlZ').onclick=zip;
-    if(!share){if(one){save(files[0],files[0].name);saved($('#dlD'))}else zip()}
+      '<p class="jbmsg"><b>Save to phone</b> opens your phone\'s share menu: choose <b>Save Image</b> or <b>Save to Files</b>.</p></div>';
+    jbFoot('<span class="grow"></span><button class="btn" id="'+(one?'dlD':'dlZ')+'" data-ic="download">'+(one?'Download':'Download .zip')+'</button><button class="btn primary" id="dlS" data-ic="phone">Save to phone</button>');
+    $('#dlS').onclick=function(){navigator.share({files:files}).then(function(){closeModal();toast('Shared')}).catch(function(e){if(e&&e.name!=='AbortError')toast('Couldn\'t share: '+e.message)})};
+    if($('#dlD'))$('#dlD').onclick=function(){done(files[0],files[0].name)};
+    if($('#dlZ'))$('#dlZ').onclick=function(){var b=this;b.disabled=true;b.textContent='Zipping…';makeZip().then(function(blob){done(blob,zipName+'.zip')}).catch(function(e){b.disabled=false;b.textContent='Download .zip';toast(e.message)})};
   }
 }
 function downloadPhotos(ids){
@@ -8457,14 +8475,17 @@ function printNotes(ids){
     var el=$('#prl'); if(!el) return;
     var fs=r.files||[], one=fs.length===1&&fs[0].b64;
     function open(f){var bin=atob(f.b64),u8=new Uint8Array(bin.length);for(var k=0;k<bin.length;k++)u8[k]=bin.charCodeAt(k);
-      window.open(URL.createObjectURL(new Blob([u8],{type:f.mime||'application/pdf'})),'_blank')}
+      return window.open(URL.createObjectURL(new Blob([u8],{type:f.mime||'application/pdf'})),'_blank')}
+    /* P14: one PDF opens straight away (if the browser allows it) and the dialog closes; a blocked pop-up keeps the Open PDF step */
+    function opened(f){closeModal();jbToast('PDF opened in a new tab to print. Didn\'t see it?','Open again',function(){open(f)})}
+    if(one&&open(fs[0])){opened(fs[0]);return}
     el.innerHTML='<div class="jbok">'+fs.map(function(f,i){
       var meta=(f.count>1?f.count+' notes in one file':'PDF')+(f.b64?'':' · <span class="'+(f.error?'jbbad':'')+'">'+(f.tooBig?'too big to open here':esc(f.error||'in Google Drive'))+'</span>');
       var btn=one?'':(f.b64?'<button class="btn small" data-pf="'+i+'" data-ic="external">Open</button>':'<a class="btn small" target="_blank" href="'+esc(f.url||'#')+'" data-ic="external">Open in Drive</a>');
       return jbFile('print',f.name,meta,btn||undefined)}).join('')+
       '<p class="jbmsg">The PDF opens in a new tab. Print from there with <b>Ctrl+P</b> (on a phone: <b>Share → Print</b>).</p></div>';
     jbFoot('<span class="grow"></span>'+(one?'<button class="btn" id="prX">Done</button><button class="btn primary" id="prO" data-ic="external">Open PDF</button>':'<button class="btn primary" id="prX">Done</button>'));
-    $('#prX').onclick=closeModal; if($('#prO'))$('#prO').onclick=function(){open(fs[0])};
+    $('#prX').onclick=closeModal; if($('#prO'))$('#prO').onclick=function(){open(fs[0]);opened(fs[0])};
     $$('#prl [data-pf]').forEach(function(b){b.onclick=function(){open(fs[+b.dataset.pf])}});
   }).catch(function(e){var el=$('#prl');if(el)el.innerHTML=jbErr('Could not make the PDF.'+(G&&e&&e.message?' '+e.message:' Try again in a moment.'));jbFoot('<span class="grow"></span><button class="btn" id="prX">Close</button>');$('#prX').onclick=closeModal});
 }
