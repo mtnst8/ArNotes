@@ -9405,14 +9405,14 @@ function uploadFiles(files,opt){
   if(!files.length) return Promise.resolve();
   var big=files.filter(function(f){return f.size>UP_MAX}); files=files.filter(function(f){return f.size<=UP_MAX});
   if(big.length) toast(big.length+' file(s) over 35 MB skipped: put those in the Drive Drop folder');
-  var done=0, last=null, made=[];
+  var done=0, last=null, made=[], bad=[];
   return files.reduce(function(p,f,k){return p.then(function(){
     toast('Uploading '+(k+1)+'/'+files.length+': '+f.name+(files.length>1?' · keep ArNotes open':''),60000); if(opt.progress)opt.progress(k,files.length);
     var ft={bytes:f.size,type:f.type},a=Date.now();
     return Promise.all([readB64(f).then(function(b){ft.read=Date.now()-a;return b}),photoPreview(f).then(function(v){ft.preview=Date.now()-a;return v})]).then(function(x){a=Date.now();return call('api_uploadFile',photoName(f),f.type,x[0],x[1])}).then(function(n){
       ft.server=Date.now()-a; if(n&&n._ms){ft.inServer=n._ms;delete n._ms} if(opt.timing)opt.timing.files.push(ft);
       if(n&&n.dup){ft.dup=1;delete n.dup} if(!made.some(function(m){return m.id===n.id})){made.push(n);done++} last=n.id;
-    }).catch(function(e){ft.err=String(e&&e.message||e);if(opt.timing)opt.timing.files.push(ft)});
+    }).catch(function(e){ft.err=String(e&&e.message||e);bad.push(f);if(opt.timing)opt.timing.files.push(ft)});
   })},Promise.resolve()).then(function(){return S.booted?null:(S.bootP||Promise.resolve()).catch(function(){})}).then(function(){
     if(!S.notes)return;
     made.forEach(function(n){if(!S.byId[n.id]){S.notes.push(n);S.byId[n.id]=n}});
@@ -9421,7 +9421,7 @@ function uploadFiles(files,opt){
     toast(done+' note'+(done>1?'s':'')+' added to Inbox');
     if(opt.open){ if(done===1){S.view='note';go('note',last)} else {S.pv=last;go('inbox')} return }   // straight to tagging
     if(S.view==='inbox'){ if(isSplit()&&$('#lcol')){S.pv=last;drawInboxList();renderPv()} else viewInbox() }
-  });
+  }).then(function(){return {failed:bad}},function(){return {failed:bad}});
 }
 (function(){var dz=0,ov=null;
   function hasFiles(e){return e.dataTransfer&&[].indexOf.call(e.dataTransfer.types||[],'Files')>=0}
@@ -12622,14 +12622,14 @@ function phPaint(){
       {label:'Select all loaded photos',icon:'check-circle',onClick:function(){phFlat().forEach(function(p){P.sel[p.id]=1});phPaint()}}]),{align:'right'})};
 }
 /** Add photos/videos from this device: anything already in ArNotes (same name and size) is skipped; the rest go straight to Drive (ArNotes Photos/Phone). */
-function phAddFiles(files){
+function phAddFiles(files,onDone){
   files=files.filter(function(f){return /^(image|video)\//.test(f.type)||/\.(jpe?g|png|gif|heic|heif|webp|mp4|mov|3gp|avi|mkv)$/i.test(f.name)});
   if(!files.length){toast('Those aren\'t photos or videos');return}
   var total=files.length, sent=0, skipped=0, failed=[], bytes=0, done=0, ids=[], stop=false;
   files.forEach(function(f){bytes+=f.size});
   modal('Adding '+total+' item'+(total>1?'s':''),'They go to ArNotes Photos › Phone in your Drive. Anything already in ArNotes is skipped.',
     '<div class="upprog"><div id="upFill"></div></div><p id="upTxt" class="muted" style="margin:8px 0 0">Starting…</p>','<span class="grow"></span><button class="btn" id="upX">Stop</button>');
-  $('#upX').onclick=function(){stop=true;closeModal()};
+  $('#upX').onclick=function(){stop=true;closeModal();if(onDone)onDone(null)};
   function show(){var el=$('#upTxt');if(!el)return;$('#upFill').style.width=Math.round(done/Math.max(1,bytes)*100)+'%';
     el.textContent='Uploaded '+sent+' of '+(total-skipped)+(skipped?' · '+skipped+' already in ArNotes':'')+(failed.length?' · '+failed.length+' failed':'')}
   function b64(f){return new Promise(function(res,rej){var r=new FileReader();r.onload=function(){res(String(r.result).split(',')[1])};r.onerror=rej;r.readAsDataURL(f)})}
@@ -12655,6 +12655,7 @@ function phAddFiles(files){
     .then(nextChunk).catch(function(){failed.push('(a batch)');nextChunk()});
   })();
   function finish(){
+    if(onDone)onDone(failed);
     var el=$('#upTxt'); if(el){$('#upFill').style.width='100%';
       el.innerHTML='<b>Done.</b> '+sent+' added'+(skipped?', '+skipped+(skipped===1?' was':' were')+' already in ArNotes':'')+(failed.length?', <b style="color:var(--danger)">'+failed.length+' failed</b>: '+esc(failed.slice(0,5).join(', ')):'')+'.'+
         (sent?' New photos from the last 60 days are read for receipts, cards and documents within 15 minutes.':'');
@@ -13155,6 +13156,7 @@ function start(){
   var sharing=location.search.indexOf('share=1')>=0;
   $('#main').innerHTML='<div class="loading">'+(sharing?'Getting what you shared…':'Loading notes…')+'</div>';
   if(sharing) receiveShare();                                   // don't wait for the notes list: start on the shared things now
+  else setTimeout(shareLeftover,3000);                          // a share that didn't upload last time
   S.bootP=Promise.all([load().catch(function(e){S.loadErr=e}),call('api_appInfo',devLabel()).then(function(i){DROP_URL=i.dropUrl||'';LINK_URL=i.linkUrl||'';if(i.user)S.user=i.user;S.lic=i.licence||null;S.build=i.build;S.rel=i.release;S.relNotes=i.notes}).catch(function(){})]).then(function(){
     if(S.lic&&!S.lic.ok){showEnded();return}
     if(S.loadErr) throw S.loadErr;
@@ -13245,33 +13247,62 @@ function receiveShare(){
     if(!meta){whenBooted(function(){go('inbox')});return}
     SHT={open:meta.at?t0-meta.at:null,files:[]};
     return Promise.all((meta.files||[]).map(function(f,i){return c.match('file-'+i).then(function(r){return r.blob()}).then(function(b){return new File([b],f.name,{type:f.type})})})).then(function(files){
-      c.delete('shared'); (meta.files||[]).forEach(function(f,i){c.delete('file-'+i)});
-      SHT.read=Date.now()-t0; S.shareBusy=true;
+      SHT.read=Date.now()-t0; S.shareBusy=true;   // the shared copy stays on this device until it has uploaded (shareKeep)
       var text=[meta.title,meta.text,meta.url].filter(Boolean).join('\n');
       var media=files.length&&files.every(function(f){return /^(image|video)\//.test(f.type)});
       if(media){
         var tm=Date.now();
         modal('Add '+files.length+' to Photos?','You shared '+(files.length>1?files.length+' photos/videos':'a photo or video')+' with ArNotes.','<p class="muted" style="margin:0">Photos go to your gallery. Make notes instead if these are things to keep as notes.</p>',
           '<button class="btn" id="shNote">Make notes</button><span class="grow"></span><button class="btn primary" id="shPh">Add to Photos</button>');
-        $('#shPh').onclick=function(){closeModal();SHT.choose=Date.now()-tm;whenBooted(function(){go('photos');phAddFiles(files)})};
+        $('#shPh').onclick=function(){closeModal();SHT.choose=Date.now()-tm;whenBooted(function(){go('photos');phAddFiles(files,function(failed){
+          if(failed===null){S.shareBusy=false;return}   // stopped: keep it for Try again
+          var left=files.filter(function(f){return failed.indexOf(f.name)>=0});
+          if(failed.length&&!left.length) left=files;   // a whole batch failed
+          shareKeep(meta,files,left).then(function(){S.shareBusy=false;if(left.length)shareRetryAsk(left.length)})})})};
         $('#shNote').onclick=function(){closeModal();SHT.choose=Date.now()-tm;shareUpload(files)};
       }
-      else if(files.length) shareUpload(files);
-      else if(text) call('api_createNote',(meta.title||meta.text||'Shared').split('\n')[0].slice(0,90),text,[]).then(function(){return S.bootP}).then(function(){return load()}).then(function(){toast('Saved to Inbox');S.shareBusy=false;go('inbox')});
-      else S.shareBusy=false;
+      else if(files.length) shareUpload(files,meta);
+      else if(text) call('api_createNote',(meta.title||meta.text||'Shared').split('\n')[0].slice(0,90),text,[]).then(function(){shareKeep(meta,[],[]);return S.bootP}).then(function(){return load()}).then(function(){toast('Saved to Inbox');S.shareBusy=false;go('inbox')},function(){S.shareBusy=false;shareRetryAsk(1)});
+      else {shareKeep(meta,[],[]);S.shareBusy=false}
     });
   })}).catch(function(){S.shareBusy=false;whenBooted(function(){go('inbox')})});
 }
 /** Shared files → notes, started at once (the notes list loads alongside). */
-function shareUpload(files){
+function shareUpload(files,meta){
   var t1=Date.now();
   if(!S.booted)$('#main').innerHTML='<div class="loading" id="shProg">Saving '+files.length+' to your Inbox… Keep ArNotes open until it\'s done.</div>';
   var hid=function(){if(document.hidden&&S.shareBusy)S.sharePaused=1;else if(!document.hidden&&S.sharePaused){S.sharePaused=0;toast('Back: carrying on with the upload',3000)}};
   document.addEventListener('visibilitychange',hid);
-  uploadFiles(files,{timing:SHT,progress:function(k,n){var e=$('#shProg');if(e)e.textContent='Saving '+(k+1)+' of '+n+' to your Inbox… Keep ArNotes open until it\'s done.'}}).then(function(){
-    SHT.total=Date.now()-t1; S.shareBusy=false; document.removeEventListener('visibilitychange',hid); call('api_logShare',SHT).catch(function(){});
-    whenBooted(function(){go('inbox')});
+  uploadFiles(files,{timing:SHT,progress:function(k,n){var e=$('#shProg');if(e)e.textContent='Saving '+(k+1)+' of '+n+' to your Inbox… Keep ArNotes open until it\'s done.'}}).then(function(r){
+    SHT.total=Date.now()-t1; document.removeEventListener('visibilitychange',hid); call('api_logShare',SHT).catch(function(){});
+    var left=(r&&r.failed)||[];
+    return shareKeep(meta,files,left).then(function(){S.shareBusy=false;whenBooted(function(){go('inbox');if(left.length)shareRetryAsk(left.length)})});
   });
+}
+/** Keep only the shared files that still need uploading (none left = clear the copy on this device). */
+function shareKeep(meta,files,left){
+  return caches.open('arnote-share').then(function(c){
+    var n=(meta&&meta.files||[]).length, dels=[c.delete('shared')]; for(var i=0;i<Math.max(n,files.length);i++) dels.push(c.delete('file-'+i));
+    return Promise.all(dels).then(function(){
+      if(!left.length) return;
+      var m={title:'',text:'',url:'',at:meta&&meta.at||Date.now(),files:left.map(function(f){return {name:f.name,type:f.type}})};
+      return Promise.all(left.map(function(f,i){return c.put('file-'+i,new Response(f))})).then(function(){return c.put('shared',new Response(JSON.stringify(m)))});
+    });
+  }).catch(function(){});
+}
+/** A share that didn't upload is still on this device: offer to send it again. */
+function shareRetryAsk(k){
+  modal('Not saved yet',(k>1?k+' things you shared':'What you shared')+' didn\'t reach ArNotes, usually a bad connection. '+(k>1?'They\'re':'It\'s')+' kept on this device, so nothing is lost.',
+    '','<button class="btn" id="shLater">Later</button><span class="grow"></span><button class="btn primary" id="shAgain">Try again</button>');
+  $('#shLater').onclick=closeModal;
+  $('#shAgain').onclick=function(){closeModal();receiveShare()};
+}
+/** On open: anything left over from a share that didn't finish? */
+function shareLeftover(){
+  if(!window.caches) return;
+  caches.open('arnote-share').then(function(c){return c.match('shared')}).then(function(r){return r?r.json():null}).then(function(m){
+    if(m&&!S.shareBusy) shareRetryAsk(Math.max(1,(m.files||[]).length));
+  }).catch(function(){});
 }
 (function boot(){
   var inv=location.hash.match(/#invite=([A-Za-z0-9_-]{20,})/); if(inv){showInvite(inv[1]);return}
