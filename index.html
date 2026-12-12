@@ -7561,11 +7561,11 @@ function rcpHtml(n,r,o){o=o||{};var k=o.k||1,ing=r.ingredients||[],st=r.steps||[
       (meta.length?'<div class="rcp-meta">'+meta.map(function(x){return '<span>'+esc(x)+'</span>'}).join('')+'</div>':'')+'</div>'+
       '<div class="rcp-tools">'+(ing.length?'<span class="rcp-sc" title="Make more or less: the amounts change"><button class="btn small ghost" data-rc="dn" aria-label="Less">−</button><b>'+rcpK(k)+'</b><button class="btn small ghost" data-rc="up" aria-label="More">+</button></span>':'')+
       '<button class="btn small" data-rc="ed" data-ic="edit">Edit</button>'+(has?'<button class="btn small" data-rc="pr" data-ic="print" title="Print as a 4×6 inch recipe card">Print card</button>':'')+
-      '<button class="btn small ghost" data-rc="raw" title="The note as it was saved">'+(o.raw?'Hide the note':'Show the note')+'</button></div></div>'+
+      (has?'<button class="btn small ghost" data-rc="raw" title="The note as it was saved">'+(o.raw?'Hide the note':'Show the note')+'</button>':'')+'</div></div>'+
     (o.busy?'<p class="rcp-flag">'+esc(o.busy)+'</p>':r.check&&has?'<p class="rcp-flag">ArNotes read this card from the note. Check it, then press <b>Edit</b> and <b>Save</b>.</p>':'')+
     (has?'<div class="rcp-body">'+(ing.length?'<section class="rcp-ing"><h4>Ingredients</h4><ul>'+ing.map(function(t){return rcpLi(t,k,1)}).join('')+'</ul></section>':'')+
       (st.length?'<section class="rcp-st"><h4>Steps</h4><ol>'+st.map(function(t){return rcpLi(t,k,0)}).join('')+'</ol></section>':'')+'</div>':
-      o.busy?'':'<p class="rcp-empty">There are no recipe words in this note to read. Press <b>Edit</b> to type the recipe in, or <b>Show the note</b> to see it.</p>')+
+      o.busy?'':'<p class="rcp-empty">ArNotes found no recipe words in this note (the note is below). Press <b>Edit</b> to type the recipe in.</p>')+
     (r.notes?'<div class="rcp-notes"><h4>Notes</h4>'+esc(r.notes).replace(/\n/g,'<br>')+'</div>':'')+
     '<div class="rcp-foot">'+(src?'<span>From '+src+'</span>':'<span></span>')+'<button class="lnk" data-rc="no" title="Take the Recipes tag off: it goes back to a regular note">Not a recipe</button></div></div>'}
 function rcpPic(n){var v=nvGet(n.id);if(n.link&&n.docId)return phThumbUrl(n.docId,1600);var m=String((v&&v.html)||'').match(/<img[^>]+src="([^"]+)"/i);return m?m[1].replace(/&amp;/g,'&'):''}
@@ -7588,16 +7588,16 @@ function rcpMount(n,at){
   }
   box.innerHTML='<div class="rcp rcp-load"><p class="muted">Loading the recipe…</p></div>';
   var c=RCP[id], got=c&&Date.now()-c.t<300000?Promise.resolve(c):rawCall(CFG,'api_recipeGet',[id]).then(function(x){x=x||{};x.t=Date.now();RCP[id]=x;return x}).catch(function(){return {r:null,raw:''}});
-  var nv=nvGet(id), html=nv?Promise.resolve(nv):nvFetch(id).catch(function(){return null});
-  Promise.all([got,html]).then(function(a){if(!live())return;var x=a[0]||{},v=a[1]||{};
+  got.then(function(x){if(!live())return;x=x||{};
     if(x.r){draw(x.r);return}
+    var nv=nvGet(id);return (nv?Promise.resolve(nv):nvFetch(id).catch(function(){return null})).then(function(v){if(!live())return;v=v||{};
     var text=x.raw||(n.link?'':rcpText(v.html)), r=rcpParse(text,n.title);
     if(x.raw||!n.link)r.photo=!!rcpPic(n)&&!rcpText(v.html).replace(/https?:\/\/\S+/g,'').trim();
     if((r.ingredients.length||r.steps.length)&&rcpLooks(text)||r.ingredients.length>=2){draw(r);return}
     var pic=n.link||/<img/i.test(String(v.html||''))||n.att>0;
     if(pic&&!x.raw&&!RCP_READ[id]){RCP_READ[id]=1;draw(r,{busy:'Reading the recipe from the picture… (a few seconds)'});
       rawCall(CFG,'api_recipeRead',[id]).then(function(y){var t=(y&&y.raw)||'';if(RCP[id])RCP[id].raw=t;var r2=rcpParse(t,n.title);r2.photo=true;draw(r2)}).catch(function(){draw(r)});return}
-    draw(r)}).catch(function(){})
+    draw(r)})}).catch(function(){})
 }
 /** Inbox notes that read like a recipe: offer to make them a recipe card. */
 function rcpSuggest(n,at){
