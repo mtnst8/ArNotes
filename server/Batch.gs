@@ -675,7 +675,7 @@ function devicesText_() {
  * Every other copy checks in once a day with its owner's email, an install id, its build and the last day the app was opened —
  * nothing else (no notes, tags or photos). Someone removed (or never added) gets ok:false and their app shows
  * "access ended"; their notes and photos in their own Drive are never touched. */
-var ARNOTE_BUILD = 58;
+var ARNOTE_BUILD = 59;
 var LICENCE_SCRIPT_ID = '1NmFRd6lH63u-JBeTJfg0IyMZtDJj6jxw8WNfbOdh_TSTuOpVZ5JJ2s4B';
 var LICENCE_URL = 'https://script.google.com/macros/s/AKfycbyFPAGYJE1bVycoBv8QamFeUHuBjbCAhogOM8mSU7vn20CVO_Ex1XJYfRy7f7lZES-_Kg/exec';
 var USER_COLS = ['email', 'name', 'status', 'plan', 'added', 'lastUsed', 'lastCheckin', 'build', 'install', 'note', 'contact', 'invite', 'invited', 'accepted', 'devices'];
@@ -2936,6 +2936,7 @@ function classifyText_(text) {
     var cf = cardFields_(lines, email, phone, web);
     if (cf.name || (phone && email)) return { kind: 'card', fields: cf };
   }
+  if (looksRecipe_(lines)) return { kind: 'recipe', fields: { title: recipeTitle_(lines) } };   // a recipe card, a cookbook page or a screenshot of one
   var inSentences = lines.reduce(function (n, l) { var w = (l.match(/[A-Za-z]{2,}/g) || []).length; return n + (w >= 5 ? w : 0); }, 0);   // pages are full lines/paragraphs; screenshots are scattered words
   // A document is a page of reading: 80+ words with at least half in full lines (a letter, a manual page), or 150+ words of any kind.
   // Signs, screenshots, labels, shirts and the odd phone number stay plain photos ("Just a photo" undoes any miss).
@@ -3128,6 +3129,10 @@ function scanPhoto_(p) {
     var c = r.fields;
     out.title = [c.name, c.business].filter(String).join(' — ') || 'Business card';
     out.noteId = photoNote_(p.id, out.title, ['Business Card']);
+  } else if (r.kind === 'recipe') {
+    out.title = r.fields.title || ('Recipe — ' + String(p.taken).slice(0, 10));
+    out.noteId = photoNote_(p.id, out.title, [RECIPE_TAG]);
+    recipeRawSave_(out.noteId, text);
   } else if (r.kind === 'document') {
     out.title = 'Document — ' + String(p.taken).slice(0, 10);
     out.noteId = photoNote_(p.id, out.title, ['Document']);
@@ -4434,4 +4439,89 @@ function api_saveSharedCopy(id) {
     source: meta.mimeType === 'application/vnd.google-apps.spreadsheet' ? 'sheet' : 'arenote', sourceUrl: '', author: '', attachments: 0 }));
   try { if (meta.mimeType === 'application/vnd.google-apps.document') { var d = DocumentApp.openById(f.getId()), b = d.getBody(), c0 = b.getChild(0); if (c0.getType() === DocumentApp.ElementType.PARAGRAPH && /^Notebook:/.test(c0.asParagraph().getText())) c0.asParagraph().setText(headerLine_('Inbox', tags)); d.saveAndClose(); } } catch (e) {}
   return { id: nid };
+}
+
+
+/* ---------- Recipes: a note tagged Recipes (or a tag under it) shows as a recipe card ----------
+ * The card's parts (title, serves, times, ingredients, steps, notes, source) are kept in the "Recipes" sheet, one row per note.
+ * The app reads a note's own words into a card when there is no row yet; a scanned recipe photo keeps its OCR text in "raw"
+ * so the app can read that instead. Saving from the card's Edit window writes the row. Nothing in the note itself changes. */
+var RECIPE_TAG = 'Recipes';
+var RECIPE_COLS = ['noteId', 'json', 'updated', 'raw'];
+function recipeSheet_() {
+  var sh = ensureSheet_('Recipes', RECIPE_COLS);
+  if (sh.getLastColumn() < RECIPE_COLS.length) sh.getRange(1, 1, 1, RECIPE_COLS.length).setValues([RECIPE_COLS]).setFontWeight('bold');
+  return sh;
+}
+function recipeRow_(sh, id) {
+  var n = sh.getLastRow(); if (n < 2) return 0;
+  var ids = sh.getRange(2, 1, n - 1, 1).getValues();
+  for (var i = 0; i < ids.length; i++) if (String(ids[i][0]) === id) return i + 2;
+  return 0;
+}
+/** {r: the saved card or null, raw: OCR text of a scanned recipe photo or ''} */
+function api_recipeGet(id) {
+  var sh = recipeSheet_(), row = recipeRow_(sh, String(id));
+  if (!row) return { r: null, raw: '' };
+  var v = sh.getRange(row, 1, 1, RECIPE_COLS.length).getValues()[0], r = null;
+  try { r = v[1] ? JSON.parse(v[1]) : null; } catch (e) {}
+  return { r: r, raw: String(v[3] || '') };
+}
+/** Save (or with r = null, forget) a note's recipe card. */
+function api_recipeSave(id, r) {
+  id = String(id || ''); if (!id) throw new Error('No note');
+  var lock = LockService.getScriptLock(); lock.waitLock(20000);
+  try {
+    var sh = recipeSheet_(), row = recipeRow_(sh, id), j = r ? JSON.stringify(r) : '';
+    if (j.length > 45000) throw new Error('That recipe is too long to save');
+    if (!row) { if (!r) return true; sh.appendRow([id, j, new Date(), '']); return true; }
+    if (!r) { var raw = sh.getRange(row, 4).getValue(); if (raw) sh.getRange(row, 2, 1, 2).setValues([['', new Date()]]); else sh.deleteRow(row); return true; }
+    sh.getRange(row, 2, 1, 2).setValues([[j, new Date()]]);
+    return true;
+  } finally { lock.releaseLock(); }
+}
+/** Several at once (Claude's one-time conversion): {noteId: card}. */
+function api_recipeSaveMany(map) {
+  var n = 0; Object.keys(map || {}).forEach(function (id) { api_recipeSave(id, map[id]); n++; }); return n;
+}
+function recipeRawSave_(id, text) {
+  if (!id || !text) return;
+  var sh = recipeSheet_(), row = recipeRow_(sh, id), t = String(text).slice(0, 45000);
+  if (row) sh.getRange(row, 4).setValue(t); else sh.appendRow([id, '', new Date(), t]);
+}
+/** A recipe note that is only a picture (a scanned photo, or a note with a photo in it): read the picture's words now,
+ *  keep them, and give them to the app to make the card from. */
+function api_recipeRead(id) {
+  var n = readTable_('Notes').filter(function (x) { return x.id === id; })[0];
+  if (!n) throw new Error('Note not found');
+  var text = '';
+  if (n.source === 'link') text = ocrText_(String(n.docId));
+  else {
+    var pics = readTable_('Attachments').filter(function (a) { return a.noteId === id && /^image\//i.test(String(a.mime)); });
+    for (var i = 0; i < pics.length && i < 3; i++) { try { text += (text ? '\n' : '') + ocrText_(String(pics[i].fileId)); } catch (e) { Logger.log('Recipe OCR: ' + e); } }
+    if (!text.trim()) {
+      try { var imgs = DocumentApp.openById(String(n.docId)).getBody().getImages().sort(function (a, b) { return b.getWidth() * b.getHeight() - a.getWidth() * a.getHeight(); });
+        if (imgs.length) text = ocrBlob_(imgs[0].getBlob()); } catch (e) { Logger.log('Recipe OCR: ' + e); }
+    }
+  }
+  recipeRawSave_(id, text);
+  return { raw: text };
+}
+/** Does this text read like a recipe? Several lines that start with an amount and a kitchen unit, plus cooking words,
+ *  or Ingredients / Directions headings. */
+function looksRecipe_(lines) {
+  var all = lines.join('\n');
+  var heads = /(^|\n)\s*ingredients?\b/i.test(all) && /(^|\n)\s*(directions|instructions|method|preparation|steps)\b/i.test(all);
+  var qty = lines.filter(function (l) { return /^[\-\u2022*\s]*(\d+(\s+\d\/\d)?|\d\/\d|[\u00bc-\u00be\u2150-\u215e])\s*(-\s*\d+\s*)?(c\b|cups?|tbsp|tbs|tbspn|tablespoons?|tsp|tspn|teaspoons?|oz|ounces?|lbs?|pounds?|pints?|quarts?|qts?|qt|g\b|kg|ml|cans?|sticks?|cloves?|pkg|packages?|dash|pinch|large|medium|small|eggs?)\b/i.test(l); }).length;
+  var cook = (all.match(/\b(bake|baked|preheat|simmer|boil|stir|whisk|saut[e\u00e9]|mix|combine|chill|fry|marinate|knead|roast|grill|blend|beat|fold|season)\b/gi) || []).length;
+  return (heads && qty >= 2) || (qty >= 3 && cook >= 1) || (qty >= 5);
+}
+function recipeTitle_(lines) {
+  for (var i = 0; i < Math.min(lines.length, 4); i++) {
+    var l = lines[i].trim();
+    if (/^(ingredients?|directions|instructions)\b/i.test(l) || /^[\d\u00bc-\u00be]/.test(l) || l.length < 3 || l.length > 60) continue;
+    if ((l.match(/[A-Za-z]/g) || []).length < 3) continue;
+    return l.replace(/\s+/g, ' ').replace(/\s+\d+\s+\D.*$/, '').replace(/\b([a-z])/g, function (c) { return c.toUpperCase(); }).replace(/\B([A-Z]+)/g, function (w) { return w.toLowerCase(); });
+  }
+  return '';
 }

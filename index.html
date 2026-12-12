@@ -6273,6 +6273,48 @@ body.pvon #menu.menu{color-scheme:dark;--surface-raised:#232423;--surface:#23242
   .pv-ic:hover{background:transparent}
 }
 /* ===== /P16 ===== */
+
+/* Recipe cards */
+.rcpx.rcp-on+#nbody,.rcpx.rcp-on+iframe.reader,.rcpx.rcp-on+.pdfview{display:none}
+.rcp{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-xl);box-shadow:var(--sh-xs);padding:var(--sp-5);max-width:820px}
+.rcp-load{padding:var(--sp-4) var(--sp-5)}
+.rcp-top{display:flex;flex-wrap:wrap;align-items:flex-start;gap:var(--sp-3) var(--sp-4)}
+.rcp-id{flex:1 1 260px;min-width:0}
+.rcp-kind{display:inline-flex;align-items:center;gap:4px;font-size:var(--fs-xs);font-weight:var(--fw-semibold);color:var(--accent-ink);text-transform:uppercase;letter-spacing:.06em}
+.rcp-nm{font-size:var(--fs-xl);font-weight:var(--fw-semibold);line-height:var(--lh-tight);letter-spacing:var(--tracking-tight);color:var(--text);margin-top:2px;overflow-wrap:anywhere}
+.rcp-meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:var(--sp-2)}
+.rcp-meta span{font-size:var(--fs-sm);color:var(--text-2);background:var(--surface-2);border-radius:var(--r-full);padding:2px 10px}
+.rcp-tools{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.rcp-sc{display:inline-flex;align-items:center;border:1px solid var(--border);border-radius:var(--r-md);overflow:hidden}
+.rcp-sc .btn{border:0;box-shadow:none;border-radius:0;min-width:30px;font-size:var(--fs-lg)}
+.rcp-sc b{min-width:38px;text-align:center;font-size:var(--fs-sm);font-variant-numeric:tabular-nums}
+.rcp-flag{margin:var(--sp-3) 0 0;padding:var(--sp-2) var(--sp-3);border-radius:var(--r-md);background:var(--warning-soft);color:var(--text);font-size:var(--fs-sm)}
+.rcp-empty{margin:var(--sp-4) 0 0;color:var(--text-2)}
+.rcp-body{display:grid;grid-template-columns:minmax(200px,2fr) 3fr;gap:var(--sp-5);margin-top:var(--sp-4)}
+.rcp-body section:only-child{grid-column:1/-1}
+.rcp h4{margin:0 0 var(--sp-2);font-size:var(--fs-xs);font-weight:var(--fw-semibold);text-transform:uppercase;letter-spacing:.06em;color:var(--text-3)}
+.rcp ul,.rcp ol{margin:0;padding-left:1.3em}
+.rcp-ing ul{list-style:none;padding-left:0}
+.rcp-ing li{padding:5px 0 5px 26px;position:relative;border-bottom:1px solid var(--border);cursor:pointer;line-height:var(--lh-snug)}
+.rcp-ing li:before{content:"";position:absolute;left:2px;top:8px;width:14px;height:14px;border:1.5px solid var(--border-strong);border-radius:4px}
+.rcp-ing li.done{color:var(--text-3);text-decoration:line-through}
+.rcp-ing li.done:before{background:var(--accent);border-color:var(--accent)}
+.rcp-st li{margin:0 0 var(--sp-2);padding-left:4px;line-height:1.5}
+.rcp li.rcp-sub{list-style:none;margin:var(--sp-3) 0 2px -1.3em;padding:0;border:0;font-weight:var(--fw-semibold);color:var(--text);cursor:default}
+.rcp-ing li.rcp-sub{margin-left:0}.rcp-ing li.rcp-sub:before{display:none}
+.rcp-notes{margin-top:var(--sp-4);padding-top:var(--sp-3);border-top:1px solid var(--border);color:var(--text-2);font-size:var(--fs-sm);line-height:1.5}
+.rcp-foot{display:flex;justify-content:space-between;align-items:center;gap:var(--sp-3);margin-top:var(--sp-4);font-size:var(--fs-sm);color:var(--text-3)}
+.rcp-foot a{color:var(--accent)}
+.rcp-sug{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2);margin:var(--sp-2) 0;padding:var(--sp-2) var(--sp-3);border:1px dashed var(--border-strong);border-radius:var(--r-lg);font-size:var(--fs-sm)}
+.rcp-sug span{display:inline-flex;align-items:center;gap:6px;margin-right:auto}
+#pv .rcp-sug{margin:var(--sp-2) var(--sp-6)}
+.rcp-ed label{display:block;font-size:var(--fs-sm);color:var(--text-2);margin-bottom:var(--sp-3)}
+.rcp-ed input:not([type=checkbox]),.rcp-ed textarea{display:block;width:100%;box-sizing:border-box;margin-top:4px;font:inherit;font-size:var(--fs-md);color:var(--text)}
+.rcp-ed textarea{padding:8px;border:1px solid var(--border-strong);border-radius:var(--r-md);background:var(--surface);resize:vertical}
+.rcp-ed3{display:grid;grid-template-columns:2fr 1fr 1fr;gap:var(--sp-3)}
+.rcp-chk{display:flex!important;align-items:center;gap:8px}
+@media (max-width:700px){.rcp{padding:var(--sp-4);border-radius:var(--r-lg)}.rcp-body{grid-template-columns:1fr}.rcp-ed3{grid-template-columns:1fr 1fr}}
+@media print{.rcpx{display:none}}
 </style>
 </head>
 <body>
@@ -7420,7 +7462,194 @@ function plBind(el,lat,lng){if(!el)return;var co=el.querySelector('[data-plco]')
   var s=el.querySelector('[data-plsave]');if(s)s.onclick=function(){phSavePlace(lat,lng,s.dataset.plsave||'')}}
 /** Note view / Inbox preview: a contact card for a business card, a map sheet for a place note, where a photo was taken.
  *  `at` is the element the block goes in front of (the reader). */
+/* ---------- Recipes: a note tagged Recipes (or any tag under it) shows as a recipe card ----------
+ * The card's parts live in the server's "Recipes" sheet (api_recipeGet / api_recipeSave). With nothing saved yet, the card is
+ * read from the note's own words (or, for a recipe that is only a picture, from the picture via api_recipeRead) and marked
+ * "check it". The note itself is never changed; "Show the note" shows it as it is. Inbox notes that read like a recipe
+ * get a "Make it a recipe card" suggestion. */
+var RCP_TAG='Recipes', RCP={}, RCP_READ={};
+function isRecipe(n){return !!(n&&!n.sheet&&!n.shared&&n.tags.some(function(t){return t===RCP_TAG||tagPath(t).split(' › ').indexOf(RCP_TAG)>=0}))}
+function rcpTags(n){return n.tags.filter(function(t){return t===RCP_TAG})}
+/** The note's words, one line per paragraph. */
+function rcpText(html){
+  var d=document.createElement('div');
+  d.innerHTML=String(html||'').replace(/<(style|script|head)[\s\S]*?<\/\1>/gi,'').replace(/<br\s*\/?>/gi,'\n').replace(/<\/(p|li|h\d|tr|div|td)>/gi,'\n');
+  return (d.textContent||'').replace(/ /g,' ').replace(/[ \t]+/g,' ').replace(/\n\s*\n+/g,'\n').trim();
+}
+var RCP_QTY=/^[\-•*·\s]*((\d+\s+)?\d+\/\d+|\d+(\.\d+)?\s*[¼-¾⅐-⅞]?|[¼-¾⅐-⅞])/;
+var RCP_UNIT=/^[\-•*·\s]*((\d+\s+)?\d+\/\d+|\d+(\.\d+)?|[¼-¾⅐-⅞])\s*(-\s*\d+\s*)?(c\b|c\.|cups?|tbsp|tbs|tbspn|tblspn|tablespoons?|tsp|tspn|teaspoons?|oz|ounces?|lbs?|pounds?|pints?|quarts?|qts?|g\b|kg|ml|cans?|sticks?|cloves?|pkg|packages?|dash|pinch|large|medium|small|eggs?|slices?|sprigs?|whole)\b/i;
+var RCP_VERB=/^(add|bake|beat|blend|boil|bring|brown|chill|chop|combine|cook|cover|cut|dice|drain|drop|fold|fry|grill|heat|knead|layer|let|line|marinate|mash|measure|melt|mix|pack|place|pour|preheat|process|put|reduce|remove|rinse|roast|roll|saut[eé]|season|serve|simmer|slice|smoke|soak|spread|sprinkle|stir|strain|take|top|toss|transfer|turn|use|whisk|in a|in the|on a|once|when|while|then|after|before|repeat|make|grind|dry|can\b|store|keep)\b/i;
+/** Does this text read like a recipe? (Same idea as the server's looksRecipe_.) */
+function rcpLooks(text){
+  var L=String(text||'').split('\n'), all=L.join('\n');
+  var heads=/(^|\n)\s*ingredients?\b/i.test(all)&&/(^|\n)\s*(directions|instructions|method|preparation|steps)\b/i.test(all);
+  var q=L.filter(function(l){return RCP_UNIT.test(l)}).length, cook=(all.match(/\b(bake|baked|preheat|simmer|boil|stir|whisk|saut[eé]|mix|combine|chill|fry|marinate|knead|roast|grill|blend|beat|fold|season)\b/gi)||[]).length;
+  return (heads&&q>=2)||(q>=3&&cook>=1)||q>=5;
+}
+/** Read a recipe out of plain text: Ingredients / Directions headings when there are any, otherwise lines that start with an
+ *  amount are ingredients and the rest are steps. */
+function rcpParse(text,title){
+  var L=String(text||'').split('\n').map(function(s){return s.replace(/\s+/g,' ').trim()}).filter(Boolean);
+  L=L.filter(function(l){return !/^(-{3,}|from:|date:|subject:|to:|cc:|sent from my|--$|map$|snapshots?\b|picture @|print( recipe)?$|save$|edit$|reply$|comments?$|jump to recipe)/i.test(l)});
+  var r={title:'',serves:'',prep:'',cook:'',ingredients:[],steps:[],notes:'',source:'',check:true,auto:true}, notes=[], i;
+  L=L.filter(function(l){var m=l.match(/^https?:\/\/\S+$/);if(m){if(!r.source)r.source=m[0];return false}return true});
+  L=L.filter(function(l){var m;
+    if((m=l.match(/^(serves|servings|yield|makes)\b\s*:?\s*(.{1,40})$/i))){if(!r.serves)r.serves=m[2];return false}
+    if((m=l.match(/^prep(aration)?( time)?\s*:?\s*(\d.{0,30})$/i))){r.prep=m[3];return false}
+    if((m=l.match(/^(cook(ing)?|bake|baking) time\s*:?\s*(\d.{0,30})$/i))){r.cook=m[3];return false}
+    return true});
+  var clean=function(t){return String(t||'').replace(/\s*[|«–—-]\s*[^|«–—-]{2,40}$/,'').trim()};
+  if(L.length&&!RCP_QTY.test(L[0])&&L[0].length<60&&!/^ingredients?\b/i.test(L[0])&&(!title||clean(title).toLowerCase().indexOf(L[0].toLowerCase().slice(0,12))>=0||L[0].toLowerCase().indexOf(clean(title).toLowerCase().slice(0,12))>=0)) r.title=L.shift();
+  r.title=r.title||clean(title)||'Recipe';
+  var hI=-1,hD=-1,hN=-1;
+  for(i=0;i<L.length;i++){var l=L[i];
+    if(hI<0&&/^ingredients?\s*:?$/i.test(l))hI=i;
+    else if(hD<0&&/^(directions|instructions|method|preparation( instructions)?|steps|how to make it)\s*:?$/i.test(l))hD=i;
+    else if(hD>=0&&hN<0&&/^(notes?|tips?|changes|nutrition)\s*:?$/i.test(l))hN=i}
+  var step=function(l){return l.replace(/^(step\s*)?\d{1,2}\s*[.)]\s+/i,'')};
+  if(hI>=0&&hD>hI){
+    r.ingredients=L.slice(hI+1,hD).map(function(l){return l.replace(/^[\-•*·]\s*/,'')});
+    r.steps=L.slice(hD+1,hN>0?hN:L.length).map(step);
+    if(hN>0)notes=L.slice(hN+1).filter(function(l){return !/^(calories|carbohydrates|protein|fat)\b/i.test(l)});
+    if(hI>0)notes=L.slice(0,hI).filter(function(l){return l.split(' ').length>3}).slice(0,3).concat(notes);
+  }else{
+    var phase=0;
+    L.forEach(function(l){
+      if(/^(notes?|changes|tips?)\s*:?/i.test(l)&&l.split(' ').length<=2){phase=2;return}
+      if(phase===2){notes.push(l);return}
+      var ing=RCP_UNIT.test(l)||RCP_QTY.test(l)&&l.split(' ').length<=8||(l.split(' ').length<=4&&!RCP_VERB.test(l)&&!/[.!]$/.test(l));
+      if(/^#?\s*(dough|filling|sauce|topping|glaze|rub|brine|meatballs|balls|crust)\s*:?$/i.test(l)){(phase===0?r.ingredients:r.steps).push('#'+l.replace(/[:#]/g,'').trim());return}
+      if(phase===0&&ing){r.ingredients.push(l.replace(/^[\-•*·]\s*/,''));return}
+      if(phase===0&&!r.ingredients.length&&!RCP_VERB.test(l)&&l.split(' ').length>8){notes.push(l);return}   // an introduction before the recipe
+      phase=1;r.steps.push(step(l));
+    });
+  }
+  r.notes=notes.join('\n').slice(0,2000);
+  r.ingredients=r.ingredients.slice(0,80);r.steps=r.steps.slice(0,60);
+  return r;
+}
+/* Amounts: read "1 1/2", "3/4", "½", "1½", "2-3", "1 1/2 to 2"; write back to the nearest 1/8 or 1/3. */
+var RCP_UF={'¼':.25,'½':.5,'¾':.75,'⅓':1/3,'⅔':2/3,'⅛':.125,'⅜':.375,'⅝':.625,'⅞':.875,'⅕':.2,'⅙':1/6};
+function rcpNum(s){s=String(s).trim();var m,v=0;
+  if((m=s.match(/^(\d+)\s*([¼½¾⅓⅔⅛⅜⅝⅞⅕⅙])$/)))return +m[1]+RCP_UF[m[2]];
+  if(RCP_UF[s]!=null)return RCP_UF[s];
+  if((m=s.match(/^(\d+)\s+(\d+)\/(\d+)$/)))return +m[1]+ +m[2]/ +m[3];
+  if((m=s.match(/^(\d+)\/(\d+)$/)))return +m[1]/ +m[2];
+  v=parseFloat(s);return isNaN(v)?null:v}
+function rcpFmt(x,dec){
+  if(dec)return x>=10?String(Math.round(x)):String(Math.round(x*10)/10);
+  if(x>=20)return String(Math.round(x));
+  var w=Math.floor(x),f=x-w,F=[[0,''],[1/8,'1/8'],[1/4,'1/4'],[1/3,'1/3'],[3/8,'3/8'],[1/2,'1/2'],[5/8,'5/8'],[2/3,'2/3'],[3/4,'3/4'],[7/8,'7/8'],[1,'']],b=F[0];
+  F.forEach(function(c){if(Math.abs(c[0]-f)<Math.abs(b[0]-f))b=c});
+  if(b[0]===1){w++;b=F[0]}
+  return w&&b[1]?w+' '+b[1]:w?String(w):b[1]||'0'}
+var RCP_AMT=/^(\s*[\-•*·]?\s*)((\d+\s+\d+\/\d+|\d+\/\d+|\d+\s*[¼½¾⅓⅔⅛⅜⅝⅞⅕⅙]|\d+(?:\.\d+)?|[¼½¾⅓⅔⅛⅜⅝⅞⅕⅙])(\s*(?:-|–|to)\s*(\d+\s+\d+\/\d+|\d+\/\d+|\d+(?:\.\d+)?))?)(?=\s|$|[a-zA-Z(])/;
+function rcpScale(line,k){
+  if(k===1)return line;var m=line.match(RCP_AMT);if(!m)return line;
+  var a=rcpNum(m[3]),b=m[5]?rcpNum(m[5]):null;if(a==null)return line;
+  var rest=line.slice(m[0].length),dec=/\./.test(m[2])||/^\s*(g|kg|ml|l)\b/i.test(rest);
+  return m[1]+rcpFmt(a*k,dec)+(b!=null?m[4].replace(m[5],'').replace(/\s+$/,'')+(/to/.test(m[4])?' ':'')+rcpFmt(b*k,dec):'')+rest}
+function rcpK(k){var s=rcpFmt(k);return s.replace(/^0 /,'')+'×'}
+function rcpLi(t,k,ing){
+  if(/^#/.test(t))return '<li class="rcp-sub">'+esc(t.replace(/^#\s*/,''))+'</li>';
+  return '<li'+(ing?' tabindex="0" title="Tap to tick it off"':'')+'>'+esc(ing?rcpScale(t,k):t)+'</li>'}
+function rcpHtml(n,r,o){o=o||{};var k=o.k||1,ing=r.ingredients||[],st=r.steps||[],has=ing.length||st.length;
+  var meta=[r.serves?'Serves '+(k===1?r.serves:rcpScale(r.serves,k)):'',r.prep?'Prep '+r.prep:'',r.cook?'Cook '+r.cook:''].filter(Boolean);
+  var src=r.source?(/^https?:\/\//.test(r.source)?'<a href="'+esc(r.source)+'" target="_blank" rel="noopener">'+esc(r.source.replace(/^https?:\/\/(www\.)?/,'').split('/')[0])+'</a>':esc(r.source)):'';
+  return '<div class="rcp'+(o.raw?' rcp-rawon':'')+'">'+
+    '<div class="rcp-top"><div class="rcp-id"><div class="rcp-kind">'+icon('note','sm')+'Recipe</div><div class="rcp-nm">'+esc(r.title||n.title)+'</div>'+
+      (meta.length?'<div class="rcp-meta">'+meta.map(function(x){return '<span>'+esc(x)+'</span>'}).join('')+'</div>':'')+'</div>'+
+      '<div class="rcp-tools">'+(ing.length?'<span class="rcp-sc" title="Make more or less: the amounts change"><button class="btn small ghost" data-rc="dn" aria-label="Less">−</button><b>'+rcpK(k)+'</b><button class="btn small ghost" data-rc="up" aria-label="More">+</button></span>':'')+
+      '<button class="btn small" data-rc="ed" data-ic="edit">Edit</button>'+(has?'<button class="btn small" data-rc="pr" data-ic="print" title="Print as a 4×6 inch recipe card">Print card</button>':'')+
+      '<button class="btn small ghost" data-rc="raw" title="The note as it was saved">'+(o.raw?'Hide the note':'Show the note')+'</button></div></div>'+
+    (o.busy?'<p class="rcp-flag">'+esc(o.busy)+'</p>':r.check&&has?'<p class="rcp-flag">ArNotes read this card from the note. Check it, then press <b>Edit</b> and <b>Save</b>.</p>':'')+
+    (has?'<div class="rcp-body">'+(ing.length?'<section class="rcp-ing"><h4>Ingredients</h4><ul>'+ing.map(function(t){return rcpLi(t,k,1)}).join('')+'</ul></section>':'')+
+      (st.length?'<section class="rcp-st"><h4>Steps</h4><ol>'+st.map(function(t){return rcpLi(t,k,0)}).join('')+'</ol></section>':'')+'</div>':
+      o.busy?'':'<p class="rcp-empty">There are no recipe words in this note to read. Press <b>Edit</b> to type the recipe in, or <b>Show the note</b> to see it.</p>')+
+    (r.notes?'<div class="rcp-notes"><h4>Notes</h4>'+esc(r.notes).replace(/\n/g,'<br>')+'</div>':'')+
+    '<div class="rcp-foot">'+(src?'<span>From '+src+'</span>':'<span></span>')+'<button class="lnk" data-rc="no" title="Take the Recipes tag off: it goes back to a regular note">Not a recipe</button></div></div>'}
+function rcpPic(n){var v=nvGet(n.id);if(n.link&&n.docId)return phThumbUrl(n.docId,1600);var m=String((v&&v.html)||'').match(/<img[^>]+src="([^"]+)"/i);return m?m[1].replace(/&amp;/g,'&'):''}
+function rcpRerender(id){if(S.view==='note'&&$('#title')&&$('#title').dataset.id===id)viewNote(id);else if(S.pv===id&&typeof renderPv==='function')renderPv()}
+function rcpMount(n,at){
+  var box=document.createElement('div');box.className='cpx rcpx';at.parentNode.insertBefore(box,at);
+  var id=n.id,st={k:1,raw:false},cur=null;
+  function live(){return box.isConnected}
+  function draw(r,o){if(!live())return;cur=r;o=o||{};var has=(r.ingredients||[]).length||(r.steps||[]).length;
+    box.classList.toggle('rcp-on',!!has&&!st.raw);
+    box.innerHTML=rcpHtml(n,r,{k:st.k,raw:st.raw||!has,busy:o.busy});bind()}
+  function bind(){
+    [].slice.call(box.querySelectorAll('[data-rc]')).forEach(function(b){b.onclick=function(){var a=b.dataset.rc;
+      if(a==='up'||a==='dn'){var K=[.25,1/3,.5,2/3,1,1.5,2,3,4,5,6],i=K.indexOf(st.k);if(i<0)i=4;i=Math.max(0,Math.min(K.length-1,i+(a==='up'?1:-1)));st.k=K[i];draw(cur)}
+      else if(a==='raw'){st.raw=!st.raw;draw(cur);if(st.raw){var f=box.nextElementSibling;if(f&&f.scrollIntoView)f.scrollIntoView({block:'nearest'})}}
+      else if(a==='ed')rcpEdit(n,cur,function(r){RCP[id]={r:r,raw:(RCP[id]||{}).raw||'',t:Date.now()};st.raw=false;draw(r)},function(){delete RCP[id];rcpRerender(id)});
+      else if(a==='pr')rcpPrint(n,cur,st.k);
+      else if(a==='no'){batch({removeTags:rcpTags(n)},'Not a recipe',[id]);setTimeout(function(){rcpRerender(id)},0)}}});
+    [].slice.call(box.querySelectorAll('.rcp-ing li:not(.rcp-sub)')).forEach(function(li){li.onclick=function(){li.classList.toggle('done')};li.onkeydown=function(e){if(e.key===' '||e.key==='Enter'){e.preventDefault();li.classList.toggle('done')}}});
+  }
+  box.innerHTML='<div class="rcp rcp-load"><p class="muted">Loading the recipe…</p></div>';
+  var c=RCP[id], got=c&&Date.now()-c.t<300000?Promise.resolve(c):rawCall(CFG,'api_recipeGet',[id]).then(function(x){x=x||{};x.t=Date.now();RCP[id]=x;return x}).catch(function(){return {r:null,raw:''}});
+  var nv=nvGet(id), html=nv?Promise.resolve(nv):nvFetch(id).catch(function(){return null});
+  Promise.all([got,html]).then(function(a){if(!live())return;var x=a[0]||{},v=a[1]||{};
+    if(x.r){draw(x.r);return}
+    var text=x.raw||(n.link?'':rcpText(v.html)), r=rcpParse(text,n.title);
+    if(x.raw||!n.link)r.photo=!!rcpPic(n)&&!rcpText(v.html).replace(/https?:\/\/\S+/g,'').trim();
+    if((r.ingredients.length||r.steps.length)&&rcpLooks(text)||r.ingredients.length>=2){draw(r);return}
+    var pic=n.link||/<img/i.test(String(v.html||''))||n.att>0;
+    if(pic&&!x.raw&&!RCP_READ[id]){RCP_READ[id]=1;draw(r,{busy:'Reading the recipe from the picture… (a few seconds)'});
+      rawCall(CFG,'api_recipeRead',[id]).then(function(y){var t=(y&&y.raw)||'';if(RCP[id])RCP[id].raw=t;var r2=rcpParse(t,n.title);r2.photo=true;draw(r2)}).catch(function(){draw(r)});return}
+    draw(r)}).catch(function(){})
+}
+/** Inbox notes that read like a recipe: offer to make them a recipe card. */
+function rcpSuggest(n,at){
+  if(n.link||n.notebook!=='Inbox'||isRecipe(n)||store('rcpNo.'+n.id))return;
+  var c=nvGet(n.id);(c?Promise.resolve(c):nvFetch(n.id)).then(function(v){if(!at.parentNode||!rcpLooks(rcpText(v&&v.html)))return;
+    var d=document.createElement('div');d.className='rcp-sug';d.innerHTML='<span>'+icon('note','sm')+'This looks like a recipe.</span><button class="btn small primary" data-s="y">Make it a recipe card</button><button class="btn small ghost" data-s="n">No</button>';
+    at.parentNode.insertBefore(d,at);
+    d.querySelector('[data-s="y"]').onclick=function(){batch({addTags:[RCP_TAG]},'Tagged '+RCP_TAG,[n.id]);setTimeout(function(){rcpRerender(n.id)},0)};
+    d.querySelector('[data-s="n"]').onclick=function(){store('rcpNo.'+n.id,1);d.remove()}}).catch(function(){})}
+function rcpEdit(n,r,done,reread){r=r||{};
+  var L=function(a){return (a||[]).join('\n')};
+  modal('Recipe card','Each ingredient and each step on its own line. Start a line with # for a heading (like #Sauce).',
+    '<div class="rcp-ed"><label>Name<input id="reT" value="'+esc(r.title||n.title)+'"></label>'+
+    '<div class="rcp-ed3"><label>Serves / makes<input id="reS" value="'+esc(r.serves||'')+'" placeholder="4, or 24 rolls"></label><label>Prep<input id="reP" value="'+esc(r.prep||'')+'" placeholder="20 min"></label><label>Cook<input id="reC" value="'+esc(r.cook||'')+'" placeholder="1 hr"></label></div>'+
+    '<label>Ingredients<textarea id="reI" rows="8">'+esc(L(r.ingredients))+'</textarea></label>'+
+    '<label>Steps<textarea id="reSt" rows="8">'+esc(L(r.steps))+'</textarea></label>'+
+    '<label>Notes<textarea id="reN" rows="3">'+esc(r.notes||'')+'</textarea></label>'+
+    '<label>From (a person, a book or a web address)<input id="reF" value="'+esc(r.source||'')+'"></label>'+
+    '<label class="rcp-chk"><input type="checkbox" id="rePh"'+(r.photo?' checked':'')+'> Print the note\'s picture on the back of the card</label></div>',
+    (r.auto||!reread?'':'<button class="btn ghost" id="reAgain" title="Forget this card and read it from the note again">Read it again from the note</button>')+'<span class="grow"></span><button class="btn" id="reX">Cancel</button><button class="btn primary" id="reOk">Save</button>');
+  $('#reX').onclick=closeModal;
+  if($('#reAgain'))$('#reAgain').onclick=function(){var b=this;b.disabled=true;rawCall(CFG,'api_recipeSave',[n.id,null]).then(function(){closeModal();reread()}).catch(function(e){b.disabled=false;toast('Error: '+e.message)})};
+  $('#reOk').onclick=function(){var b=this,lines=function(s){return $(s).value.split('\n').map(function(x){return x.trim()}).filter(Boolean)};
+    var o={title:$('#reT').value.trim(),serves:$('#reS').value.trim(),prep:$('#reP').value.trim(),cook:$('#reC').value.trim(),ingredients:lines('#reI'),steps:lines('#reSt'),
+      notes:$('#reN').value.trim(),source:$('#reF').value.trim(),photo:$('#rePh').checked,check:false};
+    b.disabled=true;b.textContent='Saving…';
+    rawCall(CFG,'api_recipeSave',[n.id,o]).then(function(){closeModal();toast('Recipe card saved');done(o)}).catch(function(e){b.disabled=false;b.textContent='Save';toast('Error: '+e.message)})};
+  setTimeout(function(){var t=$('#reI');if(t&&!t.value)t.focus()},50)}
+/** Print on 4×6 inch cards (landscape). A long recipe carries on to a second card; the picture can go on the back. */
+function rcpPrint(n,r,k){k=k||1;var w=window.open('','_blank');if(!w){toast('Allow pop-ups to print');return}
+  var ing=(r.ingredients||[]).map(function(t){return /^#/.test(t)?'<li class="sub">'+esc(t.replace(/^#\s*/,''))+'</li>':'<li>'+esc(rcpScale(t,k))+'</li>'}).join('');
+  var st=(r.steps||[]).map(function(t){return /^#/.test(t)?'<li class="sub">'+esc(t.replace(/^#\s*/,''))+'</li>':'<li>'+esc(t)+'</li>'}).join('');
+  var meta=[r.serves?'Serves '+(k===1?r.serves:rcpScale(r.serves,k)):'',r.prep?'Prep '+r.prep:'',r.cook?'Cook '+r.cook:'',k!==1?'Amounts '+rcpK(k):''].filter(Boolean).join(' · ');
+  var pic=r.photo?rcpPic(n):'', many=(r.ingredients||[]).length>6;
+  w.document.write('<!doctype html><title>'+esc(r.title||n.title)+'</title><style>'+
+    '@page{size:6in 4in;margin:.3in}*{box-sizing:border-box}body{margin:0;font:10.5pt/1.3 Georgia,"Times New Roman",serif;color:#111}'+
+    'h1{font:700 15pt/1.15 system-ui,sans-serif;margin:0 0 2pt;border-bottom:1.5pt solid #b33;padding-bottom:3pt}.m{font:9.5pt system-ui,sans-serif;color:#555;margin:0 0 6pt}'+
+    'h2{font:700 9.5pt system-ui,sans-serif;text-transform:uppercase;letter-spacing:.06em;color:#b33;margin:6pt 0 2pt}'+
+    'ul,ol{margin:0;padding-left:14pt}li{margin:0 0 1.5pt;break-inside:avoid}ul{'+(many?'columns:2;column-gap:16pt;':'')+'}li.sub{list-style:none;margin-left:-14pt;font-weight:700;font-family:system-ui,sans-serif;font-size:9.5pt}'+
+    '.n{margin-top:6pt;font-size:10pt;color:#333}.f{margin-top:6pt;font:9pt system-ui,sans-serif;color:#777;overflow-wrap:anywhere}'+
+    '.back{break-before:page;height:3.4in;display:flex;align-items:center;justify-content:center}.back img{max-width:100%;max-height:100%;object-fit:contain}</style>'+
+    '<h1>'+esc(r.title||n.title)+'</h1>'+(meta?'<p class="m">'+esc(meta)+'</p>':'')+
+    (ing?'<h2>Ingredients</h2><ul>'+ing+'</ul>':'')+(st?'<h2>Steps</h2><ol>'+st+'</ol>':'')+
+    (r.notes?'<div class="n"><b>Notes:</b> '+esc(r.notes).replace(/\n/g,'<br>')+'</div>':'')+(r.source?'<div class="f">From '+esc(r.source)+'</div>':'')+
+    (pic?'<div class="back"><img src="'+esc(pic)+'"></div>':''));
+  w.document.close();w.focus();
+  var go=function(){if(go.d)return;go.d=1;setTimeout(function(){w.print()},300)},im=w.document.images[0];
+  if(!im||im.complete)go();else{im.onload=im.onerror=go;setTimeout(go,15000)}}
+
 function cpMount(n,at){if(!at||!n||n.shared||n.sheet||G)return;
+  if(isRecipe(n)){rcpMount(n,at);return}
+  rcpSuggest(n,at);
   var box=document.createElement('div');box.className='cpx';at.parentNode.insertBefore(box,at);
   var rf=at.matches&&at.matches('iframe')?at:at.querySelector&&at.querySelector('iframe.reader');if(rf)rf.dataset.cp=n.tags.indexOf('Business Card')>=0?(n.link?'bcp':'bc1'):n.link?'':'1';if(rf&&!rf.dataset.cp)delete rf.dataset.cp;
   var card=n.tags.indexOf('Business Card')>=0, id=n.id;
@@ -12666,7 +12895,7 @@ function phAddFiles(files,onDone){
 }
 /** Read selected photos: receipts, business cards and documents become notes in the Inbox. Shows what was found and how long each took. */
 function phScan(ids,card){   // card: you've said these are business cards, so each one becomes a Business Card note
-  var all=[], left=ids.slice(), kinds={receipt:'Receipt',card:'Business card',document:'Document',photo:'Photo (no change)',error:'Could not read'};
+  var all=[], left=ids.slice(), kinds={receipt:'Receipt',card:'Business card',recipe:'Recipe',document:'Document',photo:'Photo (no change)',error:'Could not read'};
   modal(card?'Reading '+ids.length+' business card'+(ids.length>1?'s':''):'Scanning '+ids.length+' photo'+(ids.length>1?'s':''),card?'Reading the text with Google Drive. Each one becomes a Business Card note in your Inbox, named for the person and business.':'Reading text with Google Drive. Receipts, business cards and documents go to the note Inbox.','<div id="scl"><p class="muted">Working… about 3–6 seconds per photo.</p></div>','<span class="grow" id="scInfo"></span><button class="btn" id="scC">Close</button>');
   $('#scC').onclick=closeModal;
   function draw(){var el=$('#scl');if(!el)return;
