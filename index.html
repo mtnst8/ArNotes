@@ -7572,7 +7572,7 @@ function rcpPic(n){var v=nvGet(n.id);if(n.link&&n.docId)return phThumbUrl(n.docI
 function rcpRerender(id){if(S.view==='note'&&$('#title')&&$('#title').dataset.id===id)viewNote(id);else if(S.pv===id&&typeof renderPv==='function')renderPv()}
 function rcpMount(n,at){
   var box=document.createElement('div');box.className='cpx rcpx';at.parentNode.insertBefore(box,at);
-  var id=n.id,st={k:1,raw:false},cur=null;
+  var id=n.id,st={k:1,raw:false,done:{}},cur=null;
   function live(){return box.isConnected}
   function draw(r,o){if(!live())return;cur=r;o=o||{};var has=(r.ingredients||[]).length||(r.steps||[]).length;
     box.classList.toggle('rcp-on',!!has&&!st.raw);
@@ -7580,11 +7580,11 @@ function rcpMount(n,at){
   function bind(){
     [].slice.call(box.querySelectorAll('[data-rc]')).forEach(function(b){b.onclick=function(){var a=b.dataset.rc;
       if(a==='up'||a==='dn'){var K=[.25,1/3,.5,2/3,1,1.5,2,3,4,5,6],i=K.indexOf(st.k);if(i<0)i=4;i=Math.max(0,Math.min(K.length-1,i+(a==='up'?1:-1)));st.k=K[i];draw(cur)}
-      else if(a==='raw'){st.raw=!st.raw;draw(cur);if(st.raw){var f=box.nextElementSibling;if(f&&f.scrollIntoView)f.scrollIntoView({block:'nearest'})}}
+      else if(a==='raw'){st.raw=!st.raw;draw(cur);if(st.raw){var f=box.nextElementSibling,fr=f&&(f.matches('iframe.reader')?f:f.querySelector('iframe.reader'));if(fr)fillReader(fr,id);if(f&&f.scrollIntoView)setTimeout(function(){f.scrollIntoView({block:'nearest',behavior:'smooth'})},150)}}
       else if(a==='ed')rcpEdit(n,cur,function(r){RCP[id]={r:r,raw:(RCP[id]||{}).raw||'',t:Date.now()};st.raw=false;draw(r)},function(){delete RCP[id];rcpRerender(id)});
       else if(a==='pr')rcpPrint(n,cur,st.k);
       else if(a==='no'){batch({removeTags:rcpTags(n)},'Not a recipe',[id]);setTimeout(function(){rcpRerender(id)},0)}}});
-    [].slice.call(box.querySelectorAll('.rcp-ing li:not(.rcp-sub)')).forEach(function(li){li.onclick=function(){li.classList.toggle('done')};li.onkeydown=function(e){if(e.key===' '||e.key==='Enter'){e.preventDefault();li.classList.toggle('done')}}});
+    [].slice.call(box.querySelectorAll('.rcp-ing li:not(.rcp-sub)')).forEach(function(li,i){var t=function(){st.done[i]=!st.done[i];li.classList.toggle('done',!!st.done[i])};if(st.done[i])li.classList.add('done');li.onclick=t;li.onkeydown=function(e){if(e.key===' '||e.key==='Enter'){e.preventDefault();t()}}});
   }
   box.innerHTML='<div class="rcp rcp-load"><p class="muted">Loading the recipe…</p></div>';
   var c=RCP[id], got=c&&Date.now()-c.t<300000?Promise.resolve(c):rawCall(CFG,'api_recipeGet',[id]).then(function(x){x=x||{};x.t=Date.now();RCP[id]=x;return x}).catch(function(){return {r:null,raw:''}});
